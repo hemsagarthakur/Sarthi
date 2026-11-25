@@ -1,0 +1,87 @@
+# Design & Technical Decisions
+
+Record each important decision when you make it. These notes feed the
+"Implementation" and "Discussion" sections of the report.
+
+## Template
+
+```
+### D<number> — <short title>
+Date:
+Decision:
+Options considered:
+Reason (link to research, user need or feedback):
+Effect on users:
+```
+
+---
+
+### D1 — Flutter as the framework
+Date: 25/11/2026
+Decision: Build the app with Flutter (Android + iOS), developed in VS Code.
+Options considered:
+Reason:
+Effect on users:
+
+### D2 — Mock route data instead of live GPS/backend
+Date:
+Decision: Use local mock route data; live GPS and backend are future work.
+Options considered:
+Reason:
+Effect on users:
+Status: Superseded by D5 on 26/11/2026. Retained as the earlier prototype scope.
+
+### D3 — Nepali and English language support
+Date:
+Decision:
+Options considered:
+Reason:
+Effect on users:
+
+### D4 — Text-to-speech for the Listen button
+Date:
+Decision:
+Options considered:
+Reason:
+Effect on users:
+
+### D5 — Finalised full-stack architecture
+Date: 26/11/2026
+Decision: Use Flutter + Dart with Provider and GoRouter for the mobile app;
+REST + Dio for API calls; Node.js + Express.js with MySQL via mysql2 for the
+backend; JWT + bcrypt for authentication; Socket.IO for real-time updates;
+OpenStreetMap + Flutter Map and Geolocator for location; SQLite + sqflite for
+offline storage; Flutter TTS + Audioplayers for audio; Flutter Local
+Notifications; English and Nepali localization. Plan Render and
+MySQL-compatible hosting, with an Android APK as final output.
+Options considered: The earlier local-mock-only scope in D2.
+Reason: The technology stack was finalised for the project on 26/11/2026.
+Implementation and package selection remain subject to phase verification.
+Effect on users: The planned app can support consent-based caretaker monitoring,
+spoken steps and offline continuity; these benefits are not implemented yet.
+Supersedes: D2's claim that the backend and live GPS are future work.
+
+### D6 — Monorepo and phased delivery
+Date: 26/11/2026
+Decision: Retain the existing Flutter project in `app/`; reserve `backend/`
+for Express and `database/` for MySQL migrations and seeds; keep design and
+academic references in `docs/`. Track phase status in the root README and
+scope/verification in `docs/DEVELOPMENT_PLAN.md`.
+Options considered: A separate repository per layer or a new Flutter project.
+Reason: Preserve the existing scaffold and references while making each layer
+and its later initialization explicit.
+Effect on users: No direct app change in Phase 1A; later features can be
+verified in separate phases without confusing planned work with completed work.
+
+### D7 — Keep private academic originals out of the baseline repository
+Date: 26/11/2026
+Decision: Preserve the assignment brief, proposal, planning specification and
+full Figma PDF/SVG exports locally, but exclude those five original files from
+Git. Track the Markdown design references, screen inventory and project records.
+Options considered: Tracking all reference files in the initial commit.
+Reason: The originals include authored coursework, survey discussion or full
+prototype artwork. A local-only baseline avoids publishing them accidentally
+when a remote is added later. Review sharing rights and personal information
+before changing this decision.
+Effect on users: No application behavior changes. Collaborators need authorized
+access to the originals separately to reproduce visual details.
