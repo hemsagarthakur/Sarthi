@@ -138,3 +138,20 @@ existing HELP button. Applies to T06, T07, H03, H05, C11 and C20.
 Reason: The Figma panels show white artwork on white, so the picture is
 invisible. Visual verification is needed before adoption, because a dark
 panel differs from the other illustration panels.
+
+### FD17 — Proposed: icon with every button
+Status: Proposed — awaiting student approval
+Decision: Every shared button shows a Material icon before its label
+(for example `volume_up` for Listen, `arrow_back` for Back). Icons are
+decorative because the visible label is the semantics label.
+Reason: AGENTS.md §7 requires an icon or picture with every action; the
+Figma buttons are text-only. Material icons come with the Flutter SDK, so no
+package is added.
+
+### FD18 — Proposed: responsive brand header
+Status: Proposed — awaiting student approval
+Decision: The header keeps the Figma order (logo, wordmark, language pill).
+When the pill cannot fit beside the wordmark (narrow screens, large text), it
+moves to its own full-width line below rather than shrinking or clipping.
+Reason: The Figma widths (52 + 150 + 158 dp) exceed the content width of a
+320 dp screen; AGENTS.md requires respecting the phone's text size.

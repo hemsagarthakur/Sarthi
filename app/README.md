@@ -38,7 +38,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | Sub-phase | Status |
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B — Shared UI components | In Progress — assets retrieved; components not started |
+| 3B — Shared UI components | In Progress — 3B.1 component guide ready; components not yet coded |
 | 3C–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter

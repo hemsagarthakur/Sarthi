@@ -9,7 +9,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | Sub-phase | Description | Status |
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B | Shared UI components | In Progress — preparation and asset retrieval done; components not started |
+| 3B | Shared UI components | In Progress — 3B.1 guidance ready; components not yet coded |
 | 3C | Onboarding and authentication interfaces | Pending |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
@@ -90,6 +90,27 @@ temporary Figma URL appears in the repository. `pubspec.yaml` and
 log entry for this session.
 
 **Not started:** shared UI components and asset registration in `pubspec.yaml`.
+
+## 3B.1 record (26/11/2026)
+
+**Delivered:** [component guide](PHASE_3B1_COMPONENT_GUIDE.md) for the screen
+layout, brand header and language switch, five button variants and the
+Listen/HELP row, labelled field with password visibility, illustration
+panel, step indicator and linked-person row. It covers Figma values
+(route button `1:152` and linked-person row `76:2633` inspected read-only),
+behaviour, localization keys, component tests and visual criteria V1–V9.
+
+**Not delivered:** Dart code. The assignment brief limits AI to brainstorming
+and idea generation, and no lecturer authorization for AI-generated code has
+been recorded, so the student writes the components from the guide.
+
+**Checks:** branch `feature/frontend`, clean tree before the change; format
+clean, analysis clean, all 26 tests passed, `pubspec.lock` unchanged. No app
+file was modified.
+
+**Open:** FD17 (icons on buttons) and FD18 (responsive header) proposed;
+wordmark casing; debug-only component gallery; Nepali string review; device
+milestone after 3B.
 
 ## Physical-device milestones
 

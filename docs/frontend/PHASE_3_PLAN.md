@@ -55,6 +55,9 @@ automated gate:
 
 ### 3B — Shared UI components
 
+3B.1 (shared components) specification, test cases and visual criteria:
+[PHASE_3B1_COMPONENT_GUIDE.md](PHASE_3B1_COMPONENT_GUIDE.md).
+
 | | |
 |---|---|
 | Scope | Shared widgets in `lib/widgets/`: Sarthi screen scaffold (header with logo tile, "Sarthi" and language pill), Listen/HELP row, primary/secondary/brand/info buttons, picture card, illustration panel, step label, list row, text field with label, code display and confirmation layout. Register the retrieved illustrations in `assets/images/` (already exported) when components use them. The header follows the Figma frame (FD14); journey step labels are bold burgundy (FD13). Listen and HELP fire callbacks only; no TTS or calls yet. |
