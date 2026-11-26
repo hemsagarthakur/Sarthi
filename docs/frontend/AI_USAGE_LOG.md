@@ -8,6 +8,31 @@ brainstorming and idea generation, and that all written content, coding and
 final outputs must be the student's own work. Implementation assistance and
 AI-drafted assessed documentation require explicit authorization.
 
+## Document authorship
+
+All documents in `docs/frontend/` and the Phase 3 section of `app/README.md`
+were drafted by Claude Code from the student's instructions and reviewed and
+approved by the student before each commit. Figma was inspected read-only.
+Artwork files are exports of the original Figma artwork (FD15), not
+AI-generated images.
+
+| Document | Drafted by | Approved by student |
+|---|---|---|
+| PHASE_3_PLAN.md | Claude Code | 26/11/2026 (3A), updates per checkpoint |
+| PROGRESS.md | Claude Code | per checkpoint |
+| DECISIONS.md | Claude Code (decisions are the student's) | per decision |
+| PHASE_3B1_COMPONENT_GUIDE.md | Claude Code | 26/11/2026 |
+| pending-assets/README.md (not committed) | Claude Code | — |
+
+## Code authorship
+
+No Phase 3 application code has been written by AI. Under the assignment
+brief, the shared components and their tests are written by the student
+from the component guide unless the lecturer authorizes AI-generated code;
+any such authorization will be recorded here with its date and scope.
+
+## Session log
+
 | Date | Tool | What I asked | What it gave | How I used it |
 |---|---|---|---|---|
 | 26/11/2026 | Claude Code | Inspect the project and report readiness for Phase 3 (read-only) | Summary of architecture, implementation status, Figma references, missing assets and blockers | Used to scope Phase 3A; no files changed |
@@ -16,3 +41,4 @@ AI-drafted assessed documentation require explicit authorization.
 | 26/11/2026 | Claude Code (Figma MCP, read-only) | Verify the Figma MCP connection; then prepare 3B by retrieving the original illustrations | Confirmed read access to frames, components, variables and typography (C11 closed: body 24 px). Exported 11 artwork components as SVG, removed only the export's canvas background, rasterised transparent 1×/2×/3× PNGs locally and checked them against Figma's renders. Placed 8 approved assets in `app/assets/images/` and held 3 in `docs/frontend/pending-assets/`. Drafted FD11–FD15 and updated the plan and progress | Figma file not modified; no app code, package or lockfile change; asset method and wording need student review |
 | 26/11/2026 | Claude Code | Finalize 3B preparation: commit planning updates and confirmed assets only | Moved home, centre, market and walk to the Git-ignored pending folder (provenance unconfirmed); recorded FD15 approval and proposed FD16 (burgundy panel for white phone artwork); verified analysis, tests, lockfile and file ownership; created the checkpoint commit | Only place, bus, done and help artwork committed; no UI code or packages; 3B remains In Progress |
 | 26/11/2026 | Claude Code (Figma MCP, read-only) | Phase 3B.1 shared UI components | Inspected the route button and linked-person row; wrote a component guide (specifications, localization keys, component tests, visual criteria) and proposed FD17–FD18. No Dart code, because no lecturer authorization for AI-generated code is recorded | Guidance for student-authored coding; student to review the guide and write the components |
+| 26/11/2026 | Claude Code | Continue 3B.1: documentation cleanup and approved decisions | Consolidated repeated AI-use statements into this log; recorded FD17–FD19 and the "Sarthi" wordmark; no component code because lecturer authorization is not recorded | Docs only; components remain student-authored |

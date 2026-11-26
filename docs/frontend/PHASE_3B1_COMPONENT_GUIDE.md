@@ -1,11 +1,9 @@
 # Phase 3B.1 — Shared UI component guide
 
-> **Attribution:** AI-drafted implementation guidance (Claude Code, 26/11/2026)
-> from read-only Figma inspection and the existing Flutter foundation. Under
-> the assignment brief, the Dart code for these components must be written by
-> the student unless the lecturer explicitly authorizes AI-generated code.
-> This guide gives specifications, structure, test cases and acceptance
-> criteria only. It contains no implementation code.
+> Authorship and AI assistance: see [AI_USAGE_LOG.md](AI_USAGE_LOG.md).
+
+Specifications, structure, test cases and acceptance criteria for the shared
+components. It contains no implementation code.
 
 Scope: the shared building blocks every Phase 3 screen will use. No screen,
 real audio, calling, authentication or backend behaviour is part of 3B.1.
@@ -19,7 +17,7 @@ real audio, calling, authentication or backend behaviour is part of 3B.1.
 | Same layout for English and Nepali; only text changes. Test both locales. | FD10 |
 | No fixed widths. Fill the available width; never use the Figma 384/184/158 px widths as hard constraints. Heights are minimums, not fixed values, so text at 2× scale can grow. | Scope requirement |
 | Tap targets: main buttons at least 68 dp, secondary controls at least 56 dp, nothing below 48 dp. | AGENTS.md §7 |
-| Every action has an icon plus text, and a semantics label. | AGENTS.md §7, FD17 (proposed) |
+| Every action has an icon plus text, and a semantics label. | AGENTS.md §7, FD17 |
 | Never white text on gold. | AGENTS.md §7 |
 | Only approved artwork from `app/assets/images/`; nothing from `pending-assets/`. | FD15 |
 | Keep widgets small and stateless where possible; behaviour is passed in as callbacks. | AGENTS.md §8 |
@@ -93,14 +91,14 @@ language.
 
 **Behaviour:**
 - Logo (52 dp, existing semantics label `logoSemantics`), the "Sarthi"
-  wordmark, and the language pill at the end.
+  wordmark (`headerWordmark`), and the language pill at the end.
 - Tapping the pill switches between English and Nepali through the existing
   `AppState.setLanguagePreference`. No new state or persistence logic.
 - If `languageSaveFailed` is true, show the existing localized
   `languageSaveFailed` message (live region) rather than failing silently.
 - Narrow screens and large text: the pill must not overflow. Let the
   wordmark shrink or wrap first. If the pill still does not fit, move it to
-  its own line under the logo (for example with `Wrap` or a
+  its own line under the logo (FD18; for example with `Wrap` or a
   `LayoutBuilder` breakpoint). Never clip the pill text.
 - Semantics: the pill is a button labelled "Change language" with the
   current language as its value; visible text stays "EN / नेपाली".
@@ -121,8 +119,8 @@ white text).
 - Reuse the existing `FilledButton`/`OutlinedButton` themes for primary and
   secondary. Add the other three as styles built from existing colours, in
   one place, not per screen.
-- Icon before the label (FD17, proposed: Figma buttons are text-only, but
-  AGENTS.md requires an icon with every action). Suggested Material icons:
+- Icon before the label (FD17: Figma buttons are text-only, but AGENTS.md
+  requires an icon with every action). Suggested Material icons:
   listen `volume_up`, help `support_agent` or `sos`, route `directions_bus`,
   back `arrow_back`. Icons are decorative when the label is visible, so the
   button's semantics label is the text.
@@ -210,9 +208,10 @@ available; it must be checked by the student or a native speaker (C4).
 | `stepIndicatorSemantics` | Step {current} of {total} | चरण {current}, जम्मा {total} |
 | Artwork labels | Map pin, Blue microbus, Gold star, Warning sign | to be written |
 
-Existing keys `logoSemantics`, `sarthiBrand` and `languageSaveFailed` are
-reused. Note: the existing `sarthiBrand` is "SARTHI"; Figma's header shows
-"Sarthi". Use a new key or confirm which casing the header uses.
+Existing keys `logoSemantics` and `languageSaveFailed` are reused. The header
+wordmark is "Sarthi" (decided 26/11/2026), so add a `headerWordmark` key with
+"Sarthi" in both ARBs; the existing `sarthiBrand` ("SARTHI") stays unchanged
+for the temporary foundation view.
 
 ## 5. Component tests to write
 
@@ -253,20 +252,17 @@ Checked on the emulator during development and on the Realme phone at the
 
 ## 7. Manual verification needed
 
-- A temporary debug-only component gallery (route or separate entry point,
-  removed before 3I) is useful for the device check; it needs student
-  approval as it is a temporary route.
+- Debug-only component gallery (FD19): one screen in `screens/common/`
+  showing every component in its states, reachable only when `kDebugMode`
+  is true (route registered conditionally, or a separate entry point under
+  `tool/` like the existing storage probe). Never reachable in release
+  builds; removed or excluded before 3I.
 - 3B device milestone: V1–V9 on the Realme RMX3471, in both languages, at
   default and largest font size, with TalkBack on for V8.
 - Native-speaker check of the new Nepali strings.
 - FD16 (burgundy phone panel) visual decision, if the phone artwork is used.
 
-## 8. Open questions for the student
+## 8. Decisions applied
 
-1. **FD17 (proposed):** add a Material icon to every button, although Figma
-   buttons are text-only. AGENTS.md requires it.
-2. **FD18 (proposed):** header pill moves to its own line when it cannot fit
-   beside the wordmark.
-3. Wordmark casing: "Sarthi" (Figma header) or "SARTHI" (existing key).
-4. Whether to add a debug-only component gallery for the device check.
-5. Lecturer authorization status for AI-generated code.
+FD17 (icons on buttons), FD18 (responsive header), header wordmark "Sarthi"
+and FD19 (debug-only gallery) were approved on 26/11/2026.

@@ -38,7 +38,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | Sub-phase | Status |
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B — Shared UI components | In Progress — 3B.1 component guide ready; components not yet coded |
+| 3B — Shared UI components | In Progress — 3B.1 guide and decisions ready; components awaiting implementation |
 | 3C–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -47,6 +47,21 @@ reviewed, about 11 reusable layouts were mapped, and missing illustrations and
 design conflicts were recorded as pending requirements per sub-phase. No app
 code changed and no Figma screen has been built yet. Next: 3B, after the
 original illustrations are exported.
+
+### 3B component check on Android
+
+Once the shared components and the debug-only gallery (FD19) exist:
+
+1. Connect the Realme phone with USB debugging and run
+   `flutter run --debug -d <phone-serial>` from `app/`.
+2. Open the component gallery (debug builds only).
+3. Check criteria V1–V9 from the
+   [component guide](../docs/frontend/PHASE_3B1_COMPONENT_GUIDE.md#6-visual-acceptance-criteria)
+   in English and Nepali.
+4. Repeat at the largest system font size (Settings → Display → Font size).
+5. Turn on TalkBack and check that each control is read once with a clear label.
+6. Record the phone model, Android version, date and any issue in
+   `docs/frontend/PROGRESS.md`.
 
 ### Illustration assets
 

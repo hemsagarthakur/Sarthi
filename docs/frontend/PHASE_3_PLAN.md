@@ -1,10 +1,6 @@
 # Phase 3 — Flutter UI development plan
 
-> **Attribution:** AI-drafted planning material (Claude Code, Phase 3A),
-> reviewed and approved by the student for the Phase 3A checkpoint on
-> 26/11/2026. Under the assignment brief, generative AI may only support
-> brainstorming and idea generation; assessed written content must be the
-> student's own work.
+> Authorship and AI assistance: see [AI_USAGE_LOG.md](AI_USAGE_LOG.md).
 
 Phase 3 builds the Sarthi Flutter interface from the original Figma prototype on
 branch `feature/frontend`, in the `sarthi-frontend` worktree. Backend and

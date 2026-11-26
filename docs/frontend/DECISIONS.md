@@ -1,7 +1,6 @@
 # Phase 3 frontend decisions
 
-> **Attribution:** AI-drafted record (Claude Code, Phase 3A), reviewed and
-> approved by the student on 26/11/2026.
+> Authorship and AI assistance: see [AI_USAGE_LOG.md](AI_USAGE_LOG.md).
 
 Frontend-specific decisions for `feature/frontend`. Project-wide decisions
 D1–D22 stay in [`docs/DECISIONS.md`](../DECISIONS.md) and are read-only on
@@ -139,8 +138,8 @@ Reason: The Figma panels show white artwork on white, so the picture is
 invisible. Visual verification is needed before adoption, because a dark
 panel differs from the other illustration panels.
 
-### FD17 — Proposed: icon with every button
-Status: Proposed — awaiting student approval
+### FD17 — Icon with every action button
+Status: Approved by student (26/11/2026)
 Decision: Every shared button shows a Material icon before its label
 (for example `volume_up` for Listen, `arrow_back` for Back). Icons are
 decorative because the visible label is the semantics label.
@@ -148,10 +147,19 @@ Reason: AGENTS.md §7 requires an icon or picture with every action; the
 Figma buttons are text-only. Material icons come with the Flutter SDK, so no
 package is added.
 
-### FD18 — Proposed: responsive brand header
-Status: Proposed — awaiting student approval
-Decision: The header keeps the Figma order (logo, wordmark, language pill).
+### FD18 — Responsive brand header
+Status: Approved by student (26/11/2026)
+Decision: The header keeps the Figma order (logo, "Sarthi" wordmark as in
+Figma, language pill).
 When the pill cannot fit beside the wordmark (narrow screens, large text), it
 moves to its own full-width line below rather than shrinking or clipping.
 Reason: The Figma widths (52 + 150 + 158 dp) exceed the content width of a
 320 dp screen; AGENTS.md requires respecting the phone's text size.
+
+### FD19 — Temporary debug-only component gallery
+Status: Approved by student (26/11/2026)
+Decision: One gallery screen shows every shared component and state for
+visual and device checks. It is reachable only in debug builds and is
+removed or excluded before 3I.
+Reason: Lets the 3B device milestone check components before real screens
+exist, without shipping a test screen.

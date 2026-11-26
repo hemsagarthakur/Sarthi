@@ -1,7 +1,7 @@
 # Phase 3 frontend progress
 
-> **Attribution:** AI-drafted record (Claude Code), reviewed and approved by the
-> student. Only verified work is marked Completed.
+> Authorship and AI assistance: see [AI_USAGE_LOG.md](AI_USAGE_LOG.md).
+> Only verified work is marked Completed.
 
 Branch `feature/frontend` · worktree `/Users/harshitthakur/Desktop/sarthi-frontend`.
 The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
@@ -100,16 +100,17 @@ panel, step indicator and linked-person row. It covers Figma values
 (route button `1:152` and linked-person row `76:2633` inspected read-only),
 behaviour, localization keys, component tests and visual criteria V1–V9.
 
-**Not delivered:** Dart code. The assignment brief limits AI to brainstorming
-and idea generation, and no lecturer authorization for AI-generated code has
-been recorded, so the student writes the components from the guide.
+**Not delivered:** Dart code; the components are student-authored from the
+guide.
 
 **Checks:** branch `feature/frontend`, clean tree before the change; format
 clean, analysis clean, all 26 tests passed, `pubspec.lock` unchanged. No app
 file was modified.
 
-**Open:** FD17 (icons on buttons) and FD18 (responsive header) proposed;
-wordmark casing; debug-only component gallery; Nepali string review; device
+**Decided (26/11/2026):** FD17 and FD18 approved; header wordmark "Sarthi";
+debug-only component gallery approved (FD19).
+
+**Open:** component implementation and tests; Nepali string review; device
 milestone after 3B.
 
 ## Physical-device milestones
