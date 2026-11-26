@@ -142,3 +142,20 @@ misleading interactions. A scoped router also keeps widget tests independent.
 Effect on users: The temporary app can demonstrate path and named navigation,
 Back, and safe recovery from an unknown URL. Authentication, role guards,
 localization and real screen transitions remain for their later phases.
+
+### D12 — Isolate app preferences, secure tokens and API configuration
+Date: 26/11/2026
+Decision: Load non-sensitive language and large-text preferences before app
+startup, expose a stable `AppState` with Provider, and keep the existing router
+stable across state notifications. Use separate SharedPreferences and
+FlutterSecureStorage abstractions. Configure Dio without endpoints or requests.
+Set the debug API default to `http://localhost:3000` for a future `adb reverse`
+workflow and allow localhost cleartext in Android debug builds only. Reject
+non-HTTPS API URLs at production app startup.
+Options considered: Storing tokens alongside preferences or hardcoding a
+production host.
+Reason: Preference corruption needs safe fallbacks; future tokens need secure
+storage; the backend is not initialized, so no production host is known.
+Effect on users: No current travel feature or language change. Automated
+configuration and mock-storage checks pass; actual Android secure storage and
+physical-device behavior remain for 1C.8, and API connectivity for 1F.

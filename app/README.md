@@ -27,17 +27,55 @@ flutter test
 
 ## Current state
 
-The Android and iOS Flutter scaffold exists. `lib/main.dart` initializes
-Flutter and launches `SarthiApp` from `lib/app.dart`. A temporary
+The Android and iOS Flutter scaffold exists. `lib/main.dart` loads non-sensitive
+preferences and launches `SarthiApp` from `lib/app.dart`. A temporary
 `screens/common/foundation_screen.dart` displays the original logo and three
 verification labels using the Phase 1C.5 theme. Two widget tests check loading,
 theme values and a narrow screen at 2× text scale. Four navigation tests cover
 the initial route, path and named forward navigation, Back, and unknown paths.
 These are temporary checks, not Figma screens or travel features. Localization
-files are not yet implemented. GoRouter is wired into the root app; Provider,
-Dio and storage packages remain unwired. Other modular directories still
-contain only `.gitkeep` files. See the root
+files are not yet implemented. GoRouter and Provider are wired into the root
+app. Preference state, secure storage and Dio are prepared; no API endpoint,
+authentication flow or language switch is active. Other modular directories
+still contain only `.gitkeep` files. See the root
 [README](../README.md) for the full stack and phase tracker.
+
+## Application state and configuration
+
+`AppState` holds the saved language code (`en`/`ne`) and large-text preference
+with safe defaults (`en`, off). It notifies listeners when values change.
+`PreferencesService` persists only these non-sensitive settings through
+SharedPreferences and falls back on missing or invalid stored values. The root
+provides stable `AppState`, `AppConfig`, `ApiClient` and `SecureTokenStore`
+instances without recreating GoRouter on state changes. Applying locale and
+large-text controls to the UI belongs to 1C.8.
+
+`SecureTokenStore` reserves read, write and delete methods for a future access
+token using FlutterSecureStorage. Tests use a fake backend; no token or login
+flow exists, and Android secure storage needs physical-device verification in
+1C.8. The Dio client has a base URL and 10-second connect/15-second receive
+timeouts, plus safe error categories. It makes no requests yet.
+
+The API URL comes from `SARTHI_API_BASE_URL` via `--dart-define`. Debug builds
+default to `http://localhost:3000` for future Android USB development:
+
+```bash
+adb reverse tcp:3000 tcp:3000
+flutter run --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
+```
+
+No backend exists yet, so these commands describe the future integration
+setup; network connectivity is deferred to Phase 1F. The debug Android
+network policy permits cleartext only for `localhost`. Production requires a
+real HTTPS API URL; an insecure URL causes configuration validation to fail
+at app startup:
+
+```bash
+flutter build apk --release --dart-define=SARTHI_API_BASE_URL=https://api.example.org
+```
+
+Replace the example host when deployment is configured. Never put tokens or
+credentials in `--dart-define` or SharedPreferences.
 
 ## Active navigation
 

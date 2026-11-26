@@ -56,10 +56,10 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and 1C.1–1C.6 are complete. The Flutter app starts at a
+Phases 1A, 1B and 1C.1–1C.7 are complete. The Flutter app starts at a
 temporary themed Sarthi foundation screen with the original logo. GoRouter
-handles one temporary navigation check and unknown paths; tests and the debug
-build pass.
+handles the navigation check and unknown paths; Provider now supplies stable
+app state and configuration services. Tests and the debug build pass.
 Physical Android device verification is deferred to 1C.8. Backend and MySQL
 are not initialized, and no Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
@@ -76,7 +76,7 @@ The detailed phase scope and verification gates are in
 | 1C.4 | Application entry point | Completed |
 | 1C.5 | Theme, typography and assets | Completed (visual/device review deferred to 1C.8) |
 | 1C.6 | GoRouter navigation | Completed (device check deferred to 1C.8) |
-| 1C.7 | Provider and application configuration | Pending |
+| 1C.7 | Provider and application configuration | Completed (device/API checks deferred) |
 | 1C.8 | Localization and final verification | Pending |
 | 1D | Backend initialisation | Pending |
 | 1E | MySQL initialisation | Pending |
@@ -130,6 +130,15 @@ The detailed phase scope and verification gates are in
   tests passed alongside the existing theme/asset tests; analysis and debug APK
   build passed. Future Figma routes remain documented but unregistered.
   Physical-device navigation verification is deferred to 1C.8.
+- **1C.7 (26/11/2026):** Added a Provider-backed `ChangeNotifier` for saved
+  language and large-text preferences without applying localization yet.
+  Added mock-tested preferences and secure-token abstractions, validated
+  environment-based API configuration, and configured a Dio client without
+  requests or endpoints. Debug Android permits localhost HTTP for future
+  `adb reverse` use; production configuration requires HTTPS. All 13 tests,
+  analysis and debug APK build passed with unchanged package versions.
+  Physical-device and secure-storage checks remain for 1C.8; backend
+  connectivity remains for 1F.
 
 ### Current verification gate
 

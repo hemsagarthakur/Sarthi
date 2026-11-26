@@ -17,7 +17,7 @@ reference, not evidence that a feature works.
 | 1C.4 — Application entry point | Replace the generated counter entry point and baseline test with Sarthi bootstrap. | App starts and a meaningful smoke test passes. |
 | 1C.5 — Theme, typography and assets | Implement design tokens, text scaling and essential visual assets. | Contrast, asset loading and large-target checks pass. |
 | 1C.6 — GoRouter navigation | Add central route names/paths, initial route, one temporary navigation check and unknown-route fallback. | Tests cover initial, path and named forward navigation, back and unknown paths; no unfinished screen routes are registered. |
-| 1C.7 — Provider and application configuration | Wire state and configuration boundaries without secrets. | State and configuration tests pass. |
+| 1C.7 — Provider and application configuration | Wire app preference state, safe storage boundaries, compile-time API URL validation and a no-request Dio client. | Mocked state, persistence, secure storage, configuration, Dio and router-stability tests pass; debug APK builds without new dependencies. |
 | 1C.8 — Localization and final verification | Add English/Nepali resources and verify the Phase 1C foundation. | Analysis, tests, Android build and physical-device checks pass. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
@@ -56,8 +56,8 @@ Phase 1C.5 centralizes the Figma palette, type, spacing, radii, button/card/inpu
 styles and theme. It bundles the approved original logo plus licensed Inter and
 Noto Sans Devanagari fonts. Automated checks cover asset loading, contrast,
 large targets and 2× text scaling on a narrow test viewport. Visual and
-physical-device review remain for 1C.8. GoRouter is configured in 1C.6;
-Provider remains for 1C.7.
+physical-device review remain for 1C.8. GoRouter is configured in 1C.6 and
+Provider in 1C.7.
 
 Phase 1C.6 registers only `/` (`foundation`) and `/navigation-check`
 (`navigationCheck`). The second path and unknown-path fallback use the same
@@ -81,3 +81,16 @@ These path groups are planning notes only. They confer no access and require
 real screens, data contracts, and later authentication/consent guards before
 registration. Physical Android navigation verification remains deferred to
 1C.8.
+
+Phase 1C.7 loads non-sensitive preferences before app startup and exposes one
+stable `AppState` through Provider. It stores the planned language code and
+large-text flag but does not yet apply either setting to the UI. The preference
+service defaults invalid values safely; secure token storage is isolated from
+SharedPreferences and tested with a fake backend. The Dio client has no API
+methods or network calls. `SARTHI_API_BASE_URL` defaults to
+`http://localhost:3000` for debug development with
+`adb reverse tcp:3000 tcp:3000`; release startup rejects HTTP and requires an
+HTTPS override. The
+Android debug manifest permits localhost cleartext only. Real Android secure
+storage and physical-device behavior remain for 1C.8. Backend connectivity
+remains for 1F; no server is available in this phase.
