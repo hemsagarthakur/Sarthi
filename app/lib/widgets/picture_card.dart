@@ -35,7 +35,7 @@ class PictureCard extends StatelessWidget {
           color: AppColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.card),
-            side: const BorderSide(color: AppColors.line),
+            side: const BorderSide(color: AppColors.line, width: 1.5),
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -55,7 +55,7 @@ class PictureCard extends StatelessWidget {
                         size: AppSpacing.pictureCardArtwork,
                       ),
                     ),
-                    const SizedBox(height: AppSpacing.small),
+                    const SizedBox(height: AppSpacing.medium),
                     Text(
                       label,
                       textAlign: TextAlign.center,

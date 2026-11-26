@@ -4,17 +4,32 @@ import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'mock/mock_auth_service.dart';
 import 'providers/app_state.dart';
+import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
 import 'services/api_client.dart';
+import 'services/auth_service.dart';
 import 'services/secure_token_store.dart';
 import 'theme/app_theme.dart';
 
 class SarthiApp extends StatefulWidget {
   /// When supplied, [appState] is owned and disposed by the root widget.
-  const SarthiApp({super.key, this.appState});
+  const SarthiApp({
+    super.key,
+    this.appState,
+    this.authService,
+    this.initialLocation = AppRoutePaths.foundation,
+  });
 
   final AppState? appState;
+
+  /// Defaults to the temporary [MockAuthService] until the backend
+  /// authentication API exists (Phase 4).
+  final AuthService? authService;
+
+  /// First route; tests use it to open a screen directly.
+  final String initialLocation;
 
   @override
   State<SarthiApp> createState() => _SarthiAppState();
@@ -25,7 +40,10 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AppConfig _config = AppConfig.fromEnvironment();
   late final ApiClient _apiClient = ApiClient(_config);
   late final SecureTokenStore _tokenStore = SecureTokenStore();
-  late final GoRouter _router = AppRouter.createRouter();
+  late final AuthService _authService = widget.authService ?? MockAuthService();
+  late final GoRouter _router = AppRouter.createRouter(
+    initialLocation: widget.initialLocation,
+  );
 
   @override
   void dispose() {
@@ -43,6 +61,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<AppConfig>.value(value: _config),
         Provider<ApiClient>.value(value: _apiClient),
         Provider<SecureTokenStore>.value(value: _tokenStore),
+        Provider<AuthService>.value(value: _authService),
       ],
       child: Consumer<AppState>(
         builder: (context, appState, child) => MaterialApp.router(

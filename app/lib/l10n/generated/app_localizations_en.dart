@@ -210,4 +210,59 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallerySampleMarket => 'Market';
+
+  @override
+  String get welcomeStartAction => 'Start';
+
+  @override
+  String get roleChoiceTitle => 'Who are you?';
+
+  @override
+  String get iAmTravellingAction => 'I am travelling';
+
+  @override
+  String get iAmCaretakerAction => 'I am a caretaker';
+
+  @override
+  String get travellerSignInTitle => 'Traveller sign in';
+
+  @override
+  String get caretakerSignInTitle => 'Caretaker sign in';
+
+  @override
+  String get signInIntro => 'Enter your details to continue.';
+
+  @override
+  String get identifierLabel => 'Email or mobile number';
+
+  @override
+  String get identifierHint => 'Enter email or mobile';
+
+  @override
+  String get passwordLabel => 'Password';
+
+  @override
+  String get loginAction => 'Login to Sarthi';
+
+  @override
+  String get backToRoleAction => 'Back to role selection';
+
+  @override
+  String get identifierMissing => 'Please enter your email or mobile number.';
+
+  @override
+  String get identifierInvalid => 'Please check your email or mobile number.';
+
+  @override
+  String get passwordMissing => 'Please enter your password.';
+
+  @override
+  String get signInRejected => 'Those details did not match. Please try again.';
+
+  @override
+  String get signInUnavailable =>
+      'Sign in is not working right now. Please try again later.';
+
+  @override
+  String get openWelcomeAction => 'Welcome screen';
 }

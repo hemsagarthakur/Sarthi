@@ -281,5 +281,77 @@
   "gallerySampleMarket": "Market",
   "@gallerySampleMarket": {
     "description": "Sample saved-place name in the gallery."
+  },
+  "welcomeStartAction": "Start",
+  "@welcomeStartAction": {
+    "description": "Opens the role choice from the welcome screen (S01)."
+  },
+  "roleChoiceTitle": "Who are you?",
+  "@roleChoiceTitle": {
+    "description": "Title of the role choice (S02)."
+  },
+  "iAmTravellingAction": "I am travelling",
+  "@iAmTravellingAction": {
+    "description": "Chooses the traveller account (S02)."
+  },
+  "iAmCaretakerAction": "I am a caretaker",
+  "@iAmCaretakerAction": {
+    "description": "Chooses the caretaker account (S02)."
+  },
+  "travellerSignInTitle": "Traveller sign in",
+  "@travellerSignInTitle": {
+    "description": "Title of T01."
+  },
+  "caretakerSignInTitle": "Caretaker sign in",
+  "@caretakerSignInTitle": {
+    "description": "Title of C01."
+  },
+  "signInIntro": "Enter your details to continue.",
+  "@signInIntro": {
+    "description": "Supporting text on T01/C01."
+  },
+  "identifierLabel": "Email or mobile number",
+  "@identifierLabel": {
+    "description": "Account identifier field label."
+  },
+  "identifierHint": "Enter email or mobile",
+  "@identifierHint": {
+    "description": "Account identifier field hint."
+  },
+  "passwordLabel": "Password",
+  "@passwordLabel": {
+    "description": "Password field label."
+  },
+  "loginAction": "Login to Sarthi",
+  "@loginAction": {
+    "description": "Submits the sign-in form."
+  },
+  "backToRoleAction": "Back to role selection",
+  "@backToRoleAction": {
+    "description": "Returns from sign-in to S02."
+  },
+  "identifierMissing": "Please enter your email or mobile number.",
+  "@identifierMissing": {
+    "description": "Validation message."
+  },
+  "identifierInvalid": "Please check your email or mobile number.",
+  "@identifierInvalid": {
+    "description": "Validation message."
+  },
+  "passwordMissing": "Please enter your password.",
+  "@passwordMissing": {
+    "description": "Validation message."
+  },
+  "signInRejected": "Those details did not match. Please try again.",
+  "@signInRejected": {
+    "description": "Shown when sign-in details are not recognised."
+  },
+  "signInUnavailable": "Sign in is not working right now. Please try again later.",
+  "@signInUnavailable": {
+    "description": "Shown when sign-in cannot be attempted."
+  },
+  "openWelcomeAction": "Welcome screen",
+  "@openWelcomeAction": {
+    "description": "Debug-only button that opens the welcome screen."
   }
 }

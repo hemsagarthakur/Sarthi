@@ -129,7 +129,7 @@ PNG export is not transparent; separating unresolved assets prevents them
 from shipping by accident.
 
 ### FD16 — Proposed: burgundy panel for the white phone artwork
-Status: Proposed — awaiting visual verification on a real device
+Status: Deferred by student (26/11/2026) until the phone artwork is first needed
 Decision: Show the white phone artwork (`1:136`) on a burgundy (`#671313`)
 illustration panel instead of the white panel used in Figma. White on
 burgundy has a 12.5 : 1 contrast ratio (design-system.md), matching the
@@ -174,3 +174,54 @@ later means adding its asset path to the enum and registering it in
 `pubspec.yaml`; no screen changes.
 Reason: Lets components and screens be built and tested now without shipping
 artwork whose source or licence is unconfirmed.
+
+### FD21 — 3B scope moves and picture card values
+Status: Approved by student (26/11/2026)
+Decision: The list/menu row moves to 3E, the code display to 3F, and the
+confirmation layout is built when a screen first needs it. The 96 dp picture
+and dark label were provisionally accepted; inspection of S02 (`1:208`) then
+gave 88 dp, a 1.5 dp border and a 12 dp gap, which the card now uses.
+Reason: Build components when a real screen uses them; follow measured Figma
+values.
+
+### FD22 — "Caretaker" in all user-facing text
+Status: Approved by student (26/11/2026)
+Decision: The UI uses "Caretaker" everywhere, including where Figma says
+"Caregiver" (for example C01 "Caregiver sign in" → "Caretaker sign in").
+Resolves conflict C1.
+Reason: One term is easier to understand and matches the code (FD1).
+
+### FD23 — No demo-only controls in normal flows
+Status: Approved by student (26/11/2026)
+Decision: Demo-only controls, fixed verification codes and simulated success
+actions (conflicts C7/C8, e.g. "Try incorrect password", "Use code 2468",
+"Use sample details") are excluded from normal production flows.
+Reason: They would mislead real users and bypass real behaviour.
+
+### FD24 — Visible Start button on the welcome screen (S01)
+Status: Approved by student (26/11/2026)
+Decision: S01 keeps the Figma layout (logo centred) but adds a full-width
+"Start" button with an arrow icon instead of making the whole frame an
+unlabelled tap area. Nothing advances automatically.
+Reason: An invisible whole-screen tap is hard to discover and has no clear
+screen-reader label (AGENTS.md §7: icon/picture with every action, no timed
+steps).
+
+### FD25 — Authentication service boundary and temporary mock
+Status: Implemented in 3C.1 (26/11/2026), following FD8 and FD9
+Decision: Screens depend on `AuthService` (`lib/services/auth_service.dart`).
+Until the backend authentication API is defined, the app provides
+`MockAuthService` from `lib/mock/` (the FD8 mock directory): in-memory only,
+no built-in accounts, no network, no storage, no token. It is replaced by an
+API implementation in Phase 4 without screen changes.
+Reason: Lets the interface be built and tested without inventing endpoints or
+presenting mock sign-in as real.
+
+### FD26 — Sign-in entry points for registration and recovery
+Status: Approved by student (26/11/2026)
+Decision: T01/C01 show "Forgot password?" below the password field and
+"Create account" below the sign-in button once those flows exist (3C.2).
+Listen and HELP stay disabled until 3H. Welcome becomes the app entry point
+in 3C.3.
+Reason: Figma's T01 has no recovery link (only the excluded T02 demo does);
+these placements keep both actions close to where they are needed.

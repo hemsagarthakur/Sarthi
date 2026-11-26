@@ -9,8 +9,8 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | Sub-phase | Description | Status |
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B | Shared UI components | In Progress — 3B.1 and 3B.2 components implemented and tested; basic device launch reported; full device checks pending |
-| 3C | Onboarding and authentication interfaces | Pending |
+| 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
+| 3C | Onboarding and authentication interfaces | In Progress — 3C.1 done; 3C.2 and 3C.3 pending |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
 | 3F | Account linking and consent | Pending |
@@ -20,8 +20,16 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 
 ## Built screens
 
-None yet. The only views are the temporary Phase 1C foundation and
-navigation-check views, which are not Figma screens.
+| ID | Figma node | Implementation | Since |
+|---|---|---|---|
+| S01 | `1:160` | `screens/onboarding/welcome/` (visible Start button, FD24 approved) | 3C.1 |
+| S02 | `1:208` | `screens/onboarding/role_choice/` | 3C.1 |
+| T01 | `1:256` | `screens/authentication/sign_in/` (traveller role) | 3C.1 |
+| C01 | `1:1952` | `screens/authentication/sign_in/` (caretaker role) | 3C.1 |
+
+Built means implemented and covered by automated tests; device checks are
+tracked separately. The temporary Phase 1C foundation view remains the start
+route until 3C.3.
 
 ## 3A record (26/11/2026)
 
@@ -187,7 +195,16 @@ languages, role cards) and one gallery test extended to tap a role card.
 **Gate:** format clean (56 files), analysis clean, 74/74 tests passed, debug
 APK built, `pubspec.yaml`/`pubspec.lock` unchanged, no package added.
 
-## Remaining 3B acceptance items
+## 3B closure (26/11/2026)
+
+The student approved recording 3B as **implementation complete**. Moved out of
+3B (FD21): list/menu row → 3E, code display → 3F, confirmation layout → first
+screen that needs it. Still outstanding and **not** passed: device milestone 1
+detailed checks (V1–V9, largest font, TalkBack, Devanagari), native-speaker
+Nepali review, artwork licences (temporary icons meanwhile), FD16 (deferred
+until the phone artwork is needed).
+
+## Remaining 3B acceptance items (superseded by the closure above)
 
 1. Plan components not yet built: list/menu row, code display and
    confirmation layout (could instead move to 3E/3F, which first use them;
@@ -203,7 +220,7 @@ APK built, `pubspec.yaml`/`pubspec.lock` unchanged, no package added.
 
 | After | Status |
 |---|---|
-| 3B | Partial — gallery launch reported by the student (26/11/2026); V1–V9, largest font and TalkBack not yet checked |
+| 3B | Partial — gallery launch reported by the student (26/11/2026); V1–V9, largest font and TalkBack not yet checked (tracked as outstanding) |
 | 3C | Pending |
 | 3E | Pending |
 | 3G | Pending |
@@ -211,3 +228,42 @@ APK built, `pubspec.yaml`/`pubspec.lock` unchanged, no package added.
 
 The four Phase 1C device checks deferred to Phase 1F remain open. They are
 tracked in the root README and are not repeated here.
+
+## 3C.1 record (26/11/2026) — welcome, role selection and sign in
+
+**Figma inspected (read-only):** S01 `1:160`, S02 `1:208`, T01 `1:256`,
+C01 `1:1952`. T01 and C01 differ only in the title, so one `SignInScreen`
+takes a `UserRole`. S02 confirmed the picture card values (1.5 dp border,
+12 dp gap, 88 dp picture, ink label), so `PictureCard` was aligned (96 → 88 dp).
+
+**Screens and navigation:** `/welcome` (S01) → Start → `/choose-role` (S02).
+Traveller card or "I am travelling" → `/auth/traveller/sign-in`; Caretaker
+card or "I am a caretaker" → `/auth/caretaker/sign-in`. Back on S02 returns to
+S01; "Back to role selection" returns to S02 (falls back to `go` when opened
+directly). Listen and HELP are shown but disabled until 3H. The foundation
+view stays the start route; a debug-only "Welcome screen" button opens S01
+until 3C.3.
+
+**Authentication boundary (FD25):** screens use `AuthService`
+(`lib/services/auth_service.dart`). The app currently provides
+`MockAuthService` from `lib/mock/`: in-memory, no built-in or sample
+accounts, nothing sent or stored, so every sign-in is rejected until 3C.2's
+mock registration adds a session account. No API endpoint is assumed. On a
+successful mock sign-in the app returns to the foundation view, because D01
+and C06 do not exist yet. No token is stored.
+
+**Validation and states:** empty or malformed email/mobile, empty password,
+details not recognised, and service unavailable — each a friendly message
+with an icon, announced as a live region. Password masked with Show/Hide.
+
+**Deliberately not shown yet:** "Register / Create account" on T01/C01 (added
+with the registration screen in 3C.2 so there is no dead end). T01 has no
+"Forgot password?" link in Figma (only the excluded T02 demo has one); the
+recovery entry point is a 3C.2 decision.
+
+**Tests:** 22 new — screen flows, validation, rejection, role separation,
+unavailable service, both languages, 320 dp at 2× for all four screens,
+accessibility guidelines, validator and mock unit tests.
+
+**Gate:** format clean (68 files), analysis clean, 96/96 tests passed, debug
+APK built, `pubspec.yaml`/`pubspec.lock` unchanged, no package added.

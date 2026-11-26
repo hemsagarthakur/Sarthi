@@ -12,7 +12,8 @@ abstract final class AppSpacing {
   static const logoTile = 52.0;
   static const linkedPersonMinHeight = 88.0;
   static const pictureCardMinHeight = 180.0;
-  static const pictureCardArtwork = 96.0;
+  static const pictureCardArtwork = 88.0;
+  static const welcomeLogo = 220.0;
   static const mainButtonHeight = 68.0;
   static const inputHeight = 58.0;
   static const minimumTapTarget = 48.0;

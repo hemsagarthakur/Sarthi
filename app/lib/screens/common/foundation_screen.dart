@@ -121,8 +121,18 @@ class FoundationScreen extends StatelessWidget {
                     label: Text(l10n.namedRouteAction),
                   ),
                 ),
-                // Temporary entry to the debug-only component gallery (FD19).
+                // Temporary debug entries until 3C.3 makes Welcome the start.
                 if (kDebugMode) ...[
+                  const SizedBox(height: AppSpacing.medium),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      key: const Key('open-welcome'),
+                      onPressed: () => context.push(AppRoutePaths.welcome),
+                      icon: const Icon(Icons.waving_hand_outlined),
+                      label: Text(l10n.openWelcomeAction),
+                    ),
+                  ),
                   const SizedBox(height: AppSpacing.medium),
                   SizedBox(
                     width: double.infinity,

@@ -481,6 +481,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Market'**
   String get gallerySampleMarket;
+
+  /// Opens the role choice from the welcome screen (S01).
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get welcomeStartAction;
+
+  /// Title of the role choice (S02).
+  ///
+  /// In en, this message translates to:
+  /// **'Who are you?'**
+  String get roleChoiceTitle;
+
+  /// Chooses the traveller account (S02).
+  ///
+  /// In en, this message translates to:
+  /// **'I am travelling'**
+  String get iAmTravellingAction;
+
+  /// Chooses the caretaker account (S02).
+  ///
+  /// In en, this message translates to:
+  /// **'I am a caretaker'**
+  String get iAmCaretakerAction;
+
+  /// Title of T01.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller sign in'**
+  String get travellerSignInTitle;
+
+  /// Title of C01.
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker sign in'**
+  String get caretakerSignInTitle;
+
+  /// Supporting text on T01/C01.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your details to continue.'**
+  String get signInIntro;
+
+  /// Account identifier field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or mobile number'**
+  String get identifierLabel;
+
+  /// Account identifier field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter email or mobile'**
+  String get identifierHint;
+
+  /// Password field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get passwordLabel;
+
+  /// Submits the sign-in form.
+  ///
+  /// In en, this message translates to:
+  /// **'Login to Sarthi'**
+  String get loginAction;
+
+  /// Returns from sign-in to S02.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to role selection'**
+  String get backToRoleAction;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email or mobile number.'**
+  String get identifierMissing;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email or mobile number.'**
+  String get identifierInvalid;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your password.'**
+  String get passwordMissing;
+
+  /// Shown when sign-in details are not recognised.
+  ///
+  /// In en, this message translates to:
+  /// **'Those details did not match. Please try again.'**
+  String get signInRejected;
+
+  /// Shown when sign-in cannot be attempted.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in is not working right now. Please try again later.'**
+  String get signInUnavailable;
+
+  /// Debug-only button that opens the welcome screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome screen'**
+  String get openWelcomeAction;
 }
 
 class _AppLocalizationsDelegate

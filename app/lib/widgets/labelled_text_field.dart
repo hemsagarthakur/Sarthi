@@ -22,6 +22,7 @@ class LabelledTextField extends StatefulWidget {
     this.autofillHints,
     this.textInputAction,
     this.onChanged,
+    this.onSubmitted,
   });
 
   final String label;
@@ -33,6 +34,7 @@ class LabelledTextField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onChanged;
+  final ValueChanged<String>? onSubmitted;
 
   @override
   State<LabelledTextField> createState() => _LabelledTextFieldState();
@@ -69,6 +71,7 @@ class _LabelledTextFieldState extends State<LabelledTextField> {
                 autofillHints: widget.autofillHints,
                 textInputAction: widget.textInputAction,
                 onChanged: widget.onChanged,
+                onSubmitted: widget.onSubmitted,
                 style: AppTypography.fieldValue,
                 decoration: InputDecoration(
                   hintText: widget.hint,

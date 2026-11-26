@@ -210,4 +210,61 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get gallerySampleMarket => 'बजार';
+
+  @override
+  String get welcomeStartAction => 'सुरु गर्नुहोस्';
+
+  @override
+  String get roleChoiceTitle => 'तपाईं को हुनुहुन्छ?';
+
+  @override
+  String get iAmTravellingAction => 'म यात्रा गर्दैछु';
+
+  @override
+  String get iAmCaretakerAction => 'म हेरचाहकर्ता हुँ';
+
+  @override
+  String get travellerSignInTitle => 'यात्री साइन इन';
+
+  @override
+  String get caretakerSignInTitle => 'हेरचाहकर्ता साइन इन';
+
+  @override
+  String get signInIntro => 'जारी राख्न आफ्नो विवरण लेख्नुहोस्।';
+
+  @override
+  String get identifierLabel => 'इमेल वा मोबाइल नम्बर';
+
+  @override
+  String get identifierHint => 'इमेल वा मोबाइल लेख्नुहोस्';
+
+  @override
+  String get passwordLabel => 'पासवर्ड';
+
+  @override
+  String get loginAction => 'सार्थीमा लगइन गर्नुहोस्';
+
+  @override
+  String get backToRoleAction => 'भूमिका छनोटमा फर्कनुहोस्';
+
+  @override
+  String get identifierMissing =>
+      'कृपया आफ्नो इमेल वा मोबाइल नम्बर लेख्नुहोस्।';
+
+  @override
+  String get identifierInvalid =>
+      'कृपया आफ्नो इमेल वा मोबाइल नम्बर जाँच्नुहोस्।';
+
+  @override
+  String get passwordMissing => 'कृपया आफ्नो पासवर्ड लेख्नुहोस्।';
+
+  @override
+  String get signInRejected => 'यी विवरण मिलेनन्। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get signInUnavailable =>
+      'अहिले साइन इन भइरहेको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get openWelcomeAction => 'स्वागत पृष्ठ';
 }

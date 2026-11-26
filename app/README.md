@@ -38,8 +38,9 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | Sub-phase | Status |
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B — Shared UI components | In Progress — 3B.1 and 3B.2 components, gallery and tests implemented; basic launch reported, full device checks pending |
-| 3C–3I | Pending |
+| 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
+| 3C — Onboarding and authentication | In Progress — 3C.1 (welcome, role choice, sign in) done |
+| 3D–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -58,6 +59,11 @@ check below is done.
 Traveller/Caretaker role cards were added and shown in the gallery. Format,
 analysis, all 74 tests and the debug APK build pass. The student reported that
 the gallery launches on the phone; the detailed checks below are still to do.
+
+3C.1 (26/11/2026): S01 welcome, S02 role choice and the shared T01/C01 sign-in
+screen, with validation and a temporary in-memory mock sign-in (`lib/mock/`,
+no built-in accounts). In debug builds, tap **Welcome screen** on the start
+view to open them. Format, analysis, 96 tests and the debug APK build pass.
 
 ### 3B component check on Android
 

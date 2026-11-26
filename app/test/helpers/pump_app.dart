@@ -1,0 +1,57 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:sarthi/app.dart';
+import 'package:sarthi/constants/preference_keys.dart';
+import 'package:sarthi/providers/app_state.dart';
+import 'package:sarthi/services/auth_service.dart';
+import 'package:sarthi/services/preferences_service.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'pump_sarthi.dart';
+
+/// Pumps the whole app (real router and providers) opened at [location].
+Future<AppState> pumpApp(
+  WidgetTester tester,
+  String location, {
+  String language = 'en',
+  Size size = figmaPhone,
+  double textScale = 1,
+  AuthService? authService,
+}) async {
+  SharedPreferences.setMockInitialValues({
+    PreferenceKeys.languageCode: language,
+  });
+  final state = AppState(preferences: await PreferencesService.create())
+    ..loadPreferences();
+
+  tester.view.physicalSize = size;
+  tester.view.devicePixelRatio = 1;
+  addTearDown(tester.view.resetPhysicalSize);
+  addTearDown(tester.view.resetDevicePixelRatio);
+
+  await tester.pumpWidget(
+    MediaQuery(
+      data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+      child: SarthiApp(
+        appState: state,
+        authService: authService,
+        initialLocation: location,
+      ),
+    ),
+  );
+  await tester.pumpAndSettle();
+  return state;
+}
+
+/// Scrolls the page until [finder] can be tapped, then taps it.
+Future<void> tapVisible(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    300,
+    scrollable: find.byType(Scrollable).first,
+  );
+  await tester.ensureVisible(finder);
+  await tester.pumpAndSettle();
+  await tester.tap(finder);
+  await tester.pumpAndSettle();
+}

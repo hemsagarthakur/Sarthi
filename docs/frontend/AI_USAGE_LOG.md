@@ -39,6 +39,7 @@ lecturer.
 | `lib/screens/common/component_gallery/`, gallery route and start-view link | Claude Code | 26/11/2026 |
 | New ARB strings (English and proposed Nepali) | Claude Code | 26/11/2026 |
 | `test/widgets/*`, `test/helpers/pump_sarthi.dart`, ARB parity test update | Claude Code | 26/11/2026 |
+| 3C.1: welcome, role-choice and sign-in screens, `lib/services/auth_service.dart`, `lib/mock/mock_auth_service.dart`, `lib/models/user_role.dart`, `lib/utils/credential_validator.dart`, routes, 18 ARB keys, `test/screens/*`, `test/helpers/pump_app.dart`, `test/unit_auth_test.dart` | Claude Code | 26/11/2026 |
 | 3B.2: `lib/widgets/picture_card.dart`, `picture_card_grid.dart`, `role_selection_cards.dart`, `artwork_image.dart`, gallery sections, 8 ARB keys, `test/widgets/picture_card_test.dart`, `role_selection_cards_test.dart` | Claude Code | 26/11/2026 |
 
 ## Session log
@@ -54,3 +55,4 @@ lecturer.
 | 26/11/2026 | Claude Code | Continue 3B.1: documentation cleanup and approved decisions | Consolidated repeated AI-use statements into this log; recorded FD17–FD19 and the "Sarthi" wordmark; no component code because lecturer authorization is not recorded | Docs only; components remain student-authored |
 | 26/11/2026 | Claude Code | Implement Phase 3B.1 shared components, gallery, artwork registration, strings and tests; restore the deleted shared AI log | Wrote 8 widgets, the artwork enum with temporary icons (FD20), a debug-only gallery, 38 ARB keys and 41 tests (40 component, 1 ARB parity); format, analysis, 67 tests and debug APK passed | AI-authored code for student review; 3B stays In Progress until the device check |
 | 26/11/2026 | Claude Code | Record the student's basic device report; implement Phase 3B.2 picture, destination and role cards | Recorded the gallery launch as student-reported only (detailed checks not marked passed); added 4 widgets, gallery sections, 8 ARB keys and 7 tests; format, analysis, 74 tests and debug APK passed | AI-authored code for student review; 3B stays In Progress |
+| 26/11/2026 | Claude Code (Figma MCP, read-only) | Record 3B closure decisions; Phase 3C.1 welcome, role selection and sign in | Inspected S01, S02, T01, C01; recorded FD21–FD25 (FD24 later approved, FD26 added); built 3 screens with a mock-only auth boundary, 18 ARB keys and 22 tests; format, analysis, 96 tests and debug APK passed | AI-authored code for student review; 3C.2 not started |
