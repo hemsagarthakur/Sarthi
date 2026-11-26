@@ -56,15 +56,16 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and the Phase 1C Flutter foundation checkpoint are complete.
+Phases 1A, 1B, 1C and 1D are complete; Phase 1E is in progress.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
 app state and configuration services. English and Nepali resources cover these
 temporary views, and a temporary control switches the saved language. Tests
 and the debug build pass. Remaining physical Android checks belong to 1F.
-The local Express process and API-only health check are implemented; MySQL is
-not. No Figma screen or travel feature is built.
+The local Express process and API-only health check are implemented. The local
+MySQL database and restricted account are initialized, but the backend is not
+connected to them yet. No merged Figma screen or travel feature is claimed.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -94,14 +95,14 @@ The detailed phase scope and verification gates are in
 | 1D.7 | Automated testing and final backend verification | Completed |
 | 1E | MySQL initialisation | In Progress |
 | 1E.1 | MySQL environment and server verification | Completed |
-| 1E.2 | Sarthi database and restricted database user | In Progress — Awaiting Manual Verification |
+| 1E.2 | Sarthi database and restricted database user | Completed |
 | 1E.3 | MySQL driver installation | Pending |
 | 1E.4 | Database configuration and connection pool | Pending |
 | 1E.5 | Database connectivity and health verification | Pending |
 | 1E.6 | Database testing and final verification | Pending |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
-| 3 | Flutter UI foundation | Pending |
+| 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Pending |
 | 5 | Profiles and account linking | Pending |
 | 6 | Destinations and route management | Pending |
@@ -258,6 +259,41 @@ suites and 31 tests, with the existing seven dependencies unchanged. Phase
 manual creation and verification. The four deferred physical Android checks
 remain assigned to Phase 1F.
 
+### Phase 1E.2 completion checkpoint (26/11/2026)
+
+`database/initialize.sql` and `database/README.md` define manual creation of
+the `sarthi` database using `utf8mb4` and `utf8mb4_0900_ai_ci`, plus the
+loopback-only account `'sarthi_app'@'127.0.0.1'`. The account receives only
+`SELECT`, `INSERT`, `UPDATE` and `DELETE` on `sarthi.*`; it receives no global,
+administrative, schema-changing or grant privileges. The tracked SQL contains
+only `REPLACE_WITH_STRONG_LOCAL_PASSWORD`, never a real password.
+
+The database README includes preflight checks that must return no existing
+database or account before creation, followed by root and application-account
+verification commands. No table or migration is included. All 31 backend
+tests pass and the seven dependencies are unchanged; `mysql2` remains
+uninstalled. The student confirmed creation, the exact restricted grants,
+successful `sarthi_app` authentication, `SELECT 1`, and an empty `SHOW TABLES`
+result. Phase 1E.2 is completed. Phase 1E.3 remains pending.
+
+Runtime and administrative credentials have separate tracked examples under
+`database/`; real `.env.runtime` and `.env.admin` copies remain ignored. The
+application must use `sarthi_app`, while root or another administrator is
+reserved for explicitly approved initialization and migration work. Any
+previously disclosed password must be rotated manually before automated use.
+
+### Parallel development ownership
+
+Backend, database and shared progress records are developed on `main` in
+`/Users/harshitthakur/Desktop/sarthi`. Phase 3 Flutter UI work is being
+developed independently by Claude Code on `feature/frontend` in
+`/Users/harshitthakur/Desktop/sarthi-frontend`. The frontend work is unmerged,
+so its phase remains In Progress. Codex will not edit `app/`, `app/README.md`
+or `docs/frontend/`, and will not switch, merge, rebase or push either branch
+without explicit student authorization. Phase 1F changes that require Flutter
+files must be coordinated before implementation. The next approved
+backend/database checkpoint is Phase 1E.3; it has not started.
+
 ### Current verification gate
 
 - **1C.8C automated checkpoint (26/11/2026):** Localization generation and
@@ -299,5 +335,5 @@ flutter test
 ```
 
 The backend run and test commands are in `backend/README.md`; database setup
-remains in Phase 1E. The final assessment requires a working app on a real
+and verification commands are in `database/README.md`. The final assessment requires a working app on a real
 device and feedback from 5–10 actual participants; never fabricate results.

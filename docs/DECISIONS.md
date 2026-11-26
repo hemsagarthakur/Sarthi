@@ -301,3 +301,42 @@ server or disclose local configuration. Separate startup checks cover the
 listener boundary without inflating API coverage claims.
 Effect on users: The backend foundation has repeatable local checks; this does
 not establish database, authentication or travel API behavior.
+
+### D23 — Separate runtime data access from database administration
+Date: 26/11/2026
+Decision: Use the host-bound account `'sarthi_app'@'127.0.0.1'` for runtime
+access and grant it only `SELECT`, `INSERT`, `UPDATE` and `DELETE` on
+`sarthi.*`. Reserve database creation, schema changes, user administration and
+future migrations for a separate authorized administrative workflow.
+Options considered: A single privileged account for application runtime and
+migrations, or global privileges for the application account.
+Reason: Limiting the runtime account reduces the effect of an application
+error or credential compromise and makes schema changes deliberate. A host
+specific account also avoids accidentally authorizing remote clients.
+Effect on users: No application feature or table exists yet. The verified
+runtime account cannot administer or change the database schema.
+
+### D24 — Separate local credential files by operational role
+Date: 26/11/2026
+Decision: Document runtime and administrative variables in separate tracked
+example files. Keep actual `.env.runtime` and `.env.admin` files ignored. The
+backend runtime may use only `sarthi_app`; administrative credentials are for
+explicitly approved initialization and migration operations.
+Options considered: One shared credential file or running the application with
+the root account.
+Reason: Role separation prevents routine application startup from gaining
+schema or user administration rights and reduces accidental credential use.
+Effect on users: No credential is committed or consumed yet. Previously
+disclosed passwords require manual rotation before future automated use.
+
+### D25 — Isolate frontend and backend ownership across worktrees
+Date: 26/11/2026
+Decision: Keep backend, database and shared progress work on `main`; develop
+Phase 3 Flutter UI independently on `feature/frontend`. Codex owns backend and
+database paths, while Claude Code owns `app/`, `app/README.md` and
+`docs/frontend/`. Shared design documentation remains read-only.
+Options considered: Concurrent edits to the same paths on both branches.
+Reason: Explicit ownership reduces merge conflicts and prevents either stream
+from treating unmerged changes as verified shared state.
+Effect on users: Phase 3 remains In Progress until independently verified and
+merged. Phase 1F Flutter changes require coordination before editing.

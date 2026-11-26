@@ -249,3 +249,24 @@ evidence from before the student's authenticated run. Backend regression: 31
 tests in four suites passed, and the seven-package dependency tree was
 unchanged. Phase 1E.2 can now prepare manual database and restricted-user
 creation. Deferred physical Android checks remain assigned to 1F.
+
+Phase 1E.2 is completed. The tracked SQL and
+database README define `sarthi` with `utf8mb4_0900_ai_ci` and the exact
+loopback account `'sarthi_app'@'127.0.0.1'`. Only `SELECT`, `INSERT`, `UPDATE`
+and `DELETE` are granted on `sarthi.*`; the template contains a conspicuous
+password placeholder and no credential. Preflight checks require the student
+to stop if the schema or account already exists. Completion requires root-side
+schema, account, grant and empty-table evidence plus successful application
+account authentication and `SELECT 1`. The student confirmed those results,
+the intended grants and an empty `SHOW TABLES` result. Separate tracked
+runtime and administrative environment examples contain placeholders only;
+their actual local copies remain ignored. No table, migration, driver, pool or
+backend logic was added. All 31 backend tests pass and dependencies remain
+unchanged. Phase 1E stays in progress; 1E.3 remains pending.
+
+Parallel development now uses `main` for Phase 1 completion and Phase 2
+backend/database work, while Phase 3 Flutter UI work proceeds independently on
+`feature/frontend` in a separate worktree. Frontend-owned `app/`,
+`app/README.md` and `docs/frontend/` remain outside Codex's write scope. Shared
+design sources stay read-only, and unmerged frontend work is not completion
+evidence. Any Phase 1F Flutter edit requires branch coordination first.
