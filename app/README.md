@@ -38,15 +38,21 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | Sub-phase | Status |
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B — Shared UI components | In Progress — 3B.1 guide and decisions ready; components awaiting implementation |
+| 3B — Shared UI components | In Progress — 3B.1 components, gallery and tests implemented; device check and remaining card components pending |
 | 3C–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
 reviewed, about 11 reusable layouts were mapped, and missing illustrations and
 design conflicts were recorded as pending requirements per sub-phase. No app
-code changed and no Figma screen has been built yet. Next: 3B, after the
-original illustrations are exported.
+code changed and no Figma screen has been built yet.
+
+3B.1 (26/11/2026): the shared components are in `lib/widgets/` (screen
+layout, brand header with language pill, buttons, Listen/HELP row, labelled
+field, illustration panel, step indicator, linked-person row), with a
+debug-only component gallery and 40 component tests. Format, analysis, all 67
+tests and the debug APK build pass. 3B stays In Progress until the phone
+check below is done.
 
 ### 3B component check on Android
 
@@ -54,7 +60,8 @@ Once the shared components and the debug-only gallery (FD19) exist:
 
 1. Connect the Realme phone with USB debugging and run
    `flutter run --debug -d <phone-serial>` from `app/`.
-2. Open the component gallery (debug builds only).
+2. Tap **Component gallery** on the start view (shown in debug builds only;
+   route `/debug/components`).
 3. Check criteria V1–V9 from the
    [component guide](../docs/frontend/PHASE_3B1_COMPONENT_GUIDE.md#6-visual-acceptance-criteria)
    in English and Nepali.
@@ -67,11 +74,12 @@ Once the shared components and the debug-only gallery (FD19) exist:
 
 Original Figma artwork is in `assets/images/` as transparent PNGs named
 `artwork_<name>.png`, at 140 dp base size with `2.0x/` and `3.0x/` variants:
-place, bus, done (star) and help (warning). They are not yet listed in
-`pubspec.yaml`; they are registered when 3B components use them. Home, centre,
-market, walk, Traveller, Caretaker and phone artwork are held outside the app
-in the Git-ignored `docs/frontend/pending-assets/` folder until provenance,
-licence and usage are confirmed. See
+place, bus, done (star) and help (warning), registered in `pubspec.yaml` and
+listed in `lib/constants/app_artwork.dart`. Home, centre, market, walk,
+Traveller, Caretaker and phone artwork are held outside the app in the
+Git-ignored `docs/frontend/pending-assets/` folder until provenance, licence
+and usage are confirmed; components show a temporary Material icon for them
+(FD20). See
 FD15 in [frontend decisions](../docs/frontend/DECISIONS.md).
 
 ## Current state

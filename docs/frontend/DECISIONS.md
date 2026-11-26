@@ -163,3 +163,14 @@ visual and device checks. It is reachable only in debug builds and is
 removed or excluded before 3I.
 Reason: Lets the 3B device milestone check components before real screens
 exist, without shipping a test screen.
+
+### FD20 — Temporary Material icons for unconfirmed artwork
+Status: Approved by student (26/11/2026)
+Decision: `AppArtwork` (`lib/constants/app_artwork.dart`) lists every
+illustration. Only confirmed artwork (place, bus, done, help) has an asset
+path; home, centre, market, walk, traveller, caretaker and phone show a
+burgundy Material icon until their original artwork is approved. Replacing one
+later means adding its asset path to the enum and registering it in
+`pubspec.yaml`; no screen changes.
+Reason: Lets components and screens be built and tested now without shipping
+artwork whose source or licence is unconfirmed.

@@ -18,7 +18,76 @@
   "nepaliOption": "नेपाली",
   "selectedLanguage": "छानिएको भाषा: {language}",
   "@selectedLanguage": {
-    "placeholders": {"language": {"type": "String"}}
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
   },
-  "languageSaveFailed": "भाषा सेभ हुन सकेन। फेरि छानेर प्रयास गर्नुहोस्।"
+  "languageSaveFailed": "भाषा सेभ हुन सकेन। फेरि छानेर प्रयास गर्नुहोस्।",
+  "headerWordmark": "Sarthi",
+  "languageSwitchLabel": "EN / नेपाली",
+  "languageSwitchSemantics": "भाषा बदल्नुहोस्",
+  "listenAction": "सुन्नुहोस्",
+  "helpAction": "सहयोग",
+  "showPassword": "पासवर्ड देखाउनुहोस्",
+  "hidePassword": "पासवर्ड लुकाउनुहोस्",
+  "artworkPlace": "नक्सा चिन्ह",
+  "artworkBus": "निलो माइक्रोबस",
+  "artworkDone": "सुनौलो तारा",
+  "artworkHelp": "चेतावनी चिन्ह",
+  "artworkHome": "घर",
+  "artworkCentre": "केन्द्र",
+  "artworkMarket": "बजार",
+  "artworkWalk": "हिँडिरहेको व्यक्ति",
+  "artworkTraveller": "यात्री",
+  "artworkCaretaker": "हेरचाहकर्ता",
+  "artworkPhone": "फोन",
+  "galleryOpenAction": "कम्पोनेन्ट ग्यालरी",
+  "galleryTitle": "कम्पोनेन्ट ग्यालरी",
+  "galleryButtons": "बटनहरू",
+  "galleryFields": "फिल्डहरू",
+  "galleryIllustrations": "चित्रहरू",
+  "gallerySteps": "चरण लेबलहरू",
+  "galleryPeople": "जोडिएका व्यक्तिहरू",
+  "galleryPrimarySample": "यात्रा सुरु गर्नुहोस्",
+  "galleryRouteSample": "सजिलो बाटो",
+  "galleryRouteDetail": "नमूना बाटो विवरण",
+  "galleryFieldLabel": "इमेल वा मोबाइल",
+  "galleryPasswordLabel": "पासवर्ड",
+  "galleryErrorSample": "कृपया जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "gallerySampleName": "नमूना व्यक्ति",
+  "gallerySampleStatus": "जोडिएको (नमूना डाटा)",
+  "galleryNoAction": "अहिलेसम्म कुनै कार्य छैन",
+  "galleryTemporaryNote": "मूल चित्र स्वीकृत नभएसम्म खैरो चिन्हहरू अस्थायी हुन्।",
+  "stepIndicator": "चरण {current} / {total}",
+  "@stepIndicator": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stepIndicatorSemantics": "चरण {current}, जम्मा {total}",
+  "@stepIndicatorSemantics": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryLastAction": "पछिल्लो कार्य: {action}",
+  "@galleryLastAction": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  }
 }

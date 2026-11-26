@@ -65,4 +65,125 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get languageSaveFailed =>
       'Language could not be saved. Choose it again to retry.';
+
+  @override
+  String get headerWordmark => 'Sarthi';
+
+  @override
+  String get languageSwitchLabel => 'EN / नेपाली';
+
+  @override
+  String get languageSwitchSemantics => 'Change language';
+
+  @override
+  String get listenAction => 'Listen';
+
+  @override
+  String get helpAction => 'HELP';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get hidePassword => 'Hide password';
+
+  @override
+  String get artworkPlace => 'Map pin';
+
+  @override
+  String get artworkBus => 'Blue microbus';
+
+  @override
+  String get artworkDone => 'Gold star';
+
+  @override
+  String get artworkHelp => 'Warning sign';
+
+  @override
+  String get artworkHome => 'Home';
+
+  @override
+  String get artworkCentre => 'Centre';
+
+  @override
+  String get artworkMarket => 'Market';
+
+  @override
+  String get artworkWalk => 'Walking person';
+
+  @override
+  String get artworkTraveller => 'Traveller';
+
+  @override
+  String get artworkCaretaker => 'Caretaker';
+
+  @override
+  String get artworkPhone => 'Phone';
+
+  @override
+  String get galleryOpenAction => 'Component gallery';
+
+  @override
+  String get galleryTitle => 'Component gallery';
+
+  @override
+  String get galleryButtons => 'Buttons';
+
+  @override
+  String get galleryFields => 'Fields';
+
+  @override
+  String get galleryIllustrations => 'Pictures';
+
+  @override
+  String get gallerySteps => 'Step labels';
+
+  @override
+  String get galleryPeople => 'Linked people';
+
+  @override
+  String get galleryPrimarySample => 'Start trip';
+
+  @override
+  String get galleryRouteSample => 'Easy route';
+
+  @override
+  String get galleryRouteDetail => 'Sample route detail';
+
+  @override
+  String get galleryFieldLabel => 'Email or mobile';
+
+  @override
+  String get galleryPasswordLabel => 'Password';
+
+  @override
+  String get galleryErrorSample => 'Please check this and try again.';
+
+  @override
+  String get gallerySampleName => 'Sample person';
+
+  @override
+  String get gallerySampleStatus => 'Linked (sample data)';
+
+  @override
+  String get galleryNoAction => 'No action yet';
+
+  @override
+  String get galleryTemporaryNote =>
+      'Grey icons are temporary until the original artwork is approved.';
+
+  @override
+  String stepIndicator(String current, String total) {
+    return 'STEP $current OF $total';
+  }
+
+  @override
+  String stepIndicatorSemantics(String current, String total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String galleryLastAction(String action) {
+    return 'Last action: $action';
+  }
 }

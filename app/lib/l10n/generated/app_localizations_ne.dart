@@ -65,4 +65,125 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get languageSaveFailed =>
       'भाषा सेभ हुन सकेन। फेरि छानेर प्रयास गर्नुहोस्।';
+
+  @override
+  String get headerWordmark => 'Sarthi';
+
+  @override
+  String get languageSwitchLabel => 'EN / नेपाली';
+
+  @override
+  String get languageSwitchSemantics => 'भाषा बदल्नुहोस्';
+
+  @override
+  String get listenAction => 'सुन्नुहोस्';
+
+  @override
+  String get helpAction => 'सहयोग';
+
+  @override
+  String get showPassword => 'पासवर्ड देखाउनुहोस्';
+
+  @override
+  String get hidePassword => 'पासवर्ड लुकाउनुहोस्';
+
+  @override
+  String get artworkPlace => 'नक्सा चिन्ह';
+
+  @override
+  String get artworkBus => 'निलो माइक्रोबस';
+
+  @override
+  String get artworkDone => 'सुनौलो तारा';
+
+  @override
+  String get artworkHelp => 'चेतावनी चिन्ह';
+
+  @override
+  String get artworkHome => 'घर';
+
+  @override
+  String get artworkCentre => 'केन्द्र';
+
+  @override
+  String get artworkMarket => 'बजार';
+
+  @override
+  String get artworkWalk => 'हिँडिरहेको व्यक्ति';
+
+  @override
+  String get artworkTraveller => 'यात्री';
+
+  @override
+  String get artworkCaretaker => 'हेरचाहकर्ता';
+
+  @override
+  String get artworkPhone => 'फोन';
+
+  @override
+  String get galleryOpenAction => 'कम्पोनेन्ट ग्यालरी';
+
+  @override
+  String get galleryTitle => 'कम्पोनेन्ट ग्यालरी';
+
+  @override
+  String get galleryButtons => 'बटनहरू';
+
+  @override
+  String get galleryFields => 'फिल्डहरू';
+
+  @override
+  String get galleryIllustrations => 'चित्रहरू';
+
+  @override
+  String get gallerySteps => 'चरण लेबलहरू';
+
+  @override
+  String get galleryPeople => 'जोडिएका व्यक्तिहरू';
+
+  @override
+  String get galleryPrimarySample => 'यात्रा सुरु गर्नुहोस्';
+
+  @override
+  String get galleryRouteSample => 'सजिलो बाटो';
+
+  @override
+  String get galleryRouteDetail => 'नमूना बाटो विवरण';
+
+  @override
+  String get galleryFieldLabel => 'इमेल वा मोबाइल';
+
+  @override
+  String get galleryPasswordLabel => 'पासवर्ड';
+
+  @override
+  String get galleryErrorSample => 'कृपया जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get gallerySampleName => 'नमूना व्यक्ति';
+
+  @override
+  String get gallerySampleStatus => 'जोडिएको (नमूना डाटा)';
+
+  @override
+  String get galleryNoAction => 'अहिलेसम्म कुनै कार्य छैन';
+
+  @override
+  String get galleryTemporaryNote =>
+      'मूल चित्र स्वीकृत नभएसम्म खैरो चिन्हहरू अस्थायी हुन्।';
+
+  @override
+  String stepIndicator(String current, String total) {
+    return 'चरण $current / $total';
+  }
+
+  @override
+  String stepIndicatorSemantics(String current, String total) {
+    return 'चरण $current, जम्मा $total';
+  }
+
+  @override
+  String galleryLastAction(String action) {
+    return 'पछिल्लो कार्य: $action';
+  }
 }

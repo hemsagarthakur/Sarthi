@@ -46,11 +46,26 @@ void main() {
         File('lib/l10n/app_$language.arb').readAsStringSync(),
       ) as Map<String, dynamic>;
       expect(arb['@@locale'], language);
-      expect(arb.keys.where((key) => !key.startsWith('@')).toSet(), keys);
+      expect(arb.keys.where((key) => !key.startsWith('@')), containsAll(keys));
       for (final key in keys) {
         expect(arb[key], isA<String>());
         expect((arb[key] as String).trim(), isNotEmpty);
       }
+    }
+  });
+
+  test('English and Nepali ARBs have exactly the same non-empty keys', () {
+    Map<String, dynamic> read(String language) =>
+        jsonDecode(File('lib/l10n/app_$language.arb').readAsStringSync())
+            as Map<String, dynamic>;
+    Set<String> messages(Map<String, dynamic> arb) =>
+        arb.keys.where((key) => !key.startsWith('@')).toSet();
+    final en = read('en');
+    final ne = read('ne');
+    expect(messages(ne), messages(en));
+    for (final key in messages(en)) {
+      expect((en[key] as String).trim(), isNotEmpty, reason: key);
+      expect((ne[key] as String).trim(), isNotEmpty, reason: key);
     }
   });
 

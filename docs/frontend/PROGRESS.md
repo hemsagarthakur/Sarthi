@@ -9,7 +9,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | Sub-phase | Description | Status |
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B | Shared UI components | In Progress — 3B.1 guidance ready; components not yet coded |
+| 3B | Shared UI components | In Progress — 3B.1 components implemented and tested; device check and remaining card components pending |
 | 3C | Onboarding and authentication interfaces | Pending |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
@@ -110,8 +110,48 @@ file was modified.
 **Decided (26/11/2026):** FD17 and FD18 approved; header wordmark "Sarthi";
 debug-only component gallery approved (FD19).
 
-**Open:** component implementation and tests; Nepali string review; device
-milestone after 3B.
+## 3B.1 implementation record (26/11/2026)
+
+**Housekeeping:** the accidentally deleted shared `docs/AI_USAGE_LOG.md` was
+restored from Git (no content change).
+
+**Components** (`app/lib/widgets/`): `SarthiScreenLayout`, `BrandHeader`
+(language pill moves to its own line when it cannot fit, FD18),
+`SarthiButton` (primary, secondary, route with detail line, listen, help; icon
+on every button, FD17), `ListenHelpRow` (stacks when labels cannot fit),
+`LabelledTextField` (Show/Hide password, error with icon),
+`IllustrationPanel` (takes an `AppArtwork` value, never a path),
+`StepIndicator` (locale digits, e.g. "चरण २ / ४"), `LinkedPersonRow`.
+Support: `lib/constants/app_artwork.dart` (FD20), `lib/utils/text_measure.dart`,
+new theme tokens (section gap, pill radius, wordmark, pill, step-label and
+person-name styles).
+
+**Gallery:** `lib/screens/common/component_gallery/` at `/debug/components`,
+registered and linked from the start view only when `kDebugMode` is true
+(FD19).
+
+**Assets and strings:** place, bus, done and help registered in
+`pubspec.yaml`. 38 new keys in both ARBs (component, artwork and gallery
+strings); Nepali wording still needs a native-speaker check.
+
+**Tests:** 40 new tests in `test/widgets/` with a shared helper
+(`test/helpers/pump_sarthi.dart`). Component tests load the bundled Inter and
+Noto fonts (`test/widgets/flutter_test_config.dart`) so the responsive checks
+use real text widths. They cover colours, 68 dp heights, icons, taps,
+semantics labels, both locales, 320 dp at 2× text, asset loading and the
+Flutter tap-target, label and contrast guidelines. One existing test
+(`localization_test.dart`) compared the ARB keys with a fixed list of
+temporary-view keys; it now checks those keys are present and a new test
+checks that English and Nepali have exactly the same non-empty keys.
+
+**Gate:** `dart format` clean (50 files), `flutter analyze` no issues,
+`flutter test` 67/67 passed, `flutter build apk --debug` succeeded,
+`pubspec.lock` unchanged, no package added.
+
+**Open:** remaining 3B plan components (picture card, list/menu row, code
+display, confirmation layout); device milestone 1 (V1–V9 on the Realme phone, both languages,
+largest font, TalkBack); Nepali string review; FD16 phone panel; licences for
+the held artwork.
 
 ## Physical-device milestones
 

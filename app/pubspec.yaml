@@ -69,6 +69,11 @@ flutter:
 
   assets:
     - assets/images/sarthi_logo.png
+    # Approved original artwork; Flutter picks the 2.0x/3.0x variants.
+    - assets/images/artwork_place.png
+    - assets/images/artwork_bus.png
+    - assets/images/artwork_done.png
+    - assets/images/artwork_help.png
 
   fonts:
     - family: Inter

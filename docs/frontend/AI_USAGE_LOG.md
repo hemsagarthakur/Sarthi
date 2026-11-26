@@ -26,10 +26,19 @@ AI-generated images.
 
 ## Code authorship
 
-No Phase 3 application code has been written by AI. Under the assignment
-brief, the shared components and their tests are written by the student
-from the component guide unless the lecturer authorizes AI-generated code;
-any such authorization will be recorded here with its date and scope.
+Under the assignment brief, AI-generated code needs authorization. On
+26/11/2026 the student instructed Claude Code to implement the Phase 3B.1
+shared components, debug gallery, localization strings and tests. That code
+is AI-authored and listed below; the student reviews it before each commit.
+The student is responsible for confirming that this use is permitted by the
+lecturer.
+
+| Code | Written by | Date |
+|---|---|---|
+| `lib/widgets/*`, `lib/constants/app_artwork.dart`, `lib/utils/text_measure.dart`, theme token additions | Claude Code | 26/11/2026 |
+| `lib/screens/common/component_gallery/`, gallery route and start-view link | Claude Code | 26/11/2026 |
+| New ARB strings (English and proposed Nepali) | Claude Code | 26/11/2026 |
+| `test/widgets/*`, `test/helpers/pump_sarthi.dart`, ARB parity test update | Claude Code | 26/11/2026 |
 
 ## Session log
 
@@ -42,3 +51,4 @@ any such authorization will be recorded here with its date and scope.
 | 26/11/2026 | Claude Code | Finalize 3B preparation: commit planning updates and confirmed assets only | Moved home, centre, market and walk to the Git-ignored pending folder (provenance unconfirmed); recorded FD15 approval and proposed FD16 (burgundy panel for white phone artwork); verified analysis, tests, lockfile and file ownership; created the checkpoint commit | Only place, bus, done and help artwork committed; no UI code or packages; 3B remains In Progress |
 | 26/11/2026 | Claude Code (Figma MCP, read-only) | Phase 3B.1 shared UI components | Inspected the route button and linked-person row; wrote a component guide (specifications, localization keys, component tests, visual criteria) and proposed FD17–FD18. No Dart code, because no lecturer authorization for AI-generated code is recorded | Guidance for student-authored coding; student to review the guide and write the components |
 | 26/11/2026 | Claude Code | Continue 3B.1: documentation cleanup and approved decisions | Consolidated repeated AI-use statements into this log; recorded FD17–FD19 and the "Sarthi" wordmark; no component code because lecturer authorization is not recorded | Docs only; components remain student-authored |
+| 26/11/2026 | Claude Code | Implement Phase 3B.1 shared components, gallery, artwork registration, strings and tests; restore the deleted shared AI log | Wrote 8 widgets, the artwork enum with temporary icons (FD20), a debug-only gallery, 38 ARB keys and 41 tests (40 component, 1 ARB parity); format, analysis, 67 tests and debug APK passed | AI-authored code for student review; 3B stays In Progress until the device check |

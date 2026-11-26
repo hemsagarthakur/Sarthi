@@ -205,6 +205,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language could not be saved. Choose it again to retry.'**
   String get languageSaveFailed;
+
+  /// Header wordmark; stays "Sarthi" in both languages.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi'**
+  String get headerWordmark;
+
+  /// Visible text of the header language pill.
+  ///
+  /// In en, this message translates to:
+  /// **'EN / नेपाली'**
+  String get languageSwitchLabel;
+
+  /// Screen-reader label of the header language pill.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get languageSwitchSemantics;
+
+  /// Reads the current instruction aloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen'**
+  String get listenAction;
+
+  /// Opens help from a caretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'HELP'**
+  String get helpAction;
+
+  /// Reveals the typed password.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get showPassword;
+
+  /// Hides the typed password again.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get hidePassword;
+
+  /// Description of the map pin artwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Map pin'**
+  String get artworkPlace;
+
+  /// Description of the microbus artwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue microbus'**
+  String get artworkBus;
+
+  /// Description of the star artwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Gold star'**
+  String get artworkDone;
+
+  /// Description of the warning artwork.
+  ///
+  /// In en, this message translates to:
+  /// **'Warning sign'**
+  String get artworkHelp;
+
+  /// Description of the home picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get artworkHome;
+
+  /// Description of the centre picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get artworkCentre;
+
+  /// Description of the market picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get artworkMarket;
+
+  /// Description of the walking picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking person'**
+  String get artworkWalk;
+
+  /// Description of the traveller picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller'**
+  String get artworkTraveller;
+
+  /// Description of the caretaker picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker'**
+  String get artworkCaretaker;
+
+  /// Description of the phone picture.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone'**
+  String get artworkPhone;
+
+  /// Debug-only button that opens the component gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Component gallery'**
+  String get galleryOpenAction;
+
+  /// Title of the debug-only component gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Component gallery'**
+  String get galleryTitle;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons'**
+  String get galleryButtons;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields'**
+  String get galleryFields;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Pictures'**
+  String get galleryIllustrations;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Step labels'**
+  String get gallerySteps;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked people'**
+  String get galleryPeople;
+
+  /// Sample primary button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get galleryPrimarySample;
+
+  /// Sample route button label.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy route'**
+  String get galleryRouteSample;
+
+  /// Sample route button detail text.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample route detail'**
+  String get galleryRouteDetail;
+
+  /// Sample field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or mobile'**
+  String get galleryFieldLabel;
+
+  /// Sample password field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get galleryPasswordLabel;
+
+  /// Sample friendly field error.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check this and try again.'**
+  String get galleryErrorSample;
+
+  /// Sample linked-person name.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample person'**
+  String get gallerySampleName;
+
+  /// Sample linked-person status.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked (sample data)'**
+  String get gallerySampleStatus;
+
+  /// Gallery status before any tap.
+  ///
+  /// In en, this message translates to:
+  /// **'No action yet'**
+  String get galleryNoAction;
+
+  /// Explains temporary icons in the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Grey icons are temporary until the original artwork is approved.'**
+  String get galleryTemporaryNote;
+
+  /// Journey step label; numbers are pre-formatted for the locale.
+  ///
+  /// In en, this message translates to:
+  /// **'STEP {current} OF {total}'**
+  String stepIndicator(String current, String total);
+
+  /// Screen-reader text of the journey step label.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepIndicatorSemantics(String current, String total);
+
+  /// Gallery status after a component is tapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Last action: {action}'**
+  String galleryLastAction(String action);
 }
 
 class _AppLocalizationsDelegate

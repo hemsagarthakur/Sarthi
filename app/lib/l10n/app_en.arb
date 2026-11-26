@@ -1,42 +1,253 @@
 {
   "@@locale": "en",
   "sarthiBrand": "SARTHI",
-  "@sarthiBrand": {"description": "The fixed Sarthi brand wordmark."},
+  "@sarthiBrand": {
+    "description": "The fixed Sarthi brand wordmark."
+  },
   "travelGuideTagline": "Your Travel Guide",
-  "@travelGuideTagline": {"description": "Tagline on the temporary foundation view."},
+  "@travelGuideTagline": {
+    "description": "Tagline on the temporary foundation view."
+  },
   "applicationFoundation": "Application foundation",
-  "@applicationFoundation": {"description": "Temporary foundation verification label."},
+  "@applicationFoundation": {
+    "description": "Temporary foundation verification label."
+  },
   "logoSemantics": "Sarthi logo: route line with two pins",
-  "@logoSemantics": {"description": "Screen-reader description of the original Sarthi logo."},
+  "@logoSemantics": {
+    "description": "Screen-reader description of the original Sarthi logo."
+  },
   "nextAction": "Next",
-  "@nextAction": {"description": "Opens the temporary navigation check by path."},
+  "@nextAction": {
+    "description": "Opens the temporary navigation check by path."
+  },
   "namedRouteAction": "By name",
-  "@namedRouteAction": {"description": "Opens the temporary navigation check by route name."},
+  "@namedRouteAction": {
+    "description": "Opens the temporary navigation check by route name."
+  },
   "routeIconLabel": "Route",
-  "@routeIconLabel": {"description": "Accessibility label for the named-route action icon."},
+  "@routeIconLabel": {
+    "description": "Accessibility label for the named-route action icon."
+  },
   "navigationCheckTitle": "Navigation check",
-  "@navigationCheckTitle": {"description": "Title and icon label on the temporary navigation view."},
+  "@navigationCheckTitle": {
+    "description": "Title and icon label on the temporary navigation view."
+  },
   "routesConnected": "Routes are connected.",
-  "@routesConnected": {"description": "Temporary navigation verification message."},
+  "@routesConnected": {
+    "description": "Temporary navigation verification message."
+  },
   "pageUnavailable": "Page unavailable",
-  "@pageUnavailable": {"description": "Title and icon label for an unknown route."},
+  "@pageUnavailable": {
+    "description": "Title and icon label for an unknown route."
+  },
   "returnToFoundation": "Return to the Sarthi foundation.",
-  "@returnToFoundation": {"description": "Unknown-route recovery instruction."},
+  "@returnToFoundation": {
+    "description": "Unknown-route recovery instruction."
+  },
   "homeAction": "Home",
-  "@homeAction": {"description": "Returns from an unknown route to the foundation view."},
+  "@homeAction": {
+    "description": "Returns from an unknown route to the foundation view."
+  },
   "backAction": "Back",
-  "@backAction": {"description": "Returns from the navigation check to the previous view."},
+  "@backAction": {
+    "description": "Returns from the navigation check to the previous view."
+  },
   "languageLabel": "Language",
-  "@languageLabel": {"description": "Heading for the temporary language verification control."},
+  "@languageLabel": {
+    "description": "Heading for the temporary language verification control."
+  },
   "englishOption": "English",
-  "@englishOption": {"description": "English language option, shown by its own name."},
+  "@englishOption": {
+    "description": "English language option, shown by its own name."
+  },
   "nepaliOption": "नेपाली",
-  "@nepaliOption": {"description": "Nepali language option, shown by its own name."},
+  "@nepaliOption": {
+    "description": "Nepali language option, shown by its own name."
+  },
   "selectedLanguage": "Selected language: {language}",
   "@selectedLanguage": {
     "description": "Indicates the currently selected language.",
-    "placeholders": {"language": {"type": "String"}}
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
   },
   "languageSaveFailed": "Language could not be saved. Choose it again to retry.",
-  "@languageSaveFailed": {"description": "Shown when saving a language choice fails."}
+  "@languageSaveFailed": {
+    "description": "Shown when saving a language choice fails."
+  },
+  "headerWordmark": "Sarthi",
+  "@headerWordmark": {
+    "description": "Header wordmark; stays \"Sarthi\" in both languages."
+  },
+  "languageSwitchLabel": "EN / नेपाली",
+  "@languageSwitchLabel": {
+    "description": "Visible text of the header language pill."
+  },
+  "languageSwitchSemantics": "Change language",
+  "@languageSwitchSemantics": {
+    "description": "Screen-reader label of the header language pill."
+  },
+  "listenAction": "Listen",
+  "@listenAction": {
+    "description": "Reads the current instruction aloud."
+  },
+  "helpAction": "HELP",
+  "@helpAction": {
+    "description": "Opens help from a caretaker."
+  },
+  "showPassword": "Show password",
+  "@showPassword": {
+    "description": "Reveals the typed password."
+  },
+  "hidePassword": "Hide password",
+  "@hidePassword": {
+    "description": "Hides the typed password again."
+  },
+  "artworkPlace": "Map pin",
+  "@artworkPlace": {
+    "description": "Description of the map pin artwork."
+  },
+  "artworkBus": "Blue microbus",
+  "@artworkBus": {
+    "description": "Description of the microbus artwork."
+  },
+  "artworkDone": "Gold star",
+  "@artworkDone": {
+    "description": "Description of the star artwork."
+  },
+  "artworkHelp": "Warning sign",
+  "@artworkHelp": {
+    "description": "Description of the warning artwork."
+  },
+  "artworkHome": "Home",
+  "@artworkHome": {
+    "description": "Description of the home picture."
+  },
+  "artworkCentre": "Centre",
+  "@artworkCentre": {
+    "description": "Description of the centre picture."
+  },
+  "artworkMarket": "Market",
+  "@artworkMarket": {
+    "description": "Description of the market picture."
+  },
+  "artworkWalk": "Walking person",
+  "@artworkWalk": {
+    "description": "Description of the walking picture."
+  },
+  "artworkTraveller": "Traveller",
+  "@artworkTraveller": {
+    "description": "Description of the traveller picture."
+  },
+  "artworkCaretaker": "Caretaker",
+  "@artworkCaretaker": {
+    "description": "Description of the caretaker picture."
+  },
+  "artworkPhone": "Phone",
+  "@artworkPhone": {
+    "description": "Description of the phone picture."
+  },
+  "galleryOpenAction": "Component gallery",
+  "@galleryOpenAction": {
+    "description": "Debug-only button that opens the component gallery."
+  },
+  "galleryTitle": "Component gallery",
+  "@galleryTitle": {
+    "description": "Title of the debug-only component gallery."
+  },
+  "galleryButtons": "Buttons",
+  "@galleryButtons": {
+    "description": "Gallery section heading."
+  },
+  "galleryFields": "Fields",
+  "@galleryFields": {
+    "description": "Gallery section heading."
+  },
+  "galleryIllustrations": "Pictures",
+  "@galleryIllustrations": {
+    "description": "Gallery section heading."
+  },
+  "gallerySteps": "Step labels",
+  "@gallerySteps": {
+    "description": "Gallery section heading."
+  },
+  "galleryPeople": "Linked people",
+  "@galleryPeople": {
+    "description": "Gallery section heading."
+  },
+  "galleryPrimarySample": "Start trip",
+  "@galleryPrimarySample": {
+    "description": "Sample primary button label."
+  },
+  "galleryRouteSample": "Easy route",
+  "@galleryRouteSample": {
+    "description": "Sample route button label."
+  },
+  "galleryRouteDetail": "Sample route detail",
+  "@galleryRouteDetail": {
+    "description": "Sample route button detail text."
+  },
+  "galleryFieldLabel": "Email or mobile",
+  "@galleryFieldLabel": {
+    "description": "Sample field label."
+  },
+  "galleryPasswordLabel": "Password",
+  "@galleryPasswordLabel": {
+    "description": "Sample password field label."
+  },
+  "galleryErrorSample": "Please check this and try again.",
+  "@galleryErrorSample": {
+    "description": "Sample friendly field error."
+  },
+  "gallerySampleName": "Sample person",
+  "@gallerySampleName": {
+    "description": "Sample linked-person name."
+  },
+  "gallerySampleStatus": "Linked (sample data)",
+  "@gallerySampleStatus": {
+    "description": "Sample linked-person status."
+  },
+  "galleryNoAction": "No action yet",
+  "@galleryNoAction": {
+    "description": "Gallery status before any tap."
+  },
+  "galleryTemporaryNote": "Grey icons are temporary until the original artwork is approved.",
+  "@galleryTemporaryNote": {
+    "description": "Explains temporary icons in the gallery."
+  },
+  "stepIndicator": "STEP {current} OF {total}",
+  "@stepIndicator": {
+    "description": "Journey step label; numbers are pre-formatted for the locale.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "stepIndicatorSemantics": "Step {current} of {total}",
+  "@stepIndicatorSemantics": {
+    "description": "Screen-reader text of the journey step label.",
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "galleryLastAction": "Last action: {action}",
+  "@galleryLastAction": {
+    "description": "Gallery status after a component is tapped.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  }
 }
