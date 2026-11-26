@@ -128,3 +128,17 @@ the app assets. No additional Flutter package was added.
 Effect on users: The temporary foundation view reflects the original branding,
 and the theme can render both Latin and Nepali characters. Real-device visual
 review and completed English/Nepali localization remain for Phase 1C.8.
+
+### D11 — Register only working routes in the GoRouter foundation
+Date: 26/11/2026
+Decision: Keep route names and paths in one file, create a GoRouter instance for
+each `SarthiApp` lifetime, and use `MaterialApp.router`. Register only the
+foundation and temporary navigation-check views. Show a clear return action
+for unknown paths. Document future Figma flow groups without making them
+navigable yet.
+Options considered: Registering placeholder routes for every prototype frame.
+Reason: Unimplemented routes would imply working screens and could expose
+misleading interactions. A scoped router also keeps widget tests independent.
+Effect on users: The temporary app can demonstrate path and named navigation,
+Back, and safe recovery from an unknown URL. Authentication, role guards,
+localization and real screen transitions remain for their later phases.

@@ -31,11 +31,30 @@ The Android and iOS Flutter scaffold exists. `lib/main.dart` initializes
 Flutter and launches `SarthiApp` from `lib/app.dart`. A temporary
 `screens/common/foundation_screen.dart` displays the original logo and three
 verification labels using the Phase 1C.5 theme. Two widget tests check loading,
-theme values and a narrow screen at 2× text scale. It is not a Figma screen or
-a travel feature. Localization files are not yet implemented.
-The Phase 1C.3 packages are installed but not yet wired into application logic.
-Other modular directories still contain only `.gitkeep` files. See the root
+theme values and a narrow screen at 2× text scale. Four navigation tests cover
+the initial route, path and named forward navigation, Back, and unknown paths.
+These are temporary checks, not Figma screens or travel features. Localization
+files are not yet implemented. GoRouter is wired into the root app; Provider,
+Dio and storage packages remain unwired. Other modular directories still
+contain only `.gitkeep` files. See the root
 [README](../README.md) for the full stack and phase tracker.
+
+## Active navigation
+
+`lib/routes/app_route_names.dart` holds active names and paths;
+`lib/routes/app_router.dart` registers them and handles unknown paths.
+`SarthiApp` uses `MaterialApp.router` and owns its router for the app lifetime.
+
+| Path | Name | View |
+|---|---|---|
+| `/` | `foundation` | Temporary logo and navigation check entry |
+| `/navigation-check` | `navigationCheck` | Temporary forward/Back verification view |
+
+The foundation view offers a path-based and a named-route action. An unknown
+path shows a friendly fallback with a Home action. Future onboarding,
+authentication, traveller, caretaker, profile, linking, journey and settings
+routes are documented in the [development plan](../docs/DEVELOPMENT_PLAN.md),
+but are not registered. Physical-device navigation review is deferred to 1C.8.
 
 The theme in `lib/theme/` uses Figma's peach background (`#F7E4DB`), gold
 action (`#E59D46`), burgundy brand (`#671313`), dark ink (`#25282A`), mint
@@ -66,9 +85,9 @@ assets/
 test/             # unit and widget tests
 ```
 
-The foundation screen uses three temporary English literals solely for this
-checkpoint. Replace them with English and Nepali resources in Phase 1C.8;
-do not treat this screen as an implemented Figma frame.
+The verification views use temporary English literals for these foundation
+checkpoints. Replace them with English and Nepali resources in Phase 1C.8;
+do not treat either view as an implemented Figma frame.
 
 Create individual screen folders within the appropriate `screens/` group when
 implementing them. `assets/data/` can be added when route data is needed.

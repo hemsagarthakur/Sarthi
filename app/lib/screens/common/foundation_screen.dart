@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../constants/app_assets.dart';
+import '../../routes/app_route_names.dart';
 import '../../theme/app_spacing.dart';
 
 /// Temporary verification view until the designed, localized screens are built.
@@ -43,6 +45,32 @@ class FoundationScreen extends StatelessWidget {
                   'Application foundation',
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                const SizedBox(height: AppSpacing.large),
+                SizedBox(
+                  width: double.infinity,
+                  child: FilledButton.icon(
+                    onPressed: () =>
+                        context.push(AppRoutePaths.navigationCheck),
+                    icon: const Icon(
+                      Icons.arrow_forward,
+                      semanticLabel: 'Next',
+                    ),
+                    label: const Text('Next'),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.medium),
+                SizedBox(
+                  width: double.infinity,
+                  child: OutlinedButton.icon(
+                    onPressed: () =>
+                        context.pushNamed(AppRouteNames.navigationCheck),
+                    icon: const Icon(
+                      Icons.route_outlined,
+                      semanticLabel: 'Route',
+                    ),
+                    label: const Text('By name'),
+                  ),
                 ),
               ],
             ),

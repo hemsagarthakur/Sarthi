@@ -56,9 +56,10 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and 1C.1–1C.5 are complete. The Flutter app now starts at a
-temporary themed Sarthi foundation screen with the original logo. Its smoke
-tests and debug build pass.
+Phases 1A, 1B and 1C.1–1C.6 are complete. The Flutter app starts at a
+temporary themed Sarthi foundation screen with the original logo. GoRouter
+handles one temporary navigation check and unknown paths; tests and the debug
+build pass.
 Physical Android device verification is deferred to 1C.8. Backend and MySQL
 are not initialized, and no Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
@@ -74,7 +75,7 @@ The detailed phase scope and verification gates are in
 | 1C.3 | Essential dependency installation | Completed |
 | 1C.4 | Application entry point | Completed |
 | 1C.5 | Theme, typography and assets | Completed (visual/device review deferred to 1C.8) |
-| 1C.6 | GoRouter navigation | Pending |
+| 1C.6 | GoRouter navigation | Completed (device check deferred to 1C.8) |
 | 1C.7 | Provider and application configuration | Pending |
 | 1C.8 | Localization and final verification | Pending |
 | 1D | Backend initialisation | Pending |
@@ -123,6 +124,12 @@ The detailed phase scope and verification gates are in
   logo asset. Formatting, analysis, two widget tests and debug APK build passed.
   Narrow-viewport 2× text scaling and asset loading passed in tests. Visual
   inspection and physical Android verification remain for 1C.8.
+- **1C.6 (26/11/2026):** Wired GoRouter through `MaterialApp.router` with a
+  central route map, the foundation initial route, one temporary verification
+  route and a safe unknown-route return. Path, named, Back and error navigation
+  tests passed alongside the existing theme/asset tests; analysis and debug APK
+  build passed. Future Figma routes remain documented but unregistered.
+  Physical-device navigation verification is deferred to 1C.8.
 
 ### Current verification gate
 

@@ -16,7 +16,7 @@ reference, not evidence that a feature works.
 | 1C.3 — Essential dependency installation | Add only selected frontend packages and record versions/permissions. | Dependencies resolve and lockfile is reviewed. |
 | 1C.4 — Application entry point | Replace the generated counter entry point and baseline test with Sarthi bootstrap. | App starts and a meaningful smoke test passes. |
 | 1C.5 — Theme, typography and assets | Implement design tokens, text scaling and essential visual assets. | Contrast, asset loading and large-target checks pass. |
-| 1C.6 — GoRouter navigation | Add route definitions and initial navigation paths. | Navigation tests cover expected entry and back behavior. |
+| 1C.6 — GoRouter navigation | Add central route names/paths, initial route, one temporary navigation check and unknown-route fallback. | Tests cover initial, path and named forward navigation, back and unknown paths; no unfinished screen routes are registered. |
 | 1C.7 — Provider and application configuration | Wire state and configuration boundaries without secrets. | State and configuration tests pass. |
 | 1C.8 — Localization and final verification | Add English/Nepali resources and verify the Phase 1C foundation. | Analysis, tests, Android build and physical-device checks pass. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
@@ -56,5 +56,28 @@ Phase 1C.5 centralizes the Figma palette, type, spacing, radii, button/card/inpu
 styles and theme. It bundles the approved original logo plus licensed Inter and
 Noto Sans Devanagari fonts. Automated checks cover asset loading, contrast,
 large targets and 2× text scaling on a narrow test viewport. Visual and
-physical-device review remain for 1C.8. GoRouter and Provider remain for their
-assigned sub-phases.
+physical-device review remain for 1C.8. GoRouter is configured in 1C.6;
+Provider remains for 1C.7.
+
+Phase 1C.6 registers only `/` (`foundation`) and `/navigation-check`
+(`navigationCheck`). The second path and unknown-path fallback use the same
+temporary verification view. These are test surfaces, not Figma screens. Add
+the following routes when their actual views and behavior are implemented;
+the IDs follow [user-flows.md](design/user-flows.md) and
+[screens.md](design/screens.md):
+
+| Planned area | Figma flow and screen IDs | Intended navigation group |
+|---|---|---|
+| Onboarding | S01–S02 launch and role choice | `/welcome`, `/choose-role` |
+| Authentication | T01–T09, C01–C02 sign-in, registration and reset | `/auth/...` |
+| Traveller home and destinations | D01, N01–N03 | `/traveller/...` |
+| Route choice and journeys | J01–J08, O01–O18, R01–R07, NP01–NP07 | `/journeys/...`; reuse layouts with route data and locale |
+| Help, pause and history | P01–P02, H01–H06, B01–B02, Y01–Y02 | `/traveller/help/...`, `/journeys/...`, `/traveller/history/...` |
+| Caretaker dashboard and tools | C06–C22, X01–X10 | `/caretaker/...`; reuse place-edit flow |
+| Profiles and account linking | L01–L08, T10, C03–C05 | `/profiles/...`, `/links/...`; require traveller approval |
+| Settings | E01–E09, C19–C22 | `/settings/...`, `/caretaker/settings/...` |
+
+These path groups are planning notes only. They confer no access and require
+real screens, data contracts, and later authentication/consent guards before
+registration. Physical Android navigation verification remains deferred to
+1C.8.
