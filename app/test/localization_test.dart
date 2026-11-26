@@ -7,6 +7,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/app.dart';
+import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/l10n/generated/app_localizations.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/screens/common/foundation_screen.dart';
@@ -85,7 +86,9 @@ void main() {
     tester,
   ) async {
     useTestLocale(tester, const Locale('en'));
-    await tester.pumpWidget(const SarthiApp());
+    await tester.pumpWidget(
+      const SarthiApp(initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     final context = tester.element(find.byType(FoundationScreen));
@@ -110,7 +113,9 @@ void main() {
     useTestLocale(tester, const Locale('en'));
     final state = AppState();
     await state.setLanguagePreference('ne');
-    await tester.pumpWidget(SarthiApp(appState: state));
+    await tester.pumpWidget(
+      SarthiApp(appState: state, initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     var context = tester.element(find.byType(FoundationScreen));
@@ -149,7 +154,10 @@ void main() {
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: SarthiApp(appState: state),
+        child: SarthiApp(
+          appState: state,
+          initialLocation: AppRoutePaths.foundation,
+        ),
       ),
     );
     await tester.pumpAndSettle();

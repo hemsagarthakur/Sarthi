@@ -28,8 +28,12 @@ enum AuthStep {
 }
 
 abstract final class AppRoutePaths {
-  static const foundation = '/';
-  static const navigationCheck = '/navigation-check';
+  /// Entry point: redirects to Welcome, or to the signed-in placeholder home.
+  static const root = '/';
+
+  /// Phase 1C verification views; registered in debug builds only.
+  static const foundation = '/debug/foundation';
+  static const navigationCheck = '/debug/navigation-check';
 
   static const welcome = '/welcome';
   static const roleChoice = '/choose-role';
@@ -39,6 +43,9 @@ abstract final class AppRoutePaths {
 
   static final travellerSignIn = auth(UserRole.traveller, AuthStep.signIn);
   static final caretakerSignIn = auth(UserRole.caretaker, AuthStep.signIn);
+
+  /// Temporary signed-in placeholders until D01 and C06 exist (3D, 3E).
+  static String home(UserRole role) => '/${role.name}/home';
 
   /// Debug builds only (FD19).
   static const componentGallery = '/debug/components';

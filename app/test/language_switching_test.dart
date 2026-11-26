@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/app.dart';
+import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/constants/preference_keys.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/screens/common/foundation_screen.dart';
@@ -43,7 +44,9 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     final preferences = await PreferencesService.create();
     final state = AppState(preferences: preferences)..loadPreferences();
-    await tester.pumpWidget(SarthiApp(appState: state));
+    await tester.pumpWidget(
+      SarthiApp(appState: state, initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     expect(find.text('Selected language: English'), findsOneWidget);
@@ -85,7 +88,9 @@ void main() {
     SharedPreferences.setMockInitialValues({PreferenceKeys.languageCode: 'ne'});
     final preferences = await PreferencesService.create();
     final state = AppState(preferences: preferences)..loadPreferences();
-    await tester.pumpWidget(SarthiApp(appState: state));
+    await tester.pumpWidget(
+      SarthiApp(appState: state, initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     expect(state.languageCode, 'ne');
@@ -117,7 +122,9 @@ void main() {
     final backing = await SharedPreferences.getInstance();
     final preferences = FailingPreferencesService(backing);
     final state = AppState(preferences: preferences);
-    await tester.pumpWidget(SarthiApp(appState: state));
+    await tester.pumpWidget(
+      SarthiApp(appState: state, initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.byKey(const Key('language-ne')));
@@ -161,7 +168,9 @@ void main() {
     tester,
   ) async {
     final state = AppState();
-    await tester.pumpWidget(SarthiApp(appState: state));
+    await tester.pumpWidget(
+      SarthiApp(appState: state, initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Next'));
@@ -207,7 +216,10 @@ void main() {
       await tester.pumpWidget(
         MediaQuery(
           data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-          child: SarthiApp(appState: state),
+          child: SarthiApp(
+            appState: state,
+            initialLocation: AppRoutePaths.foundation,
+          ),
         ),
       );
       await tester.pumpAndSettle();

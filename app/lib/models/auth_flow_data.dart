@@ -23,3 +23,10 @@ class PasswordResetProgress {
   final String identifier;
   final String? code;
 }
+
+/// Marks that a confirmation or error screen was reached through its flow.
+/// Opened without it (a stale link or restored route), the router sends the
+/// person to sign in instead of showing a message that is not true.
+class AuthFlowOutcome {
+  const AuthFlowOutcome();
+}

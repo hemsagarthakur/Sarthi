@@ -529,5 +529,25 @@
   "passwordChangedMessage": "You can now sign in with your new password.",
   "@passwordChangedMessage": {
     "description": "Password reset confirmation message."
+  },
+  "signedInTitle": "You are signed in",
+  "@signedInTitle": {
+    "description": "Title of the temporary post-sign-in screen."
+  },
+  "travellerHomePlaceholder": "Your traveller home screen is not ready yet. It will be added soon.",
+  "@travellerHomePlaceholder": {
+    "description": "Temporary post-sign-in message for travellers."
+  },
+  "caretakerHomePlaceholder": "Your caretaker dashboard is not ready yet. It will be added soon.",
+  "@caretakerHomePlaceholder": {
+    "description": "Temporary post-sign-in message for caretakers."
+  },
+  "signOutAction": "Sign out",
+  "@signOutAction": {
+    "description": "Signs out and returns to sign in."
+  },
+  "pageUnavailableMessage": "This page could not be opened.",
+  "@pageUnavailableMessage": {
+    "description": "Message for an unknown link."
   }
 }

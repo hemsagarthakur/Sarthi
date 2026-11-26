@@ -30,6 +30,7 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
   bool _submitting = false;
 
   Future<void> _create() async {
+    if (_submitting) return;
     setState(() {
       _submitting = true;
       _failure = null;
@@ -42,12 +43,17 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
       password: draft.password,
     );
     if (!mounted) return;
-    setState(() => _submitting = false);
     if (result is RegisterSuccess) {
       // Replaces the whole registration stack so Back cannot resubmit.
-      context.go(AppRoutePaths.auth(draft.role, AuthStep.registered));
+      context.go(
+        AppRoutePaths.auth(draft.role, AuthStep.registered),
+        extra: const AuthFlowOutcome(),
+      );
     } else {
-      setState(() => _failure = result);
+      setState(() {
+        _submitting = false;
+        _failure = result;
+      });
     }
   }
 

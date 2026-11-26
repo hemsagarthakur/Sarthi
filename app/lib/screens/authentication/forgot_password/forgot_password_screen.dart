@@ -44,6 +44,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   }
 
   Future<void> _send() async {
+    if (_submitting) return;
     setState(() {
       _issue = CredentialValidator.checkIdentifier(_identifier.text);
       _unavailable = false;
@@ -57,14 +58,17 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
       identifier: identifier,
     );
     if (!mounted) return;
-    setState(() => _submitting = false);
     if (result is ResetAccepted) {
-      context.push(
+      await context.push(
         AppRoutePaths.auth(widget.role, AuthStep.resetCode),
         extra: PasswordResetProgress(identifier: identifier),
       );
+      if (mounted) setState(() => _submitting = false);
     } else {
-      setState(() => _unavailable = true);
+      setState(() {
+        _submitting = false;
+        _unavailable = true;
+      });
     }
   }
 

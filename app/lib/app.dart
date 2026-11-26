@@ -6,6 +6,7 @@ import 'config/app_config.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'mock/mock_auth_service.dart';
 import 'providers/app_state.dart';
+import 'providers/session_state.dart';
 import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
 import 'services/api_client.dart';
@@ -19,7 +20,7 @@ class SarthiApp extends StatefulWidget {
     super.key,
     this.appState,
     this.authService,
-    this.initialLocation = AppRoutePaths.foundation,
+    this.initialLocation = AppRoutePaths.root,
   });
 
   final AppState? appState;
@@ -41,13 +42,16 @@ class _SarthiAppState extends State<SarthiApp> {
   late final ApiClient _apiClient = ApiClient(_config);
   late final SecureTokenStore _tokenStore = SecureTokenStore();
   late final AuthService _authService = widget.authService ?? MockAuthService();
+  late final SessionState _session = SessionState();
   late final GoRouter _router = AppRouter.createRouter(
+    session: _session,
     initialLocation: widget.initialLocation,
   );
 
   @override
   void dispose() {
     _router.dispose();
+    _session.dispose();
     _apiClient.dispose();
     _appState.dispose();
     super.dispose();
@@ -62,6 +66,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<ApiClient>.value(value: _apiClient),
         Provider<SecureTokenStore>.value(value: _tokenStore),
         Provider<AuthService>.value(value: _authService),
+        ChangeNotifierProvider<SessionState>.value(value: _session),
       ],
       child: Consumer<AppState>(
         builder: (context, appState, child) => MaterialApp.router(

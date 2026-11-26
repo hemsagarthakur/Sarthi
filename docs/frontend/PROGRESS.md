@@ -10,7 +10,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
-| 3C | Onboarding and authentication interfaces | In Progress — 3C.1 and 3C.2 done; 3C.3 pending |
+| 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
 | 3F | Account linking and consent | Pending |
@@ -35,9 +35,12 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | T09 | `1:553` | `screens/authentication/new_password/` | 3C.2 |
 | — | no frame | `registered/` and `password_changed/` confirmations (status layout, FD21) | 3C.2 |
 
+| — | no frame | `common/signed_in_placeholder/` — TEMPORARY role homes until D01/C06 | 3C.3 |
+| — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
+
 Built means implemented and covered by automated tests; device checks are
-tracked separately. The temporary Phase 1C foundation view remains the start
-route until 3C.3.
+tracked separately. Since 3C.3 the app opens on Welcome (S01); the Phase 1C
+foundation and navigation-check views are debug-only.
 
 ## 3A record (26/11/2026)
 
@@ -229,7 +232,7 @@ until the phone artwork is needed).
 | After | Status |
 |---|---|
 | 3B | Partial — gallery launch reported by the student (26/11/2026); V1–V9, largest font and TalkBack not yet checked (tracked as outstanding) |
-| 3C | Pending |
+| 3C | Pending — walkthrough checklist in `app/README.md` |
 | 3E | Pending |
 | 3G | Pending |
 | 3I | Pending |
@@ -328,3 +331,52 @@ and `docs/frontend/`.
 "Ask caretaker for help" on T03 waits for the 3H HELP flow; T10 sharing
 consent belongs to 3F; recovery cannot work on a device until the backend
 provides it; Nepali review of the new strings.
+
+## 3C.3 record (26/11/2026) — navigation integration and verification
+
+**Checkpoint before this:** 3C.2 committed as `d2f6b65`; FD27 approved and
+FD28 recorded.
+
+**Entry point:** `/` redirects to Welcome, or to the signed-in role's home.
+The Phase 1C foundation and navigation-check views moved to `/debug/...` and,
+like the component gallery, are registered only in debug builds. Welcome
+shows a debug-only "Component gallery" link. Unknown links show "Page
+unavailable" with a Home button.
+
+**Session and guards (FD29):** `SessionState` holds the signed-in role in
+memory only (no token, nothing written to the device). The router refreshes
+on it and enforces: each role's placeholder home needs that role signed in;
+a signed-in person opening Welcome, role choice or any account screen is sent
+to their home; T03 and the two confirmation screens need to be reached
+through their flow; review, code and new-password steps need data from the
+previous step; an unknown role goes to role choice.
+
+**Post-login placeholders:** `/traveller/home` and `/caretaker/home` say
+plainly that the home screen is not ready yet and offer Sign out, which
+clears the session and returns to that role's sign in.
+
+**Back behaviour:** system Back follows the visible stack through every
+flow; from the confirmation screens it goes to sign in; from a signed-in home
+it does not return to sign in.
+
+**Duplicate submissions:** each form ignores further taps from submission
+until the next screen has opened (verified with double taps; this also fixed
+a possible duplicate T03 screen).
+
+**Legacy tests:** the Phase 1C tests now open the debug foundation route
+explicitly; the unknown-link test expects Home to lead to Welcome. 3C tests
+that ended on the foundation view now expect the role placeholder.
+
+**Tests:** 12 new (137 total): launch on Welcome, system Back through
+registration, recovery, T03 and confirmations, role guards and sign-out for
+both roles, stale links, unknown links, double taps, a sweep of every
+`/auth/<role>/<step>` route, and a scan of user-facing strings for demo
+wording, "Caregiver" and fixed codes.
+
+**Gate:** format clean, analysis clean, 137/137 tests passed, debug APK
+built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to `app/` and
+`docs/frontend/`. Not verified: a release build (debug-only routes are
+excluded with `kDebugMode`, which tests cannot switch off).
+
+**Open:** device milestone 2 (manual walkthrough), Nepali review, artwork
+licences, the backend items listed in FD29.

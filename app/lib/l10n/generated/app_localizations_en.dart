@@ -398,4 +398,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get passwordChangedMessage =>
       'You can now sign in with your new password.';
+
+  @override
+  String get signedInTitle => 'You are signed in';
+
+  @override
+  String get travellerHomePlaceholder =>
+      'Your traveller home screen is not ready yet. It will be added soon.';
+
+  @override
+  String get caretakerHomePlaceholder =>
+      'Your caretaker dashboard is not ready yet. It will be added soon.';
+
+  @override
+  String get signOutAction => 'Sign out';
+
+  @override
+  String get pageUnavailableMessage => 'This page could not be opened.';
 }

@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/mock/mock_auth_service.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
-import 'package:sarthi/screens/common/foundation_screen.dart';
+import 'package:sarthi/screens/common/signed_in_placeholder/signed_in_placeholder_screen.dart';
 import 'package:sarthi/screens/authentication/sign_in_failed/sign_in_failed_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 
@@ -81,7 +81,7 @@ void main() {
 
     expect(find.byType(SignInFailedScreen), findsOneWidget);
     expect(find.text('Try your password again'), findsOneWidget);
-    expect(find.byType(FoundationScreen), findsNothing);
+    expect(find.byType(SignedInPlaceholderScreen), findsNothing);
   });
 
   MockAuthService caretakerAccount() => MockAuthService(
@@ -115,8 +115,14 @@ void main() {
     );
     await fill(tester, '98-0000-0000', 'pass word');
     await tapVisible(tester, find.byKey(submit));
-    // Temporary destination until D01/C06 exist.
-    expect(find.byType(FoundationScreen), findsOneWidget);
+    // Temporary role placeholder until D01/C06 exist.
+    expect(find.byType(SignedInPlaceholderScreen), findsOneWidget);
+    expect(
+      find.text(
+        'Your caretaker dashboard is not ready yet. It will be added soon.',
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('service unavailable shows a calm retry message', (tester) async {

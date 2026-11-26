@@ -34,6 +34,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
   CredentialIssue? _nameIssue;
   CredentialIssue? _identifierIssue;
   CredentialIssue? _passwordIssue;
+  bool _continuing = false;
 
   @override
   void dispose() {
@@ -43,7 +44,9 @@ class _RegisterScreenState extends State<RegisterScreen> {
     super.dispose();
   }
 
-  void _continue() {
+  Future<void> _continue() async {
+    // Ignores a second tap while the review screen is opening.
+    if (_continuing) return;
     setState(() {
       _nameIssue = CredentialValidator.checkName(_name.text);
       _identifierIssue = CredentialValidator.checkIdentifier(_identifier.text);
@@ -56,7 +59,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
     }
     // The form stays below the review screen, so "Edit details" returns to
     // the same values.
-    context.push(
+    _continuing = true;
+    await context.push(
       AppRoutePaths.auth(widget.role, AuthStep.registerReview),
       extra: RegistrationDraft(
         role: widget.role,
@@ -65,6 +69,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
         password: _password.text,
       ),
     );
+    _continuing = false;
   }
 
   @override

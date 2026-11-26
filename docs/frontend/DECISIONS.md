@@ -249,3 +249,17 @@ Decision: T10 sharing consent moves to 3F; "Ask caretaker for help" on T03
 moves to 3H; password recovery stays explicitly unavailable until a real
 backend supports it; temporary Material icons remain for unresolved artwork.
 Reason: Each belongs to the phase that provides its real behaviour.
+
+### FD29 — App entry, in-memory session and route guards
+Status: Implemented in 3C.3 (26/11/2026) from the student's 3C.3 scope
+Decision: Welcome is the entry point; Phase 1C views and the gallery are
+debug-only. A `SessionState` keeps the signed-in role in memory only, and
+GoRouter guards role homes, account screens, flow results and incomplete
+steps. Temporary role placeholders with Sign out stand in for D01 and C06.
+Every build still uses `MockAuthService`, because no real service exists.
+Backend integration must provide: sign-in, registration and password-recovery
+endpoints (including code delivery), the password rule, a JWT kept in
+`SecureTokenStore`, session restore and sign-out on the server, and the
+switch from the mock to the API service in `app.dart`.
+Reason: Gives complete, testable navigation without fake persistent sessions
+or invented endpoints.

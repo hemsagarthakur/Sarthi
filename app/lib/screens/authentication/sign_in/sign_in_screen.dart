@@ -3,7 +3,9 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../models/auth_flow_data.dart';
 import '../../../models/user_role.dart';
+import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/auth_service.dart';
 import '../../../theme/app_colors.dart';
@@ -44,6 +46,8 @@ class _SignInScreenState extends State<SignInScreen> {
   }
 
   Future<void> _submit() async {
+    // A second tap before the first request finishes is ignored.
+    if (_submitting) return;
     final identifierIssue = CredentialValidator.checkIdentifier(
       _identifier.text,
     );
@@ -62,20 +66,29 @@ class _SignInScreenState extends State<SignInScreen> {
       password: _password.text,
     );
     if (!mounted) return;
-    setState(() => _submitting = false);
 
+    // The form stays locked until the next screen has opened, so a quick
+    // second tap cannot send it again.
     switch (result) {
-      case SignInSuccess():
-        // Temporary destination until the traveller home (D01) and caretaker
-        // dashboard (C06) exist in 3D/3E.
-        context.go(AppRoutePaths.foundation);
+      case SignInSuccess(:final role):
+        // In-memory session only (no token yet); the home is a temporary
+        // placeholder until D01/C06 exist.
+        context.read<SessionState>().signIn(role);
+        context.go(AppRoutePaths.home(role));
       case SignInRejected():
         // T03 explains the problem on its own screen; the password is
         // cleared so "Try again" starts fresh.
         _password.clear();
-        context.push(AppRoutePaths.auth(widget.role, AuthStep.signInFailed));
+        await context.push(
+          AppRoutePaths.auth(widget.role, AuthStep.signInFailed),
+          extra: const AuthFlowOutcome(),
+        );
+        if (mounted) setState(() => _submitting = false);
       case SignInUnavailable():
-        setState(() => _unavailable = true);
+        setState(() {
+          _submitting = false;
+          _unavailable = true;
+        });
     }
   }
 

@@ -18,19 +18,27 @@ class PasswordChangedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return StatusMessageLayout(
-      title: l10n.passwordChangedTitle,
-      artwork: AppArtwork.done,
-      message: l10n.passwordChangedMessage,
-      actions: [
-        SarthiButton(
-          key: const Key('password-changed-sign-in'),
-          label: l10n.signInAction,
-          icon: Icons.login,
-          onPressed: () =>
-              context.go(AppRoutePaths.auth(role, AuthStep.signIn)),
-        ),
-      ],
+    void signIn() => context.go(AppRoutePaths.auth(role, AuthStep.signIn));
+    // The flow behind this screen is finished, so system Back goes to sign
+    // in rather than closing the app or reopening old steps.
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) signIn();
+      },
+      child: StatusMessageLayout(
+        title: l10n.passwordChangedTitle,
+        artwork: AppArtwork.done,
+        message: l10n.passwordChangedMessage,
+        actions: [
+          SarthiButton(
+            key: const Key('password-changed-sign-in'),
+            label: l10n.signInAction,
+            icon: Icons.login,
+            onPressed: signIn,
+          ),
+        ],
+      ),
     );
   }
 }

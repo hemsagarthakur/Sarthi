@@ -34,7 +34,7 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
     if (context.canPop()) {
       context.pop();
     } else {
-      context.go(AppRoutePaths.foundation);
+      context.go(AppRoutePaths.root);
     }
   }
 

@@ -182,5 +182,10 @@
   "newPasswordIntro": "सम्झन सकिने पासवर्ड छान्नुहोस्।",
   "newPasswordLabel": "नयाँ पासवर्ड",
   "passwordChangedTitle": "पासवर्ड परिवर्तन भयो",
-  "passwordChangedMessage": "अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।"
+  "passwordChangedMessage": "अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।",
+  "signedInTitle": "तपाईं साइन इन हुनुभयो",
+  "travellerHomePlaceholder": "तपाईंको यात्री गृह पृष्ठ अझै तयार छैन। यो छिट्टै थपिनेछ।",
+  "caretakerHomePlaceholder": "तपाईंको हेरचाहकर्ता ड्यासबोर्ड अझै तयार छैन। यो छिट्टै थपिनेछ।",
+  "signOutAction": "साइन आउट गर्नुहोस्",
+  "pageUnavailableMessage": "यो पृष्ठ खोल्न सकिएन।"
 }

@@ -3,12 +3,12 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/app.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/screens/common/component_gallery/component_gallery_screen.dart';
-import 'package:sarthi/screens/common/foundation_screen.dart';
+import 'package:sarthi/screens/onboarding/welcome/welcome_screen.dart';
 
 import '../helpers/pump_sarthi.dart';
 
 void main() {
-  testWidgets('debug gallery opens from the foundation view and returns', (
+  testWidgets('debug gallery opens from the welcome screen and returns', (
     tester,
   ) async {
     await tester.pumpWidget(SarthiApp(appState: AppState()));
@@ -47,7 +47,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(back);
     await tester.pumpAndSettle();
-    expect(find.byType(FoundationScreen), findsOneWidget);
+    expect(find.byType(WelcomeScreen), findsOneWidget);
   });
 
   for (final language in ['en', 'ne']) {

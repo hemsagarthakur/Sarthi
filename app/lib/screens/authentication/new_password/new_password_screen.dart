@@ -47,6 +47,7 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
   }
 
   Future<void> _save() async {
+    if (_submitting) return;
     setState(() {
       _issue = CredentialValidator.checkNewPassword(_password.text);
       _failure = null;
@@ -61,12 +62,17 @@ class _NewPasswordScreenState extends State<NewPasswordScreen> {
       newPassword: _password.text,
     );
     if (!mounted) return;
-    setState(() => _submitting = false);
     if (result is ResetAccepted) {
       // Clears the recovery stack so Back cannot return to old steps.
-      context.go(AppRoutePaths.auth(widget.role, AuthStep.passwordChanged));
+      context.go(
+        AppRoutePaths.auth(widget.role, AuthStep.passwordChanged),
+        extra: const AuthFlowOutcome(),
+      );
     } else {
-      setState(() => _failure = result);
+      setState(() {
+        _submitting = false;
+        _failure = result;
+      });
     }
   }
 

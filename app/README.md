@@ -39,7 +39,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
-| 3C — Onboarding and authentication | In Progress — 3C.1 and 3C.2 done; 3C.3 navigation integration pending |
+| 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
 | 3D–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -71,14 +71,42 @@ Mock registration lasts for the app session and allows sign-in; the mock
 cannot send codes, so recovery shows "No code was sent". Format, analysis,
 125 tests and the debug APK build pass.
 
+3C.3 (26/11/2026): the app now opens on Welcome. Signing in shows a temporary
+role placeholder with Sign out; the session is in memory only. The Phase 1C
+views and the gallery are debug-only. Format, analysis, 137 tests and the
+debug APK build pass.
+
+### 3C account walkthrough on Android (device milestone 2)
+
+Mock accounts last only until the app closes. Password recovery cannot finish
+without the backend and says "No code was sent".
+
+1. Install: `flutter run --debug -d <phone-serial>` from `app/`.
+2. Welcome → Start → Who are you? → I am travelling → Traveller sign in.
+3. Login with empty fields, then a bad email: friendly messages with icons.
+4. Create account → fill name, email or mobile, password (8+) → Continue →
+   check the masked details → Edit details keeps them → Create account →
+   "Your account is ready" → system Back goes to sign in.
+5. Sign in with that account → "You are signed in" → system Back does not
+   reopen sign in → Sign out returns to Traveller sign in.
+6. Wrong password → T03 → Try again (password cleared) → Forgot password? →
+   Send reset code → "No code was sent".
+7. Repeat 4–5 as a caretaker; a traveller account must not sign in as a
+   caretaker.
+8. Switch to Nepali on several screens; check text and layout.
+9. Largest system font: every button reachable by scrolling, nothing cut off.
+10. TalkBack: fields read with their labels; errors are announced.
+11. Record phone, Android version, date and issues in
+    `docs/frontend/PROGRESS.md`.
+
 ### 3B component check on Android
 
 Once the shared components and the debug-only gallery (FD19) exist:
 
 1. Connect the Realme phone with USB debugging and run
    `flutter run --debug -d <phone-serial>` from `app/`.
-2. Tap **Component gallery** on the start view (shown in debug builds only;
-   route `/debug/components`).
+2. Tap **Component gallery** under Start on the Welcome screen (debug builds
+   only; route `/debug/components`).
 3. Check criteria V1–V9 from the
    [component guide](../docs/frontend/PHASE_3B1_COMPONENT_GUIDE.md#6-visual-acceptance-criteria)
    in English and Nepali.

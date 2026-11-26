@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -47,6 +48,15 @@ class WelcomeScreen extends StatelessWidget {
                       icon: Icons.arrow_forward,
                       onPressed: () => context.push(AppRoutePaths.roleChoice),
                     ),
+                    // Debug builds only (FD19): the component gallery.
+                    if (kDebugMode)
+                      TextButton.icon(
+                        key: const Key('open-component-gallery'),
+                        onPressed: () =>
+                            context.push(AppRoutePaths.componentGallery),
+                        icon: const Icon(Icons.widgets_outlined),
+                        label: Text(l10n.galleryOpenAction),
+                      ),
                   ],
                 ),
               ),

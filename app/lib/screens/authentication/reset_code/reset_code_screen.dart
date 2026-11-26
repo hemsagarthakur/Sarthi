@@ -49,6 +49,7 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
   }
 
   Future<void> _verify() async {
+    if (_busy) return;
     setState(() {
       _issue = CredentialValidator.checkCode(_code.text);
       _notice = null;
@@ -63,21 +64,25 @@ class _ResetCodeScreenState extends State<ResetCodeScreen> {
       code: code,
     );
     if (!mounted) return;
-    setState(() => _busy = false);
     if (result is ResetAccepted) {
-      context.push(
+      await context.push(
         AppRoutePaths.auth(widget.role, AuthStep.newPassword),
         extra: PasswordResetProgress(
           identifier: widget.progress.identifier,
           code: code,
         ),
       );
+      if (mounted) setState(() => _busy = false);
     } else {
-      setState(() => _notice = result);
+      setState(() {
+        _busy = false;
+        _notice = result;
+      });
     }
   }
 
   Future<void> _resend() async {
+    if (_busy) return;
     setState(() {
       _busy = true;
       _notice = null;

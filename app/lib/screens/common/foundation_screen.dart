@@ -137,7 +137,7 @@ class FoundationScreen extends StatelessWidget {
                   SizedBox(
                     width: double.infinity,
                     child: OutlinedButton.icon(
-                      key: const Key('open-component-gallery'),
+                      key: const Key('foundation-open-gallery'),
                       onPressed: () =>
                           context.push(AppRoutePaths.componentGallery),
                       icon: const Icon(Icons.widgets_outlined),

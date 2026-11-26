@@ -399,4 +399,21 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get passwordChangedMessage =>
       'अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।';
+
+  @override
+  String get signedInTitle => 'तपाईं साइन इन हुनुभयो';
+
+  @override
+  String get travellerHomePlaceholder =>
+      'तपाईंको यात्री गृह पृष्ठ अझै तयार छैन। यो छिट्टै थपिनेछ।';
+
+  @override
+  String get caretakerHomePlaceholder =>
+      'तपाईंको हेरचाहकर्ता ड्यासबोर्ड अझै तयार छैन। यो छिट्टै थपिनेछ।';
+
+  @override
+  String get signOutAction => 'साइन आउट गर्नुहोस्';
+
+  @override
+  String get pageUnavailableMessage => 'यो पृष्ठ खोल्न सकिएन।';
 }

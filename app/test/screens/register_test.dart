@@ -5,7 +5,7 @@ import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/screens/authentication/register/register_screen.dart';
 import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
-import 'package:sarthi/screens/common/foundation_screen.dart';
+import 'package:sarthi/screens/common/signed_in_placeholder/signed_in_placeholder_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 
 import '../helpers/fake_auth_service.dart';
@@ -98,7 +98,7 @@ void main() {
     await tester.enterText(field('sign-in-identifier'), '980-000-5678');
     await tester.enterText(field('sign-in-password'), 'long enough');
     await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
-    expect(find.byType(FoundationScreen), findsOneWidget);
+    expect(find.byType(SignedInPlaceholderScreen), findsOneWidget);
   });
 
   testWidgets('an existing email or mobile shows the duplicate message', (

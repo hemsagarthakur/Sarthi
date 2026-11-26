@@ -823,6 +823,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can now sign in with your new password.'**
   String get passwordChangedMessage;
+
+  /// Title of the temporary post-sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in'**
+  String get signedInTitle;
+
+  /// Temporary post-sign-in message for travellers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your traveller home screen is not ready yet. It will be added soon.'**
+  String get travellerHomePlaceholder;
+
+  /// Temporary post-sign-in message for caretakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker dashboard is not ready yet. It will be added soon.'**
+  String get caretakerHomePlaceholder;
+
+  /// Signs out and returns to sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOutAction;
+
+  /// Message for an unknown link.
+  ///
+  /// In en, this message translates to:
+  /// **'This page could not be opened.'**
+  String get pageUnavailableMessage;
 }
 
 class _AppLocalizationsDelegate
