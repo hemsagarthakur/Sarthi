@@ -433,6 +433,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last action: {action}'**
   String galleryLastAction(String action);
+
+  /// Role-choice card for the person travelling (S02).
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller'**
+  String get roleTravellerCard;
+
+  /// Role-choice card for a caretaker (S02).
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker'**
+  String get roleCaretakerCard;
+
+  /// Destination card that starts a new-place request (D01).
+  ///
+  /// In en, this message translates to:
+  /// **'New place'**
+  String get newPlaceCard;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Role cards'**
+  String get galleryRoles;
+
+  /// Gallery section heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination cards'**
+  String get galleryDestinations;
+
+  /// Sample saved-place name in the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get gallerySampleHome;
+
+  /// Sample saved-place name in the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Work / Centre'**
+  String get gallerySampleCentre;
+
+  /// Sample saved-place name in the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get gallerySampleMarket;
 }
 
 class _AppLocalizationsDelegate

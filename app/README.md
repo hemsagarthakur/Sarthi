@@ -38,7 +38,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | Sub-phase | Status |
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B — Shared UI components | In Progress — 3B.1 components, gallery and tests implemented; device check and remaining card components pending |
+| 3B — Shared UI components | In Progress — 3B.1 and 3B.2 components, gallery and tests implemented; basic launch reported, full device checks pending |
 | 3C–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -53,6 +53,11 @@ field, illustration panel, step indicator, linked-person row), with a
 debug-only component gallery and 40 component tests. Format, analysis, all 67
 tests and the debug APK build pass. 3B stays In Progress until the phone
 check below is done.
+
+3B.2 (26/11/2026): picture cards, a responsive picture-card grid and
+Traveller/Caretaker role cards were added and shown in the gallery. Format,
+analysis, all 74 tests and the debug APK build pass. The student reported that
+the gallery launches on the phone; the detailed checks below are still to do.
 
 ### 3B component check on Android
 

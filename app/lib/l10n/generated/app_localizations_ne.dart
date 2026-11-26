@@ -186,4 +186,28 @@ class AppLocalizationsNe extends AppLocalizations {
   String galleryLastAction(String action) {
     return 'पछिल्लो कार्य: $action';
   }
+
+  @override
+  String get roleTravellerCard => 'यात्री';
+
+  @override
+  String get roleCaretakerCard => 'हेरचाहकर्ता';
+
+  @override
+  String get newPlaceCard => 'नयाँ ठाउँ';
+
+  @override
+  String get galleryRoles => 'भूमिका कार्डहरू';
+
+  @override
+  String get galleryDestinations => 'गन्तव्य कार्डहरू';
+
+  @override
+  String get gallerySampleHome => 'घर';
+
+  @override
+  String get gallerySampleCentre => 'काम / केन्द्र';
+
+  @override
+  String get gallerySampleMarket => 'बजार';
 }

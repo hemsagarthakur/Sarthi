@@ -5,6 +5,7 @@ import '../l10n/generated/app_localizations.dart';
 import '../theme/app_colors.dart';
 import '../theme/app_radii.dart';
 import '../theme/app_spacing.dart';
+import 'artwork_image.dart';
 
 /// White panel with one illustration centred, as in the Figma frames.
 ///
@@ -23,29 +24,11 @@ class IllustrationPanel extends StatelessWidget {
   final bool decorative;
 
   static String semanticsLabelFor(AppLocalizations l10n, AppArtwork artwork) =>
-      switch (artwork) {
-        AppArtwork.place => l10n.artworkPlace,
-        AppArtwork.bus => l10n.artworkBus,
-        AppArtwork.done => l10n.artworkDone,
-        AppArtwork.help => l10n.artworkHelp,
-        AppArtwork.home => l10n.artworkHome,
-        AppArtwork.centre => l10n.artworkCentre,
-        AppArtwork.market => l10n.artworkMarket,
-        AppArtwork.walk => l10n.artworkWalk,
-        AppArtwork.traveller => l10n.artworkTraveller,
-        AppArtwork.caretaker => l10n.artworkCaretaker,
-        AppArtwork.phone => l10n.artworkPhone,
-      };
+      ArtworkImage.semanticsLabelFor(l10n, artwork);
 
   @override
   Widget build(BuildContext context) {
     final label = semanticsLabelFor(AppLocalizations.of(context), artwork);
-    const size = AppSpacing.illustrationSize;
-    final assetPath = artwork.assetPath;
-    final Widget picture = assetPath != null
-        ? Image.asset(assetPath, width: size, height: size, fit: BoxFit.contain)
-        : Icon(artwork.placeholderIcon, size: size, color: AppColors.brand);
-
     return Semantics(
       image: !decorative,
       label: decorative ? null : label,
@@ -61,10 +44,9 @@ class IllustrationPanel extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadii.card),
         ),
         alignment: Alignment.center,
-        // Scales the artwork down only when the panel is narrower than it.
-        child: FittedBox(
-          fit: BoxFit.scaleDown,
-          child: SizedBox(width: size, height: size, child: picture),
+        child: ArtworkImage(
+          artwork: artwork,
+          size: AppSpacing.illustrationSize,
         ),
       ),
     );

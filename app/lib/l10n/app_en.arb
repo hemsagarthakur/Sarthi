@@ -249,5 +249,37 @@
         "type": "String"
       }
     }
+  },
+  "roleTravellerCard": "Traveller",
+  "@roleTravellerCard": {
+    "description": "Role-choice card for the person travelling (S02)."
+  },
+  "roleCaretakerCard": "Caretaker",
+  "@roleCaretakerCard": {
+    "description": "Role-choice card for a caretaker (S02)."
+  },
+  "newPlaceCard": "New place",
+  "@newPlaceCard": {
+    "description": "Destination card that starts a new-place request (D01)."
+  },
+  "galleryRoles": "Role cards",
+  "@galleryRoles": {
+    "description": "Gallery section heading."
+  },
+  "galleryDestinations": "Destination cards",
+  "@galleryDestinations": {
+    "description": "Gallery section heading."
+  },
+  "gallerySampleHome": "Home",
+  "@gallerySampleHome": {
+    "description": "Sample saved-place name in the gallery."
+  },
+  "gallerySampleCentre": "Work / Centre",
+  "@gallerySampleCentre": {
+    "description": "Sample saved-place name in the gallery."
+  },
+  "gallerySampleMarket": "Market",
+  "@gallerySampleMarket": {
+    "description": "Sample saved-place name in the gallery."
   }
 }

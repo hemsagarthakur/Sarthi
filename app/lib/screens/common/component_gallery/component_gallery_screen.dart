@@ -9,6 +9,9 @@ import '../../../theme/app_typography.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/labelled_text_field.dart';
 import '../../../widgets/linked_person_row.dart';
+import '../../../widgets/picture_card.dart';
+import '../../../widgets/picture_card_grid.dart';
+import '../../../widgets/role_selection_cards.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 import '../../../widgets/step_indicator.dart';
@@ -114,6 +117,35 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
               LinkedPersonRow(
                 name: l10n.gallerySampleName,
                 status: l10n.gallerySampleStatus,
+              ),
+            ],
+          ),
+          _Section(
+            title: l10n.galleryRoles,
+            children: [
+              RoleSelectionCards(
+                onTraveller: () => _record(l10n.roleTravellerCard),
+                onCaretaker: () => _record(l10n.roleCaretakerCard),
+              ),
+            ],
+          ),
+          _Section(
+            title: l10n.galleryDestinations,
+            children: [
+              PictureCardGrid(
+                cards: [
+                  for (final (artwork, label) in [
+                    (AppArtwork.home, l10n.gallerySampleHome),
+                    (AppArtwork.centre, l10n.gallerySampleCentre),
+                    (AppArtwork.market, l10n.gallerySampleMarket),
+                    (AppArtwork.place, l10n.newPlaceCard),
+                  ])
+                    PictureCard(
+                      artwork: artwork,
+                      label: label,
+                      onTap: () => _record(label),
+                    ),
+                ],
               ),
             ],
           ),

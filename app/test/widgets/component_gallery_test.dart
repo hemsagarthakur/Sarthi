@@ -25,6 +25,18 @@ void main() {
     await tester.pump();
     expect(find.text('Last action: Listen'), findsOneWidget);
 
+    final role = find.byKey(const Key('role-traveller'));
+    await tester.scrollUntilVisible(
+      role,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(role);
+    await tester.pumpAndSettle();
+    await tester.tap(role);
+    await tester.pump();
+    expect(find.text('Last action: Traveller'), findsOneWidget);
+
     final back = find.byKey(const Key('gallery-back'));
     await tester.scrollUntilVisible(
       back,

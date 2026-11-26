@@ -186,4 +186,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String galleryLastAction(String action) {
     return 'Last action: $action';
   }
+
+  @override
+  String get roleTravellerCard => 'Traveller';
+
+  @override
+  String get roleCaretakerCard => 'Caretaker';
+
+  @override
+  String get newPlaceCard => 'New place';
+
+  @override
+  String get galleryRoles => 'Role cards';
+
+  @override
+  String get galleryDestinations => 'Destination cards';
+
+  @override
+  String get gallerySampleHome => 'Home';
+
+  @override
+  String get gallerySampleCentre => 'Work / Centre';
+
+  @override
+  String get gallerySampleMarket => 'Market';
 }

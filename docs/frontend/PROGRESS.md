@@ -9,7 +9,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | Sub-phase | Description | Status |
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B | Shared UI components | In Progress — 3B.1 components implemented and tested; device check and remaining card components pending |
+| 3B | Shared UI components | In Progress — 3B.1 and 3B.2 components implemented and tested; basic device launch reported; full device checks pending |
 | 3C | Onboarding and authentication interfaces | Pending |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
@@ -153,11 +153,57 @@ display, confirmation layout); device milestone 1 (V1–V9 on the Realme phone, 
 largest font, TalkBack); Nepali string review; FD16 phone panel; licences for
 the held artwork.
 
+## 3B device report (26/11/2026, student-reported)
+
+The student launched the debug component gallery on their physical Android
+phone and reported that it appears to work correctly. This is recorded as a
+basic launch check only. The detailed checks V1–V9, the largest system font,
+TalkBack and the Nepali glyph review were not reported and are **not**
+marked as passed.
+
+## 3B.2 record (26/11/2026)
+
+**Components** (`app/lib/widgets/`): `PictureCard` (white card, large picture,
+label; one button named by its label, picture decorative), `PictureCardGrid`
+(two equal cards per row as in Figma; one per row when a label's longest word
+would not fit, so words are never split) and `RoleSelectionCards`
+(Traveller/Caretaker for S02). Destination cards for D01 are `PictureCard`s
+whose labels come from data, plus the fixed "New place" card.
+`ArtworkImage` was extracted from `IllustrationPanel` so both draw artwork and
+temporary icons the same way (FD20); the panel's behaviour is unchanged.
+
+**Values:** 184 × 180 card from `docs/design/design-system.md`; radius 18,
+1 dp line border, 12 dp padding and bold 24 label from existing tokens;
+96 dp picture (new tokens `pictureCardMinHeight`, `pictureCardArtwork`).
+Figma was not re-inspected; exact picture size and label colour are to be
+compared with frames S02/D01 during the V1 device check.
+
+**Gallery and strings:** role and destination sections added. 8 new keys in
+both ARBs (role and New place labels, gallery samples).
+
+**Tests:** 7 new (picture card, grid layout at 440 dp and at 320 dp/2× in both
+languages, role cards) and one gallery test extended to tap a role card.
+
+**Gate:** format clean (56 files), analysis clean, 74/74 tests passed, debug
+APK built, `pubspec.yaml`/`pubspec.lock` unchanged, no package added.
+
+## Remaining 3B acceptance items
+
+1. Plan components not yet built: list/menu row, code display and
+   confirmation layout (could instead move to 3E/3F, which first use them;
+   student decision).
+2. Device milestone 1: V1–V9, largest system font, TalkBack, Devanagari
+   rendering, including the new picture cards.
+3. Native-speaker check of the Nepali strings.
+4. Source and licence of the Traveller and Caretaker artwork, and provenance
+   of home, centre, market and walk (temporary icons until then).
+5. FD16 burgundy panel for the phone artwork, if that artwork is used.
+
 ## Physical-device milestones
 
 | After | Status |
 |---|---|
-| 3B | Pending |
+| 3B | Partial — gallery launch reported by the student (26/11/2026); V1–V9, largest font and TalkBack not yet checked |
 | 3C | Pending |
 | 3E | Pending |
 | 3G | Pending |

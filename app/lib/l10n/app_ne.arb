@@ -89,5 +89,13 @@
         "type": "String"
       }
     }
-  }
+  },
+  "roleTravellerCard": "यात्री",
+  "roleCaretakerCard": "हेरचाहकर्ता",
+  "newPlaceCard": "नयाँ ठाउँ",
+  "galleryRoles": "भूमिका कार्डहरू",
+  "galleryDestinations": "गन्तव्य कार्डहरू",
+  "gallerySampleHome": "घर",
+  "gallerySampleCentre": "काम / केन्द्र",
+  "gallerySampleMarket": "बजार"
 }
