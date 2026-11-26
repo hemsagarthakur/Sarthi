@@ -259,3 +259,18 @@ localhost binding keeps this early server local. Unimplemented services must
 not be presented as healthy.
 Effect on users: A local process health check is available; no traveller or
 caretaker API feature exists yet.
+
+### D20 — Validate backend configuration and allowlist browser origins
+Date: 26/11/2026
+Decision: Load non-overriding dotenv values into one validated module. Keep
+local HTTP on loopback, require explicit production bind settings and HTTPS
+browser origins, apply Helmet defaults, remove `X-Powered-By`, allowlist CORS
+origins, and cap JSON bodies at 100 KB.
+Options considered: Wildcard CORS, public development binding, or unvalidated
+environment strings.
+Reason: Future authenticated browser requests need explicit origins, while
+native Flutter and server clients do not need CORS permission. Invalid bind
+settings should fail before listening. Helmet alone does not supply HTTPS or
+access control.
+Effect on users: The health route remains available locally; no account or
+travel feature was added. Centralized error output follows in 1D.6.

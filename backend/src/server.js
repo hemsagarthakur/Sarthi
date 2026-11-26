@@ -1,12 +1,11 @@
 const app = require('./app');
-
-const port = 3000;
-const host = '127.0.0.1';
+const { host, port } = require('./config/env');
 
 const server = app.listen(port, host);
 
 server.on('listening', () => {
-  console.log(`Sarthi API listening at http://localhost:${port}`);
+  const displayHost = host.includes(':') ? `[${host}]` : host;
+  console.log(`Sarthi API listening at http://${displayHost}:${port}`);
 });
 
 server.on('error', (error) => {

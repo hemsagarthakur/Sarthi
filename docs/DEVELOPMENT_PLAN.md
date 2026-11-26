@@ -198,3 +198,17 @@ successful startup. The listener was stopped and port 3000 released. `npm ls` ma
 the Phase 1D.3 versions and the lockfile did not change. No security middleware,
 database health, authentication, application API or actual test suite is
 claimed. Next: 1D.5; Phase 1D remains in progress.
+
+Phase 1D.5 uses dotenv without overriding external variables and validates
+the environment, host, port and exact CORS origins. The default remains
+`127.0.0.1:3000` with no browser origins; production needs explicit host and
+port and HTTPS browser origins. Helmet supplies default security headers,
+`X-Powered-By` is removed, and JSON bodies are limited to 100 KB. Controlled
+HTTP checks on an alternate port confirmed the unchanged health JSON, Helmet
+headers, native/no-Origin access, approved and denied browser origins, 204
+preflight, and 413 on oversized JSON. Invalid port and environment values
+failed clearly; external PORT overrode `.env`. Both start and dev scripts
+worked, and the verification processes were stopped. A pre-existing port 3000
+process was left alone. The default Express error body/logging for rejected
+payloads remains until centralized error handling in 1D.6. Dependencies and
+lockfile stayed unchanged; deferred Android checks remain assigned to 1F.

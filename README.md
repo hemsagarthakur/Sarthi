@@ -89,7 +89,7 @@ The detailed phase scope and verification gates are in
 | 1D.2 | Backend initialization and modular folder structure | Completed |
 | 1D.3 | Essential backend dependency installation | Completed |
 | 1D.4 | Express server and health-check endpoint | Completed |
-| 1D.5 | Environment configuration and security middleware | Pending |
+| 1D.5 | Environment configuration and security middleware | Completed |
 | 1D.6 | Centralized error handling and response structure | Pending |
 | 1D.7 | Automated testing and final backend verification | Pending |
 | 1E | MySQL initialisation | Pending |
@@ -201,6 +201,15 @@ The detailed phase scope and verification gates are in
   responsiveness; no database or authentication health is implied. Run from
   `backend/` with `npm start` or `npm run dev`, then check
   `curl -i http://localhost:3000/api/health`. Next: 1D.5.
+- **1D.5 (26/11/2026):** Centralized validated `NODE_ENV`, `HOST`, `PORT`
+  and browser CORS origins with local defaults and an ignored `.env` file.
+  Added Helmet, removed `X-Powered-By`, restricted browser origins, and set a
+  100 KB JSON limit. On a controlled alternate localhost port, health stayed
+  HTTP 200 with its original body; security headers, allowlisted preflight,
+  denied origins, invalid settings and the body limit were verified. `npm
+  start` and `npm run dev` passed. No dependencies or lockfile changed. The
+  existing process on port 3000 was not terminated. Express's default error
+  output for oversized bodies remains until 1D.6. Next: 1D.6.
 
 ### Current verification gate
 
