@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
 
+import '../../constants/app_assets.dart';
+import '../../theme/app_spacing.dart';
+
 /// Temporary verification view until the designed, localized screens are built.
 class FoundationScreen extends StatelessWidget {
   const FoundationScreen({super.key});
@@ -9,27 +12,37 @@ class FoundationScreen extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Center(
-          child: Padding(
-            padding: const EdgeInsets.all(24),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.screenHorizontal,
+              vertical: AppSpacing.large,
+            ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
-              children: const [
+              children: [
+                Image.asset(
+                  AppAssets.logo,
+                  width: 160,
+                  height: 160,
+                  semanticLabel: 'Sarthi logo: route line with two pins',
+                ),
+                const SizedBox(height: AppSpacing.large),
                 Text(
                   'SARTHI',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.headlineMedium,
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.medium),
                 Text(
                   'Your Travel Guide',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 24),
+                  style: Theme.of(context).textTheme.bodyLarge,
                 ),
-                SizedBox(height: 16),
+                const SizedBox(height: AppSpacing.medium),
                 Text(
                   'Application foundation',
                   textAlign: TextAlign.center,
-                  style: TextStyle(fontSize: 24),
+                  style: Theme.of(context).textTheme.bodyLarge,
                 ),
               ],
             ),

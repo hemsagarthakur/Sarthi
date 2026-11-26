@@ -50,5 +50,11 @@ Review that lockfile choice before any broad dependency upgrade.
 
 Phase 1C.4 uses a temporary common foundation screen to verify the app entry
 point. Its English labels are replaced by localized resources in 1C.8; it does
-not count as a built Figma screen. GoRouter, Provider, theme and assets remain
-for their assigned sub-phases.
+not count as a built Figma screen.
+
+Phase 1C.5 centralizes the Figma palette, type, spacing, radii, button/card/input
+styles and theme. It bundles the approved original logo plus licensed Inter and
+Noto Sans Devanagari fonts. Automated checks cover asset loading, contrast,
+large targets and 2× text scaling on a narrow test viewport. Visual and
+physical-device review remain for 1C.8. GoRouter and Provider remain for their
+assigned sub-phases.

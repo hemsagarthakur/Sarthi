@@ -18,6 +18,7 @@ Flutter use the same numbers as logical pixels (dp) and check them on the real p
 | `textPrimary` | `#25282A` | Body text |
 | `accentGold` | `#DBB471` | Illustration accents |
 | `accentBlueLight` | `#D6EEF0` | Illustration accents |
+| `line` | `#847A75` | Card and text-field borders |
 
 ### Contrast checks (WCAG 2.1)
 
@@ -43,9 +44,11 @@ Flutter use the same numbers as logical pixels (dp) and check them on the real p
 | Button | 20–24 px | Bold | depends on button | All buttons |
 | Field label | small | Bold | `brand` | "Email or mobile number" |
 
-- Font: clean sans-serif (the export has text converted to outlines; Inter or the
-  phone's system font are close matches). Pick a font that also supports
-  Devanagari for Nepali, e.g. *Noto Sans* + *Noto Sans Devanagari*, or *Mukta*.
+- Figma source uses **Inter** for Latin text and **Noto Sans Devanagari** for
+  Nepali text (for example, the language label at node `1:227`). The app bundles
+  both fonts. The implemented styles use a 34 px heading, 24 px body and button
+  text, 18 px field labels, and 20 px field content, with 1.35 line height on
+  headings, body and buttons.
 - Respect the phone's text-size setting; the Settings screen has a "Large text" option.
 
 ## 3. Layout and spacing
@@ -54,6 +57,7 @@ Flutter use the same numbers as logical pixels (dp) and check them on the real p
 |---|---|
 | Frame | 440 × 1000 px, corner radius 28 |
 | Side padding | 28 px (content width 384 px) |
+| Component corner radius | 18 px (`radius/card` in Figma) |
 | Order on every screen | Header → Listen / HELP row → Title → Content → Buttons at the bottom |
 | Buttons | Stacked at the bottom, full width, main action first |
 | Choices per screen | 2–3 actions (max ~5 list items on dashboards) |
@@ -63,13 +67,13 @@ Flutter use the same numbers as logical pixels (dp) and check them on the real p
 | Component | Size | Description |
 |---|---|---|
 | **App header** | full width | Logo tile (52 × 52, `logoTile`) + "Sarthi" in `brand` + language pill "EN / नेपाली" (`info`, white text) on the right |
-| **Listen button** | 158 × 56 | `listenBg` with `listenText` label; reads the current screen aloud |
-| **HELP button** | 158 × 56 | `brand` background, white bold "HELP"; opens the help flow |
+| **Listen button** | Figma component height 68 | `listenBg` with `listenText` label; reads the current screen aloud |
+| **HELP button** | Figma component height 68 | `brand` background, white bold "HELP"; opens the help flow |
 | **Primary button** | 384 × 68 | `primary` gold, dark bold text, rounded — the main action |
-| **Secondary button** | 384 × 56 | `surface` white, `brand` bold text — alternatives, Back, Cancel |
+| **Secondary button** | 384 × 68 in Figma component | `surface` white, `brand` bold text — alternatives, Back, Cancel |
 | **Picture card** | 184 × 180 | White card with large icon and label (role choice, destinations) |
 | **Illustration panel** | 384 × 148–359 | White rounded panel with one large illustration (bus, walker, star, warning) |
-| **Text field** | 384 × ~48 | White, rounded, grey border, bold `brand` label above |
+| **Text field** | 384 × 58 surface, 88 including label | White, 18 px radius, `line` border, bold `brand` label above |
 | **Step label** | — | "STEP n OF 4" above the instruction on journey screens |
 | **List row** | 384 wide | Saved place / trip / journey-progress rows ("Home · Kalanki") |
 | **Code display** | — | Large short code, e.g. "SAR-4827", with expiry note |
@@ -92,8 +96,15 @@ Reused from Assignment 1 (flat, warm colours):
 | Person with heart | Traveller / account |
 | Adult with child | Caretaker |
 
-Export these from Figma as SVG (or PNG 3x) into `app/assets/icons/` and
-`app/assets/images/`. Give every icon a screen-reader label.
+Only the original logo has been exported into `app/assets/images/` for Phase
+1C.5. Other original illustrations remain in the excluded full exports until
+their screens are implemented. Give every icon a screen-reader label.
+
+The local guide previously described Inter as a possible match and some
+secondary/HELP/Listen buttons as 56 px high. Read-only inspection of Figma
+nodes `1:144`, `1:146`, `1:148`, `1:150`, `75:2641`, and `1:227` resolved
+these differences for the shared component defaults. A 56 px compact variant
+may be added later if a specific screen frame requires it.
 
 ## 6. Interaction rules
 
@@ -111,7 +122,7 @@ Export these from Figma as SVG (or PNG 3x) into `app/assets/icons/` and
 |---|---|
 | Colour tokens | `app/lib/theme/app_colors.dart` |
 | Text styles | `ThemeData.textTheme` in `app/lib/theme/` |
-| Primary / secondary buttons | `FilledButton` / `OutlinedButton` themes with `minimumSize` 68 / 56 |
+| Primary / secondary buttons | `FilledButton` / `OutlinedButton` themes with 68 dp minimum height |
 | Header + Listen/HELP | One shared scaffold widget used by every screen |
 | Picture card, step label, list row | Widgets in `app/lib/widgets/` |
 | English / Nepali text | `app/lib/l10n/app_en.arb`, `app_ne.arb` |

@@ -29,12 +29,23 @@ flutter test
 
 The Android and iOS Flutter scaffold exists. `lib/main.dart` initializes
 Flutter and launches `SarthiApp` from `lib/app.dart`. A temporary
-`screens/common/foundation_screen.dart` displays the three verification labels,
-and `test/widget_test.dart` checks that they load. It is not a Figma screen or
-a travel feature. No actual assets or localization files are implemented.
+`screens/common/foundation_screen.dart` displays the original logo and three
+verification labels using the Phase 1C.5 theme. Two widget tests check loading,
+theme values and a narrow screen at 2× text scale. It is not a Figma screen or
+a travel feature. Localization files are not yet implemented.
 The Phase 1C.3 packages are installed but not yet wired into application logic.
 Other modular directories still contain only `.gitkeep` files. See the root
 [README](../README.md) for the full stack and phase tracker.
+
+The theme in `lib/theme/` uses Figma's peach background (`#F7E4DB`), gold
+action (`#E59D46`), burgundy brand (`#671313`), dark ink (`#25282A`), mint
+Listen colours (`#E2F3E9`/`#225338`), blue info (`#3B6E8C`) and the remaining
+documented accent/surface colours. Shared buttons are at least 68 dp high;
+text fields are at least 58 dp high. Inter renders Latin text, with Noto Sans
+Devanagari as the Nepali fallback. Both font licenses are in `assets/fonts/`.
+`assets/images/sarthi_logo.png` is an export of original Figma node `1:41`;
+the full academic prototype exports remain excluded from Git. No other artwork
+was registered. Real-device visual and language review is deferred to 1C.8.
 
 ## Modular code layout
 

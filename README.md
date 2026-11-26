@@ -56,8 +56,9 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and 1C.1–1C.4 are complete. The Flutter app now starts at a
-temporary Sarthi foundation screen, and its smoke test and debug build pass.
+Phases 1A, 1B and 1C.1–1C.5 are complete. The Flutter app now starts at a
+temporary themed Sarthi foundation screen with the original logo. Its smoke
+tests and debug build pass.
 Physical Android device verification is deferred to 1C.8. Backend and MySQL
 are not initialized, and no Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
@@ -72,7 +73,7 @@ The detailed phase scope and verification gates are in
 | 1C.2 | Modular folder structure | Completed |
 | 1C.3 | Essential dependency installation | Completed |
 | 1C.4 | Application entry point | Completed |
-| 1C.5 | Theme, typography and assets | Pending |
+| 1C.5 | Theme, typography and assets | Completed (visual/device review deferred to 1C.8) |
 | 1C.6 | GoRouter navigation | Pending |
 | 1C.7 | Provider and application configuration | Pending |
 | 1C.8 | Localization and final verification | Pending |
@@ -116,6 +117,12 @@ The detailed phase scope and verification gates are in
   Sarthi entry point, root widget, temporary foundation screen and matching
   smoke test. Analysis, test and Android debug APK build passed without
   dependency or platform changes.
+- **1C.5 (26/11/2026):** Verified Figma tokens and the original logo in read-only
+  mode; configured the palette, Inter/Noto Sans Devanagari typography, spacing,
+  18 dp component radius, accessible button/card/input styles and one approved
+  logo asset. Formatting, analysis, two widget tests and debug APK build passed.
+  Narrow-viewport 2× text scaling and asset loading passed in tests. Visual
+  inspection and physical Android verification remain for 1C.8.
 
 ### Current verification gate
 

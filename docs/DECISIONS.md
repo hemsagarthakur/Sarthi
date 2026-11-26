@@ -113,3 +113,18 @@ Reason: Phase 1C.4 is limited to entry-point verification and explicitly
 defers localization, routing and final visual design.
 Effect on users: The build opens a non-interactive verification view. It is not
 an accessible travel workflow and must be replaced before user evaluation.
+
+### D10 — Use Figma theme tokens and a separately exported logo
+Date: 26/11/2026
+Decision: Centralize the verified Figma palette, 18 dp component radius,
+68 dp shared button height, 58 dp input surface and Inter/Noto Sans Devanagari
+typography. Bundle the original logo exported from Figma node `1:41` as an
+application asset. Keep the full academic PDF/SVG exports excluded under D7.
+Options considered: Platform fonts and a text-only verification screen.
+Reason: Read-only Figma component inspection resolved values left uncertain or
+different in the earlier local design guide. Inter and Noto Sans Devanagari are
+distributed under the SIL Open Font License; their licenses are included with
+the app assets. No additional Flutter package was added.
+Effect on users: The temporary foundation view reflects the original branding,
+and the theme can render both Latin and Nepali characters. Real-device visual
+review and completed English/Nepali localization remain for Phase 1C.8.
