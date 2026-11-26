@@ -38,3 +38,7 @@ reference, not evidence that a feature works.
 Plan phases in sequence, adjusting details through recorded decisions when
 evidence warrants it. Prototype sample routes and account details must not be
 treated as production data or credentials.
+
+Phase 1C.2 establishes only directories. New screen implementations belong in
+individual folders within the five `app/lib/screens/` groups. No actual asset,
+localization, route, theme or state files are part of this checkpoint.

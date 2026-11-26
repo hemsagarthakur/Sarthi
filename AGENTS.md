@@ -102,18 +102,25 @@ Sarthi/
 └── app/               # existing Flutter project
     ├── lib/
     │   ├── main.dart
+    │   ├── config/    # application configuration
+    │   ├── constants/ # shared constants
     │   ├── l10n/      # app_en.arb, app_ne.arb
     │   ├── theme/     # colours, text sizes, spacing
+    │   ├── routes/    # GoRouter configuration
     │   ├── models/    # User, Route, Trip, TravelStep, Caregiver
+    │   ├── providers/ # application state
     │   ├── services/  # tts, routes, alerts, local storage
-    │   ├── screens/   # one folder per screen in section 4
-    │   └── widgets/   # shared widgets (big buttons, listen button, help button)
-    ├── assets/        # icons, images, data/routes.json
+    │   ├── screens/   # onboarding, authentication, traveller,
+    │   │              # caretaker, common; one folder per screen within group
+    │   ├── widgets/   # shared widgets (big buttons, listen button, help button)
+    │   └── utils/     # small shared utilities
+    ├── assets/        # images, icons, audio, fonts; data/ when needed
     └── test/
 ```
 
-The Flutter subfolders shown above are planned for Phase 1C; they do not exist yet.
-Keep new files in this layout. One screen per folder under `screens/`.
+The Flutter directories are established in Phase 1C.2; most are empty until
+their implementation phases. Keep new files in this layout. One screen per
+folder under the appropriate `screens/` group.
 
 ---
 

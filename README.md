@@ -56,10 +56,10 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and 1C.1 are complete. The automated baseline checks passed;
-physical Android device verification is deferred to 1C.8. The Flutter app remains
-the generated counter demo. Backend and MySQL are not initialized, and no
-Sarthi feature is built.
+Phases 1A, 1B, 1C.1 and 1C.2 are complete. The automated baseline checks passed,
+and modular source and asset directories are in place. Physical Android device
+verification is deferred to 1C.8. The Flutter app remains the generated counter
+demo; backend and MySQL are not initialized, and no Sarthi feature is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -69,7 +69,7 @@ The detailed phase scope and verification gates are in
 | 1B | Git initialisation | Completed |
 | 1C | Flutter initialisation | In Progress |
 | 1C.1 | Toolchain and baseline verification | Completed (device check deferred to 1C.8) |
-| 1C.2 | Modular folder structure | Pending |
+| 1C.2 | Modular folder structure | Completed |
 | 1C.3 | Essential dependency installation | Pending |
 | 1C.4 | Application entry point | Pending |
 | 1C.5 | Theme, typography and assets | Pending |
@@ -105,6 +105,9 @@ The detailed phase scope and verification gates are in
 - **1C.1 (26/11/2026):** Verified Flutter/Dart, Android SDK, Java/Gradle,
   project configuration and Git. Analysis, the existing widget test and the
   offline debug APK build passed. Physical-device launch is deferred to 1C.8.
+- **1C.2 (26/11/2026):** Added the requested modular `lib/` groups and asset
+  directories with trackable `.gitkeep` files. Existing app logic and package
+  configuration were unchanged; Flutter analysis and tests passed.
 
 ### Current verification gate
 

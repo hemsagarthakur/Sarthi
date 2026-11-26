@@ -29,26 +29,31 @@ flutter test
 
 The Android and iOS Flutter scaffold exists. `lib/main.dart` and
 `test/widget_test.dart` still contain the generated counter demo. No Sarthi
-screens, assets, localization files or app-specific packages are installed.
-The frontend foundation is planned for Phase 1C. See the root
+screens, actual assets, localization files or app-specific packages are installed.
+The modular directories exist but contain only `.gitkeep` files. The frontend
+foundation is planned for later Phase 1C sub-phases. See the root
 [README](../README.md) for the full stack and phase tracker.
 
-## Planned code layout
+## Modular code layout
 
 ```
 lib/
-├── main.dart     # app entry point
-├── l10n/         # English (app_en.arb) and Nepali (app_ne.arb) text
-├── theme/        # colours, text sizes, spacing
-├── models/       # data classes (User, Route, Trip, TravelStep, Caregiver)
-├── services/     # text-to-speech, routes, alerts, local storage
-├── screens/      # one folder per screen
-└── widgets/      # shared widgets
+├── main.dart
+├── config/  constants/  theme/  routes/
+├── models/  providers/  services/
+├── screens/
+│   ├── onboarding/  authentication/  traveller/
+│   └── caretaker/  common/
+├── widgets/  utils/
+└── l10n/         # English and Nepali resources in Phase 1C.8
 assets/
-├── icons/  images/
-└── data/         # mock route data
+├── images/  icons/
+└── audio/  fonts/
 test/             # unit and widget tests
 ```
+
+Create individual screen folders within the appropriate `screens/` group when
+implementing them. `assets/data/` can be added when route data is needed.
 
 The planned frontend packages are Provider, GoRouter, Dio, Flutter Map,
 Geolocator, sqflite, Flutter TTS, Audioplayers and Flutter Local Notifications.
