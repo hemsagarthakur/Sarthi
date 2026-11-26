@@ -56,10 +56,10 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and 1C.1–1C.3 are complete. The Flutter dependency foundation is
-resolved and its automated checks pass. Physical Android device
-verification is deferred to 1C.8. The Flutter app remains the generated counter
-demo; backend and MySQL are not initialized, and no Sarthi feature is built.
+Phases 1A, 1B and 1C.1–1C.4 are complete. The Flutter app now starts at a
+temporary Sarthi foundation screen, and its smoke test and debug build pass.
+Physical Android device verification is deferred to 1C.8. Backend and MySQL
+are not initialized, and no Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -71,7 +71,7 @@ The detailed phase scope and verification gates are in
 | 1C.1 | Toolchain and baseline verification | Completed (device check deferred to 1C.8) |
 | 1C.2 | Modular folder structure | Completed |
 | 1C.3 | Essential dependency installation | Completed |
-| 1C.4 | Application entry point | Pending |
+| 1C.4 | Application entry point | Completed |
 | 1C.5 | Theme, typography and assets | Pending |
 | 1C.6 | GoRouter navigation | Pending |
 | 1C.7 | Provider and application configuration | Pending |
@@ -112,6 +112,10 @@ The detailed phase scope and verification gates are in
   preferences, Flutter localizations and intl. Dependency resolution, analysis,
   tests and debug APK build passed. Android implementation packages were locked
   to compatible pre-JNI releases; see the app README and decision D8.
+- **1C.4 (26/11/2026):** Replaced the generated counter app with a minimal
+  Sarthi entry point, root widget, temporary foundation screen and matching
+  smoke test. Analysis, test and Android debug APK build passed without
+  dependency or platform changes.
 
 ### Current verification gate
 

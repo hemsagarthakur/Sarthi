@@ -27,12 +27,13 @@ flutter test
 
 ## Current state
 
-The Android and iOS Flutter scaffold exists. `lib/main.dart` and
-`test/widget_test.dart` still contain the generated counter demo. No Sarthi
-screens, actual assets or localization files are implemented. Phase 1C.3
-packages are installed but not yet wired into application logic.
-The modular directories exist but contain only `.gitkeep` files. The frontend
-foundation is planned for later Phase 1C sub-phases. See the root
+The Android and iOS Flutter scaffold exists. `lib/main.dart` initializes
+Flutter and launches `SarthiApp` from `lib/app.dart`. A temporary
+`screens/common/foundation_screen.dart` displays the three verification labels,
+and `test/widget_test.dart` checks that they load. It is not a Figma screen or
+a travel feature. No actual assets or localization files are implemented.
+The Phase 1C.3 packages are installed but not yet wired into application logic.
+Other modular directories still contain only `.gitkeep` files. See the root
 [README](../README.md) for the full stack and phase tracker.
 
 ## Modular code layout
@@ -40,6 +41,7 @@ foundation is planned for later Phase 1C sub-phases. See the root
 ```
 lib/
 ├── main.dart
+├── app.dart
 ├── config/  constants/  theme/  routes/
 ├── models/  providers/  services/
 ├── screens/
@@ -52,6 +54,10 @@ assets/
 └── audio/  fonts/
 test/             # unit and widget tests
 ```
+
+The foundation screen uses three temporary English literals solely for this
+checkpoint. Replace them with English and Nepali resources in Phase 1C.8;
+do not treat this screen as an implemented Figma frame.
 
 Create individual screen folders within the appropriate `screens/` group when
 implementing them. `assets/data/` can be added when route data is needed.

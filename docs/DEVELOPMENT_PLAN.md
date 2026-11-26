@@ -47,3 +47,8 @@ Phase 1C.3 adds only the seven requested foundation dependencies. The resolved
 Android preference and path-provider implementations are intentionally locked
 to pre-JNI versions so the Android APK builds with the existing toolchain.
 Review that lockfile choice before any broad dependency upgrade.
+
+Phase 1C.4 uses a temporary common foundation screen to verify the app entry
+point. Its English labels are replaced by localized resources in 1C.8; it does
+not count as a built Figma screen. GoRouter, Provider, theme and assets remain
+for their assigned sub-phases.

@@ -101,3 +101,15 @@ recheck native Android toolchain requirements and storage behavior.
 Build incident: Early build attempts automatically prepared CMake 3.22.1 and
 Android Platform 34. They were interrupted; Platform 34 completed installation
 and CMake did not. No SDK version was manually selected or upgraded.
+
+### D9 — Temporary entry-point verification screen
+Date: 26/11/2026
+Decision: Replace the generated counter demo with a minimal `SarthiApp` and
+temporary common foundation screen. Keep the three requested English labels
+local to that screen until Phase 1C.8 adds English and Nepali resources.
+Options considered: Adding localization early or treating the screen as a
+finished Figma frame.
+Reason: Phase 1C.4 is limited to entry-point verification and explicitly
+defers localization, routing and final visual design.
+Effect on users: The build opens a non-interactive verification view. It is not
+an accessible travel workflow and must be replaced before user evaluation.
