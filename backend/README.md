@@ -2,8 +2,9 @@
 
 This directory contains the local Node.js and Express.js REST foundation for
 Sarthi's traveller and caregiver application. Phase 1D provides a runnable
-localhost server, one API-process health route and automated tests. Database, authentication
-and application APIs are not implemented.
+localhost server and automated tests; Phase 1E adds restricted MySQL
+connectivity and separate readiness reporting. Authentication, application
+tables and application APIs are not implemented.
 
 ## Requirements and conventions
 
@@ -151,19 +152,14 @@ intentionally fails.
 
 ## Tests and verification
 
-Run `npm test` for the four Jest suites and `npm run test:coverage` for the
-coverage report. `npm run test:watch` is available for interactive development.
+Run `npm test` for the credential-free Jest suites and `npm run test:coverage`
+for the coverage report. `npm run test:watch` is available for interactive development.
 Tests use Supertest without a persistent listener, mock dotenv loading and
 environment configuration, and do not read or write the developer's `.env`.
-On 26/11/2026, 31 tests passed in 4 suites. Coverage excluding the separate
-listener in `src/server.js`: 97.59% statements, 95.58% branches, 100% functions,
-98.76% lines. Uncovered branches include a malformed `HOST`, an already-sent
-error response, and the default argument in the success helper. Listener
-startup was checked separately through `npm start` and `npm run dev` on
-controlled ports; each served the exact health response and was stopped.
-Both `npm audit` and `npm audit --omit=dev` found 0 vulnerabilities. `npm
-outdated` reports newer Jest and nodemon releases; current reviewed versions
-remain pinned. No dependencies or lockfile changed in Phase 1D.7.
+On 26/11/2026, 73 tests passed in 9 suites. Coverage excluding the separate
+listener and live verification script: 98.32% statements, 93.85% branches,
+100% functions and 99.4% lines. Both `npm audit` and `npm audit --omit=dev`
+found 0 vulnerabilities. Current reviewed dependency versions remain pinned.
 
 Inspect package metadata with `npm pkg get name version private type main`
 and resolved packages with `npm ls --depth=0`.
@@ -216,9 +212,19 @@ MySQL process or credential.
 For local verification after privately configuring `backend/.env`:
 
 ```bash
+npm run test:db
 npm start
 curl -i http://127.0.0.1:3000/api/health
 curl -i http://127.0.0.1:3000/api/ready
 ```
+
+`npm test` is the normal deterministic suite: it uses mocks and requires no
+credential or MySQL server. `npm run test:db` is an explicit live integration
+check: it uses the ignored local runtime configuration and must authenticate as
+`sarthi_app`. It checks the active database/account, server version, schema
+encoding, exact restricted grants, schema table count, connection release and
+reuse, and pool shutdown. It prints only safe PASS/FAIL results and exits
+non-zero on failure. A non-zero table count is reported rather than rejected
+because Phase 2 will add application tables.
 
 Do not place credentials in commands or commit the local environment file.

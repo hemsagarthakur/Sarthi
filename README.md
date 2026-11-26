@@ -56,16 +56,17 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B, 1C and 1D are complete; Phase 1E is in progress.
+Phases 1A, 1B, 1C, 1D and 1E are complete; Phase 1F is pending.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
 app state and configuration services. English and Nepali resources cover these
 temporary views, and a temporary control switches the saved language. Tests
 and the debug build pass. Remaining physical Android checks belong to 1F.
-The local Express process and API-only health check are implemented. The local
-MySQL database and restricted account are initialized, but the backend is not
-connected to them yet. No merged Figma screen or travel feature is claimed.
+The local Express process exposes separate liveness and database-readiness
+checks. Its reusable pool connects to the initialized local MySQL database only
+as the restricted runtime account. No application tables, merged Figma screen
+or travel feature is claimed.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -93,13 +94,13 @@ The detailed phase scope and verification gates are in
 | 1D.5 | Environment configuration and security middleware | Completed |
 | 1D.6 | Centralized error handling and response structure | Completed |
 | 1D.7 | Automated testing and final backend verification | Completed |
-| 1E | MySQL initialisation | In Progress |
+| 1E | MySQL initialisation | Completed |
 | 1E.1 | MySQL environment and server verification | Completed |
 | 1E.2 | Sarthi database and restricted database user | Completed |
 | 1E.3 | MySQL driver installation | Completed |
 | 1E.4 | Database configuration and connection pool | Completed |
 | 1E.5 | Database connectivity and health verification | Completed |
-| 1E.6 | Database testing and final verification | Pending |
+| 1E.6 | Database testing and final verification | Completed |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
@@ -290,8 +291,8 @@ developed independently by Claude Code on `feature/frontend` in
 so its phase remains In Progress. Codex will not edit `app/`, `app/README.md`
 or `docs/frontend/`, and will not switch, merge, rebase or push either branch
 without explicit student authorization. Phase 1F changes that require Flutter
-files must be coordinated before implementation. The next approved
-backend/database checkpoint is Phase 1E.6; it has not started.
+files must be coordinated before implementation. Phase 1E is complete; Phase
+1F is the next pending checkpoint and has not started.
 
 ### Phase 1E.3 completion checkpoint (26/11/2026)
 
@@ -343,9 +344,35 @@ acquisition, query or timeout fails. Controlled live processes verified real
 Eight suites and 69 tests pass. Coverage is 98.32% statements, 93.85%
 branches, 100% functions and 99.4% lines. Full and production npm audits find
 zero vulnerabilities; dependencies and lockfile are unchanged. No table,
-record, user, password or grant changed. Phase 1E remains In Progress; Phase
-1E.6 is next and has not started. Parallel ownership and Phase 1F Android
-deferrals remain unchanged.
+record, user, password or grant changed. Phase 1E.6 followed as the final
+database-foundation checkpoint. Parallel ownership and Phase 1F Android
+deferrals remained unchanged.
+
+### Phase 1E.6 completion checkpoint (26/11/2026)
+
+Phase 1E is complete across all six checkpoints. The database foundation uses
+MySQL 9.5.0 through mysql2 3.24.6, one validated lazy pool, and only the
+loopback-bound `sarthi_app` account. Runtime credentials remain in ignored
+`backend/.env`; administrative credentials remain isolated from Express.
+
+`npm run test:db` now performs repeatable read-only verification through the
+same environment loader, configuration and pool used by the server. It passed
+`SELECT 1`, active database/account, server-version availability,
+`utf8mb4`/`utf8mb4_0900_ai_ci`, exact `SELECT`, `INSERT`, `UPDATE`, `DELETE`
+grants, zero-table inspection, connection release/reuse and pool shutdown.
+The zero-table state is Phase 1E evidence only; the reusable command permits
+future Phase 2 tables.
+
+Controlled HTTP checks preserved exact 200 liveness and readiness responses,
+Helmet headers and the absence of `X-Powered-By`. An isolated unavailable-port
+configuration returned safe 503 `DATABASE_UNAVAILABLE` readiness in 0.193
+seconds while liveness remained 200. Nine suites and 73 tests pass; coverage
+is 98.32% statements, 93.85% branches, 100% functions and 99.4% lines. Full
+and production-only audits report zero vulnerabilities. Dependency versions
+and `package-lock.json` are unchanged. No schema object, record, account,
+password, privilege or grant changed. Known limits: application schema,
+migrations, seed data and application APIs remain for later phases; Phase 1F
+is next and has not started.
 
 ### Current verification gate
 

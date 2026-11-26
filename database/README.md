@@ -140,3 +140,25 @@ MySQL 9.5.0, selected `sarthi`, returned `1`, reported the intended account,
 found no tables, reused sequential access and closed cleanly. The API now has a
 separate bounded database readiness check; liveness remains independent.
 Schema migrations, tables and application data remain unimplemented.
+
+## Repeatable runtime verification
+
+From `backend/`, run:
+
+```bash
+npm run test:db
+```
+
+This command uses only the restricted runtime configuration in ignored
+`backend/.env`. It performs read-only checks for `SELECT 1`, database/account
+identity, MySQL version, character set and collation, exact approved grants,
+schema table count, connection release/reuse and pool shutdown. It never loads
+`database/.env.admin`, prints no credential or connection string, and returns a
+non-zero status on failure. Normal `npm test` remains independent of MySQL and
+local credentials.
+
+Phase 1E.6 observed zero tables, as expected before Phase 2. The command treats
+the table count as informational so it remains useful after migrations create
+the application schema. Final checks again confirmed only `USAGE` globally and
+`SELECT`, `INSERT`, `UPDATE`, `DELETE` on `sarthi.*`; no account, password,
+grant, schema object or record was modified.

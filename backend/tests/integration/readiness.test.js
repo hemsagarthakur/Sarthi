@@ -50,3 +50,22 @@ test('database failure returns safe HTTP 503 while liveness remains healthy', as
     status: 'healthy',
   });
 });
+
+test('concurrent readiness requests are checked independently', async () => {
+  let releaseChecks;
+  const checksMayFinish = new Promise((resolve) => { releaseChecks = resolve; });
+  mockCheckDatabaseReadiness.mockReturnValue(checksMayFinish);
+
+  const responsesPromise = Promise.all([
+    request(app).get('/api/ready'),
+    request(app).get('/api/ready'),
+  ]);
+  for (let attempt = 0; attempt < 10 && mockCheckDatabaseReadiness.mock.calls.length < 2; attempt += 1) {
+    await new Promise((resolve) => setImmediate(resolve));
+  }
+  releaseChecks();
+
+  expect(mockCheckDatabaseReadiness).toHaveBeenCalledTimes(2);
+  const responses = await responsesPromise;
+  expect(responses.map((response) => response.status)).toEqual([200, 200]);
+});

@@ -380,3 +380,19 @@ Keeping them separate allows the server to report that it is running while the
 database is unavailable and prevents internal connection data from leaking.
 Effect on users: Operators gain a truthful readiness signal. No application
 table, record or traveller/caretaker API is introduced.
+
+### D29 — Keep live database verification explicit and separate from Jest
+Date: 26/11/2026
+Decision: Use `npm run test:db` for a read-only live check through the same
+runtime loader, validated configuration and reusable pool as Express. Keep
+`npm test` fully mocked and independent of credentials and a running MySQL
+server. The live command verifies identity, encoding, approved grants, schema
+state, connection reuse and shutdown while emitting only safe PASS/FAIL output.
+Options considered: Contacting the developer database during every Jest run or
+maintaining separate verification credentials and connection code.
+Reason: Explicit integration checks are repeatable without making ordinary
+tests environment-dependent or creating a second credential path. Reporting,
+rather than requiring, an empty table count keeps the command useful after
+Phase 2 introduces migrations.
+Effect on users: Developers have one safe command for the local database
+boundary. It does not create tables, records, accounts or privileges.

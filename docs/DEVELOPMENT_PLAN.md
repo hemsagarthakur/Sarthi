@@ -30,7 +30,7 @@ reference, not evidence that a feature works.
 | 1D.5 — Environment configuration and security middleware | Add validated configuration and baseline security middleware. | Development and production settings reject unsafe values; middleware checks pass. |
 | 1D.6 — Centralized error handling and response structure | Standardize API success and failure responses. | Errors are safe, consistent and covered by tests. |
 | 1D.7 — Automated testing and final backend verification | Run the complete backend test and startup gates. | Tests, health endpoint and documented local commands pass. |
-| 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
+| 1E — MySQL initialisation | Verify MySQL, create the empty project database and restricted runtime account, install the driver, and establish safe connectivity. | All six checkpoints pass with repeatable read-only verification and no credential exposure. |
 | 1E.1 — MySQL environment and server verification | Inspect the existing client/server installation, service, port and database placeholder without modifications. | MySQL server responds and authenticated read-only queries confirm version, port, character set, collation and any existing `sarthi` database. |
 | 1E.2 — Sarthi database and restricted database user | Create only the project database and least-privilege local account after verified access. | Database and user permissions are independently checked without storing credentials in Git. |
 | 1E.3 — MySQL driver installation | Add the compatible `mysql2` backend driver. | Lockfile, module loading and security audit pass. |
@@ -307,3 +307,18 @@ coverage is 98.32% statements, 93.85% branches, 100% functions and 99.4%
 lines. Both audits report zero vulnerabilities. Dependencies and lockfile are
 unchanged; no database state changed. Phase 1E remains in progress; 1E.6 is
 next. Parallel ownership and Phase 1F deferrals remain unchanged.
+
+Phase 1E.6 and Phase 1E are completed. A dedicated `npm run test:db` command
+uses the existing loader, validation and pool to perform only read-only checks.
+It passed against MySQL 9.5.0 with the `sarthi` database, exact
+`sarthi_app@127.0.0.1` identity, `utf8mb4`/`utf8mb4_0900_ai_ci`, the four
+approved DML grants, zero tables, sequential physical-connection reuse and
+clean pool shutdown. The empty schema is checkpoint evidence, not a permanent
+script requirement. Controlled live HTTP checks returned exact health and
+ready 200 contracts; isolated database failure returned sanitized 503 in
+0.193 seconds while health remained 200. Nine suites and 73 tests pass with
+98.32% statements, 93.85% branches, 100% functions and 99.4% lines. Full and
+production audits find zero vulnerabilities. Dependencies and lockfile are
+unchanged, credentials remain ignored, and no database state changed. Overall
+Phase 1 remains In Progress; Phase 1F is Pending. Deferred Android checks and
+parallel frontend ownership remain unchanged.
