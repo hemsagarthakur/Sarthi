@@ -155,7 +155,6 @@ void main() {
       for (final (key, message) in [
         ('view-progress', 'Following a journey will be added'),
         ('alerts', 'Alerts will be added'),
-        ('saved-places', 'Managing saved places will be added'),
       ]) {
         await tapVisible(tester, find.byKey(Key(key)));
         expect(find.textContaining(message), findsOneWidget, reason: key);
@@ -220,7 +219,6 @@ void main() {
       for (final (key, message) in [
         ('tool-call', 'Calling from the app will be added'),
         ('tool-history', 'Journey history will be added'),
-        ('tool-requests', 'Place requests will be added'),
         ('tool-settings', 'Settings will be added'),
       ]) {
         await tapVisible(tester, find.byKey(Key(key)));

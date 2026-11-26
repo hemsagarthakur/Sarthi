@@ -14,9 +14,9 @@ import '../../../widgets/sarthi_screen_layout.dart';
 
 /// C07 "Caretaker tools" (Figma `1:2184`, titled "Caregiver tools" there;
 /// FD22) for the chosen traveller, as menu rows: Call, Journey history,
-/// Place requests and Settings. Each opens an honest "not ready yet"
-/// screen until its checkpoint. The router only opens this screen while a
-/// linked traveller is chosen.
+/// Place requests (opens the request list) and Settings. The others open
+/// an honest "not ready yet" screen until their checkpoint. The router only
+/// opens this screen while a linked traveller is chosen.
 class CaretakerToolsScreen extends StatelessWidget {
   const CaretakerToolsScreen({super.key});
 
@@ -47,7 +47,7 @@ class CaretakerToolsScreen extends StatelessWidget {
         key: const Key('tool-requests'),
         icon: Icons.add_location_alt_outlined,
         label: l10n.placeRequestsAction,
-        onTap: () => notReady(CaretakerFeature.placeRequests),
+        onTap: () => context.push(AppRoutePaths.caretakerRequests),
       ),
       MenuRow(
         key: const Key('tool-settings'),

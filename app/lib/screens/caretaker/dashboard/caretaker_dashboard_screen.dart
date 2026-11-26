@@ -23,8 +23,8 @@ import '../../../widgets/sarthi_screen_layout.dart';
 /// With one linked traveller it shows "`name`'s journey"; with several it
 /// first asks which traveller to support; with none it says so. There is
 /// no live journey data yet, so the status says that instead of Figma's
-/// sample microbus update. View progress, Alerts and Saved places open
-/// honest "not ready yet" screens; More opens C07. The header's profile
+/// sample microbus update. View progress and Alerts open
+/// honest "not ready yet" screens; Saved places opens C12; More opens C07. The header's profile
 /// button (Figma `76:2733`) opens L02.
 class CaretakerDashboardScreen extends StatefulWidget {
   const CaretakerDashboardScreen({super.key});
@@ -171,7 +171,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
       label: l10n.savedPlacesAction,
       icon: Icons.place_outlined,
       variant: SarthiButtonVariant.secondary,
-      onPressed: () => _notReady(CaretakerFeature.savedPlaces),
+      onPressed: () => context.push(AppRoutePaths.caretakerPlaces),
     ),
     SarthiButton(
       key: const Key('more'),

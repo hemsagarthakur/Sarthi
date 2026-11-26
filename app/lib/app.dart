@@ -73,9 +73,10 @@ class _SarthiAppState extends State<SarthiApp> {
   late final SecureTokenStore _tokenStore = SecureTokenStore();
   late final AuthService _authService = widget.authService ?? MockAuthService();
   late final PlacesService _placesService =
-      widget.placesService ?? MockPlacesService();
+      widget.placesService ?? MockPlacesService(links: _linkedTravellerService);
   late final PlaceRequestService _placeRequestService =
-      widget.placeRequestService ?? MockPlaceRequestService();
+      widget.placeRequestService ??
+      MockPlaceRequestService(links: _linkedTravellerService);
   late final TripHistoryService _tripHistoryService =
       widget.tripHistoryService ?? MockTripHistoryService();
   late final CaretakerLinkService _caretakerLinkService =

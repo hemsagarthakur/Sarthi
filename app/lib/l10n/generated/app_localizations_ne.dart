@@ -703,14 +703,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get alertsNotReady => 'सूचनाहरू पछिको संस्करणमा थपिनेछन्।';
 
   @override
-  String get savedPlacesNotReady =>
-      'सुरक्षित ठाउँहरू व्यवस्थापन गर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
-
-  @override
-  String get placeRequestsNotReady =>
-      'ठाउँका अनुरोधहरू पछिको संस्करणमा थपिनेछन्।';
-
-  @override
   String get journeyHistoryNotReady => 'यात्रा इतिहास पछिको संस्करणमा थपिनेछ।';
 
   @override
@@ -718,4 +710,183 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get galleryMenuRows => 'मेनु पङ्क्तिहरू';
+
+  @override
+  String noPlacesForTraveller(String name) {
+    return '$nameका सुरक्षित ठाउँहरू अझै छैनन्।';
+  }
+
+  @override
+  String placesAccessDenied(String name) {
+    return 'तपाईं अब $nameसँग जोडिनुभएको छैन, त्यसैले उहाँका ठाउँहरू देखाउन सकिँदैन।';
+  }
+
+  @override
+  String get backToDashboardAction => 'ड्यासबोर्डमा फर्कनुहोस्';
+
+  @override
+  String get addPlaceAction => 'ठाउँ थप्नुहोस्';
+
+  @override
+  String get placePictureLabel => 'चित्र';
+
+  @override
+  String get placeKindOther => 'अर्को ठाउँ';
+
+  @override
+  String get placeNameLabel => 'ठाउँको नाम';
+
+  @override
+  String get placeNameHint => 'अर्को ठाउँका लागि चाहिन्छ';
+
+  @override
+  String get placeNameMissing => 'यो ठाउँलाई नाम दिनुहोस्।';
+
+  @override
+  String get placeNameTooLong => '४० अक्षर वा कम प्रयोग गर्नुहोस्।';
+
+  @override
+  String placeNameTaken(String place) {
+    return '$place नामको ठाउँ पहिले नै छ।';
+  }
+
+  @override
+  String get placeMapLater =>
+      'नक्सामा ठाउँ छान्ने र परिचित बाटो पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get checkPlaceTitle => 'ठाउँ जाँच्नुहोस्';
+
+  @override
+  String get savePlaceAction => 'ठाउँ सेभ गर्नुहोस्';
+
+  @override
+  String get editAction => 'सच्याउनुहोस्';
+
+  @override
+  String placeSavedTitle(String place) {
+    return '$place सेभ भयो';
+  }
+
+  @override
+  String placeSavedMessage(String name) {
+    return 'नयाँ ठाउँ $nameका लागि तयार छ।';
+  }
+
+  @override
+  String requestAnswered(String name) {
+    return '$nameको अनुरोधको जवाफ दिइयो।';
+  }
+
+  @override
+  String get requestStillOpen =>
+      'ठाउँ सेभ भयो, तर अनुरोध अझै खुला छ। ठाउँका अनुरोधहरूबाट बन्द गर्न सक्नुहुन्छ।';
+
+  @override
+  String get viewPlacesAction => 'ठाउँहरू हेर्नुहोस्';
+
+  @override
+  String editPlaceTitle(String place) {
+    return '$place सच्याउनुहोस्';
+  }
+
+  @override
+  String get saveChangesAction => 'परिवर्तन सेभ गर्नुहोस्';
+
+  @override
+  String get removePlaceAction => 'ठाउँ हटाउनुहोस्';
+
+  @override
+  String get placeNoLongerSaved => 'यो ठाउँ अब सेभ गरिएको छैन।';
+
+  @override
+  String removePlaceTitle(String place) {
+    return '$place हटाउने?';
+  }
+
+  @override
+  String removePlaceMessage(String name) {
+    return 'यसले यसलाई $nameका सुरक्षित ठाउँहरूबाट हटाउँछ।';
+  }
+
+  @override
+  String get keepPlaceAction => 'ठाउँ राख्नुहोस्';
+
+  @override
+  String get removeAction => 'हटाउनुहोस्';
+
+  @override
+  String get placeRemovedTitle => 'ठाउँ हटाइयो';
+
+  @override
+  String placeRemovedMessage(String place, String name) {
+    return '$place $nameका सुरक्षित ठाउँहरूबाट हटाइयो।';
+  }
+
+  @override
+  String get placeUpdatedTitle => 'ठाउँ अद्यावधिक भयो';
+
+  @override
+  String placeUpdatedMessage(String name) {
+    return 'तपाईंका परिवर्तनहरू $nameका लागि सेभ भए।';
+  }
+
+  @override
+  String get backToPlacesAction => 'सुरक्षित ठाउँहरूमा फर्कनुहोस्';
+
+  @override
+  String placeChangeDenied(String name) {
+    return 'तपाईं अब $nameसँग जोडिनुभएको छैन। केही परिवर्तन भएन।';
+  }
+
+  @override
+  String get changeFailed => 'यो गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get noPlaceRequests => 'अहिले ठाउँका कुनै अनुरोध छैनन्।';
+
+  @override
+  String get placeRequestRowDetail => 'नयाँ ठाउँ मागेको';
+
+  @override
+  String placeRequestFromTitle(String name) {
+    return '$nameको अनुरोध';
+  }
+
+  @override
+  String placeRequestFromMessage(String name) {
+    return '$nameले नयाँ ठाउँ थप्न अनुरोध गर्नुभयो। कुन ठाउँ चाहिन्छ $nameलाई सोध्नुहोस्, अनि थप्नुहोस्।';
+  }
+
+  @override
+  String get closeRequestAction => 'अनुरोध बन्द गर्नुहोस्';
+
+  @override
+  String get closeRequestTitle => 'यो अनुरोध बन्द गर्ने?';
+
+  @override
+  String closeRequestMessage(String name) {
+    return '$nameले पछि फेरि माग्न सक्नुहुन्छ। $nameलाई कुनै सन्देश पठाइँदैन।';
+  }
+
+  @override
+  String get keepRequestAction => 'अनुरोध राख्नुहोस्';
+
+  @override
+  String get requestClosedTitle => 'अनुरोध बन्द भयो';
+
+  @override
+  String requestClosedMessage(String name) {
+    return '$nameको अनुरोध बन्द भयो।';
+  }
+
+  @override
+  String get backToRequestsAction => 'ठाउँका अनुरोधहरूमा फर्कनुहोस्';
+
+  @override
+  String get requestNotOpen => 'यो अनुरोध अब खुला छैन।';
+
+  @override
+  String get requestDenied =>
+      'तपाईं अब यो यात्रीसँग जोडिनुभएको छैन। केही परिवर्तन भएन।';
 }

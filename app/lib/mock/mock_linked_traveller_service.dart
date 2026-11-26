@@ -5,7 +5,9 @@ import '../services/linked_traveller_service.dart';
 ///
 /// Empty by default: no traveller can be linked until 3F, and none is
 /// invented. Tests pass [links] as fixtures; a caretaker only ever sees the
-/// travellers listed under their own id.
+/// travellers listed under their own id. The places and request mocks ask
+/// this service on every caretaker call, so [removeLink] takes effect at
+/// once.
 class MockLinkedTravellerService implements LinkedTravellerService {
   MockLinkedTravellerService({
     Map<String, List<LinkedTraveller>> links = const {},
@@ -16,4 +18,8 @@ class MockLinkedTravellerService implements LinkedTravellerService {
   @override
   Future<List<LinkedTraveller>> linkedTravellers(String caretakerId) async =>
       List.unmodifiable(_links[caretakerId] ?? const <LinkedTraveller>[]);
+
+  /// Ends a link (tests now; unlinking itself is designed in 3F).
+  void removeLink(String caretakerId, String travellerId) =>
+      _links[caretakerId]?.removeWhere((t) => t.id == travellerId);
 }

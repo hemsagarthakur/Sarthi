@@ -62,7 +62,8 @@ Future<void> openHome(
   await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
 }
 
-class _FlakyPlaces implements PlacesService {
+// Traveller-side fake: caretaker calls are not used here.
+class _FlakyPlaces extends Fake implements PlacesService {
   int calls = 0;
 
   @override

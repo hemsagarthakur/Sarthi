@@ -3,6 +3,19 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/auth_flow_data.dart';
+import '../models/place_flow_data.dart';
+import '../models/saved_place.dart';
+import '../screens/caretaker/add_place/add_place_screen.dart';
+import '../screens/caretaker/check_place/check_place_screen.dart';
+import '../screens/caretaker/close_request/close_request_screen.dart';
+import '../screens/caretaker/edit_place/edit_place_screen.dart';
+import '../screens/caretaker/place_changed/place_changed_screen.dart';
+import '../screens/caretaker/place_request_detail/place_request_detail_screen.dart';
+import '../screens/caretaker/place_requests/place_requests_screen.dart';
+import '../screens/caretaker/place_saved/place_saved_screen.dart';
+import '../screens/caretaker/remove_place/remove_place_screen.dart';
+import '../screens/caretaker/request_closed/request_closed_screen.dart';
+import '../screens/caretaker/saved_places/saved_places_screen.dart';
 import '../models/user_role.dart';
 import '../providers/session_state.dart';
 import '../services/place_request_service.dart';
@@ -122,10 +135,103 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutePaths.caretakerTools,
         // Tools are for one chosen, linked traveller; C06 chooses first.
-        redirect: (context, state) => session.selectedTraveller == null
-            ? AppRoutePaths.home(UserRole.caretaker)
-            : null,
+        redirect: (context, state) => _needsTraveller(session),
         builder: (context, state) => const CaretakerToolsScreen(),
+      ),
+      // Saved places act on the chosen traveller only (3E.2); without one,
+      // C06 chooses first. Result screens need the service's confirmation.
+      GoRoute(
+        path: AppRoutePaths.caretakerPlaces,
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) => const SavedPlacesScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerNewPlace,
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) =>
+            AddPlaceScreen(requestId: state.uri.queryParameters['request']),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerCheckPlace,
+        redirect: (context, state) =>
+            _needsTraveller(session) ??
+            (state.extra is NewPlaceCheck
+                ? null
+                : AppRoutePaths.caretakerNewPlace),
+        builder: (context, state) =>
+            CheckPlaceScreen(check: state.extra! as NewPlaceCheck),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerPlaceSaved,
+        redirect: (context, state) => state.extra is PlaceSavedOutcome
+            ? null
+            : AppRoutePaths.caretakerPlaces,
+        builder: (context, state) =>
+            PlaceSavedScreen(outcome: state.extra! as PlaceSavedOutcome),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerPlaceUpdated,
+        redirect: (context, state) => state.extra is PlaceChangeOutcome
+            ? null
+            : AppRoutePaths.caretakerPlaces,
+        builder: (context, state) => PlaceChangedScreen.updated(
+          outcome: state.extra! as PlaceChangeOutcome,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerPlaceRemoved,
+        redirect: (context, state) => state.extra is PlaceChangeOutcome
+            ? null
+            : AppRoutePaths.caretakerPlaces,
+        builder: (context, state) => PlaceChangedScreen.removed(
+          outcome: state.extra! as PlaceChangeOutcome,
+        ),
+      ),
+      GoRoute(
+        path: '/caretaker/places/:placeId',
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) =>
+            EditPlaceScreen(placeId: state.pathParameters['placeId']!),
+      ),
+      GoRoute(
+        path: '/caretaker/places/:placeId/remove',
+        redirect: (context, state) =>
+            _needsTraveller(session) ??
+            (state.extra is SavedPlace
+                ? null
+                : AppRoutePaths.caretakerEditPlace(
+                    state.pathParameters['placeId']!,
+                  )),
+        builder: (context, state) =>
+            RemovePlaceScreen(place: state.extra! as SavedPlace),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerRequests,
+        builder: (context, state) => const PlaceRequestsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerRequestClosed,
+        redirect: (context, state) => state.extra is RequestClosedOutcome
+            ? null
+            : AppRoutePaths.caretakerRequests,
+        builder: (context, state) =>
+            RequestClosedScreen(outcome: state.extra! as RequestClosedOutcome),
+      ),
+      GoRoute(
+        path: '/caretaker/requests/:requestId',
+        builder: (context, state) => PlaceRequestDetailScreen(
+          requestId: state.pathParameters['requestId']!,
+        ),
+      ),
+      GoRoute(
+        path: '/caretaker/requests/:requestId/close',
+        redirect: (context, state) => state.extra is RequestToClose
+            ? null
+            : AppRoutePaths.caretakerRequest(
+                state.pathParameters['requestId']!,
+              ),
+        builder: (context, state) =>
+            CloseRequestScreen(target: state.extra! as RequestToClose),
       ),
       GoRoute(
         path: '/caretaker/not-ready/:feature',
@@ -180,6 +286,12 @@ abstract final class AppRouter {
     if (role != null && isAccountScreen) return AppRoutePaths.home(role);
     return null;
   }
+
+  /// Caretaker screens about one traveller need a chosen traveller.
+  static String? _needsTraveller(SessionState session) =>
+      session.selectedTraveller == null
+      ? AppRoutePaths.home(UserRole.caretaker)
+      : null;
 
   static T? _feature<T extends FeatureSegment>(
     GoRouterState state,

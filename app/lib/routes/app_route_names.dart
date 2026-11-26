@@ -47,8 +47,6 @@ enum TravellerFeature implements FeatureSegment {
 enum CaretakerFeature implements FeatureSegment {
   journeyProgress('journey-progress'),
   alerts('alerts'),
-  savedPlaces('saved-places'),
-  placeRequests('place-requests'),
   history('history'),
   call('call'),
   settings('settings'),
@@ -106,6 +104,29 @@ abstract final class AppRoutePaths {
   /// L02 caretaker profile and C07 caretaker tools.
   static const caretakerProfile = '/caretaker/profile';
   static const caretakerTools = '/caretaker/tools';
+
+  /// C12 saved places of the chosen traveller, C13 add, C14 check, C15
+  /// saved; X01 edit, X02 remove, X03 removed, X10 updated (3E.2).
+  static const caretakerPlaces = '/caretaker/places';
+  static const caretakerNewPlace = '/caretaker/places/new';
+  static String caretakerNewPlaceForRequest(String requestId) =>
+      '$caretakerNewPlace?request=${Uri.encodeQueryComponent(requestId)}';
+  static const caretakerCheckPlace = '/caretaker/places/new/check';
+  static const caretakerPlaceSaved = '/caretaker/places/saved';
+  static const caretakerPlaceUpdated = '/caretaker/places/updated';
+  static const caretakerPlaceRemoved = '/caretaker/places/removed';
+  static String caretakerEditPlace(String placeId) =>
+      '/caretaker/places/${Uri.encodeComponent(placeId)}';
+  static String caretakerRemovePlace(String placeId) =>
+      '${caretakerEditPlace(placeId)}/remove';
+
+  /// Incoming place requests from all linked travellers (3E.2).
+  static const caretakerRequests = '/caretaker/requests';
+  static const caretakerRequestClosed = '/caretaker/requests/closed';
+  static String caretakerRequest(String requestId) =>
+      '/caretaker/requests/${Uri.encodeComponent(requestId)}';
+  static String caretakerCloseRequest(String requestId) =>
+      '${caretakerRequest(requestId)}/close';
 
   static String caretakerNotReady(CaretakerFeature feature) =>
       '/caretaker/not-ready/${feature.segment}';

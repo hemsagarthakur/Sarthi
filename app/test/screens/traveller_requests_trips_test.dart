@@ -66,7 +66,8 @@ Future<void> signInAs(
   await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
 }
 
-class _ScriptedRequests implements PlaceRequestService {
+// Traveller-side fake: caretaker calls are not used here.
+class _ScriptedRequests extends Fake implements PlaceRequestService {
   _ScriptedRequests(this.statusResult, this.sendResult);
 
   PlaceRequestStatus statusResult;
@@ -105,8 +106,10 @@ List<TripRecord> sampleTrips(String owner) => [
     id: '$owner-old',
     fromName: 'Place A',
     toName: 'Place B',
-    startedAt: now.subtract(const Duration(days: 1, hours: 1)),
-    endedAt: now.subtract(const Duration(days: 1)),
+    // A fixed time yesterday, so the test passes at any hour (now − 25 h
+    // fell two days back just after midnight).
+    startedAt: DateTime(now.year, now.month, now.day - 1, 8, 5),
+    endedAt: DateTime(now.year, now.month, now.day - 1, 8, 40),
     outcome: TripOutcome.endedEarly,
   ),
   TripRecord(

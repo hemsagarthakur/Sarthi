@@ -118,4 +118,37 @@ void main() {
       expect(text.width, lessThanOrEqualTo(rect.width));
     }
   });
+
+  testWidgets('a selected card has a tick, a thick border and says so', (
+    tester,
+  ) async {
+    await pumpSarthi(
+      tester,
+      PictureCard(
+        artwork: AppArtwork.place,
+        label: 'Other place',
+        selected: true,
+        onTap: () {},
+      ),
+    );
+    expect(find.byKey(const Key('picture-card-selected')), findsOneWidget);
+    expect(
+      tester.getSemantics(find.text('Other place')),
+      isSemantics(label: 'Other place', isButton: true, isSelected: true),
+    );
+    await expectAccessibleGuidelines(tester);
+  });
+
+  testWidgets('an unselected choice has no tick', (tester) async {
+    await pumpSarthi(
+      tester,
+      PictureCard(
+        artwork: AppArtwork.place,
+        label: 'Other place',
+        selected: false,
+        onTap: () {},
+      ),
+    );
+    expect(find.byKey(const Key('picture-card-selected')), findsNothing);
+  });
 }

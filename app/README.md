@@ -41,7 +41,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
 | 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
-| 3E — Caretaker module | In Progress — 3E.1 built; phone check outstanding |
+| 3E — Caretaker module | In Progress — 3E.1 and 3E.2 built; phone check outstanding |
 | 3F–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -100,6 +100,13 @@ traveller to support. The profile button opens "My profile" (account,
 linked travellers, Sign out); More opens "Caretaker tools". Journey,
 alerts, places, history, calls and settings say they are not ready yet.
 Format, analysis, 220 tests and the debug APK build pass.
+
+3E.2 (27/11/2026): Saved places on C06 lists the chosen traveller's places;
+a caretaker can add, edit and remove them (removal asks first), and the
+traveller's D01 shows the changes. Place requests (C07) lists requests from
+linked travellers; adding the place answers one, or it can be closed. On a
+device no traveller is linked yet, so the lists are empty until 3F. Format,
+analysis, 260 tests and the debug APK build pass.
 
 ### 3C account walkthrough on Android (device milestone 2)
 

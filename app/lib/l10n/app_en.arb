@@ -969,14 +969,6 @@
   "@alertsNotReady": {
     "description": "Not-ready message."
   },
-  "savedPlacesNotReady": "Managing saved places will be added in a later version.",
-  "@savedPlacesNotReady": {
-    "description": "Not-ready message."
-  },
-  "placeRequestsNotReady": "Place requests will be added in a later version.",
-  "@placeRequestsNotReady": {
-    "description": "Not-ready message."
-  },
   "journeyHistoryNotReady": "Journey history will be added in a later version.",
   "@journeyHistoryNotReady": {
     "description": "Not-ready message."
@@ -988,5 +980,280 @@
   "galleryMenuRows": "Menu rows",
   "@galleryMenuRows": {
     "description": "Gallery section heading (debug only)."
+  },
+  "noPlacesForTraveller": "{name} has no saved places yet.",
+  "@noPlacesForTraveller": {
+    "description": "C12 empty state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placesAccessDenied": "You are no longer linked to {name}, so their places cannot be shown.",
+  "@placesAccessDenied": {
+    "description": "C12 when the link was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToDashboardAction": "Back to dashboard",
+  "@backToDashboardAction": {
+    "description": "Returns to C06."
+  },
+  "addPlaceAction": "Add a place",
+  "@addPlaceAction": {
+    "description": "C12 action and C13 title."
+  },
+  "placePictureLabel": "Picture",
+  "@placePictureLabel": {
+    "description": "C13 picture choice heading."
+  },
+  "placeKindOther": "Other place",
+  "@placeKindOther": {
+    "description": "Picture choice for a place that is not home, centre or market."
+  },
+  "placeNameLabel": "Place name",
+  "@placeNameLabel": {
+    "description": "C13 name field."
+  },
+  "placeNameHint": "Needed for Other place",
+  "@placeNameHint": {
+    "description": "Hint under the place name field."
+  },
+  "placeNameMissing": "Give this place a name.",
+  "@placeNameMissing": {
+    "description": "Validation: Other place without a name."
+  },
+  "placeNameTooLong": "Use 40 characters or fewer.",
+  "@placeNameTooLong": {
+    "description": "Validation: name too long."
+  },
+  "placeNameTaken": "There is already a place called {place}.",
+  "@placeNameTaken": {
+    "description": "Validation: duplicate name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeMapLater": "Choosing the place on a map and the familiar route will be added in a later version.",
+  "@placeMapLater": {
+    "description": "Says map location and route are not part of this form yet."
+  },
+  "checkPlaceTitle": "Check the place",
+  "@checkPlaceTitle": {
+    "description": "C14 title."
+  },
+  "savePlaceAction": "Save place",
+  "@savePlaceAction": {
+    "description": "C14 primary action."
+  },
+  "editAction": "Edit",
+  "@editAction": {
+    "description": "C14: back to the form."
+  },
+  "placeSavedTitle": "{place} saved",
+  "@placeSavedTitle": {
+    "description": "C15 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "placeSavedMessage": "The new place is ready for {name}.",
+  "@placeSavedMessage": {
+    "description": "C15 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestAnswered": "{name}’s request is answered.",
+  "@requestAnswered": {
+    "description": "C15 when the request was closed after saving.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "requestStillOpen": "The place is saved, but the request is still open. You can close it from Place requests.",
+  "@requestStillOpen": {
+    "description": "C15 when saving worked but closing the request did not."
+  },
+  "viewPlacesAction": "View places",
+  "@viewPlacesAction": {
+    "description": "C15 action."
+  },
+  "editPlaceTitle": "Edit {place}",
+  "@editPlaceTitle": {
+    "description": "X01 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "saveChangesAction": "Save changes",
+  "@saveChangesAction": {
+    "description": "X01 primary action."
+  },
+  "removePlaceAction": "Remove place",
+  "@removePlaceAction": {
+    "description": "X01 action."
+  },
+  "placeNoLongerSaved": "This place is no longer saved.",
+  "@placeNoLongerSaved": {
+    "description": "X01/X02 when the place is gone."
+  },
+  "removePlaceTitle": "Remove {place}?",
+  "@removePlaceTitle": {
+    "description": "X02 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "removePlaceMessage": "This removes it from {name}’s saved places.",
+  "@removePlaceMessage": {
+    "description": "X02 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepPlaceAction": "Keep place",
+  "@keepPlaceAction": {
+    "description": "X02 safe choice."
+  },
+  "removeAction": "Remove",
+  "@removeAction": {
+    "description": "X02 confirm removal."
+  },
+  "placeRemovedTitle": "Place removed",
+  "@placeRemovedTitle": {
+    "description": "X03 title."
+  },
+  "placeRemovedMessage": "{place} was removed from {name}’s saved places.",
+  "@placeRemovedMessage": {
+    "description": "X03 message.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeUpdatedTitle": "Place updated",
+  "@placeUpdatedTitle": {
+    "description": "X10 title."
+  },
+  "placeUpdatedMessage": "Your changes are saved for {name}.",
+  "@placeUpdatedMessage": {
+    "description": "X10 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToPlacesAction": "Back to saved places",
+  "@backToPlacesAction": {
+    "description": "Returns to C12."
+  },
+  "placeChangeDenied": "You are no longer linked to {name}. Nothing was changed.",
+  "@placeChangeDenied": {
+    "description": "A change was refused because the link was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "changeFailed": "This could not be done. Please try again.",
+  "@changeFailed": {
+    "description": "A change failed (for example no connection)."
+  },
+  "noPlaceRequests": "There are no place requests right now.",
+  "@noPlaceRequests": {
+    "description": "Request list empty state."
+  },
+  "placeRequestRowDetail": "Asked for a new place",
+  "@placeRequestRowDetail": {
+    "description": "Request row detail."
+  },
+  "placeRequestFromTitle": "Request from {name}",
+  "@placeRequestFromTitle": {
+    "description": "Request detail title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRequestFromMessage": "{name} asked you to add a new place. Ask {name} which place they need, then add it.",
+  "@placeRequestFromMessage": {
+    "description": "Request detail message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "closeRequestAction": "Close request",
+  "@closeRequestAction": {
+    "description": "Request detail secondary action."
+  },
+  "closeRequestTitle": "Close this request?",
+  "@closeRequestTitle": {
+    "description": "Close confirmation title."
+  },
+  "closeRequestMessage": "{name} can ask again later. No message is sent to {name}.",
+  "@closeRequestMessage": {
+    "description": "Close confirmation message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepRequestAction": "Keep request",
+  "@keepRequestAction": {
+    "description": "Close confirmation safe choice."
+  },
+  "requestClosedTitle": "Request closed",
+  "@requestClosedTitle": {
+    "description": "After closing a request."
+  },
+  "requestClosedMessage": "{name}’s request is closed.",
+  "@requestClosedMessage": {
+    "description": "After closing a request.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backToRequestsAction": "Back to place requests",
+  "@backToRequestsAction": {
+    "description": "Returns to the request list."
+  },
+  "requestNotOpen": "This request is no longer open.",
+  "@requestNotOpen": {
+    "description": "The request was already answered."
+  },
+  "requestDenied": "You are no longer linked to this traveller. Nothing was changed.",
+  "@requestDenied": {
+    "description": "Closing refused because the link was removed."
   }
 }

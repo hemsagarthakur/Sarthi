@@ -12,7 +12,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
-| 3E | Caretaker module | In Progress — 3E.1 dashboard, profile and traveller selection built (26/11/2026); 3E.2 onwards not started |
+| 3E | Caretaker module | In Progress — 3E.1 dashboard, profile and traveller selection (26/11/2026); 3E.2 saved places and place requests (27/11/2026); 3E.3 onwards not started |
 | 3F | Account linking and consent | Pending |
 | 3G | Routes and journey navigation | Pending |
 | 3H | Safety, settings and accessibility | Pending |
@@ -48,6 +48,14 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | C07 | `1:2184` | `screens/caretaker/tools/` (menu rows; "Caretaker tools") | 3E.1 |
 | L02 | `76:2655` | `screens/caretaker/profile/` (standard header; FD33) | 3E.1 |
 | — | `77:2691` (L08) | folded into C06: a chosen traveller with no journey (FD33) | 3E.1 |
+| C12 | `1:2367` | `screens/caretaker/saved_places/` (C16 `1:2552` is the same list after a save) | 3E.2 |
+| C13 | `1:2406` | `screens/caretaker/add_place/` (real form, no sample fill; FD34) | 3E.2 |
+| C14 | `1:2443` | `screens/caretaker/check_place/` | 3E.2 |
+| C15 | `1:2516` | `screens/caretaker/place_saved/` | 3E.2 |
+| X01 | `1:3981` | `screens/caretaker/edit_place/` (one layout for X01/X04/X07) | 3E.2 |
+| X02 | `1:4020` | `screens/caretaker/remove_place/` (one layout for X02/X05/X08) | 3E.2 |
+| X03, X10 | `1:4057`, `1:4317` | `screens/caretaker/place_changed/` (removed / updated; X06/X09 same layout) | 3E.2 |
+| — | no frame | `caretaker/place_requests/`, `place_request_detail/`, `close_request/`, `request_closed/` (FD34) | 3E.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -610,3 +618,60 @@ picture is still a temporary icon (FD20).
 **Backend dependencies:** a linked-travellers API for caretakers; the
 caretaker's name and identifier from the real sign-in response. Linking and
 consent (3F) will populate the list.
+
+## 3E.2 record (27/11/2026) — saved-place management and incoming place requests
+
+**Checkpoint before this:** 3E.1 committed as `fc316c0`; FD33 approved in
+full.
+
+**Figma inspected (read-only):** C12 `1:2367`, C13 `1:2406`, C14 `1:2443`,
+C15 `1:2516`, X01 `1:3981`, X02 `1:4020`, X03 `1:4057`, X10 `1:4317`. There
+is no Figma frame for a caretaker's incoming requests.
+
+**Saved places:** C06 Saved places → C12 lists the chosen traveller's places
+as menu rows (loading, failure/retry, empty, access-removed states). Add a
+place → C13 (picture choice and name; "Other place" needs a name, names up
+to 40 letters) → C14 check (Save place / Edit) → C15 only after the service
+saves. Tapping a place → X01 edit (Save changes → X10, Remove place → X02
+explicit confirmation with Keep place first → X03). Confirmations replace the
+flow, so Back cannot repeat a change. A place name the traveller already has
+is refused. Map location and the familiar route are shown as later work; no
+address, coordinates or route is entered or invented.
+
+**Incoming requests:** C07 Place requests lists open requests from every
+linked traveller (none invented). A request's details offer Add a place
+(chooses that traveller and opens C13; the request is closed only after the
+place is saved, and C15 says if closing failed) or Close request (explicit
+confirmation; says no message is sent).
+
+**Services (one source each):** `PlacesService` gained caretaker read, add,
+update and remove; `PlaceRequestService` gained incoming requests and
+resolve. Both mocks share the app's one `LinkedTravellerService` and check
+the link on every caretaker call, so a removed link is refused at once.
+The traveller's D01 reads the same places store, so caretaker changes show
+there. Not-ready screens for Saved places and Place requests were removed.
+`PictureCard` gained a selected state (tick, thick border, "selected" for
+screen readers).
+
+**Tests:** 40 new (260 total): validator and service unit tests (scoping,
+removed links, duplicates, request visibility and resolution), C12 states,
+add/edit/remove flows, a double-tap save, caretaker changes on the
+traveller's D01, removed-link refusals for add/edit/remove/close, routes
+without a chosen traveller or confirmation, traveller blocked, requests
+(empty, answer by adding, failed close reported, close confirmation,
+another caretaker's request), 320 dp/2× in both languages, Nepali text,
+and selected picture cards. Two traveller test fakes now extend `Fake`. A
+3D.2 trip-history test that failed just after midnight (it set "yesterday"
+as now − 25 h) now uses a fixed time yesterday.
+
+**Gate:** format clean (143 files), analysis clean, 260/260 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; no traveller screen code changed.
+
+**Outstanding (not passed):** phone check of the new screens in both
+languages at the largest font; Nepali review of 48 new strings; home,
+centre, market and warning artwork still temporary (FD20).
+
+**Backend dependencies:** caretaker places API (read/add/edit/remove with
+server-side link checks), incoming requests and resolve API; map location
+and familiar route with 3G.

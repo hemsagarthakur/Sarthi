@@ -22,6 +22,20 @@ class SessionState extends ChangeNotifier {
   /// account changes, so it never carries over to another person.
   LinkedTraveller? get selectedTraveller => _selectedTraveller;
 
+  /// The signed-in caretaker's id and chosen traveller, or null when either
+  /// is missing. Caretaker place screens act only within this scope; the
+  /// services still check the link on every call.
+  ({String caretakerId, LinkedTraveller traveller})? get caretakerScope {
+    final account = _account;
+    final traveller = _selectedTraveller;
+    if (account == null ||
+        account.role != UserRole.caretaker ||
+        traveller == null) {
+      return null;
+    }
+    return (caretakerId: account.id, traveller: traveller);
+  }
+
   void signIn(SignedInAccount account) {
     _account = account;
     _selectedTraveller = null;

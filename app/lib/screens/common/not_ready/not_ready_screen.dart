@@ -31,8 +31,6 @@ class NotReadyScreen extends StatelessWidget {
     CaretakerFeature.linkTraveller => l10n.linkTravellerNotReady,
     CaretakerFeature.journeyProgress => l10n.journeyProgressNotReady,
     CaretakerFeature.alerts => l10n.alertsNotReady,
-    CaretakerFeature.savedPlaces => l10n.savedPlacesNotReady,
-    CaretakerFeature.placeRequests => l10n.placeRequestsNotReady,
     CaretakerFeature.history => l10n.journeyHistoryNotReady,
     CaretakerFeature.call => l10n.callNotReady,
     _ => l10n.notReadyTitle,

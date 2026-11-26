@@ -702,14 +702,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get alertsNotReady => 'Alerts will be added in a later version.';
 
   @override
-  String get savedPlacesNotReady =>
-      'Managing saved places will be added in a later version.';
-
-  @override
-  String get placeRequestsNotReady =>
-      'Place requests will be added in a later version.';
-
-  @override
   String get journeyHistoryNotReady =>
       'Journey history will be added in a later version.';
 
@@ -719,4 +711,183 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get galleryMenuRows => 'Menu rows';
+
+  @override
+  String noPlacesForTraveller(String name) {
+    return '$name has no saved places yet.';
+  }
+
+  @override
+  String placesAccessDenied(String name) {
+    return 'You are no longer linked to $name, so their places cannot be shown.';
+  }
+
+  @override
+  String get backToDashboardAction => 'Back to dashboard';
+
+  @override
+  String get addPlaceAction => 'Add a place';
+
+  @override
+  String get placePictureLabel => 'Picture';
+
+  @override
+  String get placeKindOther => 'Other place';
+
+  @override
+  String get placeNameLabel => 'Place name';
+
+  @override
+  String get placeNameHint => 'Needed for Other place';
+
+  @override
+  String get placeNameMissing => 'Give this place a name.';
+
+  @override
+  String get placeNameTooLong => 'Use 40 characters or fewer.';
+
+  @override
+  String placeNameTaken(String place) {
+    return 'There is already a place called $place.';
+  }
+
+  @override
+  String get placeMapLater =>
+      'Choosing the place on a map and the familiar route will be added in a later version.';
+
+  @override
+  String get checkPlaceTitle => 'Check the place';
+
+  @override
+  String get savePlaceAction => 'Save place';
+
+  @override
+  String get editAction => 'Edit';
+
+  @override
+  String placeSavedTitle(String place) {
+    return '$place saved';
+  }
+
+  @override
+  String placeSavedMessage(String name) {
+    return 'The new place is ready for $name.';
+  }
+
+  @override
+  String requestAnswered(String name) {
+    return '$name’s request is answered.';
+  }
+
+  @override
+  String get requestStillOpen =>
+      'The place is saved, but the request is still open. You can close it from Place requests.';
+
+  @override
+  String get viewPlacesAction => 'View places';
+
+  @override
+  String editPlaceTitle(String place) {
+    return 'Edit $place';
+  }
+
+  @override
+  String get saveChangesAction => 'Save changes';
+
+  @override
+  String get removePlaceAction => 'Remove place';
+
+  @override
+  String get placeNoLongerSaved => 'This place is no longer saved.';
+
+  @override
+  String removePlaceTitle(String place) {
+    return 'Remove $place?';
+  }
+
+  @override
+  String removePlaceMessage(String name) {
+    return 'This removes it from $name’s saved places.';
+  }
+
+  @override
+  String get keepPlaceAction => 'Keep place';
+
+  @override
+  String get removeAction => 'Remove';
+
+  @override
+  String get placeRemovedTitle => 'Place removed';
+
+  @override
+  String placeRemovedMessage(String place, String name) {
+    return '$place was removed from $name’s saved places.';
+  }
+
+  @override
+  String get placeUpdatedTitle => 'Place updated';
+
+  @override
+  String placeUpdatedMessage(String name) {
+    return 'Your changes are saved for $name.';
+  }
+
+  @override
+  String get backToPlacesAction => 'Back to saved places';
+
+  @override
+  String placeChangeDenied(String name) {
+    return 'You are no longer linked to $name. Nothing was changed.';
+  }
+
+  @override
+  String get changeFailed => 'This could not be done. Please try again.';
+
+  @override
+  String get noPlaceRequests => 'There are no place requests right now.';
+
+  @override
+  String get placeRequestRowDetail => 'Asked for a new place';
+
+  @override
+  String placeRequestFromTitle(String name) {
+    return 'Request from $name';
+  }
+
+  @override
+  String placeRequestFromMessage(String name) {
+    return '$name asked you to add a new place. Ask $name which place they need, then add it.';
+  }
+
+  @override
+  String get closeRequestAction => 'Close request';
+
+  @override
+  String get closeRequestTitle => 'Close this request?';
+
+  @override
+  String closeRequestMessage(String name) {
+    return '$name can ask again later. No message is sent to $name.';
+  }
+
+  @override
+  String get keepRequestAction => 'Keep request';
+
+  @override
+  String get requestClosedTitle => 'Request closed';
+
+  @override
+  String requestClosedMessage(String name) {
+    return '$name’s request is closed.';
+  }
+
+  @override
+  String get backToRequestsAction => 'Back to place requests';
+
+  @override
+  String get requestNotOpen => 'This request is no longer open.';
+
+  @override
+  String get requestDenied =>
+      'You are no longer linked to this traveller. Nothing was changed.';
 }

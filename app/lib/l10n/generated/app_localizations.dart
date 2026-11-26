@@ -1343,18 +1343,6 @@ abstract class AppLocalizations {
   /// Not-ready message.
   ///
   /// In en, this message translates to:
-  /// **'Managing saved places will be added in a later version.'**
-  String get savedPlacesNotReady;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Place requests will be added in a later version.'**
-  String get placeRequestsNotReady;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
   /// **'Journey history will be added in a later version.'**
   String get journeyHistoryNotReady;
 
@@ -1369,6 +1357,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Menu rows'**
   String get galleryMenuRows;
+
+  /// C12 empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no saved places yet.'**
+  String noPlacesForTraveller(String name);
+
+  /// C12 when the link was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked to {name}, so their places cannot be shown.'**
+  String placesAccessDenied(String name);
+
+  /// Returns to C06.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to dashboard'**
+  String get backToDashboardAction;
+
+  /// C12 action and C13 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a place'**
+  String get addPlaceAction;
+
+  /// C13 picture choice heading.
+  ///
+  /// In en, this message translates to:
+  /// **'Picture'**
+  String get placePictureLabel;
+
+  /// Picture choice for a place that is not home, centre or market.
+  ///
+  /// In en, this message translates to:
+  /// **'Other place'**
+  String get placeKindOther;
+
+  /// C13 name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Place name'**
+  String get placeNameLabel;
+
+  /// Hint under the place name field.
+  ///
+  /// In en, this message translates to:
+  /// **'Needed for Other place'**
+  String get placeNameHint;
+
+  /// Validation: Other place without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this place a name.'**
+  String get placeNameMissing;
+
+  /// Validation: name too long.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 40 characters or fewer.'**
+  String get placeNameTooLong;
+
+  /// Validation: duplicate name.
+  ///
+  /// In en, this message translates to:
+  /// **'There is already a place called {place}.'**
+  String placeNameTaken(String place);
+
+  /// Says map location and route are not part of this form yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing the place on a map and the familiar route will be added in a later version.'**
+  String get placeMapLater;
+
+  /// C14 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the place'**
+  String get checkPlaceTitle;
+
+  /// C14 primary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Save place'**
+  String get savePlaceAction;
+
+  /// C14: back to the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editAction;
+
+  /// C15 title.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} saved'**
+  String placeSavedTitle(String place);
+
+  /// C15 message.
+  ///
+  /// In en, this message translates to:
+  /// **'The new place is ready for {name}.'**
+  String placeSavedMessage(String name);
+
+  /// C15 when the request was closed after saving.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s request is answered.'**
+  String requestAnswered(String name);
+
+  /// C15 when saving worked but closing the request did not.
+  ///
+  /// In en, this message translates to:
+  /// **'The place is saved, but the request is still open. You can close it from Place requests.'**
+  String get requestStillOpen;
+
+  /// C15 action.
+  ///
+  /// In en, this message translates to:
+  /// **'View places'**
+  String get viewPlacesAction;
+
+  /// X01 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit {place}'**
+  String editPlaceTitle(String place);
+
+  /// X01 primary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChangesAction;
+
+  /// X01 action.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove place'**
+  String get removePlaceAction;
+
+  /// X01/X02 when the place is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is no longer saved.'**
+  String get placeNoLongerSaved;
+
+  /// X02 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove {place}?'**
+  String removePlaceTitle(String place);
+
+  /// X02 message.
+  ///
+  /// In en, this message translates to:
+  /// **'This removes it from {name}’s saved places.'**
+  String removePlaceMessage(String name);
+
+  /// X02 safe choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep place'**
+  String get keepPlaceAction;
+
+  /// X02 confirm removal.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get removeAction;
+
+  /// X03 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Place removed'**
+  String get placeRemovedTitle;
+
+  /// X03 message.
+  ///
+  /// In en, this message translates to:
+  /// **'{place} was removed from {name}’s saved places.'**
+  String placeRemovedMessage(String place, String name);
+
+  /// X10 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Place updated'**
+  String get placeUpdatedTitle;
+
+  /// X10 message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your changes are saved for {name}.'**
+  String placeUpdatedMessage(String name);
+
+  /// Returns to C12.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to saved places'**
+  String get backToPlacesAction;
+
+  /// A change was refused because the link was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked to {name}. Nothing was changed.'**
+  String placeChangeDenied(String name);
+
+  /// A change failed (for example no connection).
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be done. Please try again.'**
+  String get changeFailed;
+
+  /// Request list empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no place requests right now.'**
+  String get noPlaceRequests;
+
+  /// Request row detail.
+  ///
+  /// In en, this message translates to:
+  /// **'Asked for a new place'**
+  String get placeRequestRowDetail;
+
+  /// Request detail title.
+  ///
+  /// In en, this message translates to:
+  /// **'Request from {name}'**
+  String placeRequestFromTitle(String name);
+
+  /// Request detail message.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} asked you to add a new place. Ask {name} which place they need, then add it.'**
+  String placeRequestFromMessage(String name);
+
+  /// Request detail secondary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Close request'**
+  String get closeRequestAction;
+
+  /// Close confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Close this request?'**
+  String get closeRequestTitle;
+
+  /// Close confirmation message.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can ask again later. No message is sent to {name}.'**
+  String closeRequestMessage(String name);
+
+  /// Close confirmation safe choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep request'**
+  String get keepRequestAction;
+
+  /// After closing a request.
+  ///
+  /// In en, this message translates to:
+  /// **'Request closed'**
+  String get requestClosedTitle;
+
+  /// After closing a request.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s request is closed.'**
+  String requestClosedMessage(String name);
+
+  /// Returns to the request list.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to place requests'**
+  String get backToRequestsAction;
+
+  /// The request was already answered.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer open.'**
+  String get requestNotOpen;
+
+  /// Closing refused because the link was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked to this traveller. Nothing was changed.'**
+  String get requestDenied;
 }
 
 class _AppLocalizationsDelegate

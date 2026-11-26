@@ -16,9 +16,15 @@ class PictureCard extends StatelessWidget {
     required this.artwork,
     required this.label,
     required this.onTap,
+    this.selected,
   });
 
   final AppArtwork artwork;
+
+  /// For a choice between cards (such as a place's picture): null for a
+  /// plain button; true shows a thick border and a tick, so the choice is
+  /// not shown by colour alone, and screen readers hear "selected".
+  final bool? selected;
 
   /// Shown under the picture; for destinations it comes from data.
   final String label;
@@ -31,11 +37,14 @@ class PictureCard extends StatelessWidget {
     return MergeSemantics(
       child: Semantics(
         button: true,
+        selected: selected,
         child: Material(
           color: AppColors.surface,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(AppRadii.card),
-            side: const BorderSide(color: AppColors.line, width: 1.5),
+            side: selected ?? false
+                ? const BorderSide(color: AppColors.brand, width: 4)
+                : const BorderSide(color: AppColors.line, width: 1.5),
           ),
           clipBehavior: Clip.antiAlias,
           child: InkWell(
@@ -49,6 +58,16 @@ class PictureCard extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+                    if (selected ?? false)
+                      const Align(
+                        alignment: Alignment.topRight,
+                        child: Icon(
+                          Icons.check_circle,
+                          key: Key('picture-card-selected'),
+                          color: AppColors.brand,
+                          size: 28,
+                        ),
+                      ),
                     ExcludeSemantics(
                       child: ArtworkImage(
                         artwork: artwork,

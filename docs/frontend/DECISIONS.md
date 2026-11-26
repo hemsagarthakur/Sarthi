@@ -340,3 +340,27 @@ Decision:
 Reason: Supports several travellers without inventing data, keeps HELP and
 language switching visible, and keeps every entry point honest until its
 checkpoint.
+
+### FD34 — Caretaker saved places and incoming requests (3E.2)
+Status: Approved by the student (27/11/2026), including the add, edit,
+review and removal flows, the 40-character limit (provisional), duplicate
+names, the request screens, requests from all linked travellers, per-call
+access checks, closing a request only after success, and deferring location
+and familiar-route fields to journey and backend integration
+Decision:
+- C13 has picture and place name only. Figma's "Destination" and
+  "Familiar route" fields are deferred (map location and routes come with
+  the backend and 3G), and the screen says so. "Fill sample Library" is
+  replaced by the real form.
+- "Other place" is chosen first and needs a name; Home, Work / Centre and
+  Market may keep their default label. Names are up to 40 letters and
+  unique per traveller (ignoring case).
+- Edit (X01) saves directly to X10, as in Figma; adding keeps the C14 check.
+- Requests have no Figma frame: a menu-row list from C07, a detail screen
+  (status layout) with Add a place or Close request, a close confirmation
+  and "Request closed". A request closes only after the place is saved; if
+  closing then fails, C15 says the request is still open.
+- The request list shows every linked traveller's requests, not only the
+  chosen one; Add a place chooses that traveller.
+Reason: Follows Figma where it exists, avoids invented addresses and demo
+controls, and never reports a change that the service did not confirm.
