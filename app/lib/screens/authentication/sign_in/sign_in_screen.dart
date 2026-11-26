@@ -9,13 +9,16 @@ import '../../../services/auth_service.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/credential_messages.dart';
 import '../../../utils/credential_validator.dart';
+import '../../../widgets/inline_notice.dart';
 import '../../../widgets/labelled_text_field.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 
 /// T01 Traveller sign in (Figma `1:256`) and C01 Caretaker sign in
-/// (`1:1952`): one layout with a [role] parameter (FD7, FD9).
+/// (`1:1952`): one layout with a [role] parameter (FD7, FD9). "Forgot
+/// password?" and "Create account" follow FD26.
 class SignInScreen extends StatefulWidget {
   const SignInScreen({super.key, required this.role});
 
@@ -30,7 +33,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final _password = TextEditingController();
   CredentialIssue? _identifierIssue;
   CredentialIssue? _passwordIssue;
-  SignInResult? _failure;
+  bool _unavailable = false;
   bool _submitting = false;
 
   @override
@@ -40,14 +43,6 @@ class _SignInScreenState extends State<SignInScreen> {
     super.dispose();
   }
 
-  String? _message(AppLocalizations l10n, CredentialIssue? issue) =>
-      switch (issue) {
-        CredentialIssue.identifierMissing => l10n.identifierMissing,
-        CredentialIssue.identifierInvalid => l10n.identifierInvalid,
-        CredentialIssue.passwordMissing => l10n.passwordMissing,
-        null => null,
-      };
-
   Future<void> _submit() async {
     final identifierIssue = CredentialValidator.checkIdentifier(
       _identifier.text,
@@ -56,7 +51,7 @@ class _SignInScreenState extends State<SignInScreen> {
     setState(() {
       _identifierIssue = identifierIssue;
       _passwordIssue = passwordIssue;
-      _failure = null;
+      _unavailable = false;
     });
     if (identifierIssue != null || passwordIssue != null) return;
 
@@ -74,8 +69,13 @@ class _SignInScreenState extends State<SignInScreen> {
         // Temporary destination until the traveller home (D01) and caretaker
         // dashboard (C06) exist in 3D/3E.
         context.go(AppRoutePaths.foundation);
-      case SignInRejected() || SignInUnavailable():
-        setState(() => _failure = result);
+      case SignInRejected():
+        // T03 explains the problem on its own screen; the password is
+        // cleared so "Try again" starts fresh.
+        _password.clear();
+        context.push(AppRoutePaths.auth(widget.role, AuthStep.signInFailed));
+      case SignInUnavailable():
+        setState(() => _unavailable = true);
     }
   }
 
@@ -85,11 +85,6 @@ class _SignInScreenState extends State<SignInScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final failure = switch (_failure) {
-      SignInRejected() => l10n.signInRejected,
-      SignInUnavailable() => l10n.signInUnavailable,
-      _ => null,
-    };
 
     return SarthiScreenLayout(
       title: widget.role == UserRole.traveller
@@ -112,7 +107,7 @@ class _SignInScreenState extends State<SignInScreen> {
                 AutofillHints.telephoneNumber,
               ],
               textInputAction: TextInputAction.next,
-              errorText: _message(l10n, _identifierIssue),
+              errorText: credentialMessage(l10n, _identifierIssue),
             ),
             const SizedBox(height: AppSpacing.section),
             LabelledTextField(
@@ -123,28 +118,32 @@ class _SignInScreenState extends State<SignInScreen> {
               autofillHints: const [AutofillHints.password],
               textInputAction: TextInputAction.done,
               onSubmitted: (_) => _submit(),
-              errorText: _message(l10n, _passwordIssue),
+              errorText: credentialMessage(l10n, _passwordIssue),
             ),
-            if (failure != null) ...[
-              const SizedBox(height: AppSpacing.medium),
-              Semantics(
-                liveRegion: true,
-                child: Row(
-                  key: const Key('sign-in-failure'),
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Icon(Icons.info_outline, color: AppColors.brand),
-                    const SizedBox(width: AppSpacing.small),
-                    Expanded(
-                      child: Text(
-                        failure,
-                        style: AppTypography.fieldValue.copyWith(
-                          color: AppColors.brand,
-                        ),
-                      ),
-                    ),
-                  ],
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton.icon(
+                key: const Key('sign-in-forgot'),
+                onPressed: () => context.push(
+                  AppRoutePaths.auth(widget.role, AuthStep.forgotPassword),
                 ),
+                style: TextButton.styleFrom(
+                  foregroundColor: AppColors.brand,
+                  minimumSize: const Size(
+                    AppSpacing.minimumTapTarget,
+                    AppSpacing.minimumTapTarget,
+                  ),
+                  textStyle: AppTypography.fieldLabel,
+                ),
+                icon: const Icon(Icons.lock_reset),
+                label: Text(l10n.forgotPasswordAction),
+              ),
+            ),
+            if (_unavailable) ...[
+              const SizedBox(height: AppSpacing.medium),
+              InlineNotice(
+                key: const Key('sign-in-failure'),
+                message: l10n.signInUnavailable,
               ),
             ],
           ],
@@ -157,8 +156,14 @@ class _SignInScreenState extends State<SignInScreen> {
           icon: Icons.login,
           onPressed: _submitting ? null : _submit,
         ),
-        // "Register / Create account" is added with the registration screens
-        // in 3C.2, so this screen never offers a dead end.
+        SarthiButton(
+          key: const Key('sign-in-create-account'),
+          label: l10n.createAccountAction,
+          icon: Icons.person_add_alt,
+          variant: SarthiButtonVariant.secondary,
+          onPressed: () =>
+              context.push(AppRoutePaths.auth(widget.role, AuthStep.register)),
+        ),
         SarthiButton(
           key: const Key('sign-in-back'),
           label: l10n.backToRoleAction,

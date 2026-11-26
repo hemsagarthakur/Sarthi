@@ -1,12 +1,15 @@
 import '../models/user_role.dart';
 import '../services/auth_service.dart';
 
-/// TEMPORARY in-memory authentication for UI development only (FD8).
+/// TEMPORARY in-memory authentication for UI development only (FD8, FD25).
 ///
 /// It is not real authentication: nothing is sent to a server, nothing is
-/// stored on the device, and it contains no built-in or sample accounts, so
-/// sign-in fails until an account is added in the same app session. It is
-/// replaced by an API-backed [AuthService] in Phase 4 without screen changes.
+/// written to the device, and it has no built-in or sample accounts. Accounts
+/// created through registration exist only until the app closes.
+///
+/// It cannot send messages, so password recovery always reports
+/// [ResetUnavailable] rather than pretending a code was sent. It is replaced
+/// by an API-backed [AuthService] in Phase 4 without screen changes.
 class MockAuthService implements AuthService {
   MockAuthService({Iterable<MockAccount> accounts = const []}) {
     accounts.forEach(addAccount);
@@ -14,8 +17,7 @@ class MockAuthService implements AuthService {
 
   final Map<String, MockAccount> _accounts = {};
 
-  /// Adds an account for this session only (used by tests and, from 3C.2,
-  /// by the mock registration flow).
+  /// Adds an account for this session only (used by tests).
   void addAccount(MockAccount account) {
     _accounts[_key(account.role, account.identifier)] = account;
   }
@@ -32,6 +34,45 @@ class MockAuthService implements AuthService {
     }
     return SignInSuccess(role);
   }
+
+  @override
+  Future<RegisterResult> register({
+    required UserRole role,
+    required String name,
+    required String identifier,
+    required String password,
+  }) async {
+    final key = _key(role, identifier);
+    if (_accounts.containsKey(key)) return const RegisterDuplicate();
+    _accounts[key] = MockAccount(
+      role: role,
+      identifier: identifier,
+      password: password,
+      name: name.trim(),
+    );
+    return const RegisterSuccess();
+  }
+
+  @override
+  Future<ResetResult> requestPasswordReset({
+    required UserRole role,
+    required String identifier,
+  }) async => const ResetUnavailable();
+
+  @override
+  Future<ResetResult> verifyResetCode({
+    required UserRole role,
+    required String identifier,
+    required String code,
+  }) async => const ResetUnavailable();
+
+  @override
+  Future<ResetResult> completePasswordReset({
+    required UserRole role,
+    required String identifier,
+    required String code,
+    required String newPassword,
+  }) async => const ResetUnavailable();
 
   static String _key(UserRole role, String identifier) =>
       '${role.name}:${normalizeIdentifier(identifier)}';
@@ -51,9 +92,11 @@ class MockAccount {
     required this.role,
     required this.identifier,
     required this.password,
+    this.name = '',
   });
 
   final UserRole role;
   final String identifier;
   final String password;
+  final String name;
 }

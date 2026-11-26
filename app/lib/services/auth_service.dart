@@ -22,15 +22,81 @@ final class SignInUnavailable extends SignInResult {
   const SignInUnavailable();
 }
 
-/// Password-based sign-in with an email address or mobile number (FD9).
+sealed class RegisterResult {
+  const RegisterResult();
+}
+
+final class RegisterSuccess extends RegisterResult {
+  const RegisterSuccess();
+}
+
+/// An account with this email or mobile number already exists for the role.
+final class RegisterDuplicate extends RegisterResult {
+  const RegisterDuplicate();
+}
+
+final class RegisterUnavailable extends RegisterResult {
+  const RegisterUnavailable();
+}
+
+/// Outcome of each password-recovery step.
+sealed class ResetResult {
+  const ResetResult();
+}
+
+/// The service accepted the step (for a request: it reports that a code was
+/// sent; screens only say so after receiving this).
+final class ResetAccepted extends ResetResult {
+  const ResetAccepted();
+}
+
+/// The code was wrong or has expired.
+final class ResetInvalidCode extends ResetResult {
+  const ResetInvalidCode();
+}
+
+/// Recovery cannot be done now (for example no server connection).
+final class ResetUnavailable extends ResetResult {
+  const ResetUnavailable();
+}
+
+/// Password-based accounts identified by email address or mobile number
+/// (FD9).
 ///
 /// The real implementation calls the backend once its authentication API is
-/// defined (Phase 4). Until then the app uses `MockAuthService` from
-/// `lib/mock/`, which is for interface development only.
+/// defined (Phase 4); no endpoints are assumed here. Until then the app uses
+/// `MockAuthService` from `lib/mock/`, which is for interface development
+/// only (FD25).
 abstract interface class AuthService {
   Future<SignInResult> signIn({
     required UserRole role,
     required String identifier,
     required String password,
+  });
+
+  Future<RegisterResult> register({
+    required UserRole role,
+    required String name,
+    required String identifier,
+    required String password,
+  });
+
+  /// Asks the service to send a reset code for the account.
+  Future<ResetResult> requestPasswordReset({
+    required UserRole role,
+    required String identifier,
+  });
+
+  Future<ResetResult> verifyResetCode({
+    required UserRole role,
+    required String identifier,
+    required String code,
+  });
+
+  Future<ResetResult> completePasswordReset({
+    required UserRole role,
+    required String identifier,
+    required String code,
+    required String newPassword,
   });
 }

@@ -10,7 +10,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
-| 3C | Onboarding and authentication interfaces | In Progress — 3C.1 done; 3C.2 and 3C.3 pending |
+| 3C | Onboarding and authentication interfaces | In Progress — 3C.1 and 3C.2 done; 3C.3 pending |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
 | 3F | Account linking and consent | Pending |
@@ -26,6 +26,14 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | S02 | `1:208` | `screens/onboarding/role_choice/` | 3C.1 |
 | T01 | `1:256` | `screens/authentication/sign_in/` (traveller role) | 3C.1 |
 | C01 | `1:1952` | `screens/authentication/sign_in/` (caretaker role) | 3C.1 |
+| T03 | `1:333` | `screens/authentication/sign_in_failed/` (both roles) | 3C.2 |
+| T04 | `1:370` | `screens/authentication/register/` (traveller; real form, FD23) | 3C.2 |
+| C02 | `1:1992` | `screens/authentication/register/` (caretaker; "Caretaker account") | 3C.2 |
+| T05 | `1:407` | `screens/authentication/register_review/` | 3C.2 |
+| T06 | `1:441` | `screens/authentication/forgot_password/` | 3C.2 |
+| T07 | `1:478` | `screens/authentication/reset_code/` (T08 `1:517` replaced by inline note) | 3C.2 |
+| T09 | `1:553` | `screens/authentication/new_password/` | 3C.2 |
+| — | no frame | `registered/` and `password_changed/` confirmations (status layout, FD21) | 3C.2 |
 
 Built means implemented and covered by automated tests; device checks are
 tracked separately. The temporary Phase 1C foundation view remains the start
@@ -267,3 +275,56 @@ accessibility guidelines, validator and mock unit tests.
 
 **Gate:** format clean (68 files), analysis clean, 96/96 tests passed, debug
 APK built, `pubspec.yaml`/`pubspec.lock` unchanged, no package added.
+
+## 3C.2 record (26/11/2026) — registration, password recovery and error states
+
+**Checkpoint before this:** 3C.1 committed as `4b18ce7`; FD24 approved and
+FD26 recorded.
+
+**Figma inspected (read-only):** T03 `1:333`, T04 `1:370`, T05 `1:407`,
+T06 `1:441`, T07 `1:478`, T08 `1:517`, T09 `1:553`, C02 `1:1992`. These frames
+are demonstrations: T04 has no fields ("Tap to fill sample details"), T05/C02
+show sample people (Anish, Mum), T06–T08 use "Send demo code" and the fixed
+code 2468, and C02's "Create and link" is linking. Under FD23 the layouts,
+titles, artwork and action order are kept and the demo controls are replaced
+by real equivalents (FD27).
+
+**Navigation:**
+- Sign in → **Create account** → T04/C02 form → Continue → T05 review →
+  Create account → "Your account is ready" → Sign in (stack replaced, so Back
+  cannot resubmit). T05 **Edit details** returns to the filled form.
+- Sign in → **Forgot password?** (below the password field, FD26) → T06 →
+  Send reset code → T07 (only after the service accepts) → Continue → T09 →
+  Continue → "Password changed" → Sign in.
+- Wrong details on sign in → T03 → **Try again** (back to sign in, password
+  cleared) or **Forgot password?** (T06, replacing T03).
+- Routes are `/auth/<role>/<step>`. Steps that need earlier data (T05, T07,
+  T09) restart their flow when opened directly.
+
+**Mock behaviour (FD25):** registration stores the account in memory for the
+current app session only; signing in with it then works. Duplicates (same
+role and email/mobile, ignoring case, spaces and dashes) are refused. The
+mock cannot send messages, so every recovery step returns "not available"
+and the app says "No code was sent." T07/T09 and the success path are
+verified with a scripted test service only. No real personal data, no
+persisted passwords, no fixed codes, no endpoints.
+
+**States:** missing name/identifier/password/code, malformed identifier,
+password under 8 characters (FD27), duplicate account, registration
+unavailable, wrong or expired code, recovery unavailable, new code requested
+(only after the service accepts).
+
+**Tests:** 29 new (125 total): full mock register → sign-in loop, edit
+details, duplicates, validation, unavailable states in Nepali, recovery
+success and failure paths with a scripted service, T03 behaviour, direct-link
+restarts, 320 dp at 2× in both languages, accessibility guidelines, unit
+tests. Two 3C.1 sign-in tests were updated because rejection now opens T03.
+
+**Gate:** format clean (83 files), analysis clean, 125/125 tests passed, debug
+APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to `app/`
+and `docs/frontend/`.
+
+**Open for 3C:** 3C.3 navigation integration (Welcome as entry point);
+"Ask caretaker for help" on T03 waits for the 3H HELP flow; T10 sharing
+consent belongs to 3F; recovery cannot work on a device until the backend
+provides it; Nepali review of the new strings.

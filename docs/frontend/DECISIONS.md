@@ -225,3 +225,27 @@ Listen and HELP stay disabled until 3H. Welcome becomes the app entry point
 in 3C.3.
 Reason: Figma's T01 has no recovery link (only the excluded T02 demo does);
 these placements keep both actions close to where they are needed.
+
+### FD27 — Real equivalents for the demo account screens
+Status: Approved by student (26/11/2026), including both confirmation screens,
+the T07 resend action and the provisional 8-character minimum (subject to
+the backend's rule)
+Decision: T04/C02 collect name, email or mobile and password (Figma shows
+only "Use sample details"); T05 shows the person's own details with the
+mobile number partly hidden; T06 asks for the email or mobile and requests a
+code; T07 accepts the code from the message and "Send a new code" replaces
+T08; T09 adds the new-password field its text implies; T03's "Ask caregiver
+for help" waits for HELP (3H) and "Forgot password?" takes its place. Two
+confirmation screens ("Your account is ready", "Password changed") use the
+status layout. New passwords need at least 8 characters (client check only;
+the server's rule will take precedence). The mock never reports a recovery
+code as sent.
+Reason: Keeps the approved layouts while removing demo shortcuts, fixed codes
+and simulated success from normal flows.
+
+### FD28 — Deferred account items after 3C.2
+Status: Approved by student (26/11/2026)
+Decision: T10 sharing consent moves to 3F; "Ask caretaker for help" on T03
+moves to 3H; password recovery stays explicitly unavailable until a real
+backend supports it; temporary Material icons remain for unresolved artwork.
+Reason: Each belongs to the phase that provides its real behaviour.

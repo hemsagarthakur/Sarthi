@@ -66,4 +66,83 @@ void main() {
       isA<SignInRejected>(),
     );
   });
+
+  test('new passwords need at least 8 characters', () {
+    expect(
+      CredentialValidator.checkNewPassword(''),
+      CredentialIssue.passwordMissing,
+    );
+    expect(
+      CredentialValidator.checkNewPassword('1234567'),
+      CredentialIssue.passwordTooShort,
+    );
+    expect(CredentialValidator.checkNewPassword('12345678'), isNull);
+    expect(CredentialValidator.checkName('  '), CredentialIssue.nameMissing);
+    expect(CredentialValidator.checkCode(' '), CredentialIssue.codeMissing);
+  });
+
+  test('review hides the middle of a mobile number only', () {
+    expect(CredentialValidator.displayIdentifier('9800005678'), '98••••5678');
+    expect(
+      CredentialValidator.displayIdentifier('+977 980-000-5678'),
+      '+9••••••••5678',
+    );
+    expect(CredentialValidator.displayIdentifier('a@b.co'), 'a@b.co');
+  });
+
+  test('mock registration enables sign in and rejects duplicates', () async {
+    final auth = MockAuthService();
+    Future<RegisterResult> register(String id) => auth.register(
+      role: UserRole.traveller,
+      name: 'Test Person',
+      identifier: id,
+      password: 'long enough',
+    );
+    expect(await register('Me@Example.com'), isA<RegisterSuccess>());
+    expect(await register('me@example.com'), isA<RegisterDuplicate>());
+    expect(
+      await auth.signIn(
+        role: UserRole.traveller,
+        identifier: 'me@example.com',
+        password: 'long enough',
+      ),
+      isA<SignInSuccess>(),
+    );
+    expect(
+      await auth.signIn(
+        role: UserRole.caretaker,
+        identifier: 'me@example.com',
+        password: 'long enough',
+      ),
+      isA<SignInRejected>(),
+    );
+  });
+
+  test('mock recovery never reports a code as sent', () async {
+    final auth = MockAuthService();
+    expect(
+      await auth.requestPasswordReset(
+        role: UserRole.traveller,
+        identifier: 'me@example.com',
+      ),
+      isA<ResetUnavailable>(),
+    );
+    expect(
+      await auth.verifyResetCode(
+        role: UserRole.traveller,
+        identifier: 'me@example.com',
+        code: '1',
+      ),
+      isA<ResetUnavailable>(),
+    );
+    expect(
+      await auth.completePasswordReset(
+        role: UserRole.traveller,
+        identifier: 'me@example.com',
+        code: '1',
+        newPassword: 'long enough',
+      ),
+      isA<ResetUnavailable>(),
+    );
+  });
 }

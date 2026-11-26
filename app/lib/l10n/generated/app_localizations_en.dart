@@ -257,12 +257,145 @@ class AppLocalizationsEn extends AppLocalizations {
   String get passwordMissing => 'Please enter your password.';
 
   @override
-  String get signInRejected => 'Those details did not match. Please try again.';
-
-  @override
   String get signInUnavailable =>
       'Sign in is not working right now. Please try again later.';
 
   @override
   String get openWelcomeAction => 'Welcome screen';
+
+  @override
+  String get forgotPasswordAction => 'Forgot password?';
+
+  @override
+  String get createAccountAction => 'Create account';
+
+  @override
+  String get signInFailedTitle => 'Try your password again';
+
+  @override
+  String get signInFailedMessage =>
+      'That email, mobile number or password did not match.';
+
+  @override
+  String get tryAgainAction => 'Try again';
+
+  @override
+  String get registerTravellerTitle => 'Create your account';
+
+  @override
+  String get registerCaretakerTitle => 'Caretaker account';
+
+  @override
+  String get registerIntro =>
+      'Enter your name, email or mobile, and a password.';
+
+  @override
+  String get nameLabel => 'Name';
+
+  @override
+  String passwordRule(String count) {
+    return 'Use at least $count characters.';
+  }
+
+  @override
+  String get continueAction => 'Continue';
+
+  @override
+  String get nameMissing => 'Please enter your name.';
+
+  @override
+  String passwordTooShort(String count) {
+    return 'Please use at least $count characters.';
+  }
+
+  @override
+  String get reviewTitle => 'Check your details';
+
+  @override
+  String reviewName(String name) {
+    return 'Name: $name';
+  }
+
+  @override
+  String reviewIdentifier(String value) {
+    return 'Email or mobile: $value';
+  }
+
+  @override
+  String get reviewPassword => 'Password: ••••••••';
+
+  @override
+  String get editDetailsAction => 'Edit details';
+
+  @override
+  String get registerDuplicate =>
+      'An account with this email or mobile number already exists. Try signing in.';
+
+  @override
+  String get registerUnavailable =>
+      'Your account could not be created right now. Please try again later.';
+
+  @override
+  String get registeredTitle => 'Your account is ready';
+
+  @override
+  String get registeredMessage =>
+      'You can now sign in with your email or mobile number and password.';
+
+  @override
+  String get signInAction => 'Sign in';
+
+  @override
+  String get resetTitle => 'Reset your password';
+
+  @override
+  String get resetIntro => 'Enter the email or mobile number for your account.';
+
+  @override
+  String get sendCodeAction => 'Send reset code';
+
+  @override
+  String get resetUnavailable =>
+      'Password reset is not available right now. No code was sent. Please try again later.';
+
+  @override
+  String get codeTitlePhone => 'Check your phone';
+
+  @override
+  String get codeTitleEmail => 'Check your email';
+
+  @override
+  String get codeIntro => 'Enter the code from your message.';
+
+  @override
+  String get codeLabel => 'Code';
+
+  @override
+  String get codeMissing => 'Please enter the code.';
+
+  @override
+  String get codeInvalid =>
+      'That code did not match. Please check it and try again.';
+
+  @override
+  String get resendCodeAction => 'Send a new code';
+
+  @override
+  String get codeResent => 'A new code was requested.';
+
+  @override
+  String get newPasswordTitle => 'Create a new password';
+
+  @override
+  String get newPasswordIntro => 'Choose a password you can remember.';
+
+  @override
+  String get newPasswordLabel => 'New password';
+
+  @override
+  String get passwordChangedTitle => 'Password changed';
+
+  @override
+  String get passwordChangedMessage =>
+      'You can now sign in with your new password.';
 }

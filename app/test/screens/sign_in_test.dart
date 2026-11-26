@@ -4,19 +4,12 @@ import 'package:sarthi/mock/mock_auth_service.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/screens/common/foundation_screen.dart';
+import 'package:sarthi/screens/authentication/sign_in_failed/sign_in_failed_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 
+import '../helpers/fake_auth_service.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/pump_sarthi.dart';
-
-class _UnavailableAuth implements AuthService {
-  @override
-  Future<SignInResult> signIn({
-    required UserRole role,
-    required String identifier,
-    required String password,
-  }) async => const SignInUnavailable();
-}
 
 void main() {
   const identifier = Key('sign-in-identifier');
@@ -42,6 +35,8 @@ void main() {
     expect(find.text('Password'), findsOneWidget);
     expect(find.text('Show password'), findsOneWidget);
     expect(find.text('Login to Sarthi'), findsOneWidget);
+    expect(find.text('Forgot password?'), findsOneWidget);
+    expect(find.text('Create account'), findsOneWidget);
     expect(find.text('Back to role selection'), findsOneWidget);
     expect(
       tester
@@ -79,17 +74,13 @@ void main() {
     expect(find.text('Please enter your password.'), findsNothing);
   });
 
-  testWidgets('unknown details are rejected without leaving the screen', (
-    tester,
-  ) async {
+  testWidgets('unknown details open the T03 try-again screen', (tester) async {
     await pumpApp(tester, AppRoutePaths.travellerSignIn);
     await fill(tester, 'traveller@example.com', 'wrong');
     await tapVisible(tester, find.byKey(submit));
 
-    expect(
-      find.text('Those details did not match. Please try again.'),
-      findsOneWidget,
-    );
+    expect(find.byType(SignInFailedScreen), findsOneWidget);
+    expect(find.text('Try your password again'), findsOneWidget);
     expect(find.byType(FoundationScreen), findsNothing);
   });
 
@@ -113,10 +104,7 @@ void main() {
     );
     await fill(tester, '9800000000', 'pass word');
     await tapVisible(tester, find.byKey(submit));
-    expect(
-      find.text('Those details did not match. Please try again.'),
-      findsOneWidget,
-    );
+    expect(find.byType(SignInFailedScreen), findsOneWidget);
   });
 
   testWidgets('a matching session account signs in', (tester) async {
@@ -135,7 +123,7 @@ void main() {
     await pumpApp(
       tester,
       AppRoutePaths.caretakerSignIn,
-      authService: _UnavailableAuth(),
+      authService: FakeAuthService()..signInResult = const SignInUnavailable(),
       language: 'ne',
     );
     await fill(tester, 'carer@example.com', 'secret');

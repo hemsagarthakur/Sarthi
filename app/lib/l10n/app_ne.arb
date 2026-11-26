@@ -113,7 +113,74 @@
   "identifierMissing": "कृपया आफ्नो इमेल वा मोबाइल नम्बर लेख्नुहोस्।",
   "identifierInvalid": "कृपया आफ्नो इमेल वा मोबाइल नम्बर जाँच्नुहोस्।",
   "passwordMissing": "कृपया आफ्नो पासवर्ड लेख्नुहोस्।",
-  "signInRejected": "यी विवरण मिलेनन्। कृपया फेरि प्रयास गर्नुहोस्।",
   "signInUnavailable": "अहिले साइन इन भइरहेको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
-  "openWelcomeAction": "स्वागत पृष्ठ"
+  "openWelcomeAction": "स्वागत पृष्ठ",
+  "forgotPasswordAction": "पासवर्ड बिर्सनुभयो?",
+  "createAccountAction": "खाता बनाउनुहोस्",
+  "signInFailedTitle": "फेरि पासवर्ड प्रयास गर्नुहोस्",
+  "signInFailedMessage": "त्यो इमेल, मोबाइल नम्बर वा पासवर्ड मिलेन।",
+  "tryAgainAction": "फेरि प्रयास गर्नुहोस्",
+  "registerTravellerTitle": "आफ्नो खाता बनाउनुहोस्",
+  "registerCaretakerTitle": "हेरचाहकर्ता खाता",
+  "registerIntro": "आफ्नो नाम, इमेल वा मोबाइल, र पासवर्ड लेख्नुहोस्।",
+  "nameLabel": "नाम",
+  "passwordRule": "कम्तीमा {count} अक्षर प्रयोग गर्नुहोस्।",
+  "@passwordRule": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "continueAction": "जारी राख्नुहोस्",
+  "nameMissing": "कृपया आफ्नो नाम लेख्नुहोस्।",
+  "passwordTooShort": "कृपया कम्तीमा {count} अक्षर प्रयोग गर्नुहोस्।",
+  "@passwordTooShort": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTitle": "आफ्नो विवरण जाँच्नुहोस्",
+  "reviewName": "नाम: {name}",
+  "@reviewName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewIdentifier": "इमेल वा मोबाइल: {value}",
+  "@reviewIdentifier": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPassword": "पासवर्ड: ••••••••",
+  "editDetailsAction": "विवरण सच्याउनुहोस्",
+  "registerDuplicate": "यो इमेल वा मोबाइल नम्बरको खाता पहिले नै छ। साइन इन गरेर हेर्नुहोस्।",
+  "registerUnavailable": "अहिले खाता बन्न सकेन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "registeredTitle": "तपाईंको खाता तयार छ",
+  "registeredMessage": "अब आफ्नो इमेल वा मोबाइल नम्बर र पासवर्डले साइन इन गर्न सक्नुहुन्छ।",
+  "signInAction": "साइन इन गर्नुहोस्",
+  "resetTitle": "आफ्नो पासवर्ड रिसेट गर्नुहोस्",
+  "resetIntro": "आफ्नो खाताको इमेल वा मोबाइल नम्बर लेख्नुहोस्।",
+  "sendCodeAction": "रिसेट कोड पठाउनुहोस्",
+  "resetUnavailable": "अहिले पासवर्ड रिसेट उपलब्ध छैन। कुनै कोड पठाइएको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "codeTitlePhone": "आफ्नो फोन हेर्नुहोस्",
+  "codeTitleEmail": "आफ्नो इमेल हेर्नुहोस्",
+  "codeIntro": "सन्देशमा आएको कोड लेख्नुहोस्।",
+  "codeLabel": "कोड",
+  "codeMissing": "कृपया कोड लेख्नुहोस्।",
+  "codeInvalid": "त्यो कोड मिलेन। कृपया जाँचेर फेरि प्रयास गर्नुहोस्।",
+  "resendCodeAction": "नयाँ कोड पठाउनुहोस्",
+  "codeResent": "नयाँ कोड माग गरियो।",
+  "newPasswordTitle": "नयाँ पासवर्ड बनाउनुहोस्",
+  "newPasswordIntro": "सम्झन सकिने पासवर्ड छान्नुहोस्।",
+  "newPasswordLabel": "नयाँ पासवर्ड",
+  "passwordChangedTitle": "पासवर्ड परिवर्तन भयो",
+  "passwordChangedMessage": "अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।"
 }

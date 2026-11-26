@@ -259,12 +259,144 @@ class AppLocalizationsNe extends AppLocalizations {
   String get passwordMissing => 'कृपया आफ्नो पासवर्ड लेख्नुहोस्।';
 
   @override
-  String get signInRejected => 'यी विवरण मिलेनन्। कृपया फेरि प्रयास गर्नुहोस्।';
-
-  @override
   String get signInUnavailable =>
       'अहिले साइन इन भइरहेको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
 
   @override
   String get openWelcomeAction => 'स्वागत पृष्ठ';
+
+  @override
+  String get forgotPasswordAction => 'पासवर्ड बिर्सनुभयो?';
+
+  @override
+  String get createAccountAction => 'खाता बनाउनुहोस्';
+
+  @override
+  String get signInFailedTitle => 'फेरि पासवर्ड प्रयास गर्नुहोस्';
+
+  @override
+  String get signInFailedMessage => 'त्यो इमेल, मोबाइल नम्बर वा पासवर्ड मिलेन।';
+
+  @override
+  String get tryAgainAction => 'फेरि प्रयास गर्नुहोस्';
+
+  @override
+  String get registerTravellerTitle => 'आफ्नो खाता बनाउनुहोस्';
+
+  @override
+  String get registerCaretakerTitle => 'हेरचाहकर्ता खाता';
+
+  @override
+  String get registerIntro =>
+      'आफ्नो नाम, इमेल वा मोबाइल, र पासवर्ड लेख्नुहोस्।';
+
+  @override
+  String get nameLabel => 'नाम';
+
+  @override
+  String passwordRule(String count) {
+    return 'कम्तीमा $count अक्षर प्रयोग गर्नुहोस्।';
+  }
+
+  @override
+  String get continueAction => 'जारी राख्नुहोस्';
+
+  @override
+  String get nameMissing => 'कृपया आफ्नो नाम लेख्नुहोस्।';
+
+  @override
+  String passwordTooShort(String count) {
+    return 'कृपया कम्तीमा $count अक्षर प्रयोग गर्नुहोस्।';
+  }
+
+  @override
+  String get reviewTitle => 'आफ्नो विवरण जाँच्नुहोस्';
+
+  @override
+  String reviewName(String name) {
+    return 'नाम: $name';
+  }
+
+  @override
+  String reviewIdentifier(String value) {
+    return 'इमेल वा मोबाइल: $value';
+  }
+
+  @override
+  String get reviewPassword => 'पासवर्ड: ••••••••';
+
+  @override
+  String get editDetailsAction => 'विवरण सच्याउनुहोस्';
+
+  @override
+  String get registerDuplicate =>
+      'यो इमेल वा मोबाइल नम्बरको खाता पहिले नै छ। साइन इन गरेर हेर्नुहोस्।';
+
+  @override
+  String get registerUnavailable =>
+      'अहिले खाता बन्न सकेन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get registeredTitle => 'तपाईंको खाता तयार छ';
+
+  @override
+  String get registeredMessage =>
+      'अब आफ्नो इमेल वा मोबाइल नम्बर र पासवर्डले साइन इन गर्न सक्नुहुन्छ।';
+
+  @override
+  String get signInAction => 'साइन इन गर्नुहोस्';
+
+  @override
+  String get resetTitle => 'आफ्नो पासवर्ड रिसेट गर्नुहोस्';
+
+  @override
+  String get resetIntro => 'आफ्नो खाताको इमेल वा मोबाइल नम्बर लेख्नुहोस्।';
+
+  @override
+  String get sendCodeAction => 'रिसेट कोड पठाउनुहोस्';
+
+  @override
+  String get resetUnavailable =>
+      'अहिले पासवर्ड रिसेट उपलब्ध छैन। कुनै कोड पठाइएको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get codeTitlePhone => 'आफ्नो फोन हेर्नुहोस्';
+
+  @override
+  String get codeTitleEmail => 'आफ्नो इमेल हेर्नुहोस्';
+
+  @override
+  String get codeIntro => 'सन्देशमा आएको कोड लेख्नुहोस्।';
+
+  @override
+  String get codeLabel => 'कोड';
+
+  @override
+  String get codeMissing => 'कृपया कोड लेख्नुहोस्।';
+
+  @override
+  String get codeInvalid =>
+      'त्यो कोड मिलेन। कृपया जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get resendCodeAction => 'नयाँ कोड पठाउनुहोस्';
+
+  @override
+  String get codeResent => 'नयाँ कोड माग गरियो।';
+
+  @override
+  String get newPasswordTitle => 'नयाँ पासवर्ड बनाउनुहोस्';
+
+  @override
+  String get newPasswordIntro => 'सम्झन सकिने पासवर्ड छान्नुहोस्।';
+
+  @override
+  String get newPasswordLabel => 'नयाँ पासवर्ड';
+
+  @override
+  String get passwordChangedTitle => 'पासवर्ड परिवर्तन भयो';
+
+  @override
+  String get passwordChangedMessage =>
+      'अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।';
 }

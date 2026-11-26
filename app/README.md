@@ -39,7 +39,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
-| 3C — Onboarding and authentication | In Progress — 3C.1 (welcome, role choice, sign in) done |
+| 3C — Onboarding and authentication | In Progress — 3C.1 and 3C.2 done; 3C.3 navigation integration pending |
 | 3D–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -64,6 +64,12 @@ the gallery launches on the phone; the detailed checks below are still to do.
 screen, with validation and a temporary in-memory mock sign-in (`lib/mock/`,
 no built-in accounts). In debug builds, tap **Welcome screen** on the start
 view to open them. Format, analysis, 96 tests and the debug APK build pass.
+
+3C.2 (26/11/2026): registration (T04/C02, review T05, confirmation),
+password recovery (T06, T07, T09, confirmation) and the T03 try-again screen.
+Mock registration lasts for the app session and allows sign-in; the mock
+cannot send codes, so recovery shows "No code was sent". Format, analysis,
+125 tests and the debug APK build pass.
 
 ### 3B component check on Android
 

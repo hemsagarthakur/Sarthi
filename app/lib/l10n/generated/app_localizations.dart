@@ -572,12 +572,6 @@ abstract class AppLocalizations {
   /// **'Please enter your password.'**
   String get passwordMissing;
 
-  /// Shown when sign-in details are not recognised.
-  ///
-  /// In en, this message translates to:
-  /// **'Those details did not match. Please try again.'**
-  String get signInRejected;
-
   /// Shown when sign-in cannot be attempted.
   ///
   /// In en, this message translates to:
@@ -589,6 +583,246 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Welcome screen'**
   String get openWelcomeAction;
+
+  /// Opens password recovery from sign in (FD26).
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get forgotPasswordAction;
+
+  /// Opens registration from sign in, and confirms it on T05.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountAction;
+
+  /// Title of T03.
+  ///
+  /// In en, this message translates to:
+  /// **'Try your password again'**
+  String get signInFailedTitle;
+
+  /// Message on T03.
+  ///
+  /// In en, this message translates to:
+  /// **'That email, mobile number or password did not match.'**
+  String get signInFailedMessage;
+
+  /// Returns from T03 to sign in.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get tryAgainAction;
+
+  /// Title of T04.
+  ///
+  /// In en, this message translates to:
+  /// **'Create your account'**
+  String get registerTravellerTitle;
+
+  /// Title of C02 (FD22).
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker account'**
+  String get registerCaretakerTitle;
+
+  /// Supporting text on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name, email or mobile, and a password.'**
+  String get registerIntro;
+
+  /// Name field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get nameLabel;
+
+  /// Hint under a new password field.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least {count} characters.'**
+  String passwordRule(String count);
+
+  /// Moves to the next step.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAction;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your name.'**
+  String get nameMissing;
+
+  /// Validation message for a short new password.
+  ///
+  /// In en, this message translates to:
+  /// **'Please use at least {count} characters.'**
+  String passwordTooShort(String count);
+
+  /// Title of T05.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your details'**
+  String get reviewTitle;
+
+  /// Name line on T05.
+  ///
+  /// In en, this message translates to:
+  /// **'Name: {name}'**
+  String reviewName(String name);
+
+  /// Identifier line on T05.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or mobile: {value}'**
+  String reviewIdentifier(String value);
+
+  /// Password line on T05; the password is never shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Password: ••••••••'**
+  String get reviewPassword;
+
+  /// Returns from T05 to the form.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit details'**
+  String get editDetailsAction;
+
+  /// Registration duplicate message.
+  ///
+  /// In en, this message translates to:
+  /// **'An account with this email or mobile number already exists. Try signing in.'**
+  String get registerDuplicate;
+
+  /// Registration unavailable message.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account could not be created right now. Please try again later.'**
+  String get registerUnavailable;
+
+  /// Registration confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is ready'**
+  String get registeredTitle;
+
+  /// Registration confirmation message.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now sign in with your email or mobile number and password.'**
+  String get registeredMessage;
+
+  /// Goes to sign in after a confirmation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInAction;
+
+  /// Title of T06.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get resetTitle;
+
+  /// Supporting text on T06.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the email or mobile number for your account.'**
+  String get resetIntro;
+
+  /// Requests a reset code on T06.
+  ///
+  /// In en, this message translates to:
+  /// **'Send reset code'**
+  String get sendCodeAction;
+
+  /// Shown when recovery cannot be done.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset is not available right now. No code was sent. Please try again later.'**
+  String get resetUnavailable;
+
+  /// Title of T07 for a mobile number.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your phone'**
+  String get codeTitlePhone;
+
+  /// Title of T07 for an email address.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your email'**
+  String get codeTitleEmail;
+
+  /// Supporting text on T07.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code from your message.'**
+  String get codeIntro;
+
+  /// Reset code field label.
+  ///
+  /// In en, this message translates to:
+  /// **'Code'**
+  String get codeLabel;
+
+  /// Validation message.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the code.'**
+  String get codeMissing;
+
+  /// Shown when a reset code is wrong or expired.
+  ///
+  /// In en, this message translates to:
+  /// **'That code did not match. Please check it and try again.'**
+  String get codeInvalid;
+
+  /// Requests another reset code on T07.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a new code'**
+  String get resendCodeAction;
+
+  /// Shown only after the service accepts a new request.
+  ///
+  /// In en, this message translates to:
+  /// **'A new code was requested.'**
+  String get codeResent;
+
+  /// Title of T09.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a new password'**
+  String get newPasswordTitle;
+
+  /// Supporting text on T09.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a password you can remember.'**
+  String get newPasswordIntro;
+
+  /// New password field label.
+  ///
+  /// In en, this message translates to:
+  /// **'New password'**
+  String get newPasswordLabel;
+
+  /// Password reset confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Password changed'**
+  String get passwordChangedTitle;
+
+  /// Password reset confirmation message.
+  ///
+  /// In en, this message translates to:
+  /// **'You can now sign in with your new password.'**
+  String get passwordChangedMessage;
 }
 
 class _AppLocalizationsDelegate

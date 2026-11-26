@@ -342,10 +342,6 @@
   "@passwordMissing": {
     "description": "Validation message."
   },
-  "signInRejected": "Those details did not match. Please try again.",
-  "@signInRejected": {
-    "description": "Shown when sign-in details are not recognised."
-  },
   "signInUnavailable": "Sign in is not working right now. Please try again later.",
   "@signInUnavailable": {
     "description": "Shown when sign-in cannot be attempted."
@@ -353,5 +349,185 @@
   "openWelcomeAction": "Welcome screen",
   "@openWelcomeAction": {
     "description": "Debug-only button that opens the welcome screen."
+  },
+  "forgotPasswordAction": "Forgot password?",
+  "@forgotPasswordAction": {
+    "description": "Opens password recovery from sign in (FD26)."
+  },
+  "createAccountAction": "Create account",
+  "@createAccountAction": {
+    "description": "Opens registration from sign in, and confirms it on T05."
+  },
+  "signInFailedTitle": "Try your password again",
+  "@signInFailedTitle": {
+    "description": "Title of T03."
+  },
+  "signInFailedMessage": "That email, mobile number or password did not match.",
+  "@signInFailedMessage": {
+    "description": "Message on T03."
+  },
+  "tryAgainAction": "Try again",
+  "@tryAgainAction": {
+    "description": "Returns from T03 to sign in."
+  },
+  "registerTravellerTitle": "Create your account",
+  "@registerTravellerTitle": {
+    "description": "Title of T04."
+  },
+  "registerCaretakerTitle": "Caretaker account",
+  "@registerCaretakerTitle": {
+    "description": "Title of C02 (FD22)."
+  },
+  "registerIntro": "Enter your name, email or mobile, and a password.",
+  "@registerIntro": {
+    "description": "Supporting text on T04/C02."
+  },
+  "nameLabel": "Name",
+  "@nameLabel": {
+    "description": "Name field label."
+  },
+  "passwordRule": "Use at least {count} characters.",
+  "@passwordRule": {
+    "description": "Hint under a new password field.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "continueAction": "Continue",
+  "@continueAction": {
+    "description": "Moves to the next step."
+  },
+  "nameMissing": "Please enter your name.",
+  "@nameMissing": {
+    "description": "Validation message."
+  },
+  "passwordTooShort": "Please use at least {count} characters.",
+  "@passwordTooShort": {
+    "description": "Validation message for a short new password.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewTitle": "Check your details",
+  "@reviewTitle": {
+    "description": "Title of T05."
+  },
+  "reviewName": "Name: {name}",
+  "@reviewName": {
+    "description": "Name line on T05.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewIdentifier": "Email or mobile: {value}",
+  "@reviewIdentifier": {
+    "description": "Identifier line on T05.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewPassword": "Password: ••••••••",
+  "@reviewPassword": {
+    "description": "Password line on T05; the password is never shown."
+  },
+  "editDetailsAction": "Edit details",
+  "@editDetailsAction": {
+    "description": "Returns from T05 to the form."
+  },
+  "registerDuplicate": "An account with this email or mobile number already exists. Try signing in.",
+  "@registerDuplicate": {
+    "description": "Registration duplicate message."
+  },
+  "registerUnavailable": "Your account could not be created right now. Please try again later.",
+  "@registerUnavailable": {
+    "description": "Registration unavailable message."
+  },
+  "registeredTitle": "Your account is ready",
+  "@registeredTitle": {
+    "description": "Registration confirmation title."
+  },
+  "registeredMessage": "You can now sign in with your email or mobile number and password.",
+  "@registeredMessage": {
+    "description": "Registration confirmation message."
+  },
+  "signInAction": "Sign in",
+  "@signInAction": {
+    "description": "Goes to sign in after a confirmation."
+  },
+  "resetTitle": "Reset your password",
+  "@resetTitle": {
+    "description": "Title of T06."
+  },
+  "resetIntro": "Enter the email or mobile number for your account.",
+  "@resetIntro": {
+    "description": "Supporting text on T06."
+  },
+  "sendCodeAction": "Send reset code",
+  "@sendCodeAction": {
+    "description": "Requests a reset code on T06."
+  },
+  "resetUnavailable": "Password reset is not available right now. No code was sent. Please try again later.",
+  "@resetUnavailable": {
+    "description": "Shown when recovery cannot be done."
+  },
+  "codeTitlePhone": "Check your phone",
+  "@codeTitlePhone": {
+    "description": "Title of T07 for a mobile number."
+  },
+  "codeTitleEmail": "Check your email",
+  "@codeTitleEmail": {
+    "description": "Title of T07 for an email address."
+  },
+  "codeIntro": "Enter the code from your message.",
+  "@codeIntro": {
+    "description": "Supporting text on T07."
+  },
+  "codeLabel": "Code",
+  "@codeLabel": {
+    "description": "Reset code field label."
+  },
+  "codeMissing": "Please enter the code.",
+  "@codeMissing": {
+    "description": "Validation message."
+  },
+  "codeInvalid": "That code did not match. Please check it and try again.",
+  "@codeInvalid": {
+    "description": "Shown when a reset code is wrong or expired."
+  },
+  "resendCodeAction": "Send a new code",
+  "@resendCodeAction": {
+    "description": "Requests another reset code on T07."
+  },
+  "codeResent": "A new code was requested.",
+  "@codeResent": {
+    "description": "Shown only after the service accepts a new request."
+  },
+  "newPasswordTitle": "Create a new password",
+  "@newPasswordTitle": {
+    "description": "Title of T09."
+  },
+  "newPasswordIntro": "Choose a password you can remember.",
+  "@newPasswordIntro": {
+    "description": "Supporting text on T09."
+  },
+  "newPasswordLabel": "New password",
+  "@newPasswordLabel": {
+    "description": "New password field label."
+  },
+  "passwordChangedTitle": "Password changed",
+  "@passwordChangedTitle": {
+    "description": "Password reset confirmation title."
+  },
+  "passwordChangedMessage": "You can now sign in with your new password.",
+  "@passwordChangedMessage": {
+    "description": "Password reset confirmation message."
   }
 }
