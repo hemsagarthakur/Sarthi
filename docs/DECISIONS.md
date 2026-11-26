@@ -366,3 +366,17 @@ while future database services need bounded reuse and predictable cleanup.
 Separating validation from app import also enables credential-free unit tests.
 Effect on users: No live database call exists yet. Pool behavior is verified
 with mocks; authenticated acquisition remains for Phase 1E.5.
+
+### D28 — Keep process liveness separate from database readiness
+Date: 26/11/2026
+Decision: Preserve `/api/health` as an exact database-independent liveness
+contract and add `/api/ready` for a bounded `SELECT 1` through the shared pool.
+Return a generic 503 `DATABASE_UNAVAILABLE` response for acquisition, query or
+timeout failure, without exposing database or driver details.
+Options considered: Adding database access to the existing health route or
+returning raw mysql2 errors.
+Reason: Process monitoring and dependency readiness answer different questions.
+Keeping them separate allows the server to report that it is running while the
+database is unavailable and prevents internal connection data from leaking.
+Effect on users: Operators gain a truthful readiness signal. No application
+table, record or traveller/caretaker API is introduced.

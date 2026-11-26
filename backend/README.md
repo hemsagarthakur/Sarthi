@@ -105,6 +105,19 @@ of `npm start`; stop it with Ctrl+C. The health route returns HTTP 200,
 It indicates only that the API process responds. It does not check MySQL or
 other services.
 
+Database readiness is separate:
+
+```bash
+curl -i http://localhost:3000/api/ready
+```
+
+A successful database check returns HTTP 200 and
+`{"success":true,"message":"Sarthi API is ready","status":"ready"}`.
+Connection, query or timeout failure returns HTTP 503 and
+`{"success":false,"message":"Database unavailable","code":"DATABASE_UNAVAILABLE"}`.
+Responses never include host, password, connection strings, driver details or
+stack traces. A readiness failure does not change the liveness response.
+
 ## API response and error convention
 
 Successful responses use `{ "success": true, "message": "..." }` plus only
@@ -161,8 +174,8 @@ Phase 1E.3 installs `mysql2` as the CommonJS-compatible production driver.
 Both `require('mysql2')` and `require('mysql2/promise')` load on Node 24.13.0,
 and the promise entry point provides `createPool`. This checkpoint does not
 create a pool, load a password, connect to MySQL or execute SQL. Configuration
-and pool construction are implemented in Phase 1E.4; live MySQL 9.5
-connectivity is verified later.
+and pool construction were implemented in Phase 1E.4; live MySQL 9.5
+connectivity was then verified in Phase 1E.5.
 
 Verify only the installed interfaces with:
 
@@ -185,5 +198,27 @@ Importing `src/app.js` does not import the pool, require database credentials
 or contact MySQL. The liveness health route therefore remains available when
 the database is unconfigured. Actual restricted credentials belong only in
 ignored `backend/.env`; the Express process never loads
-`database/.env.admin`. Live acquisition and shutdown against MySQL are deferred
-to Phase 1E.5.
+`database/.env.admin`. Phase 1E.5 verified live acquisition and shutdown.
+
+## Live database verification
+
+Phase 1E.5 verified the rotated restricted runtime credential through the
+existing pool without printing it. Read-only checks confirmed MySQL 9.5.0,
+database `sarthi`, authenticated account `sarthi_app@127.0.0.1`, `SELECT 1`,
+an empty table list, sequential reuse, release and clean shutdown.
+
+`src/services/database-readiness.service.js` performs a bounded `SELECT 1`.
+It bounds connection acquisition, applies the remaining deadline to the query,
+releases acquired connections and translates all internal failures to a safe
+503 application error. Ordinary Jest tests inject mocked pools and require no
+MySQL process or credential.
+
+For local verification after privately configuring `backend/.env`:
+
+```bash
+npm start
+curl -i http://127.0.0.1:3000/api/health
+curl -i http://127.0.0.1:3000/api/ready
+```
+
+Do not place credentials in commands or commit the local environment file.

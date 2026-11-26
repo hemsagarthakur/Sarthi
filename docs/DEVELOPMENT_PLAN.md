@@ -293,3 +293,17 @@ shutdown with sanitized failures and `utf8mb4` configuration. Six suites and
 functions and 99.23% lines. App import and the exact health response pass
 without database credentials. Dependencies and lockfile are unchanged, and no
 live connection or SQL occurred. Phase 1E remains in progress; 1E.5 is next.
+
+Phase 1E.5 is completed. After student confirmation of credential rotation,
+non-secret preflight checks confirmed an ignored runtime file, validated
+`sarthi_app` settings, administrative isolation and reachable MySQL. Read-only
+pool operations verified the MySQL 9.5.0 handshake, active `sarthi` database,
+intended authenticated account, `SELECT 1`, empty schema, sequential reuse,
+release and shutdown. A bounded readiness service and separate `/api/ready`
+endpoint return safe 200 or 503 contracts without changing `/api/health`.
+Live controlled processes verified real readiness and isolated database
+failure while liveness remained 200. Eight suites and 69 tests passed;
+coverage is 98.32% statements, 93.85% branches, 100% functions and 99.4%
+lines. Both audits report zero vulnerabilities. Dependencies and lockfile are
+unchanged; no database state changed. Phase 1E remains in progress; 1E.6 is
+next. Parallel ownership and Phase 1F deferrals remain unchanged.

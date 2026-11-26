@@ -131,5 +131,12 @@ SHOW TABLES;
 The student reported the expected non-secret results. Phase 1E.3 installed
 mysql2 3.24.6 and verified its CommonJS and promise interfaces without making
 a database connection. Phase 1E.4 added validated runtime configuration and a
-lazy reusable pool without connecting. Live connectivity, health integration
-and migrations remain future checkpoints.
+lazy reusable pool without connecting. Live connectivity and readiness
+followed in Phase 1E.5; migrations remain a future checkpoint.
+
+Phase 1E.5 subsequently used the rotated `sarthi_app` credential from ignored
+`backend/.env` for read-only verification. The mysql2 pool authenticated to
+MySQL 9.5.0, selected `sarthi`, returned `1`, reported the intended account,
+found no tables, reused sequential access and closed cleanly. The API now has a
+separate bounded database readiness check; liveness remains independent.
+Schema migrations, tables and application data remain unimplemented.

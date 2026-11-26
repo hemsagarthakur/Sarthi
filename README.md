@@ -98,7 +98,7 @@ The detailed phase scope and verification gates are in
 | 1E.2 | Sarthi database and restricted database user | Completed |
 | 1E.3 | MySQL driver installation | Completed |
 | 1E.4 | Database configuration and connection pool | Completed |
-| 1E.5 | Database connectivity and health verification | Pending |
+| 1E.5 | Database connectivity and health verification | Completed |
 | 1E.6 | Database testing and final verification | Pending |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
@@ -291,7 +291,7 @@ so its phase remains In Progress. Codex will not edit `app/`, `app/README.md`
 or `docs/frontend/`, and will not switch, merge, rebase or push either branch
 without explicit student authorization. Phase 1F changes that require Flutter
 files must be coordinated before implementation. The next approved
-backend/database checkpoint is Phase 1E.5; it has not started.
+backend/database checkpoint is Phase 1E.6; it has not started.
 
 ### Phase 1E.3 completion checkpoint (26/11/2026)
 
@@ -322,9 +322,30 @@ release and shutdown. Importing the Express app does not validate database
 credentials or create a pool. Six suites and 62 tests pass; coverage is 98.54%
 statements, 96.03% branches, 100% functions and 99.23% lines. The exact health
 response still works without database credentials. Dependencies and lockfile
-are unchanged. No live connection or SQL operation occurred, so Phase 1E.5
-must receive valid rotated `sarthi_app` credentials through `backend/.env`.
-Phase 1E remains In Progress; Phase 1E.5 is next and has not started.
+are unchanged. No live connection or SQL operation occurred in that checkpoint;
+Phase 1E.5 followed after rotated `sarthi_app` credentials were configured.
+
+### Phase 1E.5 completion checkpoint (26/11/2026)
+
+After the student confirmed password rotation, the restricted runtime
+configuration passed validation without exposing values. The existing pool
+completed a mysql2 handshake with MySQL 9.5.0, returned `1`, selected `sarthi`,
+authenticated as `sarthi_app@127.0.0.1`, found no application tables, reused
+the pool and sequential connection, released acquisitions and shut down cleanly.
+
+`GET /api/health` remains database-independent and retains its exact HTTP 200
+contract. A bounded readiness service now backs `GET /api/ready`: it returns
+HTTP 200 with `{"success":true,"message":"Sarthi API is ready","status":"ready"}`
+when `SELECT 1` succeeds, or safe HTTP 503 `DATABASE_UNAVAILABLE` JSON when
+acquisition, query or timeout fails. Controlled live processes verified real
+200 readiness and isolated 503 readiness while liveness stayed 200.
+
+Eight suites and 69 tests pass. Coverage is 98.32% statements, 93.85%
+branches, 100% functions and 99.4% lines. Full and production npm audits find
+zero vulnerabilities; dependencies and lockfile are unchanged. No table,
+record, user, password or grant changed. Phase 1E remains In Progress; Phase
+1E.6 is next and has not started. Parallel ownership and Phase 1F Android
+deferrals remain unchanged.
 
 ### Current verification gate
 
