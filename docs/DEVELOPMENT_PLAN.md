@@ -366,3 +366,31 @@ stability. Stop only verification-owned processes and record model, Android
 version, date and outcomes without a full device serial or private data.
 Phase 1F.3 performs the final regressions and documentation gate. Overall
 Phase 1 remains In Progress and Phase 2 remains Pending.
+
+Phase 1F.2 is completed. The approved ownership exception added only the
+debug-only `app/tool/api_connectivity_probe.dart` on `main`; no other Flutter
+file or the `feature/frontend` worktree changed. On the Realme RMX3471 running
+Android 14, the probe used the existing API configuration/client and ADB
+reverse to validate exact health/readiness 200 responses from the real local
+Express/MySQL stack. It then passed backend-unavailable handling and recovery.
+An isolated verification-owned backend with unused database port 65534
+returned health 200 and exact sanitized readiness 503; restoring the normal
+backend returned both endpoints to 200 without stopping MySQL or changing a
+credential, schema, grant or record.
+
+The existing physical secure-storage probe passed write, read and delete.
+English and Nepali each survived force-stop/restart. Path and named forward
+navigation, visible Back and Android system Back passed. UIAutomator confirmed
+semantic labels for content and actions. The device's normal settings UI
+temporarily applied Very large text (`font_scale=1.6`); screens stayed
+scrollable, actions remained reachable, the navigation view did not overflow
+and the setting was restored to 1.0. The normal app and English preference
+were restored, ADB reverse was removed, ports 3000/65534 were released and all
+verification-owned backend processes stopped.
+
+Final checkpoint regression passed clean Flutter analysis, all 26 Flutter
+tests, all 73 backend tests, the live read-only database verifier and the
+unchanged eight-package dependency listing. Debug startup required waiting for
+the activity's fully drawn event before visual capture, but no crash or
+instability occurred. Phase 1F.2 is Completed. Phase 1F.3 remains Pending,
+overall Phase 1 remains In Progress, and Phase 2 has not started.

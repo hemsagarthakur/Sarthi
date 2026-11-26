@@ -427,5 +427,35 @@ Reason: The current Dio object has no API method or call, so neither ordinary
 app launch nor host curl proves that the physical Android process reached
 Express. A separate debug entry point follows the existing secure-storage
 probe pattern while minimizing merge and user-facing behavior risk.
-Effect on users: 1F.2 is blocked only on this explicit approval/coordination
-step. Phase 3's active Flutter worktree remains untouched by Phase 1F.1.
+Effect on users: At the close of 1F.1, 1F.2 was blocked only on this explicit
+approval/coordination step. D32 records the later approval; Phase 3's active
+Flutter worktree remained untouched.
+
+### D32 — Limit the approved Flutter ownership exception to one probe
+Date: 26/11/2026
+Decision: Add only `app/tool/api_connectivity_probe.dart` on `main` for 1F.2.
+Keep it debug-only, reuse the existing `AppConfig` and `ApiClient`, validate
+exact success and controlled-failure contracts, close Dio and persist nothing.
+Do not modify any other Flutter file or the `feature/frontend` worktree.
+Options considered: Adding API methods or a permanent diagnostic screen, or
+running the probe from the concurrently changing frontend worktree.
+Reason: The student explicitly approved this narrow exception, and read-only
+preflight confirmed there was no overlapping diagnostic file.
+Effect on users: Native connectivity can be proven without changing normal app
+navigation, dependencies, production behavior or Phase 3 ownership.
+
+### D33 — Use reversible native checks and isolated dependency failures
+Date: 26/11/2026
+Decision: Verify backend loss by stopping only the owned Express process, and
+verify database loss through a separate backend using unused port 65534 and a
+short timeout. Never stop MySQL or change credentials. Apply the OEM Very large
+font setting through its normal Settings UI because direct ADB setting writes
+are denied, then restore the original value and normal application state.
+Options considered: Stopping MySQL, editing the runtime credential file,
+leaving ADB reverse/device settings active, or treating widget tests as native
+evidence.
+Reason: Controlled, reversible changes demonstrate real Android failure and
+accessibility behavior while preserving student services and data.
+Effect on users: Health/readiness failure and recovery, secure storage,
+preferences, large text, semantics and navigation now have physical-device
+evidence. Phase 1 still requires the separate 1F.3 closure gate.
