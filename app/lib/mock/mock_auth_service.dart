@@ -38,6 +38,7 @@ class MockAuthService implements AuthService {
         id: _key(role, account.identifier),
         role: role,
         name: account.name,
+        identifier: account.identifier,
       ),
     );
   }

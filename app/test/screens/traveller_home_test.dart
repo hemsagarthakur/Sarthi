@@ -213,6 +213,8 @@ void main() {
 
   testWidgets('sign out closes every traveller screen', (tester) async {
     await openHome(tester);
+    expect(find.byKey(const Key('sign-out')), findsNothing);
+    await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const Key('sign-out')));
     expect(find.byType(SignInScreen), findsOneWidget);
     for (final location in [
@@ -259,7 +261,7 @@ void main() {
         textScale: 2,
       );
       expect(tester.takeException(), isNull);
-      final last = find.byKey(const Key('sign-out'));
+      final last = find.byKey(const Key('settings'));
       await tester.scrollUntilVisible(
         last,
         300,

@@ -11,7 +11,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
-| 3D | Traveller module | In Progress — 3D.1 and 3D.2 done |
+| 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
 | 3E | Caretaker module | Pending |
 | 3F | Account linking and consent | Pending |
 | 3G | Routes and journey navigation | Pending |
@@ -39,11 +39,12 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | D01 | `1:627` | `screens/traveller/home/` (replaces the traveller placeholder) | 3D.1 |
 | N01 | `1:686` | `screens/traveller/new_place/` | 3D.1 |
 | — | no frame | `traveller/destination/` — chosen place until J01 (3G) | 3D.1 |
-| — | no frame | `common/not_ready/` — honest "not ready yet" (now only Settings) | 3D.1 |
+| — | no frame | `common/not_ready/` — honest "not ready yet" (Settings, Link a caretaker) | 3D.1 |
 | N02 | `1:725` | `screens/traveller/place_request/` (with no-caretaker and pending states) | 3D.2 |
 | N03 | `1:763` | `screens/traveller/place_request_sent/` | 3D.2 |
 | Y01 | `1:1533` | `screens/traveller/trip_history/` | 3D.2 |
 | Y02 | `1:1569` | `screens/traveller/trip_detail/` | 3D.2 |
+| L01 | `76:2636` | `screens/traveller/profile/` (standard header; FD32) | 3D.3 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -489,3 +490,59 @@ of the traveller's saved places (FD31), with one more test.
 debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
 `app/` and `docs/frontend/`; caretaker placeholder and authentication
 unchanged.
+
+## 3D.3 record (26/11/2026) — traveller profile, navigation and verification
+
+**Checkpoint before this:** 3D.2 committed as `39058e2`, after FD31 approval
+and one refinement (Repeat only while the destination is still saved).
+
+**Figma inspected (read-only):** L01 "Traveller account" `76:2636`
+(and the D01 profile icon `76:2730`).
+
+**Profile (L01):** "My profile", an account card with "<name> • Traveller"
+(or "Traveller" when no name) and the email or partly hidden mobile the
+traveller signed in with — never a password, token or internal id — then
+"Linked caretakers" from `CaretakerLinkService` (empty by default, with
+loading and failure/retry), Link a caretaker (not ready, 3F), Settings (not
+ready, 3H), Sign out (moved here from D01) and Back to home. Figma's sample
+rows (Mum, Aunt) and the "Account details and preferences" caption are not
+used.
+
+**Header (C3 for D01/L01, FD32):** D01 keeps the language pill and adds a
+56 dp round profile button after it, as in Figma. When the header cannot
+fit on one line, the pill and the profile button share the second line. L01
+uses the standard header with Listen and HELP.
+
+**Workflow now:** Welcome → role → sign in → D01 (greeting, saved places,
+New place, Recent trips, Settings, profile) → destination / N01 → N02 → N03 /
+Y01 → Y02 / L01 → Sign out. All traveller routes need a signed-in
+traveller; data is scoped to that traveller's id.
+
+**Temporary screens:** the traveller signed-in placeholder was replaced in
+3D.1. Remaining by design: the caretaker placeholder (until C06, 3E), the
+destination screen (until J01, 3G), and "not ready" for Settings (3H) and
+linking (3F).
+
+**Tests:** 13 new (188 total): header layout at 440 dp and 320 dp/2× in both
+languages, profile content, password and id never shown, masked mobile, no
+invented caretakers, per-traveller links, failure/retry, not-ready actions,
+Back, sign-out from the profile, caretaker blocked, Nepali text, and a full
+workflow from Welcome to sign-out. Four earlier tests now sign out through
+the profile.
+
+**Gate:** format clean (115 files), analysis clean, 188/188 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; caretaker module and authentication unchanged.
+
+**3D acceptance review:** scope D01 (with profile entry), N01–N03, Y01–Y02
+done, plus L01; few choices per screen (L01 has four actions: Figma's three
+plus Sign out); empty states approved (FD30, FD31); names from data (C12);
+automated tests for every screen, navigation, empty data, both locales and
+2× text. **Outstanding (not passed):** original home/centre/market and
+person artwork still temporary icons (FD20), so C2 (same building for
+Work/Centre and Library) cannot be checked yet; phone spot-check of the new
+header and screens; Nepali review.
+
+**Backend dependencies for 3D:** saved places, trip history, place requests
+and caretaker links need real APIs; the account identifier and name come
+from the real sign-in response.

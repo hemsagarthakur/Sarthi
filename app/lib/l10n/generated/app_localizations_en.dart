@@ -589,4 +589,44 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tripNotFound => 'This trip is not in your recent trips.';
+
+  @override
+  String get profileTitle => 'My profile';
+
+  @override
+  String get roleTravellerLabel => 'Traveller';
+
+  @override
+  String accountNameRole(String name, String role) {
+    return '$name • $role';
+  }
+
+  @override
+  String accountMobile(String value) {
+    return 'Mobile: $value';
+  }
+
+  @override
+  String accountEmail(String value) {
+    return 'Email: $value';
+  }
+
+  @override
+  String get linkedCaretakersTitle => 'Linked caretakers';
+
+  @override
+  String get noLinkedCaretakers => 'No caretakers are linked yet.';
+
+  @override
+  String get linkedStatus => 'Linked';
+
+  @override
+  String get linkCaretakerAction => 'Link a caretaker';
+
+  @override
+  String get backToHomeAction => 'Back to home';
+
+  @override
+  String get linkCaretakerNotReady =>
+      'Linking a caretaker will be added in a later version.';
 }

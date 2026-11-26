@@ -318,5 +318,40 @@
   "tripCompletedTitle": "यात्रा पूरा भयो",
   "tripEndedTitle": "यात्रा रोकियो",
   "tripNotFoundTitle": "यात्रा भेटिएन",
-  "tripNotFound": "यो यात्रा तपाईंका हालका यात्राहरूमा छैन।"
+  "tripNotFound": "यो यात्रा तपाईंका हालका यात्राहरूमा छैन।",
+  "profileTitle": "मेरो प्रोफाइल",
+  "roleTravellerLabel": "यात्री",
+  "accountNameRole": "{name} • {role}",
+  "@accountNameRole": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMobile": "मोबाइल: {value}",
+  "@accountMobile": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "इमेल: {value}",
+  "@accountEmail": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedCaretakersTitle": "जोडिएका हेरचाहकर्ताहरू",
+  "noLinkedCaretakers": "अहिलेसम्म कुनै हेरचाहकर्ता जोडिएको छैन।",
+  "linkedStatus": "जोडिएको",
+  "linkCaretakerAction": "हेरचाहकर्ता जोड्नुहोस्",
+  "backToHomeAction": "गृहपृष्ठमा फर्कनुहोस्",
+  "linkCaretakerNotReady": "हेरचाहकर्ता जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।"
 }

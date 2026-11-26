@@ -590,4 +590,44 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get tripNotFound => 'यो यात्रा तपाईंका हालका यात्राहरूमा छैन।';
+
+  @override
+  String get profileTitle => 'मेरो प्रोफाइल';
+
+  @override
+  String get roleTravellerLabel => 'यात्री';
+
+  @override
+  String accountNameRole(String name, String role) {
+    return '$name • $role';
+  }
+
+  @override
+  String accountMobile(String value) {
+    return 'मोबाइल: $value';
+  }
+
+  @override
+  String accountEmail(String value) {
+    return 'इमेल: $value';
+  }
+
+  @override
+  String get linkedCaretakersTitle => 'जोडिएका हेरचाहकर्ताहरू';
+
+  @override
+  String get noLinkedCaretakers => 'अहिलेसम्म कुनै हेरचाहकर्ता जोडिएको छैन।';
+
+  @override
+  String get linkedStatus => 'जोडिएको';
+
+  @override
+  String get linkCaretakerAction => 'हेरचाहकर्ता जोड्नुहोस्';
+
+  @override
+  String get backToHomeAction => 'गृहपृष्ठमा फर्कनुहोस्';
+
+  @override
+  String get linkCaretakerNotReady =>
+      'हेरचाहकर्ता जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
 }

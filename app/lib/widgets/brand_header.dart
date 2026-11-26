@@ -13,9 +13,17 @@ import '../utils/text_measure.dart';
 /// Logo, "Sarthi" wordmark and the EN / नेपाली language pill (FD14).
 ///
 /// When the pill cannot fit beside the wordmark it moves to its own
-/// full-width line instead of shrinking or clipping (FD18).
+/// full-width line instead of shrinking or clipping (FD18). An optional
+/// [trailing] control (the D01 profile button, FD32) sits after the pill
+/// and moves with it.
 class BrandHeader extends StatelessWidget {
-  const BrandHeader({super.key});
+  const BrandHeader({super.key, this.trailing, this.trailingWidth = 0});
+
+  final Widget? trailing;
+
+  /// Width [trailing] needs, used to decide whether everything fits on one
+  /// line.
+  final double trailingWidth;
 
   static const pillIcon = Icons.translate;
   static const _pillIconSize = 24.0;
@@ -65,7 +73,9 @@ class BrandHeader extends StatelessWidget {
                   l10n.languageSwitchLabel,
                   AppTypography.languagePill,
                 );
-            final fits = brandWidth + _gap + pillWidth <= constraints.maxWidth;
+            final extra = trailing == null ? 0.0 : _gap + trailingWidth;
+            final fits =
+                brandWidth + _gap + pillWidth + extra <= constraints.maxWidth;
 
             if (fits) {
               return Row(
@@ -73,6 +83,10 @@ class BrandHeader extends StatelessWidget {
                   Expanded(child: brand),
                   const SizedBox(width: _gap),
                   _LanguagePill(appState: appState),
+                  if (trailing case final trailing?) ...[
+                    const SizedBox(width: _gap),
+                    trailing,
+                  ],
                 ],
               );
             }
@@ -84,7 +98,16 @@ class BrandHeader extends StatelessWidget {
                   child: brand,
                 ),
                 const SizedBox(height: AppSpacing.medium),
-                _LanguagePill(appState: appState),
+                if (trailing case final trailing?)
+                  Row(
+                    children: [
+                      Expanded(child: _LanguagePill(appState: appState)),
+                      const SizedBox(width: _gap),
+                      trailing,
+                    ],
+                  )
+                else
+                  _LanguagePill(appState: appState),
               ],
             );
           },

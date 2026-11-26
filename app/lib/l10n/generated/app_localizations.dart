@@ -1147,6 +1147,72 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This trip is not in your recent trips.'**
   String get tripNotFound;
+
+  /// Title of L01 and the profile button's screen-reader name.
+  ///
+  /// In en, this message translates to:
+  /// **'My profile'**
+  String get profileTitle;
+
+  /// Account role shown on the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller'**
+  String get roleTravellerLabel;
+
+  /// Account card title on the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} • {role}'**
+  String accountNameRole(String name, String role);
+
+  /// Masked mobile number on the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile: {value}'**
+  String accountMobile(String value);
+
+  /// Email address on the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Email: {value}'**
+  String accountEmail(String value);
+
+  /// Section heading on the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked caretakers'**
+  String get linkedCaretakersTitle;
+
+  /// Shown when no caretaker is linked.
+  ///
+  /// In en, this message translates to:
+  /// **'No caretakers are linked yet.'**
+  String get noLinkedCaretakers;
+
+  /// Status of a linked caretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked'**
+  String get linkedStatus;
+
+  /// Starts linking a caretaker (3F).
+  ///
+  /// In en, this message translates to:
+  /// **'Link a caretaker'**
+  String get linkCaretakerAction;
+
+  /// Returns from the profile to the traveller home.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to home'**
+  String get backToHomeAction;
+
+  /// Not-ready message for linking.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking a caretaker will be added in a later version.'**
+  String get linkCaretakerNotReady;
 }
 
 class _AppLocalizationsDelegate

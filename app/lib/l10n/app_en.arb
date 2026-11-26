@@ -807,5 +807,67 @@
   "tripNotFound": "This trip is not in your recent trips.",
   "@tripNotFound": {
     "description": "Message when a trip is not one of the traveller's."
+  },
+  "profileTitle": "My profile",
+  "@profileTitle": {
+    "description": "Title of L01 and the profile button's screen-reader name."
+  },
+  "roleTravellerLabel": "Traveller",
+  "@roleTravellerLabel": {
+    "description": "Account role shown on the profile."
+  },
+  "accountNameRole": "{name} • {role}",
+  "@accountNameRole": {
+    "description": "Account card title on the profile.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "role": {
+        "type": "String"
+      }
+    }
+  },
+  "accountMobile": "Mobile: {value}",
+  "@accountMobile": {
+    "description": "Masked mobile number on the profile.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "accountEmail": "Email: {value}",
+  "@accountEmail": {
+    "description": "Email address on the profile.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedCaretakersTitle": "Linked caretakers",
+  "@linkedCaretakersTitle": {
+    "description": "Section heading on the profile."
+  },
+  "noLinkedCaretakers": "No caretakers are linked yet.",
+  "@noLinkedCaretakers": {
+    "description": "Shown when no caretaker is linked."
+  },
+  "linkedStatus": "Linked",
+  "@linkedStatus": {
+    "description": "Status of a linked caretaker."
+  },
+  "linkCaretakerAction": "Link a caretaker",
+  "@linkCaretakerAction": {
+    "description": "Starts linking a caretaker (3F)."
+  },
+  "backToHomeAction": "Back to home",
+  "@backToHomeAction": {
+    "description": "Returns from the profile to the traveller home."
+  },
+  "linkCaretakerNotReady": "Linking a caretaker will be added in a later version.",
+  "@linkCaretakerNotReady": {
+    "description": "Not-ready message for linking."
   }
 }

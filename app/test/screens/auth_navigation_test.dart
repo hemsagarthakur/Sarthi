@@ -167,6 +167,10 @@ void main() {
         expect(path(tester), AppRoutePaths.home(role), reason: location);
       }
 
+      // Travellers sign out from their profile (FD32).
+      if (role == UserRole.traveller) {
+        await tapVisible(tester, find.byKey(const Key('open-profile')));
+      }
       await tapVisible(tester, find.byKey(const Key('sign-out')));
       expect(path(tester), AppRoutePaths.auth(role, AuthStep.signIn));
 

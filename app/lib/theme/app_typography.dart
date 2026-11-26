@@ -88,6 +88,26 @@ abstract final class AppTypography {
     color: AppColors.brand,
   );
 
+  /// Account card title on the profile (Figma L01: Bold 25, burgundy).
+  static const accountName = TextStyle(
+    fontFamily: _latin,
+    fontFamilyFallback: [_nepali],
+    fontSize: 25,
+    fontWeight: FontWeight.w700,
+    height: 1.3,
+    color: AppColors.brand,
+  );
+
+  /// Section heading inside a screen (Figma L01: Bold 26, burgundy).
+  static const sectionHeading = TextStyle(
+    fontFamily: _latin,
+    fontFamilyFallback: [_nepali],
+    fontSize: 26,
+    fontWeight: FontWeight.w700,
+    height: 1.3,
+    color: AppColors.brand,
+  );
+
   static const textTheme = TextTheme(
     displaySmall: heading,
     headlineMedium: heading,

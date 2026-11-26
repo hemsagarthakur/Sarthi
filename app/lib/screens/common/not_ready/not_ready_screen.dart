@@ -21,6 +21,7 @@ class NotReadyScreen extends StatelessWidget {
       title: l10n.notReadyTitle,
       message: switch (feature) {
         TravellerFeature.settings => l10n.settingsNotReady,
+        TravellerFeature.linkCaretaker => l10n.linkCaretakerNotReady,
       },
       actions: [
         SarthiButton(

@@ -40,7 +40,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
 | 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
-| 3D — Traveller module | In Progress — 3D.1 and 3D.2 done |
+| 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
 | 3E–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -87,6 +87,11 @@ debug APK build pass.
 it says "No caretaker linked" until linking exists in 3F); N03 appears only
 after the service confirms. Recent trips → Y01/Y02 (empty until journeys are
 recorded in 3G). Format, analysis, 174 tests and the debug APK build pass.
+
+3D.3 (26/11/2026): D01's header has a profile button next to the language
+pill; it opens "My profile" (name, email or masked mobile, linked
+caretakers, Link a caretaker and Settings not ready yet, Sign out). Format,
+analysis, 188 tests and the debug APK build pass.
 
 ### 3C account walkthrough on Android (device milestone 2)
 

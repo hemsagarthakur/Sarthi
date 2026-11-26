@@ -20,6 +20,8 @@ class SarthiScreenLayout extends StatelessWidget {
     this.showListenHelp = true,
     this.onListen,
     this.onHelp,
+    this.headerTrailing,
+    this.headerTrailingWidth = 0,
   });
 
   final String title;
@@ -32,6 +34,10 @@ class SarthiScreenLayout extends StatelessWidget {
   final bool showListenHelp;
   final VoidCallback? onListen;
   final VoidCallback? onHelp;
+
+  /// Optional control after the language pill (see [BrandHeader]).
+  final Widget? headerTrailing;
+  final double headerTrailingWidth;
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +54,10 @@ class SarthiScreenLayout extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const BrandHeader(),
+                    BrandHeader(
+                      trailing: headerTrailing,
+                      trailingWidth: headerTrailingWidth,
+                    ),
                     if (showListenHelp) ...[
                       const SizedBox(height: AppSpacing.section),
                       ListenHelpRow(onListen: onListen, onHelp: onHelp),

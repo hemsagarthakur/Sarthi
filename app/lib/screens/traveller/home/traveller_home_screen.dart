@@ -14,13 +14,14 @@ import '../../../utils/place_labels.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/picture_card.dart';
 import '../../../widgets/picture_card_grid.dart';
+import '../../../widgets/profile_button.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 
 /// D01 "Where are you going?" (Figma `1:627`): the signed-in traveller's
 /// saved places as picture cards, plus New place. Recent trips opens Y01;
-/// Settings opens an honest "not ready yet" screen until 3H. Sign out is a
-/// temporary action until Settings (E01) exists.
+/// Settings opens an honest "not ready yet" screen until 3H. The header's
+/// profile button (Figma `76:2730`) opens L01, which holds Sign out (FD32).
 class TravellerHomeScreen extends StatefulWidget {
   const TravellerHomeScreen({super.key});
 
@@ -61,6 +62,12 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
 
     return SarthiScreenLayout(
       title: l10n.travellerHomeTitle,
+      headerTrailing: ProfileButton(
+        key: const Key('open-profile'),
+        label: l10n.profileTitle,
+        onTap: () => context.push(AppRoutePaths.travellerProfile),
+      ),
+      headerTrailingWidth: ProfileButton.size,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -118,16 +125,6 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
           onPressed: () => context.push(
             AppRoutePaths.travellerNotReady(TravellerFeature.settings),
           ),
-        ),
-        SarthiButton(
-          key: const Key('sign-out'),
-          label: l10n.signOutAction,
-          icon: Icons.logout,
-          variant: SarthiButtonVariant.secondary,
-          onPressed: () {
-            context.read<SessionState>().signOut();
-            context.go(AppRoutePaths.travellerSignIn);
-          },
         ),
       ],
     );

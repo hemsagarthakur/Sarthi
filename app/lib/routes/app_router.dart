@@ -27,6 +27,7 @@ import '../screens/traveller/destination/destination_screen.dart';
 import '../screens/traveller/home/traveller_home_screen.dart';
 import '../screens/traveller/new_place/new_place_screen.dart';
 import '../screens/traveller/place_request/place_request_screen.dart';
+import '../screens/traveller/profile/traveller_profile_screen.dart';
 import '../screens/traveller/place_request_sent/place_request_sent_screen.dart';
 import '../screens/traveller/trip_detail/trip_detail_screen.dart';
 import '../screens/traveller/trip_history/trip_history_screen.dart';
@@ -84,6 +85,10 @@ abstract final class AppRouter {
             : AppRoutePaths.travellerPlaceRequest,
         builder: (context, state) =>
             PlaceRequestSentScreen(result: state.extra! as PlaceRequestSent),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerProfile,
+        builder: (context, state) => const TravellerProfileScreen(),
       ),
       GoRoute(
         path: AppRoutePaths.travellerTrips,

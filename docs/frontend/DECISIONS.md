@@ -303,3 +303,18 @@ Decision:
   device Y01 shows "no trips yet" and N02 "No caretaker linked".
 Reason: Follows the frames without inventing journeys, links or delivered
 notifications.
+
+### FD32 — Traveller profile and D01 header (3D.3)
+Status: Approved by the student (26/11/2026) after 3D.3 review, including
+the responsive profile button beside the language pill, masked identifiers,
+the empty linked-caretaker state and Sign out on the profile; sign-out
+confirmation deferred to 3H; linking state to be consolidated in 3F
+Decision: D01's header keeps the language pill and adds Figma's round
+profile button after it; on narrow screens or large text both move
+together to a second line. L01 uses the standard header with Listen and HELP
+(resolves conflict C3 for D01 and L01; other L screens follow in 3F). L01
+shows only the signed-in name, role and email or masked mobile, and linked
+caretakers from the service (none invented). Sign out moves from D01 to L01;
+a sign-out confirmation (Figma 1:1832) comes with Settings in 3H.
+Reason: Keeps language switching on every screen, matches the Figma profile
+entry, and keeps HELP visible on traveller screens.
