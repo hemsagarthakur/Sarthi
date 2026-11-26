@@ -27,16 +27,11 @@ source code, documentation or Git.
 
 ## Local credential separation
 
-Two tracked examples document separate credential scopes:
-
-- `.env.runtime.example` is for the restricted `sarthi_app` runtime identity.
-- `.env.admin.example` is for an authorized administrator used only by approved
-  initialization or migration operations.
-
-Create local copies named `.env.runtime` and `.env.admin`; both are ignored by
-Git. These files are documentation for future automation and are not consumed
-by current backend code. The backend must never run as root. Administrative
-credentials must never be loaded into the application runtime. Any password
+Runtime variables are documented in `backend/.env.example`; the application
+loads only the ignored `backend/.env` and must use `sarthi_app`. The tracked
+`.env.admin.example` documents an administrator used only by approved
+initialization or migration operations; its local `.env.admin` copy is ignored.
+The Express process never loads the administrative file. Any password
 that was previously disclosed outside its intended local secret store must be
 rotated manually before future automated use; this project does not reset or
 rotate credentials automatically.
@@ -135,5 +130,6 @@ SHOW TABLES;
 
 The student reported the expected non-secret results. Phase 1E.3 installed
 mysql2 3.24.6 and verified its CommonJS and promise interfaces without making
-a database connection. Connection configuration, pooling, health integration
+a database connection. Phase 1E.4 added validated runtime configuration and a
+lazy reusable pool without connecting. Live connectivity, health integration
 and migrations remain future checkpoints.

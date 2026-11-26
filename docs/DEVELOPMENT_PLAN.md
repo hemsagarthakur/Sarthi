@@ -259,10 +259,11 @@ to stop if the schema or account already exists. Completion requires root-side
 schema, account, grant and empty-table evidence plus successful application
 account authentication and `SELECT 1`. The student confirmed those results,
 the intended grants and an empty `SHOW TABLES` result. Separate tracked
-runtime and administrative environment examples contain placeholders only;
-their actual local copies remain ignored. No table, migration, driver, pool or
+runtime variables now use the single `backend/.env.example` template, while
+the separate administrative example remains under `database/`; actual local
+credential files stay ignored. No table, migration, driver, pool or
 backend logic was added. All 31 backend tests pass and dependencies remain
-unchanged. Phase 1E stays in progress; 1E.3 remains pending.
+unchanged. Phase 1E.3 followed as the next checkpoint.
 
 Parallel development now uses `main` for Phase 1 completion and Phase 2
 backend/database work, while Phase 3 Flutter UI work proceeds independently on
@@ -278,5 +279,17 @@ lockfile added the driver and its required transitive packages while existing
 direct dependency versions stayed fixed. All 31 backend tests passed, and both
 full and production-only npm audits found zero vulnerabilities. No credential,
 pool, live connection or SQL operation was used, so server-level MySQL 9.5
-driver connectivity remains unclaimed. Phase 1E stays in progress; 1E.4 is
-next. Parallel ownership and Phase 1F Android deferrals remain unchanged.
+driver connectivity remained unclaimed. Phase 1E.4 followed as the next
+checkpoint. Parallel ownership and Phase 1F Android deferrals remain unchanged.
+
+Phase 1E.4 is completed. `backend/.env` is the single runtime configuration
+source and is resolved independently of the terminal working directory with
+external variables retaining precedence. Database host, port, name, user,
+password, connection limit and timeout are centrally validated; sensitive
+values have no defaults and root runtime use is rejected. A single lazy
+mysql2 promise pool supports reuse, controlled acquisition/release and safe
+shutdown with sanitized failures and `utf8mb4` configuration. Six suites and
+62 tests passed. Coverage is 98.54% statements, 96.03% branches, 100%
+functions and 99.23% lines. App import and the exact health response pass
+without database credentials. Dependencies and lockfile are unchanged, and no
+live connection or SQL occurred. Phase 1E remains in progress; 1E.5 is next.

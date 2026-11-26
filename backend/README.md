@@ -38,8 +38,9 @@ the structure.
 ## Setup and running
 
 Copy `.env.example` to `.env` for local work if `.env` does not already exist.
-The local file is ignored by Git. External process variables take precedence
-over values loaded by dotenv. Supported values:
+The local file is ignored by Git and resolved from the backend module path, so
+loading does not depend on the terminal's working directory. External process
+variables take precedence over values loaded by dotenv. Supported values:
 
 | Variable | Local default | Rule |
 |---|---|---|
@@ -47,6 +48,13 @@ over values loaded by dotenv. Supported values:
 | `HOST` | `127.0.0.1` | Local development must bind to loopback; production must specify a host |
 | `PORT` | `3000` | Integer 1–65535; production must specify a port |
 | `CORS_ORIGINS` | empty | Comma-separated exact browser origins; HTTPS only in production |
+| `DB_HOST` | `127.0.0.1` | Non-empty database host without whitespace or path separators |
+| `DB_PORT` | `3306` | Integer 1–65535 |
+| `DB_NAME` | `sarthi` | Letters, digits and underscores only |
+| `DB_USER` | none | Required exact restricted runtime user: `sarthi_app` |
+| `DB_PASSWORD` | none | Required; no default and never tracked |
+| `DB_CONNECTION_LIMIT` | `10` | Integer 1–100 |
+| `DB_CONNECT_TIMEOUT` | `10000` | Milliseconds, integer 1–120000 |
 
 For example, `CORS_ORIGINS=http://localhost:4200` permits that browser
 origin during local development. An empty list grants no browser origin.
@@ -153,8 +161,8 @@ Phase 1E.3 installs `mysql2` as the CommonJS-compatible production driver.
 Both `require('mysql2')` and `require('mysql2/promise')` load on Node 24.13.0,
 and the promise entry point provides `createPool`. This checkpoint does not
 create a pool, load a password, connect to MySQL or execute SQL. Configuration
-and pool construction belong to Phase 1E.4; live MySQL 9.5 connectivity is
-verified later.
+and pool construction are implemented in Phase 1E.4; live MySQL 9.5
+connectivity is verified later.
 
 Verify only the installed interfaces with:
 
@@ -163,3 +171,19 @@ npm ls mysql2
 node -e "require('mysql2'); console.log('mysql2: PASS')"
 node -e "const mysql = require('mysql2/promise'); console.log(typeof mysql.createPool === 'function' ? 'MySQL Promise pool: PASS' : 'FAIL')"
 ```
+
+## Database configuration and pool
+
+`src/config/database.js` validates runtime database variables only when the
+pool is requested. `src/config/database-pool.js` creates one promise pool,
+reuses it, acquires and releases connections through `withConnection`, and
+provides `closePool` for controlled shutdown. It sets `utf8mb4`, waits for
+available connections and uses the configured limit and timeout. Pool errors
+are sanitized and never log configuration or credentials.
+
+Importing `src/app.js` does not import the pool, require database credentials
+or contact MySQL. The liveness health route therefore remains available when
+the database is unconfigured. Actual restricted credentials belong only in
+ignored `backend/.env`; the Express process never loads
+`database/.env.admin`. Live acquisition and shutdown against MySQL are deferred
+to Phase 1E.5.

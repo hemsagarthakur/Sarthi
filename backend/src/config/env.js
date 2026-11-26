@@ -1,7 +1,4 @@
-const dotenv = require('dotenv');
-
-// Existing process variables take precedence over the local file.
-dotenv.config({ quiet: true, override: false });
+require('./load-env');
 
 const nodeEnv = process.env.NODE_ENV ?? 'development';
 if (!['development', 'test', 'production'].includes(nodeEnv)) {

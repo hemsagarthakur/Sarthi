@@ -97,7 +97,7 @@ The detailed phase scope and verification gates are in
 | 1E.1 | MySQL environment and server verification | Completed |
 | 1E.2 | Sarthi database and restricted database user | Completed |
 | 1E.3 | MySQL driver installation | Completed |
-| 1E.4 | Database configuration and connection pool | Pending |
+| 1E.4 | Database configuration and connection pool | Completed |
 | 1E.5 | Database connectivity and health verification | Pending |
 | 1E.6 | Database testing and final verification | Pending |
 | 1F | Integration and verification | Pending |
@@ -270,15 +270,14 @@ only `REPLACE_WITH_STRONG_LOCAL_PASSWORD`, never a real password.
 
 The database README includes preflight checks that must return no existing
 database or account before creation, followed by root and application-account
-verification commands. No table or migration is included. All 31 backend
-tests pass and the seven dependencies are unchanged; `mysql2` remains
-uninstalled. The student confirmed creation, the exact restricted grants,
+verification commands. No table or migration is included. The student confirmed creation, the exact restricted grants,
 successful `sarthi_app` authentication, `SELECT 1`, and an empty `SHOW TABLES`
-result. Phase 1E.2 is completed. Phase 1E.3 remains pending.
+result. Phase 1E.2 was completed before driver work proceeded in Phase 1E.3.
 
-Runtime and administrative credentials have separate tracked examples under
-`database/`; real `.env.runtime` and `.env.admin` copies remain ignored. The
-application must use `sarthi_app`, while root or another administrator is
+`backend/.env.example` is the single runtime configuration template; the
+actual `backend/.env` remains ignored. Administrative credentials use the
+separate ignored `database/.env.admin`, documented by its tracked example.
+The application must use `sarthi_app`, while root or another administrator is
 reserved for explicitly approved initialization and migration work. Any
 previously disclosed password must be rotated manually before automated use.
 
@@ -292,7 +291,7 @@ so its phase remains In Progress. Codex will not edit `app/`, `app/README.md`
 or `docs/frontend/`, and will not switch, merge, rebase or push either branch
 without explicit student authorization. Phase 1F changes that require Flutter
 files must be coordinated before implementation. The next approved
-backend/database checkpoint is Phase 1E.4; it has not started.
+backend/database checkpoint is Phase 1E.5; it has not started.
 
 ### Phase 1E.3 completion checkpoint (26/11/2026)
 
@@ -305,8 +304,27 @@ changing the resolved versions of existing direct dependencies.
 All 31 backend tests pass. Full and production-only npm audits report zero
 vulnerabilities. No credential was read, no pool was created and no database
 connection or SQL operation was attempted. MySQL 9.5 server connectivity and
-authentication through the driver remain for later checkpoints. Phase 1E
-stays In Progress; Phase 1E.4 is next and has not started.
+authentication through the driver remained for later checkpoints. Phase 1E.4
+followed as the next checkpoint.
+
+### Phase 1E.4 completion checkpoint (26/11/2026)
+
+The backend resolves its ignored `.env` deterministically from the backend
+module directory while preserving external environment-variable precedence.
+Database configuration validates `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`,
+`DB_PASSWORD`, `DB_CONNECTION_LIMIT` and `DB_CONNECT_TIMEOUT`. Non-sensitive
+defaults are `127.0.0.1`, `3306`, `sarthi`, `10` connections and a 10000 ms
+timeout. Runtime user and password are required, and only `sarthi_app` is accepted.
+
+A single `mysql2/promise` pool is created only when requested, reused across
+callers, configured for `utf8mb4`, and supports controlled acquisition,
+release and shutdown. Importing the Express app does not validate database
+credentials or create a pool. Six suites and 62 tests pass; coverage is 98.54%
+statements, 96.03% branches, 100% functions and 99.23% lines. The exact health
+response still works without database credentials. Dependencies and lockfile
+are unchanged. No live connection or SQL operation occurred, so Phase 1E.5
+must receive valid rotated `sarthi_app` credentials through `backend/.env`.
+Phase 1E remains In Progress; Phase 1E.5 is next and has not started.
 
 ### Current verification gate
 

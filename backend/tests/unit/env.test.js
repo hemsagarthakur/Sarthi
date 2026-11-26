@@ -1,4 +1,5 @@
 const dotenv = require('dotenv');
+const path = require('path');
 
 jest.mock('dotenv', () => ({ config: jest.fn() }));
 
@@ -22,7 +23,9 @@ afterEach(() => {
 
 test('uses safe local development defaults without reading .env', () => {
   expect(loadConfig()).toEqual({ nodeEnv: 'development', host: '127.0.0.1', port: 3000, corsOrigins: [] });
-  expect(dotenv.config).toHaveBeenCalledWith({ quiet: true, override: false });
+  expect(dotenv.config).toHaveBeenCalledWith({
+    path: path.resolve(__dirname, '../../.env'), quiet: true, override: false,
+  });
 });
 
 test('external values override defaults', () => {

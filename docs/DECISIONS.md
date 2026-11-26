@@ -318,10 +318,11 @@ runtime account cannot administer or change the database schema.
 
 ### D24 — Separate local credential files by operational role
 Date: 26/11/2026
-Decision: Document runtime and administrative variables in separate tracked
-example files. Keep actual `.env.runtime` and `.env.admin` files ignored. The
-backend runtime may use only `sarthi_app`; administrative credentials are for
-explicitly approved initialization and migration operations.
+Decision: Document runtime variables in `backend/.env.example` and load the
+ignored `backend/.env` as the single application configuration source. Keep
+administrative variables in the separate database example and actual ignored
+`.env.admin`. The backend runtime may use only `sarthi_app`; administrative
+credentials are for explicitly approved initialization and migration work.
 Options considered: One shared credential file or running the application with
 the root account.
 Reason: Role separation prevents routine application startup from gaining
@@ -351,3 +352,17 @@ Node 24.13.0 and exposes promise-based pool operations suitable for Express
 services. Pool configuration remains a separate checkpoint.
 Effect on users: No database request occurs yet. MySQL 9.5 connectivity through
 the driver must be demonstrated in a later verification phase.
+
+### D27 — Validate database settings separately and initialize one pool lazily
+Date: 26/11/2026
+Decision: Resolve `backend/.env` from the module directory with external
+variables taking precedence. Validate database settings only when requested,
+reject root runtime use, and create one reusable mysql2 promise pool lazily.
+Expose controlled connection acquisition and explicit asynchronous shutdown.
+Options considered: Pool creation during app import, one pool per request, or
+loading the administrative credential file into Express.
+Reason: The liveness endpoint must remain usable without database credentials,
+while future database services need bounded reuse and predictable cleanup.
+Separating validation from app import also enables credential-free unit tests.
+Effect on users: No live database call exists yet. Pool behavior is verified
+with mocks; authenticated acquisition remains for Phase 1E.5.
