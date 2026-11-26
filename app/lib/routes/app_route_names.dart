@@ -27,6 +27,17 @@ enum AuthStep {
   final String segment;
 }
 
+/// Traveller features that are planned for a later phase.
+enum TravellerFeature {
+  recentTrips('recent-trips'),
+  settings('settings'),
+  placeRequest('place-request');
+
+  const TravellerFeature(this.segment);
+
+  final String segment;
+}
+
 abstract final class AppRoutePaths {
   /// Entry point: redirects to Welcome, or to the signed-in placeholder home.
   static const root = '/';
@@ -44,8 +55,19 @@ abstract final class AppRoutePaths {
   static final travellerSignIn = auth(UserRole.traveller, AuthStep.signIn);
   static final caretakerSignIn = auth(UserRole.caretaker, AuthStep.signIn);
 
-  /// Temporary signed-in placeholders until D01 and C06 exist (3D, 3E).
+  /// Role home: D01 for travellers; a temporary placeholder for caretakers
+  /// until C06 exists (3E).
   static String home(UserRole role) => '/${role.name}/home';
+
+  /// After choosing a saved place; J01 route choice replaces it in 3G.
+  static String travellerDestination(String placeId) =>
+      '/traveller/places/${Uri.encodeComponent(placeId)}';
+
+  /// N01 "Choose a new place".
+  static const travellerNewPlace = '/traveller/new-place';
+
+  static String travellerNotReady(TravellerFeature feature) =>
+      '/traveller/not-ready/${feature.segment}';
 
   /// Debug builds only (FD19).
   static const componentGallery = '/debug/components';

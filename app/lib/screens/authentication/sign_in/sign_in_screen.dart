@@ -70,11 +70,10 @@ class _SignInScreenState extends State<SignInScreen> {
     // The form stays locked until the next screen has opened, so a quick
     // second tap cannot send it again.
     switch (result) {
-      case SignInSuccess(:final role):
-        // In-memory session only (no token yet); the home is a temporary
-        // placeholder until D01/C06 exist.
-        context.read<SessionState>().signIn(role);
-        context.go(AppRoutePaths.home(role));
+      case SignInSuccess(:final account):
+        // In-memory session only (no token yet).
+        context.read<SessionState>().signIn(account);
+        context.go(AppRoutePaths.home(account.role));
       case SignInRejected():
         // T03 explains the problem on its own screen; the password is
         // cleared so "Try again" starts fresh.

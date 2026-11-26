@@ -11,7 +11,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
-| 3D | Traveller module | Pending |
+| 3D | Traveller module | In Progress — 3D.1 (dashboard and destination selection) done |
 | 3E | Caretaker module | Pending |
 | 3F | Account linking and consent | Pending |
 | 3G | Routes and journey navigation | Pending |
@@ -35,7 +35,11 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | T09 | `1:553` | `screens/authentication/new_password/` | 3C.2 |
 | — | no frame | `registered/` and `password_changed/` confirmations (status layout, FD21) | 3C.2 |
 
-| — | no frame | `common/signed_in_placeholder/` — TEMPORARY role homes until D01/C06 | 3C.3 |
+| — | no frame | `common/signed_in_placeholder/` — TEMPORARY caretaker home until C06 | 3C.3 |
+| D01 | `1:627` | `screens/traveller/home/` (replaces the traveller placeholder) | 3D.1 |
+| N01 | `1:686` | `screens/traveller/new_place/` | 3D.1 |
+| — | no frame | `traveller/destination/` — chosen place until J01 (3G) | 3D.1 |
+| — | no frame | `common/not_ready/` — honest "not ready yet" for later features | 3D.1 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -380,3 +384,53 @@ excluded with `kDebugMode`, which tests cannot switch off).
 
 **Open:** device milestone 2 (manual walkthrough), Nepali review, artwork
 licences, the backend items listed in FD29.
+
+## 3D.1 record (26/11/2026) — traveller dashboard and destination selection
+
+**Checkpoint before this:** 3C.3 committed as `c656c0b`.
+
+**Figma inspected (read-only):** D01 `1:627` (and its row: N01 `1:686`,
+N02 `1:725`, N03 `1:763`, J01 `1:799`). D01: 2 × 2 picture cards (Home,
+Work / Centre, Market, New place), Recent trips (primary), Settings; the
+header shows a 56 dp profile icon (`76:2730`) instead of the language pill.
+
+**Dashboard (D01):** title "Where are you going?", a greeting with the
+signed-in traveller's name (FD30), the traveller's saved places as picture
+cards (88 dp pictures, temporary icons for home, centre and market; the
+original map pin for New place), loading, failure-with-retry and no-places
+states. Recent trips and Settings open honest "not ready yet" screens (3D.2,
+3H). A temporary Sign out stays on D01 until Settings exists.
+
+**Destination selection:** tapping a saved place opens "Going to <place>"
+with its picture and "Route choices are not ready yet" (J01 arrives in 3G).
+A place id that is not one of the signed-in traveller's places shows "Place
+not found" and never another traveller's place.
+
+**New place (N01):** place picture, "Your caretaker can help save a familiar
+place.", "Ask your caretaker to add a place" → not-ready (needs linking, 3F),
+Back. Figma's sample "Library" button is not used (FD23).
+
+**Models and mock boundary:** `SignedInAccount` (id, role, name) now comes
+back from sign-in and is held in the in-memory session. `SavedPlace` (id,
+kind, optional name; no address, coordinates or route data) and
+`PlacesService` (`savedPlaces(travellerId)`). `MockPlacesService`
+(`lib/mock/`) keeps places per traveller id and, for this session only,
+gives a traveller without places the three sample kinds (no names,
+localized labels). No API endpoints, coordinates or journey data.
+
+**Guards:** everything under `/traveller/` needs a signed-in traveller and
+everything under `/caretaker/` a caretaker; unknown not-ready links return
+to D01. The caretaker placeholder is unchanged.
+
+**Tests:** 17 new (154 total): D01 content and layout, per-traveller place
+scoping, another traveller's place id, empty and failure/retry states,
+selection and Back, N01 and not-ready screens, sign-out guarding all
+traveller routes, caretaker blocked, Nepali labels, 320 dp at 2× in both
+languages, unit tests for the mock places, labels and returned account.
+The retry test found a `setState` returning a Future, now fixed. Two
+earlier tests now expect D01 instead of the traveller placeholder; the
+registration test also checks the greeting shows the registered name.
+
+**Gate:** format clean (98 files), analysis clean, 154/154 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`.

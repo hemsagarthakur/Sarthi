@@ -1,3 +1,4 @@
+import '../models/signed_in_account.dart';
 import '../models/user_role.dart';
 
 /// Outcome of a sign-in attempt, kept free of transport details so screens
@@ -7,9 +8,9 @@ sealed class SignInResult {
 }
 
 final class SignInSuccess extends SignInResult {
-  const SignInSuccess(this.role);
+  const SignInSuccess(this.account);
 
-  final UserRole role;
+  final SignedInAccount account;
 }
 
 /// The details did not match an account.

@@ -416,4 +416,82 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get pageUnavailableMessage => 'यो पृष्ठ खोल्न सकिएन।';
+
+  @override
+  String get travellerHomeTitle => 'तपाईं कहाँ जाँदै हुनुहुन्छ?';
+
+  @override
+  String greeting(String name) {
+    return 'नमस्ते, $name।';
+  }
+
+  @override
+  String get greetingNoName => 'नमस्ते।';
+
+  @override
+  String get placeHome => 'घर';
+
+  @override
+  String get placeCentre => 'काम / केन्द्र';
+
+  @override
+  String get placeMarket => 'बजार';
+
+  @override
+  String get placeOther => 'सुरक्षित ठाउँ';
+
+  @override
+  String get recentTripsAction => 'हालका यात्राहरू';
+
+  @override
+  String get settingsAction => 'सेटिङ';
+
+  @override
+  String get placesLoading => 'तपाईंका ठाउँहरू खुल्दैछन्…';
+
+  @override
+  String get placesLoadFailed =>
+      'तपाईंका ठाउँहरू खुल्न सकेनन्। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get noSavedPlaces =>
+      'तपाईंका सुरक्षित ठाउँहरू अझै छैनन्। तपाईंको हेरचाहकर्ताले थप्न सक्नुहुन्छ।';
+
+  @override
+  String goingToTitle(String place) {
+    return '$place जाँदै';
+  }
+
+  @override
+  String get routesNotReady =>
+      'बाटो छनोट अझै तयार छैन। यो पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get placeNotFoundTitle => 'ठाउँ भेटिएन';
+
+  @override
+  String get placeNotFound => 'यो ठाउँ तपाईंका सुरक्षित ठाउँहरूमा छैन।';
+
+  @override
+  String get newPlaceTitle => 'नयाँ ठाउँ छान्नुहोस्';
+
+  @override
+  String get newPlaceMessage =>
+      'तपाईंको हेरचाहकर्ताले चिनेको ठाउँ सुरक्षित गर्न मद्दत गर्न सक्नुहुन्छ।';
+
+  @override
+  String get askCaretakerPlaceAction => 'हेरचाहकर्तालाई ठाउँ थप्न भन्नुहोस्';
+
+  @override
+  String get notReadyTitle => 'अझै तयार छैन';
+
+  @override
+  String get recentTripsNotReady => 'हालका यात्राहरू पछिको संस्करणमा थपिनेछन्।';
+
+  @override
+  String get settingsNotReady => 'सेटिङ पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get placeRequestNotReady =>
+      'नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। यो पछिको संस्करणमा थपिनेछ।';
 }

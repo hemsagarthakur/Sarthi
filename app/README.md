@@ -40,7 +40,8 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
 | 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
-| 3D–3I | Pending |
+| 3D — Traveller module | In Progress — 3D.1 dashboard and destination selection done |
+| 3E–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -74,6 +75,12 @@ cannot send codes, so recovery shows "No code was sent". Format, analysis,
 3C.3 (26/11/2026): the app now opens on Welcome. Signing in shows a temporary
 role placeholder with Sign out; the session is in memory only. The Phase 1C
 views and the gallery are debug-only. Format, analysis, 137 tests and the
+debug APK build pass.
+
+3D.1 (26/11/2026): signing in as a traveller opens D01 "Where are you
+going?" with a greeting, the traveller's saved places (sample places in the
+mock) and New place. Choosing a place confirms it; routes, Recent trips and
+Settings say they are not ready yet. Format, analysis, 154 tests and the
 debug APK build pass.
 
 ### 3C account walkthrough on Android (device milestone 2)

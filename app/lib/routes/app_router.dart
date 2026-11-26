@@ -17,10 +17,14 @@ import '../screens/authentication/sign_in_failed/sign_in_failed_screen.dart';
 import '../screens/common/component_gallery/component_gallery_screen.dart';
 import '../screens/common/foundation_screen.dart';
 import '../screens/common/navigation_verification_screen.dart';
+import '../screens/common/not_ready/not_ready_screen.dart';
 import '../screens/common/page_not_found/page_not_found_screen.dart';
 import '../screens/common/signed_in_placeholder/signed_in_placeholder_screen.dart';
 import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
+import '../screens/traveller/destination/destination_screen.dart';
+import '../screens/traveller/home/traveller_home_screen.dart';
+import '../screens/traveller/new_place/new_place_screen.dart';
 import 'app_route_names.dart';
 
 abstract final class AppRouter {
@@ -50,11 +54,32 @@ abstract final class AppRouter {
         builder: (context, state) => const RoleChoiceScreen(),
       ),
       for (final step in AuthStep.values) _authRoute(step),
-      for (final role in UserRole.values)
-        GoRoute(
-          path: AppRoutePaths.home(role),
-          builder: (context, state) => SignedInPlaceholderScreen(role: role),
-        ),
+      GoRoute(
+        path: AppRoutePaths.home(UserRole.traveller),
+        builder: (context, state) => const TravellerHomeScreen(),
+      ),
+      GoRoute(
+        path: '/traveller/places/:placeId',
+        builder: (context, state) =>
+            DestinationScreen(placeId: state.pathParameters['placeId']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerNewPlace,
+        builder: (context, state) => const NewPlaceScreen(),
+      ),
+      GoRoute(
+        path: '/traveller/not-ready/:feature',
+        redirect: (context, state) => _feature(state) == null
+            ? AppRoutePaths.home(UserRole.traveller)
+            : null,
+        builder: (context, state) => NotReadyScreen(feature: _feature(state)!),
+      ),
+      // The caretaker dashboard (C06) replaces this placeholder in 3E.
+      GoRoute(
+        path: AppRoutePaths.home(UserRole.caretaker),
+        builder: (context, state) =>
+            const SignedInPlaceholderScreen(role: UserRole.caretaker),
+      ),
       // Debug-only tools: the component gallery (FD19) and the Phase 1C
       // verification views. None is registered in release builds.
       if (kDebugMode) ...[
@@ -85,9 +110,10 @@ abstract final class AppRouter {
     if (path == AppRoutePaths.root) {
       return role == null ? AppRoutePaths.welcome : AppRoutePaths.home(role);
     }
-    for (final homeRole in UserRole.values) {
-      if (path == AppRoutePaths.home(homeRole) && role != homeRole) {
-        return AppRoutePaths.auth(homeRole, AuthStep.signIn);
+    // Everything under /traveller/ or /caretaker/ belongs to that role.
+    for (final area in UserRole.values) {
+      if (path.startsWith('/${area.name}/') && role != area) {
+        return AppRoutePaths.auth(area, AuthStep.signIn);
       }
     }
     final isAccountScreen =
@@ -95,6 +121,14 @@ abstract final class AppRouter {
         path == AppRoutePaths.roleChoice ||
         path.startsWith('/auth/');
     if (role != null && isAccountScreen) return AppRoutePaths.home(role);
+    return null;
+  }
+
+  static TravellerFeature? _feature(GoRouterState state) {
+    final segment = state.pathParameters['feature'];
+    for (final feature in TravellerFeature.values) {
+      if (feature.segment == segment) return feature;
+    }
     return null;
   }
 

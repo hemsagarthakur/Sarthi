@@ -12,13 +12,15 @@ class StatusMessageLayout extends StatelessWidget {
   const StatusMessageLayout({
     super.key,
     required this.title,
-    required this.artwork,
+    this.artwork,
     required this.message,
     required this.actions,
   });
 
   final String title;
-  final AppArtwork artwork;
+
+  /// Optional: plain information screens may have no picture.
+  final AppArtwork? artwork;
   final String message;
   final List<Widget> actions;
 
@@ -30,8 +32,10 @@ class StatusMessageLayout extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           // The message says what happened, so the picture is decorative.
-          IllustrationPanel(artwork: artwork, decorative: true),
-          const SizedBox(height: AppSpacing.section),
+          if (artwork case final artwork?) ...[
+            IllustrationPanel(artwork: artwork, decorative: true),
+            const SizedBox(height: AppSpacing.section),
+          ],
           Semantics(
             liveRegion: true,
             child: Text(message, style: AppTypography.body),

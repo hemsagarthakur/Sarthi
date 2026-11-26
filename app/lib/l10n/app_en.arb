@@ -549,5 +549,107 @@
   "pageUnavailableMessage": "This page could not be opened.",
   "@pageUnavailableMessage": {
     "description": "Message for an unknown link."
+  },
+  "travellerHomeTitle": "Where are you going?",
+  "@travellerHomeTitle": {
+    "description": "Title of D01."
+  },
+  "greeting": "Hello, {name}.",
+  "@greeting": {
+    "description": "Greeting with the signed-in traveller's name on D01.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNoName": "Hello.",
+  "@greetingNoName": {
+    "description": "Greeting on D01 when no name is known."
+  },
+  "placeHome": "Home",
+  "@placeHome": {
+    "description": "Default name of a home place."
+  },
+  "placeCentre": "Work / Centre",
+  "@placeCentre": {
+    "description": "Default name of a work or centre place."
+  },
+  "placeMarket": "Market",
+  "@placeMarket": {
+    "description": "Default name of a market place."
+  },
+  "placeOther": "Saved place",
+  "@placeOther": {
+    "description": "Default name of a place without a name."
+  },
+  "recentTripsAction": "Recent trips",
+  "@recentTripsAction": {
+    "description": "Opens recent trips from D01."
+  },
+  "settingsAction": "Settings",
+  "@settingsAction": {
+    "description": "Opens settings from D01."
+  },
+  "placesLoading": "Loading your places…",
+  "@placesLoading": {
+    "description": "Shown while saved places load."
+  },
+  "placesLoadFailed": "Your places could not be loaded. Please try again.",
+  "@placesLoadFailed": {
+    "description": "Shown when saved places cannot load."
+  },
+  "noSavedPlaces": "You have no saved places yet. Your caretaker can add them.",
+  "@noSavedPlaces": {
+    "description": "Shown on D01 when no places are saved."
+  },
+  "goingToTitle": "Going to {place}",
+  "@goingToTitle": {
+    "description": "Title after choosing a destination.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routesNotReady": "Route choices are not ready yet. They will be added in a later version.",
+  "@routesNotReady": {
+    "description": "Shown until route choice (J01) is built."
+  },
+  "placeNotFoundTitle": "Place not found",
+  "@placeNotFoundTitle": {
+    "description": "Title when a destination is not one of the traveller's places."
+  },
+  "placeNotFound": "This place is not in your saved places.",
+  "@placeNotFound": {
+    "description": "Message when a destination is not one of the traveller's places."
+  },
+  "newPlaceTitle": "Choose a new place",
+  "@newPlaceTitle": {
+    "description": "Title of N01."
+  },
+  "newPlaceMessage": "Your caretaker can help save a familiar place.",
+  "@newPlaceMessage": {
+    "description": "Message on N01 (FD22)."
+  },
+  "askCaretakerPlaceAction": "Ask your caretaker to add a place",
+  "@askCaretakerPlaceAction": {
+    "description": "Action on N01."
+  },
+  "notReadyTitle": "Not ready yet",
+  "@notReadyTitle": {
+    "description": "Title for features planned for a later version."
+  },
+  "recentTripsNotReady": "Recent trips will be added in a later version.",
+  "@recentTripsNotReady": {
+    "description": "Not-ready message."
+  },
+  "settingsNotReady": "Settings will be added in a later version.",
+  "@settingsNotReady": {
+    "description": "Not-ready message."
+  },
+  "placeRequestNotReady": "Asking for a new place needs a linked caretaker. This will be added in a later version.",
+  "@placeRequestNotReady": {
+    "description": "Not-ready message for N02."
   }
 }

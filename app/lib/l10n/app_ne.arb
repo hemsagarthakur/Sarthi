@@ -187,5 +187,42 @@
   "travellerHomePlaceholder": "तपाईंको यात्री गृह पृष्ठ अझै तयार छैन। यो छिट्टै थपिनेछ।",
   "caretakerHomePlaceholder": "तपाईंको हेरचाहकर्ता ड्यासबोर्ड अझै तयार छैन। यो छिट्टै थपिनेछ।",
   "signOutAction": "साइन आउट गर्नुहोस्",
-  "pageUnavailableMessage": "यो पृष्ठ खोल्न सकिएन।"
+  "pageUnavailableMessage": "यो पृष्ठ खोल्न सकिएन।",
+  "travellerHomeTitle": "तपाईं कहाँ जाँदै हुनुहुन्छ?",
+  "greeting": "नमस्ते, {name}।",
+  "@greeting": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingNoName": "नमस्ते।",
+  "placeHome": "घर",
+  "placeCentre": "काम / केन्द्र",
+  "placeMarket": "बजार",
+  "placeOther": "सुरक्षित ठाउँ",
+  "recentTripsAction": "हालका यात्राहरू",
+  "settingsAction": "सेटिङ",
+  "placesLoading": "तपाईंका ठाउँहरू खुल्दैछन्…",
+  "placesLoadFailed": "तपाईंका ठाउँहरू खुल्न सकेनन्। कृपया फेरि प्रयास गर्नुहोस्।",
+  "noSavedPlaces": "तपाईंका सुरक्षित ठाउँहरू अझै छैनन्। तपाईंको हेरचाहकर्ताले थप्न सक्नुहुन्छ।",
+  "goingToTitle": "{place} जाँदै",
+  "@goingToTitle": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routesNotReady": "बाटो छनोट अझै तयार छैन। यो पछिको संस्करणमा थपिनेछ।",
+  "placeNotFoundTitle": "ठाउँ भेटिएन",
+  "placeNotFound": "यो ठाउँ तपाईंका सुरक्षित ठाउँहरूमा छैन।",
+  "newPlaceTitle": "नयाँ ठाउँ छान्नुहोस्",
+  "newPlaceMessage": "तपाईंको हेरचाहकर्ताले चिनेको ठाउँ सुरक्षित गर्न मद्दत गर्न सक्नुहुन्छ।",
+  "askCaretakerPlaceAction": "हेरचाहकर्तालाई ठाउँ थप्न भन्नुहोस्",
+  "notReadyTitle": "अझै तयार छैन",
+  "recentTripsNotReady": "हालका यात्राहरू पछिको संस्करणमा थपिनेछन्।",
+  "settingsNotReady": "सेटिङ पछिको संस्करणमा थपिनेछ।",
+  "placeRequestNotReady": "नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। यो पछिको संस्करणमा थपिनेछ।"
 }

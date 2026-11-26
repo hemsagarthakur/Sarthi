@@ -1,3 +1,4 @@
+import '../models/signed_in_account.dart';
 import '../models/user_role.dart';
 import '../services/auth_service.dart';
 
@@ -32,7 +33,13 @@ class MockAuthService implements AuthService {
     if (account == null || account.password != password) {
       return const SignInRejected();
     }
-    return SignInSuccess(role);
+    return SignInSuccess(
+      SignedInAccount(
+        id: _key(role, account.identifier),
+        role: role,
+        name: account.name,
+      ),
+    );
   }
 
   @override

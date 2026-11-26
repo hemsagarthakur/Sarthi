@@ -4,6 +4,7 @@ import 'package:sarthi/app.dart';
 import 'package:sarthi/constants/preference_keys.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/services/auth_service.dart';
+import 'package:sarthi/services/places_service.dart';
 import 'package:sarthi/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -17,6 +18,7 @@ Future<AppState> pumpApp(
   Size size = figmaPhone,
   double textScale = 1,
   AuthService? authService,
+  PlacesService? placesService,
 }) async {
   SharedPreferences.setMockInitialValues({
     PreferenceKeys.languageCode: language,
@@ -35,6 +37,7 @@ Future<AppState> pumpApp(
       child: SarthiApp(
         appState: state,
         authService: authService,
+        placesService: placesService,
         initialLocation: location,
       ),
     ),

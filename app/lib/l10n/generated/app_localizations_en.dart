@@ -415,4 +415,83 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pageUnavailableMessage => 'This page could not be opened.';
+
+  @override
+  String get travellerHomeTitle => 'Where are you going?';
+
+  @override
+  String greeting(String name) {
+    return 'Hello, $name.';
+  }
+
+  @override
+  String get greetingNoName => 'Hello.';
+
+  @override
+  String get placeHome => 'Home';
+
+  @override
+  String get placeCentre => 'Work / Centre';
+
+  @override
+  String get placeMarket => 'Market';
+
+  @override
+  String get placeOther => 'Saved place';
+
+  @override
+  String get recentTripsAction => 'Recent trips';
+
+  @override
+  String get settingsAction => 'Settings';
+
+  @override
+  String get placesLoading => 'Loading your places…';
+
+  @override
+  String get placesLoadFailed =>
+      'Your places could not be loaded. Please try again.';
+
+  @override
+  String get noSavedPlaces =>
+      'You have no saved places yet. Your caretaker can add them.';
+
+  @override
+  String goingToTitle(String place) {
+    return 'Going to $place';
+  }
+
+  @override
+  String get routesNotReady =>
+      'Route choices are not ready yet. They will be added in a later version.';
+
+  @override
+  String get placeNotFoundTitle => 'Place not found';
+
+  @override
+  String get placeNotFound => 'This place is not in your saved places.';
+
+  @override
+  String get newPlaceTitle => 'Choose a new place';
+
+  @override
+  String get newPlaceMessage =>
+      'Your caretaker can help save a familiar place.';
+
+  @override
+  String get askCaretakerPlaceAction => 'Ask your caretaker to add a place';
+
+  @override
+  String get notReadyTitle => 'Not ready yet';
+
+  @override
+  String get recentTripsNotReady =>
+      'Recent trips will be added in a later version.';
+
+  @override
+  String get settingsNotReady => 'Settings will be added in a later version.';
+
+  @override
+  String get placeRequestNotReady =>
+      'Asking for a new place needs a linked caretaker. This will be added in a later version.';
 }

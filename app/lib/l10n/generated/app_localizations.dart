@@ -853,6 +853,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This page could not be opened.'**
   String get pageUnavailableMessage;
+
+  /// Title of D01.
+  ///
+  /// In en, this message translates to:
+  /// **'Where are you going?'**
+  String get travellerHomeTitle;
+
+  /// Greeting with the signed-in traveller's name on D01.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello, {name}.'**
+  String greeting(String name);
+
+  /// Greeting on D01 when no name is known.
+  ///
+  /// In en, this message translates to:
+  /// **'Hello.'**
+  String get greetingNoName;
+
+  /// Default name of a home place.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get placeHome;
+
+  /// Default name of a work or centre place.
+  ///
+  /// In en, this message translates to:
+  /// **'Work / Centre'**
+  String get placeCentre;
+
+  /// Default name of a market place.
+  ///
+  /// In en, this message translates to:
+  /// **'Market'**
+  String get placeMarket;
+
+  /// Default name of a place without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved place'**
+  String get placeOther;
+
+  /// Opens recent trips from D01.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent trips'**
+  String get recentTripsAction;
+
+  /// Opens settings from D01.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsAction;
+
+  /// Shown while saved places load.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading your places…'**
+  String get placesLoading;
+
+  /// Shown when saved places cannot load.
+  ///
+  /// In en, this message translates to:
+  /// **'Your places could not be loaded. Please try again.'**
+  String get placesLoadFailed;
+
+  /// Shown on D01 when no places are saved.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no saved places yet. Your caretaker can add them.'**
+  String get noSavedPlaces;
+
+  /// Title after choosing a destination.
+  ///
+  /// In en, this message translates to:
+  /// **'Going to {place}'**
+  String goingToTitle(String place);
+
+  /// Shown until route choice (J01) is built.
+  ///
+  /// In en, this message translates to:
+  /// **'Route choices are not ready yet. They will be added in a later version.'**
+  String get routesNotReady;
+
+  /// Title when a destination is not one of the traveller's places.
+  ///
+  /// In en, this message translates to:
+  /// **'Place not found'**
+  String get placeNotFoundTitle;
+
+  /// Message when a destination is not one of the traveller's places.
+  ///
+  /// In en, this message translates to:
+  /// **'This place is not in your saved places.'**
+  String get placeNotFound;
+
+  /// Title of N01.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a new place'**
+  String get newPlaceTitle;
+
+  /// Message on N01 (FD22).
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker can help save a familiar place.'**
+  String get newPlaceMessage;
+
+  /// Action on N01.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask your caretaker to add a place'**
+  String get askCaretakerPlaceAction;
+
+  /// Title for features planned for a later version.
+  ///
+  /// In en, this message translates to:
+  /// **'Not ready yet'**
+  String get notReadyTitle;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent trips will be added in a later version.'**
+  String get recentTripsNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings will be added in a later version.'**
+  String get settingsNotReady;
+
+  /// Not-ready message for N02.
+  ///
+  /// In en, this message translates to:
+  /// **'Asking for a new place needs a linked caretaker. This will be added in a later version.'**
+  String get placeRequestNotReady;
 }
 
 class _AppLocalizationsDelegate

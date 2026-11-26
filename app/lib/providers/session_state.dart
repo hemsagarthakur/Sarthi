@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../models/signed_in_account.dart';
 import '../models/user_role.dart';
 
 /// Who is signed in during this app session.
@@ -8,20 +9,20 @@ import '../models/user_role.dart';
 /// closing the app signs the person out. Real sessions (a JWT kept in
 /// `SecureTokenStore`) arrive with the backend in Phase 4.
 class SessionState extends ChangeNotifier {
-  UserRole? _role;
+  SignedInAccount? _account;
 
-  UserRole? get role => _role;
-  bool get isSignedIn => _role != null;
+  SignedInAccount? get account => _account;
+  UserRole? get role => _account?.role;
+  bool get isSignedIn => _account != null;
 
-  void signIn(UserRole role) {
-    if (_role == role) return;
-    _role = role;
+  void signIn(SignedInAccount account) {
+    _account = account;
     notifyListeners();
   }
 
   void signOut() {
-    if (_role == null) return;
-    _role = null;
+    if (_account == null) return;
+    _account = null;
     notifyListeners();
   }
 }

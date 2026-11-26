@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/app.dart';
+import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/routes/app_route_names.dart';
@@ -16,6 +17,7 @@ import 'package:sarthi/screens/common/page_not_found/page_not_found_screen.dart'
 import 'package:sarthi/screens/common/signed_in_placeholder/signed_in_placeholder_screen.dart';
 import 'package:sarthi/screens/onboarding/role_choice/role_choice_screen.dart';
 import 'package:sarthi/screens/onboarding/welcome/welcome_screen.dart';
+import 'package:sarthi/screens/traveller/home/traveller_home_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 
 import '../helpers/fake_auth_service.dart';
@@ -133,15 +135,22 @@ void main() {
       await pumpApp(
         tester,
         AppRoutePaths.auth(role, AuthStep.signIn),
-        authService: FakeAuthService()..signInResult = SignInSuccess(role),
+        authService: FakeAuthService()
+          ..signInResult = SignInSuccess(
+            SignedInAccount(id: 'test-${role.name}', role: role, name: ''),
+          ),
       );
       await signIn(tester);
       expect(path(tester), AppRoutePaths.home(role));
-      expect(find.text('You are signed in'), findsOneWidget);
+      // Travellers reach D01; caretakers keep the placeholder until C06.
+      final home = role == UserRole.traveller
+          ? find.byType(TravellerHomeScreen)
+          : find.byType(SignedInPlaceholderScreen);
+      expect(home, findsOneWidget);
 
       // Back from the home cannot reopen sign in (Android closes the app).
       await systemBack(tester);
-      expect(find.byType(SignedInPlaceholderScreen), findsOneWidget);
+      expect(home, findsOneWidget);
 
       // Signed in: account screens and the other role's home lead home.
       final other = UserRole.values.firstWhere((r) => r != role);

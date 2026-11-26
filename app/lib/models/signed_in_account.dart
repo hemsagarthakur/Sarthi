@@ -1,0 +1,17 @@
+import 'user_role.dart';
+
+/// The account a sign-in returned. [id] scopes personal data such as saved
+/// places to this person.
+class SignedInAccount {
+  const SignedInAccount({
+    required this.id,
+    required this.role,
+    required this.name,
+  });
+
+  final String id;
+  final UserRole role;
+
+  /// May be empty when the service has no name for the account.
+  final String name;
+}

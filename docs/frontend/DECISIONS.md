@@ -263,3 +263,23 @@ endpoints (including code delivery), the password rule, a JWT kept in
 switch from the mock to the API service in `app.dart`.
 Reason: Gives complete, testable navigation without fake persistent sessions
 or invented endpoints.
+
+### FD30 — Traveller dashboard (D01) choices for 3D.1
+Status: Approved by student (26/11/2026), including all items marked *;
+sample destinations stay strictly inside `lib/mock/`
+Decision:
+- Greeting "Hello, <name>." under the title, from the signed-in account
+  (requested; not in Figma). Without a name it says "Hello."
+- * The header keeps the language pill instead of Figma's profile icon until
+  conflict C3 is decided in 3F.
+- * Temporary Sign out below Settings until Settings (E01, 3H) holds it.
+- * No-places state: "You have no saved places yet. Your caretaker can add
+  them." with only the New place card (conflict C10).
+- Recent trips, Settings and the N01 request open a "Not ready yet" screen;
+  choosing a place opens "Going to <place>" with "Route choices are not
+  ready yet" until J01 (3G).
+- Mock places are kept per traveller id; travellers without places get
+  three unnamed sample kinds for the session (FD8). Real places come from
+  the caretaker through the backend.
+Reason: Delivers D01 and selection without inventing routes, data or
+endpoints, and without dead ends.
