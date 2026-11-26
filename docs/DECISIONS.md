@@ -193,3 +193,30 @@ saved. A visible failure message avoids implying the choice was stored.
 Effect on users: Temporary verification views switch between English and
 Nepali with a clear selected state. Physical-device readability and storage
 behavior still need review in 1C.8C; no final language-selection screen exists.
+
+### D15 — Keep native secure-storage verification separate from the app
+Date: 26/11/2026
+Decision: Use a debug-only `tool/secure_storage_probe.dart` entry point on a
+physical Android device. It uses the existing secure-storage backend and a
+non-sensitive test value under a dedicated key, verifies write/read/delete,
+and removes the key in a `finally` block. It is not linked from the normal
+application entry point or router.
+Options considered: A permanent in-app debug screen or treating mocked tests
+and an APK build as native-storage evidence.
+Reason: The native plugin must be exercised on Android, while the production
+foundation should stay free of a test UI and real credentials.
+Effect on users: No normal app behavior changes. A successful device probe and
+full manual walkthrough remain required for integration; D16 moves them to 1F.
+
+### D16 — Defer remaining Android checks to integration
+Date: 26/11/2026
+Decision: Close the Phase 1C Flutter foundation checkpoint after the student
+reported successful installation, launch and visual checks on a Realme
+RMX3471 (Android 14). Carry the native secure-storage probe, full preference
+restoration, large system text and complete forward/Back checks into Phase 1F.
+Options considered: Treating the unrun checks as passed or delaying backend
+environment verification.
+Reason: The reported physical basics and 26 passing automated tests support
+backend development, while the remaining checks need explicit device evidence.
+Effect on users: No new app behavior. The deferred checks retain open status
+until observed on the physical device.

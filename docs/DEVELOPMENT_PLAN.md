@@ -21,7 +21,7 @@ reference, not evidence that a feature works.
 | 1C.8 — Localization and final verification | Complete checkpoints A–C in order. | English/Nepali resources, language switching, final integration and physical-device checks pass. |
 | 1C.8A — Localization configuration | Generate English/Nepali resources and externalize temporary-view strings without changing preference behavior. | Generation, translation coverage, both-locale widget tests, analysis and debug APK build pass. |
 | 1C.8B — Language switching and preference verification | Wire selected language to Provider and persistent preferences; add temporary accessible controls. | Switching, restoration, invalid-value fallback, save-failure, rapid-change, navigation-history and narrow-layout tests pass; analysis and debug APK build pass. |
-| 1C.8C — Final integration and physical-device verification | Verify the completed Phase 1C foundation on a real Android phone. | Automated checks plus physical-device navigation, typography, assets and secure storage checks pass. |
+| 1C.8C — Final integration and physical-device verification | Audit the foundation and perform an initial physical Android check. | Automated checks and APK asset inspection pass; student confirms install, launch and visual basics on a real phone; remaining native checks are tracked for 1F. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
 | 1F — Integration and verification | Connect frontend, API and development database with explicit local configuration. | End-to-end smoke path and each layer's checks pass on supported development setup. |
@@ -121,3 +121,25 @@ The stable GoRouter retains the current route and Back history. Generated
 translations, formatting, analysis, 26 tests and the Android debug APK build
 passed. Real-device font appearance, readability, navigation and storage
 behavior remain for 1C.8C; Phase 1C remains in progress.
+
+Phase 1C.8C automated verification passed on 26/11/2026: localization
+generation, formatting, clean analysis, all 26 tests and an Android debug APK
+build. APK inspection found the original logo and both bundled font files.
+No dependency, package version or lockfile changed. The audit found one
+normal application entry point, one router, one Provider-backed preference
+state and separate SharedPreferences, secure-storage and Dio abstractions.
+Only the working temporary routes are registered. The debug-only storage probe in
+`app/tool/` is a separate entry point and is not part of normal navigation.
+No Android phone was connected, so physical launch, font appearance, language
+restoration, system Back, large system text and native storage remain pending.
+The student subsequently reported installation and launch on a Realme
+RMX3471 (Android 14), plus visual verification of the original logo, theme,
+typography, English/Nepali text, language switching and navigation screen.
+This closes the Phase 1C foundation checkpoint for backend work. Native
+secure-storage probing, full language preference restoration, large system
+font accessibility and complete forward/Back navigation remain unverified
+and are deferred to 1F; no pass is claimed for them.
+The scaffold's generic package description, default Android launcher icon
+and debug release signing remain delivery polish for Phase 12; they do not
+affect this debug verification and must not be mistaken for a release-ready
+configuration.

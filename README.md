@@ -56,7 +56,8 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B, 1C.1–1C.7, 1C.8A and 1C.8B are complete. The Flutter app starts
+Phases 1A, 1B and the Phase 1C Flutter foundation checkpoint are complete.
+The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
 app state and configuration services. English and Nepali resources cover these
@@ -71,7 +72,7 @@ The detailed phase scope and verification gates are in
 |---|---|---|
 | 1A | Documentation and project structure | Completed |
 | 1B | Git initialisation | Completed |
-| 1C | Flutter initialisation | In Progress |
+| 1C | Flutter initialisation | Completed (remaining device checks deferred to 1F) |
 | 1C.1 | Toolchain and baseline verification | Completed (device check deferred to 1C.8) |
 | 1C.2 | Modular folder structure | Completed |
 | 1C.3 | Essential dependency installation | Completed |
@@ -79,11 +80,11 @@ The detailed phase scope and verification gates are in
 | 1C.5 | Theme, typography and assets | Completed (visual/device review deferred to 1C.8) |
 | 1C.6 | GoRouter navigation | Completed (device check deferred to 1C.8) |
 | 1C.7 | Provider and application configuration | Completed (device/API checks deferred) |
-| 1C.8 | Localization and final verification | In Progress |
+| 1C.8 | Localization and final verification | Completed (remaining device checks deferred to 1F) |
 | 1C.8A | Localization configuration | Completed (device visual review deferred to 1C.8C) |
 | 1C.8B | Language switching and preference verification | Completed (device review deferred to 1C.8C) |
-| 1C.8C | Final integration and physical-device verification | Pending |
-| 1D | Backend initialisation | Pending |
+| 1C.8C | Final integration and physical-device verification | Completed checkpoint (remaining device checks deferred to 1F) |
+| 1D | Backend initialisation | In Progress |
 | 1E | MySQL initialisation | Pending |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
@@ -160,14 +161,33 @@ The detailed phase scope and verification gates are in
   localized retry message. Localization generation, formatting, analysis,
   all 26 tests and the Android debug APK build passed. Navigation history
   survives switching. Physical-device review remains for 1C.8C.
+- **1C.8C (26/11/2026):** The automated integration gate passed 26 tests and
+  a debug APK build. The student reported successful installation and launch
+  on a Realme RMX3471 (Android 14) and verified the logo, theme, typography,
+  both languages, switching and navigation screen appearance. Four unverified
+  device checks are tracked for Phase 1F.
 
 ### Current verification gate
 
-- **Deferred to 1C.8C:** Manual launch on a physical Android phone is still
-  unverified because none was connected. The toolchain reports an unknown
-  `[user-branch]` Flutter channel, unaccepted Android licences, two ADB
-  binaries, and a Java native-access warning during the successful build.
-  Xcode/CocoaPods warnings concern iOS, not the Android baseline.
+- **1C.8C automated checkpoint (26/11/2026):** Localization generation and
+  formatting passed; analysis found no issues; all 26 tests passed; the
+  Android debug APK built. Its bundle contains the original logo, Inter and
+  Noto Sans Devanagari. The debug-only secure-storage probe is prepared but
+  has not run on Android. No package or lockfile changed.
+- **Student-reported physical check:** The app installed and launched on a
+  Realme RMX3471 running Android 14. The student visually verified the logo,
+  theme, typography, English/Nepali text, language switching, and navigation
+  screen appearance. Native secure storage, full preference persistence,
+  large system font compatibility, and complete forward/Back navigation are
+  explicitly deferred to 1F. The earlier no-device result was from the
+  automated session, before this student report. See the checklist in the
+  [app README](app/README.md#phase-1c8c-physical-android-check).
+- **Toolchain warnings:** Flutter remains on unknown `[user-branch]`; some
+  Android licences are unaccepted; two ADB binaries are present; Gradle emits
+  a Java native-access warning. None blocked this debug build. The CMake
+  3.22.1 directory remains incomplete but was not needed. Earlier Android SDK
+  XML warnings did not recur in this verification. Xcode/CocoaPods warnings
+  concern iOS rather than the Android baseline.
 - **1C.3 build note:** Two interrupted build attempts tried to prepare CMake
   3.22.1 and Android Platform 34. Platform 34 completed installation before the
   process stopped; CMake remains incomplete. The final build succeeded without

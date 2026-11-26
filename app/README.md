@@ -139,6 +139,78 @@ Devanagari as the Nepali fallback. Both font licenses are in `assets/fonts/`.
 the full academic prototype exports remain excluded from Git. No other artwork
 was registered. Real-device visual and language review is deferred to 1C.8.
 
+## Phase 1C.8C physical Android check
+
+The automated gate passed: `flutter gen-l10n`, formatting, analysis with no
+issues, all 26 tests and the Android debug APK build. The APK contains the
+original logo and both bundled fonts. During the automated session no phone
+was connected. The student subsequently reported successful installation and
+launch on a Realme RMX3471 (Android 14), with visual checks of the logo,
+theme, typography, English/Nepali text, switching and navigation screen.
+The remaining checklist items are deferred to Phase 1F. Enable USB debugging,
+connect and unlock the phone, and accept its authorization prompt. Use the
+serial shown by `devices -l` in place of `<phone-serial>`:
+
+```bash
+cd /Users/harshitthakur/Desktop/sarthi/app
+SARTHI_ADB=/Users/harshitthakur/Documents/Build_with_ai/.tooling/android-sdk/platform-tools/adb
+"$SARTHI_ADB" devices -l
+flutter devices
+SARTHI_DEVICE_ID='<phone-serial>'
+flutter build apk --debug --no-pub -t lib/main.dart
+"$SARTHI_ADB" -s "$SARTHI_DEVICE_ID" install -r build/app/outputs/flutter-apk/app-debug.apk
+"$SARTHI_ADB" -s "$SARTHI_DEVICE_ID" shell am start -n com.sarthi.sarthi/.MainActivity
+```
+
+The selected phone must show `device`, not `unauthorized`, in ADB output.
+To view live Flutter logs, run
+`flutter run --debug --no-pub -d "$SARTHI_DEVICE_ID" -t lib/main.dart`.
+For the persistence check, select Nepali, then force-stop and reopen the app:
+
+```bash
+"$SARTHI_ADB" -s "$SARTHI_DEVICE_ID" shell am force-stop com.sarthi.sarthi
+"$SARTHI_ADB" -s "$SARTHI_DEVICE_ID" shell am start -n com.sarthi.sarthi/.MainActivity
+```
+
+Repeat after selecting English. Record the phone model, Android version,
+date, result and any screenshot or error for each item; omit the full device
+serial and private data from Git.
+
+- [ ] APK installs and the application launches without a crash.
+- [ ] Original Sarthi logo, peach background, gold buttons and typography look correct.
+- [ ] English text is readable; Nepali glyphs are complete and readable.
+- [ ] English → Nepali and Nepali → English switching updates every visible label.
+- [ ] The chosen language survives force-stop and reopening in both directions.
+- [ ] Next and By name reach the navigation check; its Back action returns.
+- [ ] The Android system Back gesture/button returns from the navigation check.
+- [ ] At a large system font size, all content is reachable by scrolling and no text overflows.
+- [ ] The app remains stable throughout the walkthrough.
+- [ ] The native secure-storage probe below reports PASS and leaves no test value.
+
+For the native secure-storage check, run the separate debug-only entry point
+with the same phone. It writes a fixed, non-sensitive value under a dedicated
+test key, reads it, deletes it in `finally`, then checks it is absent. It
+clears any leftover test key at the start of a rerun. No real token or
+credential is used and the normal app has no probe screen.
+
+```bash
+flutter run --debug --no-pub -d "$SARTHI_DEVICE_ID" -t tool/secure_storage_probe.dart
+```
+
+Wait for `SARTHI secure-storage probe PASS: write, read, delete` in the
+terminal. If it fails or the run is interrupted, rerun the probe to clear its
+dedicated key and report the error. The probe temporarily replaces the normal
+debug app binary; reinstall the normal entry point afterward:
+
+```bash
+flutter run --debug --no-pub -d "$SARTHI_DEVICE_ID" -t lib/main.dart
+```
+
+Native secure storage, full language preference persistence, large system
+font behavior and complete forward/Back navigation have not been confirmed;
+verify them in Phase 1F. Do not treat the APK build or mocked widget tests as
+physical-device evidence.
+
 ## Modular code layout
 
 ```
