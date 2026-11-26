@@ -92,7 +92,13 @@ The detailed phase scope and verification gates are in
 | 1D.5 | Environment configuration and security middleware | Completed |
 | 1D.6 | Centralized error handling and response structure | Completed |
 | 1D.7 | Automated testing and final backend verification | Completed |
-| 1E | MySQL initialisation | Pending |
+| 1E | MySQL initialisation | In Progress |
+| 1E.1 | MySQL environment and server verification | Completed |
+| 1E.2 | Sarthi database and restricted database user | In Progress — Awaiting Manual Verification |
+| 1E.3 | MySQL driver installation | Pending |
+| 1E.4 | Database configuration and connection pool | Pending |
+| 1E.5 | Database connectivity and health verification | Pending |
+| 1E.6 | Database testing and final verification | Pending |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
 | 3 | Flutter UI foundation | Pending |
@@ -234,6 +240,24 @@ The detailed phase scope and verification gates are in
   authentication or application APIs yet. Android checks remain in 1F.
   Next: Phase 1E — MySQL initialisation.
 
+### Phase 1E.1 verification checkpoint (26/11/2026)
+
+The official MySQL Community Server installation supplies client and server
+binaries version 9.5.0 for macOS ARM64 at `/usr/local/mysql/bin/`; installer
+receipts and the MySQL preference pane are present. Homebrew has no MySQL
+service entry. The student subsequently authenticated as root against MySQL
+9.5.0 at `127.0.0.1:3306`. The read-only checks confirmed server character
+set `utf8mb4`, collation `utf8mb4_0900_ai_ci` and a successful `SELECT 1`.
+`SHOW DATABASES LIKE 'sarthi'` returned an empty set, so no existing project
+database was detected at that checkpoint.
+
+`database/` contains only tracked `.gitkeep`; SQL and documentation remain
+trackable while `.env` and logs are ignored. Backend regression passed: 4
+suites and 31 tests, with the existing seven dependencies unchanged. Phase
+1E.1 is completed. Phase 1E.2 prepares the database and restricted account for
+manual creation and verification. The four deferred physical Android checks
+remain assigned to Phase 1F.
+
 ### Current verification gate
 
 - **1C.8C automated checkpoint (26/11/2026):** Localization generation and
@@ -274,6 +298,6 @@ flutter analyze
 flutter test
 ```
 
-The backend and database have no run commands yet. Their setup will be added
-in Phases 1D and 1E. The final assessment requires a working app on a real
+The backend run and test commands are in `backend/README.md`; database setup
+remains in Phase 1E. The final assessment requires a working app on a real
 device and feedback from 5–10 actual participants; never fabricate results.

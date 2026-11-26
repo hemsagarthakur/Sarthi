@@ -31,6 +31,12 @@ reference, not evidence that a feature works.
 | 1D.6 — Centralized error handling and response structure | Standardize API success and failure responses. | Errors are safe, consistent and covered by tests. |
 | 1D.7 — Automated testing and final backend verification | Run the complete backend test and startup gates. | Tests, health endpoint and documented local commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
+| 1E.1 — MySQL environment and server verification | Inspect the existing client/server installation, service, port and database placeholder without modifications. | MySQL server responds and authenticated read-only queries confirm version, port, character set, collation and any existing `sarthi` database. |
+| 1E.2 — Sarthi database and restricted database user | Create only the project database and least-privilege local account after verified access. | Database and user permissions are independently checked without storing credentials in Git. |
+| 1E.3 — MySQL driver installation | Add the compatible `mysql2` backend driver. | Lockfile, module loading and security audit pass. |
+| 1E.4 — Database configuration and connection pool | Add validated non-secret settings and a bounded connection pool. | Safe configuration and pool behavior pass focused checks. |
+| 1E.5 — Database connectivity and health verification | Verify database reachability through the backend using the restricted account. | Local connection and truthful health reporting pass without leaking credentials. |
+| 1E.6 — Database testing and final verification | Complete database foundation tests and documentation. | Repeatable database and backend checks pass; remaining limitations are recorded. |
 | 1F — Integration and verification | Connect frontend, API and development database with explicit local configuration. | End-to-end smoke path and each layer's checks pass on supported development setup. |
 | 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
 | 3 — Flutter UI foundation | Build shared accessible components and app flows from the design system. | Screens match documented IDs; semantics, contrast, scaling and widget tests reviewed. |
@@ -232,3 +238,14 @@ reported zero vulnerabilities; newer Jest/nodemon versions remain available
 without an upgrade. Dependencies and lockfile stayed unchanged. Phase 1D and
 all seven checkpoints are completed. Phase 1E is next; the deferred physical
 Android checks remain assigned to 1F. Phase 1 overall remains in progress.
+
+Phase 1E.1 is completed. The official MySQL Community Server 9.5.0 ARM64
+client and server binaries are installed under `/usr/local/mysql`; installer
+receipts, launch daemon and preference pane are present. The student
+authenticated as root at `127.0.0.1:3306` and reported MySQL 9.5.0,
+`utf8mb4`, `utf8mb4_0900_ai_ci`, and a successful `SELECT 1`. No `sarthi`
+database existed. The earlier stopped-service observation remains historical
+evidence from before the student's authenticated run. Backend regression: 31
+tests in four suites passed, and the seven-package dependency tree was
+unchanged. Phase 1E.2 can now prepare manual database and restricted-user
+creation. Deferred physical Android checks remain assigned to 1F.
