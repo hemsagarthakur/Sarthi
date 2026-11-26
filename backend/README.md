@@ -1,18 +1,18 @@
 # Sarthi backend
 
-This directory is reserved for the planned Node.js and Express.js REST API for
-Sarthi's traveller and caregiver application. Phase 1D.2 establishes package
-metadata and directories. Phase 1D.3 installed the foundation packages; there
-is still no runnable server, route, database connection or authentication.
+This directory contains the local Node.js and Express.js REST foundation for
+Sarthi's traveller and caregiver application. Phase 1D.4 adds a runnable
+localhost server and one API-process health route. Database, authentication
+and application APIs are not implemented.
 
 ## Requirements and conventions
 
 - Verified locally: Node.js v24.13.0 and npm 11.6.2 on macOS ARM64.
 - Use CommonJS (`require` and `module.exports`) consistently. `package.json`
   explicitly sets `"type": "commonjs"`.
-- The planned entry point is `src/server.js`; it does not exist yet.
-- The planned development port is 3000. No process was listening on it during
-  Phase 1D.1 verification.
+- The entry point is `src/server.js`; `src/app.js` exports the Express app
+  without listening so it can be tested independently later.
+- The development server binds to `127.0.0.1:3000` only.
 - Keep credentials out of Git. A future `.env.example` may document variable
   names without real values; local `.env` files are ignored.
 
@@ -46,11 +46,25 @@ reviewed lockfile currently reports zero. Jest's transitive `glob@7` and
 `inflight` still emit deprecation warnings; recheck this choice at a later
 dependency review.
 
-Express startup and a health
-endpoint are pending Phase 1D.4; configuration, middleware and error handling
-follow in 1D.5–1D.6. Test and server commands will be added only when the
-corresponding implementations exist. The full backend verification is 1D.7.
+Run from `backend/`:
 
-For now, inspect package metadata with `npm pkg get name version private type
-main` and resolved packages with `npm ls --depth=0`. There is no `npm start`
-or `npm test` command yet.
+```bash
+npm start
+# In another terminal:
+curl -i http://localhost:3000/api/health
+# Stop the server with Ctrl+C in its terminal.
+```
+
+For automatic restarts during local development, use `npm run dev` instead
+of `npm start`; stop it with Ctrl+C. The health route returns HTTP 200,
+`Content-Type: application/json`, and
+`{"success":true,"message":"Sarthi API is running","status":"healthy"}`.
+It indicates only that the API process responds. It does not check MySQL or
+other services.
+
+Environment configuration, security middleware and centralized errors follow
+in 1D.5–1D.6. The full backend test foundation and verification are 1D.7;
+there is no `npm test` script yet.
+
+Inspect package metadata with `npm pkg get name version private type main`
+and resolved packages with `npm ls --depth=0`.

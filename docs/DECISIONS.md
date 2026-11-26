@@ -246,3 +246,16 @@ both full and production npm audits. Their transitive `glob@7` and `inflight`
 deprecation warnings remain and warrant later review.
 Effect on users: No API exists yet. The current production dependency graph
 has no reported vulnerabilities; dependency updates need fresh audit checks.
+
+### D19 — Keep the Express app separate from the localhost listener
+Date: 26/11/2026
+Decision: Export the JSON-parsing Express app from `src/app.js`, mount the
+health route under `/api`, and start a `127.0.0.1:3000` listener only from
+`src/server.js`. The health response describes API-process responsiveness.
+Options considered: Starting the listener during app import or reporting
+future database/service health in the response.
+Reason: Separation allows later Supertest coverage without occupying a port;
+localhost binding keeps this early server local. Unimplemented services must
+not be presented as healthy.
+Effect on users: A local process health check is available; no traveller or
+caretaker API feature exists yet.

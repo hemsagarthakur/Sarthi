@@ -63,8 +63,8 @@ handles the navigation check and unknown paths; Provider now supplies stable
 app state and configuration services. English and Nepali resources cover these
 temporary views, and a temporary control switches the saved language. Tests
 and the debug build pass. Remaining physical Android checks belong to 1F.
-The backend package and folder structure are initialized; Express and MySQL
-are not. No Figma screen or travel feature is built.
+The local Express process and API-only health check are implemented; MySQL is
+not. No Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -88,7 +88,7 @@ The detailed phase scope and verification gates are in
 | 1D.1 | Node.js and npm environment verification | Completed |
 | 1D.2 | Backend initialization and modular folder structure | Completed |
 | 1D.3 | Essential backend dependency installation | Completed |
-| 1D.4 | Express server and health-check endpoint | Pending |
+| 1D.4 | Express server and health-check endpoint | Completed |
 | 1D.5 | Environment configuration and security middleware | Pending |
 | 1D.6 | Centralized error handling and response structure | Pending |
 | 1D.7 | Automated testing and final backend verification | Pending |
@@ -192,6 +192,15 @@ The detailed phase scope and verification gates are in
   findings in the initial latest-version development graph. Two transitive
   deprecation warnings remain; no server or tests exist yet. The reviewed
   package lockfile is tracked. Next: 1D.4.
+- **1D.4 (26/11/2026):** Added a separate Express app and localhost server,
+  with `GET /api/health` returning HTTP 200 and the documented JSON body.
+  `npm start` and `npm run dev` both served the route; syntax checks and app
+  import passed. A deliberate port-conflict check produced an error without a
+  false success message, and port 3000 was released afterward. Dependency
+  versions and lockfile are unchanged. The route reports only API-process
+  responsiveness; no database or authentication health is implied. Run from
+  `backend/` with `npm start` or `npm run dev`, then check
+  `curl -i http://localhost:3000/api/health`. Next: 1D.5.
 
 ### Current verification gate
 

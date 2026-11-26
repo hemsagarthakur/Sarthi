@@ -186,3 +186,15 @@ without overrides or `audit fix --force`. `npm outdated` lists newer Jest
 graph. Transitive `glob@7` and `inflight` deprecation warnings remain. The
 lockfile is tracked and `node_modules` remains ignored. No server, endpoint
 or application test was implemented. Proceed to 1D.4; 1D remains in progress.
+
+Phase 1D.4 separates the importable Express app (`src/app.js`) from the local
+listener (`src/server.js`). The app parses JSON and mounts one health route;
+`GET /api/health` returns HTTP 200 with `success: true`, message
+`Sarthi API is running`, and status `healthy`. It measures API-process
+responsiveness only. Syntax checks and no-listener import passed. Both
+`npm start` and nodemon-backed `npm run dev` served the expected JSON over
+localhost; a deliberate occupied-port check failed clearly without reporting
+successful startup. The listener was stopped and port 3000 released. `npm ls` matched
+the Phase 1D.3 versions and the lockfile did not change. No security middleware,
+database health, authentication, application API or actual test suite is
+claimed. Next: 1D.5; Phase 1D remains in progress.
