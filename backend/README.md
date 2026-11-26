@@ -2,8 +2,8 @@
 
 This directory is reserved for the planned Node.js and Express.js REST API for
 Sarthi's traveller and caregiver application. Phase 1D.2 establishes package
-metadata and directories only; it does not contain a runnable server, routes,
-database connection, authentication or installed packages.
+metadata and directories. Phase 1D.3 installed the foundation packages; there
+is still no runnable server, route, database connection or authentication.
 
 ## Requirements and conventions
 
@@ -36,11 +36,21 @@ intentional structure.
 
 ## Setup and running
 
-Dependency installation is pending Phase 1D.3. Express startup and a health
+The production dependencies are Express 5.3.0, dotenv 18.0.10, cors 2.8.6 and
+helmet 8.3.0. Development dependencies are nodemon 3.1.11, Jest 29.7.0 and
+supertest 7.3.2. Jest and nodemon are pinned to exact versions; use `npm ci`
+with the tracked `package-lock.json` when a
+reproducible install is needed. Jest and nodemon are held below newer releases
+because the newer dependency graph produced 19 moderate audit findings; the
+reviewed lockfile currently reports zero. Jest's transitive `glob@7` and
+`inflight` still emit deprecation warnings; recheck this choice at a later
+dependency review.
+
+Express startup and a health
 endpoint are pending Phase 1D.4; configuration, middleware and error handling
 follow in 1D.5–1D.6. Test and server commands will be added only when the
 corresponding implementations exist. The full backend verification is 1D.7.
 
-For now, inspect the package metadata with `npm pkg get name version private
-type main` from this directory. There is no `npm start` or `npm test` command
-yet.
+For now, inspect package metadata with `npm pkg get name version private type
+main` and resolved packages with `npm ls --depth=0`. There is no `npm start`
+or `npm test` command yet.

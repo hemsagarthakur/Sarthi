@@ -174,3 +174,15 @@ secrets, logs and coverage while leaving a future `package-lock.json`
 trackable. No server or API implementation exists. Proceed next to 1D.3;
 Phase 1D remains in progress. The four Android checks deferred to 1F remain
 open.
+
+Phase 1D.3 installed production dependencies Express 5.3.0, dotenv 18.0.10,
+cors 2.8.6 and helmet 8.3.0, and development dependencies nodemon 3.1.11,
+Jest 29.7.0 and supertest 7.3.2. Node 24/CommonJS loading and development
+tool invocations passed. The initial latest Jest/nodemon graph produced 19
+moderate audit findings in development-only glob/minimatch dependencies; a
+targeted version choice reduced the final full and production audits to zero
+without overrides or `audit fix --force`. `npm outdated` lists newer Jest
+30.5.2 and nodemon 3.1.14, deliberately deferred pending a safe dependency
+graph. Transitive `glob@7` and `inflight` deprecation warnings remain. The
+lockfile is tracked and `node_modules` remains ignored. No server, endpoint
+or application test was implemented. Proceed to 1D.4; 1D remains in progress.

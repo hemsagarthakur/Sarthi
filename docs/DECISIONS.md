@@ -233,3 +233,16 @@ foundation is added in later checkpoints. A different module system would
 require a deliberate migration decision.
 Effect on users: No runtime API exists yet; this establishes a consistent
 backend code convention.
+
+### D18 — Keep an audit-clean backend foundation lockfile
+Date: 26/11/2026
+Decision: Pin Jest 29.7.0 and nodemon 3.1.11 as development dependencies
+alongside the requested production packages and supertest. Track the npm
+lockfile; do not add overrides or run `npm audit fix --force`.
+Options considered: Keeping latest Jest 30.5.2 and nodemon 3.1.14, whose
+development-only glob/minimatch graph produced 19 moderate audit findings.
+Reason: The selected versions load on Node 24 and produce zero findings in
+both full and production npm audits. Their transitive `glob@7` and `inflight`
+deprecation warnings remain and warrant later review.
+Effect on users: No API exists yet. The current production dependency graph
+has no reported vulnerabilities; dependency updates need fresh audit checks.

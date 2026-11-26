@@ -87,7 +87,7 @@ The detailed phase scope and verification gates are in
 | 1D | Backend initialisation | In Progress |
 | 1D.1 | Node.js and npm environment verification | Completed |
 | 1D.2 | Backend initialization and modular folder structure | Completed |
-| 1D.3 | Essential backend dependency installation | Pending |
+| 1D.3 | Essential backend dependency installation | Completed |
 | 1D.4 | Express server and health-check endpoint | Pending |
 | 1D.5 | Environment configuration and security middleware | Pending |
 | 1D.6 | Centralized error handling and response structure | Pending |
@@ -185,6 +185,13 @@ The detailed phase scope and verification gates are in
   and Node loading checks passed; `npm ls --depth=0` is empty. No server,
   dependencies or package lockfile exists yet. Ignore rules remain valid.
   Next: 1D.3.
+- **1D.3 (26/11/2026):** Installed Express, dotenv, cors and helmet for
+  production, plus nodemon, Jest and supertest for development. CommonJS
+  imports and tool versions passed; the full and production npm audits found
+  zero vulnerabilities. Jest 29.7.0 and nodemon 3.1.11 avoid 19 moderate
+  findings in the initial latest-version development graph. Two transitive
+  deprecation warnings remain; no server or tests exist yet. The reviewed
+  package lockfile is tracked. Next: 1D.4.
 
 ### Current verification gate
 
