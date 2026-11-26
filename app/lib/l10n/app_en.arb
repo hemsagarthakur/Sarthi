@@ -530,18 +530,6 @@
   "@passwordChangedMessage": {
     "description": "Password reset confirmation message."
   },
-  "signedInTitle": "You are signed in",
-  "@signedInTitle": {
-    "description": "Title of the temporary post-sign-in screen."
-  },
-  "travellerHomePlaceholder": "Your traveller home screen is not ready yet. It will be added soon.",
-  "@travellerHomePlaceholder": {
-    "description": "Temporary post-sign-in message for travellers."
-  },
-  "caretakerHomePlaceholder": "Your caretaker dashboard is not ready yet. It will be added soon.",
-  "@caretakerHomePlaceholder": {
-    "description": "Temporary post-sign-in message for caretakers."
-  },
   "signOutAction": "Sign out",
   "@signOutAction": {
     "description": "Signs out and returns to sign in."
@@ -869,5 +857,136 @@
   "linkCaretakerNotReady": "Linking a caretaker will be added in a later version.",
   "@linkCaretakerNotReady": {
     "description": "Not-ready message for linking."
+  },
+  "roleCaretakerLabel": "Caretaker",
+  "@roleCaretakerLabel": {
+    "description": "Role name on the caretaker profile (L02)."
+  },
+  "caretakerHomeTitle": "Your travellers",
+  "@caretakerHomeTitle": {
+    "description": "C06 title before a traveller is chosen."
+  },
+  "chooseTravellerTitle": "Choose a traveller",
+  "@chooseTravellerTitle": {
+    "description": "C06 title when several travellers are linked."
+  },
+  "chooseTravellerMessage": "Choose a traveller to support.",
+  "@chooseTravellerMessage": {
+    "description": "Shown above the linked travellers to choose from."
+  },
+  "travellerJourneyTitle": "{name}’s journey",
+  "@travellerJourneyTitle": {
+    "description": "C06 title for the chosen traveller.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noLinkedTravellers": "No travellers are linked yet. Linking will be added in a later version.",
+  "@noLinkedTravellers": {
+    "description": "Shown when a caretaker has no linked traveller."
+  },
+  "noJourneyInfo": "No journey information yet. Following a journey will be added in a later version.",
+  "@noJourneyInfo": {
+    "description": "C06 status: no live journey data exists yet."
+  },
+  "viewProgressAction": "View progress",
+  "@viewProgressAction": {
+    "description": "Opens journey progress (C08, later)."
+  },
+  "alertsAction": "Alerts",
+  "@alertsAction": {
+    "description": "Opens alerts (C09, later)."
+  },
+  "savedPlacesAction": "Saved places",
+  "@savedPlacesAction": {
+    "description": "Opens the traveller's saved places (C12, later)."
+  },
+  "moreAction": "More",
+  "@moreAction": {
+    "description": "Opens caretaker tools (C07)."
+  },
+  "changeTravellerAction": "Choose another traveller",
+  "@changeTravellerAction": {
+    "description": "Goes back to choosing a traveller."
+  },
+  "linkedTravellersTitle": "Linked travellers",
+  "@linkedTravellersTitle": {
+    "description": "Section heading on L02."
+  },
+  "supportingNowStatus": "Supporting now • Linked",
+  "@supportingNowStatus": {
+    "description": "Status of the chosen traveller on L02."
+  },
+  "linkTravellerAction": "Link a traveller",
+  "@linkTravellerAction": {
+    "description": "Starts linking a traveller (3F)."
+  },
+  "backToJourneyAction": "Back to journey",
+  "@backToJourneyAction": {
+    "description": "Returns from L02 to C06."
+  },
+  "caretakerToolsTitle": "Caretaker tools",
+  "@caretakerToolsTitle": {
+    "description": "C07 title (Figma says Caregiver; FD22)."
+  },
+  "toolsForTraveller": "For {name}",
+  "@toolsForTraveller": {
+    "description": "C07: which traveller the tools are for.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callTravellerAction": "Call {name}",
+  "@callTravellerAction": {
+    "description": "C07: call the traveller (later).",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyHistoryAction": "Journey history",
+  "@journeyHistoryAction": {
+    "description": "C07: journey history (C17, later)."
+  },
+  "placeRequestsAction": "Place requests",
+  "@placeRequestsAction": {
+    "description": "C07: place requests from the traveller (later)."
+  },
+  "linkTravellerNotReady": "Linking a traveller will be added in a later version.",
+  "@linkTravellerNotReady": {
+    "description": "Not-ready message."
+  },
+  "journeyProgressNotReady": "Following a journey will be added in a later version.",
+  "@journeyProgressNotReady": {
+    "description": "Not-ready message."
+  },
+  "alertsNotReady": "Alerts will be added in a later version.",
+  "@alertsNotReady": {
+    "description": "Not-ready message."
+  },
+  "savedPlacesNotReady": "Managing saved places will be added in a later version.",
+  "@savedPlacesNotReady": {
+    "description": "Not-ready message."
+  },
+  "placeRequestsNotReady": "Place requests will be added in a later version.",
+  "@placeRequestsNotReady": {
+    "description": "Not-ready message."
+  },
+  "journeyHistoryNotReady": "Journey history will be added in a later version.",
+  "@journeyHistoryNotReady": {
+    "description": "Not-ready message."
+  },
+  "callNotReady": "Calling from the app will be added in a later version.",
+  "@callNotReady": {
+    "description": "Not-ready message."
+  },
+  "galleryMenuRows": "Menu rows",
+  "@galleryMenuRows": {
+    "description": "Gallery section heading (debug only)."
   }
 }

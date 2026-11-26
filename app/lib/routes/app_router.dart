@@ -6,6 +6,9 @@ import '../models/auth_flow_data.dart';
 import '../models/user_role.dart';
 import '../providers/session_state.dart';
 import '../services/place_request_service.dart';
+import '../screens/caretaker/dashboard/caretaker_dashboard_screen.dart';
+import '../screens/caretaker/profile/caretaker_profile_screen.dart';
+import '../screens/caretaker/tools/caretaker_tools_screen.dart';
 import '../screens/authentication/forgot_password/forgot_password_screen.dart';
 import '../screens/authentication/new_password/new_password_screen.dart';
 import '../screens/authentication/password_changed/password_changed_screen.dart';
@@ -20,7 +23,6 @@ import '../screens/common/foundation_screen.dart';
 import '../screens/common/navigation_verification_screen.dart';
 import '../screens/common/not_ready/not_ready_screen.dart';
 import '../screens/common/page_not_found/page_not_found_screen.dart';
-import '../screens/common/signed_in_placeholder/signed_in_placeholder_screen.dart';
 import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
 import '../screens/traveller/destination/destination_screen.dart';
@@ -101,16 +103,39 @@ abstract final class AppRouter {
       ),
       GoRoute(
         path: '/traveller/not-ready/:feature',
-        redirect: (context, state) => _feature(state) == null
+        redirect: (context, state) =>
+            _feature(state, TravellerFeature.values) == null
             ? AppRoutePaths.home(UserRole.traveller)
             : null,
-        builder: (context, state) => NotReadyScreen(feature: _feature(state)!),
+        builder: (context, state) => NotReadyScreen.traveller(
+          feature: _feature(state, TravellerFeature.values)!,
+        ),
       ),
-      // The caretaker dashboard (C06) replaces this placeholder in 3E.
       GoRoute(
         path: AppRoutePaths.home(UserRole.caretaker),
-        builder: (context, state) =>
-            const SignedInPlaceholderScreen(role: UserRole.caretaker),
+        builder: (context, state) => const CaretakerDashboardScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerProfile,
+        builder: (context, state) => const CaretakerProfileScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerTools,
+        // Tools are for one chosen, linked traveller; C06 chooses first.
+        redirect: (context, state) => session.selectedTraveller == null
+            ? AppRoutePaths.home(UserRole.caretaker)
+            : null,
+        builder: (context, state) => const CaretakerToolsScreen(),
+      ),
+      GoRoute(
+        path: '/caretaker/not-ready/:feature',
+        redirect: (context, state) =>
+            _feature(state, CaretakerFeature.values) == null
+            ? AppRoutePaths.home(UserRole.caretaker)
+            : null,
+        builder: (context, state) => NotReadyScreen.caretaker(
+          feature: _feature(state, CaretakerFeature.values)!,
+        ),
       ),
       // Debug-only tools: the component gallery (FD19) and the Phase 1C
       // verification views. None is registered in release builds.
@@ -156,9 +181,12 @@ abstract final class AppRouter {
     return null;
   }
 
-  static TravellerFeature? _feature(GoRouterState state) {
+  static T? _feature<T extends FeatureSegment>(
+    GoRouterState state,
+    List<T> values,
+  ) {
     final segment = state.pathParameters['feature'];
-    for (final feature in TravellerFeature.values) {
+    for (final feature in values) {
       if (feature.segment == segment) return feature;
     }
     return null;

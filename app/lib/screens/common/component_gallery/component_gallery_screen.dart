@@ -9,6 +9,7 @@ import '../../../theme/app_typography.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/labelled_text_field.dart';
 import '../../../widgets/linked_person_row.dart';
+import '../../../widgets/menu_row.dart';
 import '../../../widgets/picture_card.dart';
 import '../../../widgets/picture_card_grid.dart';
 import '../../../widgets/role_selection_cards.dart';
@@ -117,6 +118,22 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
               LinkedPersonRow(
                 name: l10n.gallerySampleName,
                 status: l10n.gallerySampleStatus,
+              ),
+            ],
+          ),
+          _Section(
+            title: l10n.galleryMenuRows,
+            children: [
+              MenuRow(
+                icon: Icons.history,
+                label: l10n.journeyHistoryAction,
+                onTap: () => _record(l10n.journeyHistoryAction),
+              ),
+              MenuRow(
+                icon: Icons.person_outline,
+                label: l10n.gallerySampleName,
+                detail: l10n.gallerySampleStatus,
+                onTap: () => _record(l10n.gallerySampleName),
               ),
             ],
           ),

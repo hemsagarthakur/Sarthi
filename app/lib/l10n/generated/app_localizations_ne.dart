@@ -401,17 +401,6 @@ class AppLocalizationsNe extends AppLocalizations {
       'अब नयाँ पासवर्डले साइन इन गर्न सक्नुहुन्छ।';
 
   @override
-  String get signedInTitle => 'तपाईं साइन इन हुनुभयो';
-
-  @override
-  String get travellerHomePlaceholder =>
-      'तपाईंको यात्री गृह पृष्ठ अझै तयार छैन। यो छिट्टै थपिनेछ।';
-
-  @override
-  String get caretakerHomePlaceholder =>
-      'तपाईंको हेरचाहकर्ता ड्यासबोर्ड अझै तयार छैन। यो छिट्टै थपिनेछ।';
-
-  @override
   String get signOutAction => 'साइन आउट गर्नुहोस्';
 
   @override
@@ -630,4 +619,103 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get linkCaretakerNotReady =>
       'हेरचाहकर्ता जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get roleCaretakerLabel => 'हेरचाहकर्ता';
+
+  @override
+  String get caretakerHomeTitle => 'तपाईंका यात्रीहरू';
+
+  @override
+  String get chooseTravellerTitle => 'यात्री छान्नुहोस्';
+
+  @override
+  String get chooseTravellerMessage => 'सहयोग गर्ने यात्री छान्नुहोस्।';
+
+  @override
+  String travellerJourneyTitle(String name) {
+    return '$nameको यात्रा';
+  }
+
+  @override
+  String get noLinkedTravellers =>
+      'अहिलेसम्म कुनै यात्री जोडिएको छैन। जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get noJourneyInfo =>
+      'अहिलेसम्म यात्राको जानकारी छैन। यात्रा हेर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get viewProgressAction => 'प्रगति हेर्नुहोस्';
+
+  @override
+  String get alertsAction => 'सूचनाहरू';
+
+  @override
+  String get savedPlacesAction => 'सुरक्षित ठाउँहरू';
+
+  @override
+  String get moreAction => 'थप';
+
+  @override
+  String get changeTravellerAction => 'अर्को यात्री छान्नुहोस्';
+
+  @override
+  String get linkedTravellersTitle => 'जोडिएका यात्रीहरू';
+
+  @override
+  String get supportingNowStatus => 'अहिले सहयोग गर्दै • जोडिएको';
+
+  @override
+  String get linkTravellerAction => 'यात्री जोड्नुहोस्';
+
+  @override
+  String get backToJourneyAction => 'यात्रामा फर्कनुहोस्';
+
+  @override
+  String get caretakerToolsTitle => 'हेरचाहकर्ताका साधनहरू';
+
+  @override
+  String toolsForTraveller(String name) {
+    return '$nameका लागि';
+  }
+
+  @override
+  String callTravellerAction(String name) {
+    return '$nameलाई फोन गर्नुहोस्';
+  }
+
+  @override
+  String get journeyHistoryAction => 'यात्रा इतिहास';
+
+  @override
+  String get placeRequestsAction => 'ठाउँका अनुरोधहरू';
+
+  @override
+  String get linkTravellerNotReady =>
+      'यात्री जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get journeyProgressNotReady =>
+      'यात्रा हेर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get alertsNotReady => 'सूचनाहरू पछिको संस्करणमा थपिनेछन्।';
+
+  @override
+  String get savedPlacesNotReady =>
+      'सुरक्षित ठाउँहरू व्यवस्थापन गर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get placeRequestsNotReady =>
+      'ठाउँका अनुरोधहरू पछिको संस्करणमा थपिनेछन्।';
+
+  @override
+  String get journeyHistoryNotReady => 'यात्रा इतिहास पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get callNotReady => 'एपबाट फोन गर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get galleryMenuRows => 'मेनु पङ्क्तिहरू';
 }

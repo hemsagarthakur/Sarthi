@@ -6,6 +6,7 @@ import 'config/app_config.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'mock/mock_auth_service.dart';
 import 'mock/mock_caretaker_link_service.dart';
+import 'mock/mock_linked_traveller_service.dart';
 import 'mock/mock_place_request_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
@@ -16,6 +17,7 @@ import 'routes/app_router.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'services/caretaker_link_service.dart';
+import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
 import 'services/trip_history_service.dart';
@@ -32,6 +34,7 @@ class SarthiApp extends StatefulWidget {
     this.placeRequestService,
     this.tripHistoryService,
     this.caretakerLinkService,
+    this.linkedTravellerService,
     this.initialLocation = AppRoutePaths.root,
   });
 
@@ -52,6 +55,9 @@ class SarthiApp extends StatefulWidget {
 
   /// Default mock: no linked caretakers until linking exists (3F).
   final CaretakerLinkService? caretakerLinkService;
+
+  /// Default mock: no linked travellers until linking exists (3F).
+  final LinkedTravellerService? linkedTravellerService;
 
   /// First route; tests use it to open a screen directly.
   final String initialLocation;
@@ -74,6 +80,8 @@ class _SarthiAppState extends State<SarthiApp> {
       widget.tripHistoryService ?? MockTripHistoryService();
   late final CaretakerLinkService _caretakerLinkService =
       widget.caretakerLinkService ?? MockCaretakerLinkService();
+  late final LinkedTravellerService _linkedTravellerService =
+      widget.linkedTravellerService ?? MockLinkedTravellerService();
   late final SessionState _session = SessionState();
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
@@ -102,6 +110,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<PlaceRequestService>.value(value: _placeRequestService),
         Provider<TripHistoryService>.value(value: _tripHistoryService),
         Provider<CaretakerLinkService>.value(value: _caretakerLinkService),
+        Provider<LinkedTravellerService>.value(value: _linkedTravellerService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
       ],
       child: Consumer<AppState>(

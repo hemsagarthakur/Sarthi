@@ -12,7 +12,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
-| 3E | Caretaker module | Pending |
+| 3E | Caretaker module | In Progress — 3E.1 dashboard, profile and traveller selection built (26/11/2026); 3E.2 onwards not started |
 | 3F | Account linking and consent | Pending |
 | 3G | Routes and journey navigation | Pending |
 | 3H | Safety, settings and accessibility | Pending |
@@ -35,7 +35,6 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | T09 | `1:553` | `screens/authentication/new_password/` | 3C.2 |
 | — | no frame | `registered/` and `password_changed/` confirmations (status layout, FD21) | 3C.2 |
 
-| — | no frame | `common/signed_in_placeholder/` — TEMPORARY caretaker home until C06 | 3C.3 |
 | D01 | `1:627` | `screens/traveller/home/` (replaces the traveller placeholder) | 3D.1 |
 | N01 | `1:686` | `screens/traveller/new_place/` | 3D.1 |
 | — | no frame | `traveller/destination/` — chosen place until J01 (3G) | 3D.1 |
@@ -45,6 +44,10 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | Y01 | `1:1533` | `screens/traveller/trip_history/` | 3D.2 |
 | Y02 | `1:1569` | `screens/traveller/trip_detail/` | 3D.2 |
 | L01 | `76:2636` | `screens/traveller/profile/` (standard header; FD32) | 3D.3 |
+| C06 | `1:2140` | `screens/caretaker/dashboard/` (replaces the caretaker placeholder; chooser, empty, loading, failure states; FD33) | 3E.1 |
+| C07 | `1:2184` | `screens/caretaker/tools/` (menu rows; "Caretaker tools") | 3E.1 |
+| L02 | `76:2655` | `screens/caretaker/profile/` (standard header; FD33) | 3E.1 |
+| — | `77:2691` (L08) | folded into C06: a chosen traveller with no journey (FD33) | 3E.1 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -546,3 +549,64 @@ header and screens; Nepali review.
 **Backend dependencies for 3D:** saved places, trip history, place requests
 and caretaker links need real APIs; the account identifier and name come
 from the real sign-in response.
+
+## 3E.1 record (26/11/2026) — caretaker dashboard, profile and traveller selection
+
+**Checkpoint before this:** 3D.3 committed as `c0f9c13`; FD32 approved.
+3D stays "Implementation complete" with artwork, phone spot-check, Nepali
+review and backend dependencies tracked separately (see 3D.3).
+
+**Figma inspected (read-only):** C06 "Anish's journey" `1:2140` (with the
+caretaker profile icon `76:2733`), C07 "Caregiver tools" `1:2184`, L02
+"Caretaker account" `76:2655`, L08 "Maya sample" `77:2691`, and C12 `1:2367`
+to see how Figma draws lists (stacked buttons).
+
+**C06 dashboard:** loads the signed-in caretaker's linked travellers through
+`LinkedTravellerService` (mock empty by default; test fixtures only).
+- None: "Your travellers", "No travellers are linked yet…", Link a
+  traveller (not ready, 3F).
+- One: chosen automatically; "<name>'s journey", a traveller picture and
+  "No journey information yet…" instead of Figma's sample microbus update.
+- Several: "Choose a traveller" with one row per traveller; after choosing,
+  "Choose another traveller" goes back to the list.
+- Loading is announced; failure shows a notice and Try again.
+- Actions: View progress, Alerts (no "1 new" count), Saved places (all not
+  ready, 3E.2+), More → C07. Header: language pill plus profile button.
+
+**C07 tools:** "Caretaker tools" (FD22) for the chosen traveller, built from
+the new `MenuRow` list row (deferred from 3B, FD21): Call <name>, Journey
+history, Place requests, Settings — each an honest not-ready screen — and
+Back. The router opens C07 only while a linked traveller is chosen.
+
+**L02 profile:** shared `AccountCard` (name • Caretaker, email or masked
+mobile; never password or id), "Linked travellers" with "Supporting now •
+Linked" on the chosen one; tapping a row chooses that traveller and returns
+to C06. Link a traveller (3F), Settings (3H), Sign out, Back to journey.
+L01 now uses the same `AccountCard` (no visible change).
+
+**Scoping:** the chosen traveller lives in `SessionState` in memory, can
+only be set from the caretaker's own list (`loadLinkedTravellers`), is
+dropped when no longer linked, and is cleared on sign-in and sign-out.
+Travellers cannot open caretaker routes. The temporary signed-in
+placeholder and its three strings were removed.
+
+**Tests:** 32 new (220 total): C06 empty/one/several/loading/failure,
+not-ready entry points, C07 rows and guard, L02 account, masking, choosing,
+empty and retry, sign-out, per-caretaker scoping, choice not carried to the
+next account, traveller blocked, 320 dp/2× in both languages, Nepali text,
+a full caretaker workflow, `MenuRow` widget tests and selection unit tests.
+Two earlier tests now expect C06 instead of the placeholder; the caretaker
+sign-out test goes through the profile.
+
+**Gate:** format clean (125 files), analysis clean, 220/220 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`. The traveller module is unchanged apart from
+L01 using the shared account card.
+
+**Outstanding (not passed):** phone spot-check of C06, C07, L02 in both
+languages and at the largest font; Nepali review of 29 new strings (28 caretaker, 1 gallery); person
+picture is still a temporary icon (FD20).
+
+**Backend dependencies:** a linked-travellers API for caretakers; the
+caretaker's name and identifier from the real sign-in response. Linking and
+consent (3F) will populate the list.

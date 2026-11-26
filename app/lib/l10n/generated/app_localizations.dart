@@ -824,24 +824,6 @@ abstract class AppLocalizations {
   /// **'You can now sign in with your new password.'**
   String get passwordChangedMessage;
 
-  /// Title of the temporary post-sign-in screen.
-  ///
-  /// In en, this message translates to:
-  /// **'You are signed in'**
-  String get signedInTitle;
-
-  /// Temporary post-sign-in message for travellers.
-  ///
-  /// In en, this message translates to:
-  /// **'Your traveller home screen is not ready yet. It will be added soon.'**
-  String get travellerHomePlaceholder;
-
-  /// Temporary post-sign-in message for caretakers.
-  ///
-  /// In en, this message translates to:
-  /// **'Your caretaker dashboard is not ready yet. It will be added soon.'**
-  String get caretakerHomePlaceholder;
-
   /// Signs out and returns to sign in.
   ///
   /// In en, this message translates to:
@@ -1213,6 +1195,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Linking a caretaker will be added in a later version.'**
   String get linkCaretakerNotReady;
+
+  /// Role name on the caretaker profile (L02).
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker'**
+  String get roleCaretakerLabel;
+
+  /// C06 title before a traveller is chosen.
+  ///
+  /// In en, this message translates to:
+  /// **'Your travellers'**
+  String get caretakerHomeTitle;
+
+  /// C06 title when several travellers are linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a traveller'**
+  String get chooseTravellerTitle;
+
+  /// Shown above the linked travellers to choose from.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a traveller to support.'**
+  String get chooseTravellerMessage;
+
+  /// C06 title for the chosen traveller.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s journey'**
+  String travellerJourneyTitle(String name);
+
+  /// Shown when a caretaker has no linked traveller.
+  ///
+  /// In en, this message translates to:
+  /// **'No travellers are linked yet. Linking will be added in a later version.'**
+  String get noLinkedTravellers;
+
+  /// C06 status: no live journey data exists yet.
+  ///
+  /// In en, this message translates to:
+  /// **'No journey information yet. Following a journey will be added in a later version.'**
+  String get noJourneyInfo;
+
+  /// Opens journey progress (C08, later).
+  ///
+  /// In en, this message translates to:
+  /// **'View progress'**
+  String get viewProgressAction;
+
+  /// Opens alerts (C09, later).
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts'**
+  String get alertsAction;
+
+  /// Opens the traveller's saved places (C12, later).
+  ///
+  /// In en, this message translates to:
+  /// **'Saved places'**
+  String get savedPlacesAction;
+
+  /// Opens caretaker tools (C07).
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get moreAction;
+
+  /// Goes back to choosing a traveller.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another traveller'**
+  String get changeTravellerAction;
+
+  /// Section heading on L02.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked travellers'**
+  String get linkedTravellersTitle;
+
+  /// Status of the chosen traveller on L02.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting now • Linked'**
+  String get supportingNowStatus;
+
+  /// Starts linking a traveller (3F).
+  ///
+  /// In en, this message translates to:
+  /// **'Link a traveller'**
+  String get linkTravellerAction;
+
+  /// Returns from L02 to C06.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to journey'**
+  String get backToJourneyAction;
+
+  /// C07 title (Figma says Caregiver; FD22).
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker tools'**
+  String get caretakerToolsTitle;
+
+  /// C07: which traveller the tools are for.
+  ///
+  /// In en, this message translates to:
+  /// **'For {name}'**
+  String toolsForTraveller(String name);
+
+  /// C07: call the traveller (later).
+  ///
+  /// In en, this message translates to:
+  /// **'Call {name}'**
+  String callTravellerAction(String name);
+
+  /// C07: journey history (C17, later).
+  ///
+  /// In en, this message translates to:
+  /// **'Journey history'**
+  String get journeyHistoryAction;
+
+  /// C07: place requests from the traveller (later).
+  ///
+  /// In en, this message translates to:
+  /// **'Place requests'**
+  String get placeRequestsAction;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking a traveller will be added in a later version.'**
+  String get linkTravellerNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Following a journey will be added in a later version.'**
+  String get journeyProgressNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts will be added in a later version.'**
+  String get alertsNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Managing saved places will be added in a later version.'**
+  String get savedPlacesNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Place requests will be added in a later version.'**
+  String get placeRequestsNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey history will be added in a later version.'**
+  String get journeyHistoryNotReady;
+
+  /// Not-ready message.
+  ///
+  /// In en, this message translates to:
+  /// **'Calling from the app will be added in a later version.'**
+  String get callNotReady;
+
+  /// Gallery section heading (debug only).
+  ///
+  /// In en, this message translates to:
+  /// **'Menu rows'**
+  String get galleryMenuRows;
 }
 
 class _AppLocalizationsDelegate

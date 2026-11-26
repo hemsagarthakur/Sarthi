@@ -400,17 +400,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'You can now sign in with your new password.';
 
   @override
-  String get signedInTitle => 'You are signed in';
-
-  @override
-  String get travellerHomePlaceholder =>
-      'Your traveller home screen is not ready yet. It will be added soon.';
-
-  @override
-  String get caretakerHomePlaceholder =>
-      'Your caretaker dashboard is not ready yet. It will be added soon.';
-
-  @override
   String get signOutAction => 'Sign out';
 
   @override
@@ -629,4 +618,105 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linkCaretakerNotReady =>
       'Linking a caretaker will be added in a later version.';
+
+  @override
+  String get roleCaretakerLabel => 'Caretaker';
+
+  @override
+  String get caretakerHomeTitle => 'Your travellers';
+
+  @override
+  String get chooseTravellerTitle => 'Choose a traveller';
+
+  @override
+  String get chooseTravellerMessage => 'Choose a traveller to support.';
+
+  @override
+  String travellerJourneyTitle(String name) {
+    return '$name’s journey';
+  }
+
+  @override
+  String get noLinkedTravellers =>
+      'No travellers are linked yet. Linking will be added in a later version.';
+
+  @override
+  String get noJourneyInfo =>
+      'No journey information yet. Following a journey will be added in a later version.';
+
+  @override
+  String get viewProgressAction => 'View progress';
+
+  @override
+  String get alertsAction => 'Alerts';
+
+  @override
+  String get savedPlacesAction => 'Saved places';
+
+  @override
+  String get moreAction => 'More';
+
+  @override
+  String get changeTravellerAction => 'Choose another traveller';
+
+  @override
+  String get linkedTravellersTitle => 'Linked travellers';
+
+  @override
+  String get supportingNowStatus => 'Supporting now • Linked';
+
+  @override
+  String get linkTravellerAction => 'Link a traveller';
+
+  @override
+  String get backToJourneyAction => 'Back to journey';
+
+  @override
+  String get caretakerToolsTitle => 'Caretaker tools';
+
+  @override
+  String toolsForTraveller(String name) {
+    return 'For $name';
+  }
+
+  @override
+  String callTravellerAction(String name) {
+    return 'Call $name';
+  }
+
+  @override
+  String get journeyHistoryAction => 'Journey history';
+
+  @override
+  String get placeRequestsAction => 'Place requests';
+
+  @override
+  String get linkTravellerNotReady =>
+      'Linking a traveller will be added in a later version.';
+
+  @override
+  String get journeyProgressNotReady =>
+      'Following a journey will be added in a later version.';
+
+  @override
+  String get alertsNotReady => 'Alerts will be added in a later version.';
+
+  @override
+  String get savedPlacesNotReady =>
+      'Managing saved places will be added in a later version.';
+
+  @override
+  String get placeRequestsNotReady =>
+      'Place requests will be added in a later version.';
+
+  @override
+  String get journeyHistoryNotReady =>
+      'Journey history will be added in a later version.';
+
+  @override
+  String get callNotReady =>
+      'Calling from the app will be added in a later version.';
+
+  @override
+  String get galleryMenuRows => 'Menu rows';
 }

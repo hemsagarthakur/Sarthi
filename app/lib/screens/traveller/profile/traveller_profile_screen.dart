@@ -8,11 +8,9 @@ import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/caretaker_link_service.dart';
-import '../../../theme/app_colors.dart';
-import '../../../theme/app_radii.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
-import '../../../utils/credential_validator.dart';
+import '../../../widgets/account_card.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -59,46 +57,16 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final account = context.watch<SessionState>().account;
-    final name = account?.name.trim() ?? '';
-    final identifier = account?.identifier.trim() ?? '';
 
     return SarthiScreenLayout(
       title: l10n.profileTitle,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Account details card (Figma 76:2638).
-          MergeSemantics(
-            child: Container(
-              key: const Key('profile-account'),
-              padding: const EdgeInsets.all(18),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(AppRadii.card),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    name.isEmpty
-                        ? l10n.roleTravellerLabel
-                        : l10n.accountNameRole(name, l10n.roleTravellerLabel),
-                    style: AppTypography.accountName,
-                  ),
-                  if (identifier.isNotEmpty) ...[
-                    const SizedBox(height: AppSpacing.small),
-                    Text(
-                      CredentialValidator.isEmail(identifier)
-                          ? l10n.accountEmail(identifier)
-                          : l10n.accountMobile(
-                              CredentialValidator.displayIdentifier(identifier),
-                            ),
-                      style: AppTypography.fieldValue,
-                    ),
-                  ],
-                ],
-              ),
-            ),
+          AccountCard(
+            key: const Key('profile-account'),
+            account: account,
+            roleLabel: l10n.roleTravellerLabel,
           ),
           const SizedBox(height: AppSpacing.section),
           Semantics(

@@ -318,3 +318,25 @@ caretakers from the service (none invented). Sign out moves from D01 to L01;
 a sign-out confirmation (Figma 1:1832) comes with Settings in 3H.
 Reason: Keeps language switching on every screen, matches the Figma profile
 entry, and keeps HELP visible on traveller screens.
+
+### FD33 — Caretaker dashboard, profile and traveller selection (3E.1)
+Status: Approved by the student in full (27/11/2026), including automatic
+selection of a single traveller, the chooser for several, L08 on C06, the
+no-journey-information state, Place requests in C07, the shared account
+card and the responsive header
+Decision:
+- C06 and L02 follow FD32: C06's header keeps the language pill and adds
+  the profile button; L02 uses the standard header with Listen and HELP.
+- A caretaker with one linked traveller has them chosen automatically;
+  with several, C06 first asks "Choose a traveller", and L02 rows also
+  choose. The choice is held in memory for the session only.
+- L08 ("Maya's account", `77:2691`) is not a separate screen: a chosen
+  traveller with no journey is shown on C06 itself.
+- C06 shows "No journey information yet" and a traveller picture instead of
+  Figma's sample bus and microbus update; Alerts shows no count.
+- C07 uses the new menu row; Call, Journey history, Place requests and
+  Settings are not ready yet. Place requests is added to C07 (not in Figma)
+  so the caretaker side has an entry point for N02 requests.
+Reason: Supports several travellers without inventing data, keeps HELP and
+language switching visible, and keeps every entry point honest until its
+checkpoint.

@@ -27,13 +27,36 @@ enum AuthStep {
   final String segment;
 }
 
+/// A feature with its own path segment under `/<role>/not-ready/`.
+abstract interface class FeatureSegment {
+  String get segment;
+}
+
 /// Traveller features that are planned for a later phase.
-enum TravellerFeature {
+enum TravellerFeature implements FeatureSegment {
   settings('settings'),
   linkCaretaker('link-caretaker');
 
   const TravellerFeature(this.segment);
 
+  @override
+  final String segment;
+}
+
+/// Caretaker features that are planned for a later checkpoint.
+enum CaretakerFeature implements FeatureSegment {
+  journeyProgress('journey-progress'),
+  alerts('alerts'),
+  savedPlaces('saved-places'),
+  placeRequests('place-requests'),
+  history('history'),
+  call('call'),
+  settings('settings'),
+  linkTraveller('link-traveller');
+
+  const CaretakerFeature(this.segment);
+
+  @override
   final String segment;
 }
 
@@ -54,8 +77,8 @@ abstract final class AppRoutePaths {
   static final travellerSignIn = auth(UserRole.traveller, AuthStep.signIn);
   static final caretakerSignIn = auth(UserRole.caretaker, AuthStep.signIn);
 
-  /// Role home: D01 for travellers; a temporary placeholder for caretakers
-  /// until C06 exists (3E).
+  /// Role home: D01 for travellers; C06 for caretakers (which shows the
+  /// chosen traveller, or the list to choose from).
   static String home(UserRole role) => '/${role.name}/home';
 
   /// After choosing a saved place; J01 route choice replaces it in 3G.
@@ -79,6 +102,13 @@ abstract final class AppRoutePaths {
 
   static String travellerNotReady(TravellerFeature feature) =>
       '/traveller/not-ready/${feature.segment}';
+
+  /// L02 caretaker profile and C07 caretaker tools.
+  static const caretakerProfile = '/caretaker/profile';
+  static const caretakerTools = '/caretaker/tools';
+
+  static String caretakerNotReady(CaretakerFeature feature) =>
+      '/caretaker/not-ready/${feature.segment}';
 
   /// Debug builds only (FD19).
   static const componentGallery = '/debug/components';

@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 
+import '../models/linked_traveller.dart';
 import '../models/signed_in_account.dart';
 import '../models/user_role.dart';
 
@@ -10,19 +11,35 @@ import '../models/user_role.dart';
 /// `SecureTokenStore`) arrive with the backend in Phase 4.
 class SessionState extends ChangeNotifier {
   SignedInAccount? _account;
+  LinkedTraveller? _selectedTraveller;
 
   SignedInAccount? get account => _account;
   UserRole? get role => _account?.role;
   bool get isSignedIn => _account != null;
 
+  /// The traveller a signed-in caretaker is supporting now. Only set from
+  /// that caretaker's own linked-traveller list, and cleared whenever the
+  /// account changes, so it never carries over to another person.
+  LinkedTraveller? get selectedTraveller => _selectedTraveller;
+
   void signIn(SignedInAccount account) {
     _account = account;
+    _selectedTraveller = null;
     notifyListeners();
   }
 
   void signOut() {
     if (_account == null) return;
     _account = null;
+    _selectedTraveller = null;
+    notifyListeners();
+  }
+
+  /// Pass null to go back to choosing a traveller.
+  void selectTraveller(LinkedTraveller? traveller) {
+    if (_account?.role != UserRole.caretaker) return;
+    if (traveller == _selectedTraveller) return;
+    _selectedTraveller = traveller;
     notifyListeners();
   }
 }

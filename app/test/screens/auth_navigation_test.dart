@@ -14,7 +14,7 @@ import 'package:sarthi/screens/authentication/register/register_screen.dart';
 import 'package:sarthi/screens/authentication/register_review/register_review_screen.dart';
 import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
 import 'package:sarthi/screens/common/page_not_found/page_not_found_screen.dart';
-import 'package:sarthi/screens/common/signed_in_placeholder/signed_in_placeholder_screen.dart';
+import 'package:sarthi/screens/caretaker/dashboard/caretaker_dashboard_screen.dart';
 import 'package:sarthi/screens/onboarding/role_choice/role_choice_screen.dart';
 import 'package:sarthi/screens/onboarding/welcome/welcome_screen.dart';
 import 'package:sarthi/screens/traveller/home/traveller_home_screen.dart';
@@ -142,10 +142,10 @@ void main() {
       );
       await signIn(tester);
       expect(path(tester), AppRoutePaths.home(role));
-      // Travellers reach D01; caretakers keep the placeholder until C06.
+      // Travellers reach D01; caretakers reach C06.
       final home = role == UserRole.traveller
           ? find.byType(TravellerHomeScreen)
-          : find.byType(SignedInPlaceholderScreen);
+          : find.byType(CaretakerDashboardScreen);
       expect(home, findsOneWidget);
 
       // Back from the home cannot reopen sign in (Android closes the app).
@@ -167,10 +167,8 @@ void main() {
         expect(path(tester), AppRoutePaths.home(role), reason: location);
       }
 
-      // Travellers sign out from their profile (FD32).
-      if (role == UserRole.traveller) {
-        await tapVisible(tester, find.byKey(const Key('open-profile')));
-      }
+      // Both roles sign out from their profile (FD32).
+      await tapVisible(tester, find.byKey(const Key('open-profile')));
       await tapVisible(tester, find.byKey(const Key('sign-out')));
       expect(path(tester), AppRoutePaths.auth(role, AuthStep.signIn));
 
