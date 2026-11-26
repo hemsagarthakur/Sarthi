@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
+import 'l10n/generated/app_localizations.dart';
 import 'providers/app_state.dart';
 import 'routes/app_router.dart';
 import 'services/api_client.dart';
@@ -43,7 +44,12 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<ApiClient>.value(value: _apiClient),
         Provider<SecureTokenStore>.value(value: _tokenStore),
       ],
-      child: MaterialApp.router(theme: AppTheme.light, routerConfig: _router),
+      child: MaterialApp.router(
+        theme: AppTheme.light,
+        routerConfig: _router,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+      ),
     );
   }
 }

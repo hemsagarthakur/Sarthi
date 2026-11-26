@@ -56,12 +56,13 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B and 1C.1–1C.7 are complete. The Flutter app starts at a
+Phases 1A, 1B, 1C.1–1C.7 and 1C.8A are complete. The Flutter app starts at a
 temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
-app state and configuration services. Tests and the debug build pass.
-Physical Android device verification is deferred to 1C.8. Backend and MySQL
-are not initialized, and no Figma screen or travel feature is built.
+app state and configuration services. English and Nepali resources cover these
+temporary views. Tests and the debug build pass. User-selected language
+switching belongs to 1C.8B; physical Android verification to 1C.8C. Backend
+and MySQL are not initialized, and no Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -77,7 +78,10 @@ The detailed phase scope and verification gates are in
 | 1C.5 | Theme, typography and assets | Completed (visual/device review deferred to 1C.8) |
 | 1C.6 | GoRouter navigation | Completed (device check deferred to 1C.8) |
 | 1C.7 | Provider and application configuration | Completed (device/API checks deferred) |
-| 1C.8 | Localization and final verification | Pending |
+| 1C.8 | Localization and final verification | In Progress |
+| 1C.8A | Localization configuration | Completed (device visual review deferred to 1C.8C) |
+| 1C.8B | Language switching and preference verification | Pending |
+| 1C.8C | Final integration and physical-device verification | Pending |
 | 1D | Backend initialisation | Pending |
 | 1E | MySQL initialisation | Pending |
 | 1F | Integration and verification | Pending |
@@ -139,10 +143,18 @@ The detailed phase scope and verification gates are in
   analysis and debug APK build passed with unchanged package versions.
   Physical-device and secure-storage checks remain for 1C.8; backend
   connectivity remains for 1F.
+- **1C.8A (26/11/2026):** Added Flutter-generated English and Nepali
+  localizations for all 13 messages on the temporary foundation, navigation
+  and unknown-route views, including accessibility labels. Material, Widgets
+  and Cupertino delegates support Nepali in the installed SDK. Generation,
+  formatting, analysis, all 18 tests and debug APK build passed. The bundled
+  Noto font covers all Devanagari code points used in the ARB. Saved language
+  preference behavior is unchanged; interactive switching remains for 1C.8B
+  and real-device visual review for 1C.8C.
 
 ### Current verification gate
 
-- **Deferred to 1C.8:** Manual launch on a physical Android phone is still
+- **Deferred to 1C.8C:** Manual launch on a physical Android phone is still
   unverified because none was connected. The toolchain reports an unknown
   `[user-branch]` Flutter channel, unaccepted Android licences, two ADB
   binaries, and a Java native-access warning during the successful build.

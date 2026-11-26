@@ -18,7 +18,10 @@ reference, not evidence that a feature works.
 | 1C.5 — Theme, typography and assets | Implement design tokens, text scaling and essential visual assets. | Contrast, asset loading and large-target checks pass. |
 | 1C.6 — GoRouter navigation | Add central route names/paths, initial route, one temporary navigation check and unknown-route fallback. | Tests cover initial, path and named forward navigation, back and unknown paths; no unfinished screen routes are registered. |
 | 1C.7 — Provider and application configuration | Wire app preference state, safe storage boundaries, compile-time API URL validation and a no-request Dio client. | Mocked state, persistence, secure storage, configuration, Dio and router-stability tests pass; debug APK builds without new dependencies. |
-| 1C.8 — Localization and final verification | Add English/Nepali resources and verify the Phase 1C foundation. | Analysis, tests, Android build and physical-device checks pass. |
+| 1C.8 — Localization and final verification | Complete checkpoints A–C in order. | English/Nepali resources, language switching, final integration and physical-device checks pass. |
+| 1C.8A — Localization configuration | Generate English/Nepali resources and externalize temporary-view strings without changing preference behavior. | Generation, translation coverage, both-locale widget tests, analysis and debug APK build pass. |
+| 1C.8B — Language switching and preference verification | Wire selected language to Provider and persistent preferences. | Interactive language switching and restored preference tests pass. |
+| 1C.8C — Final integration and physical-device verification | Verify the completed Phase 1C foundation on a real Android phone. | Automated checks plus physical-device navigation, typography, assets and secure storage checks pass. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
 | 1F — Integration and verification | Connect frontend, API and development database with explicit local configuration. | End-to-end smoke path and each layer's checks pass on supported development setup. |
@@ -94,3 +97,15 @@ HTTPS override. The
 Android debug manifest permits localhost cleartext only. Real Android secure
 storage and physical-device behavior remain for 1C.8. Backend connectivity
 remains for 1F; no server is available in this phase.
+
+Phase 1C.8A generates `AppLocalizations` from the paired English/Nepali ARBs
+and registers the generated app delegate alongside Flutter's Material,
+Widgets and Cupertino delegates. The installed Flutter SDK supports `ne` in
+all three. All temporary-view visible and accessibility strings are covered;
+the SARTHI wordmark remains unchanged. The device locale may select a
+language, but the stored `AppState.languageCode` is deliberately not wired to
+`MaterialApp.router` until 1C.8B. Tests cover key parity, both-locale screens,
+unknown paths, font registration and 320 dp/2× layout. The bundled font's
+cmap contains all Devanagari code points used in the current ARB. Tests do
+not establish physical-device glyph appearance; visual, pronunciation and
+secure-storage checks belong to 1C.8C. No finished Figma screen is claimed.

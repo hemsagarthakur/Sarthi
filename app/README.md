@@ -33,9 +33,10 @@ preferences and launches `SarthiApp` from `lib/app.dart`. A temporary
 verification labels using the Phase 1C.5 theme. Two widget tests check loading,
 theme values and a narrow screen at 2× text scale. Four navigation tests cover
 the initial route, path and named forward navigation, Back, and unknown paths.
-These are temporary checks, not Figma screens or travel features. Localization
-files are not yet implemented. GoRouter and Provider are wired into the root
-app. Preference state, secure storage and Dio are prepared; no API endpoint,
+These are temporary checks, not Figma screens or travel features. English and
+Nepali resources cover every current temporary-view message. GoRouter and
+Provider are wired into the root app. Preference state, secure storage and Dio
+are prepared; no API endpoint,
 authentication flow or language switch is active. Other modular directories
 still contain only `.gitkeep` files. See the root
 [README](../README.md) for the full stack and phase tracker.
@@ -47,8 +48,35 @@ with safe defaults (`en`, off). It notifies listeners when values change.
 `PreferencesService` persists only these non-sensitive settings through
 SharedPreferences and falls back on missing or invalid stored values. The root
 provides stable `AppState`, `AppConfig`, `ApiClient` and `SecureTokenStore`
-instances without recreating GoRouter on state changes. Applying locale and
-large-text controls to the UI belongs to 1C.8.
+instances without recreating GoRouter on state changes. The system locale can
+select English or Nepali; wiring the saved preference to user-controlled
+switching belongs to 1C.8B. Large-text controls remain for a later phase.
+
+## Localization
+
+`l10n.yaml` configures `flutter gen-l10n` with `lib/l10n/app_en.arb` and
+`app_ne.arb`. Generated `AppLocalizations` classes live in
+`lib/l10n/generated/` and are registered in `MaterialApp.router` with English
+and Nepali supported locales. The installed Flutter SDK supplies Nepali
+Material, Widgets and Cupertino delegates. The temporary foundation,
+navigation-check and unknown-route views use generated strings for visible
+text and accessibility labels; SARTHI remains the brand wordmark in both
+languages. No actual Figma screen has been translated.
+
+Run from `app/` after editing an ARB:
+
+```bash
+flutter gen-l10n
+flutter analyze --no-pub
+flutter test --no-pub
+```
+
+The iOS Info.plist declares `en` and `ne`; iOS device behavior was not tested.
+Automated tests verify key parity, both locale views, 320 dp layout at 2× text
+scale, the bundled font registration and the Devanagari characters in use.
+Actual visual glyph shaping and readability still need a physical-device check
+in 1C.8C. The existing `AppState.languageCode` preference is not applied to
+`MaterialApp.router` until 1C.8B.
 
 `SecureTokenStore` reserves read, write and delete methods for a future access
 token using FlutterSecureStorage. Tests use a fake backend; no token or login
@@ -116,16 +144,15 @@ lib/
 │   ├── onboarding/  authentication/  traveller/
 │   └── caretaker/  common/
 ├── widgets/  utils/
-└── l10n/         # English and Nepali resources in Phase 1C.8
+└── l10n/         # English and Nepali ARBs plus generated classes
 assets/
 ├── images/  icons/
 └── audio/  fonts/
 test/             # unit and widget tests
 ```
 
-The verification views use temporary English literals for these foundation
-checkpoints. Replace them with English and Nepali resources in Phase 1C.8;
-do not treat either view as an implemented Figma frame.
+The verification views use generated English and Nepali strings. They remain
+temporary and do not count as implemented Figma frames.
 
 Create individual screen folders within the appropriate `screens/` group when
 implementing them. `assets/data/` can be added when route data is needed.

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../constants/app_assets.dart';
+import '../../l10n/generated/app_localizations.dart';
 import '../../routes/app_route_names.dart';
 import '../../theme/app_spacing.dart';
 
@@ -11,6 +12,7 @@ class FoundationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -26,23 +28,23 @@ class FoundationScreen extends StatelessWidget {
                   AppAssets.logo,
                   width: 160,
                   height: 160,
-                  semanticLabel: 'Sarthi logo: route line with two pins',
+                  semanticLabel: l10n.logoSemantics,
                 ),
                 const SizedBox(height: AppSpacing.large),
                 Text(
-                  'SARTHI',
+                  l10n.sarthiBrand,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.headlineMedium,
                 ),
                 const SizedBox(height: AppSpacing.medium),
                 Text(
-                  'Your Travel Guide',
+                  l10n.travelGuideTagline,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: AppSpacing.medium),
                 Text(
-                  'Application foundation',
+                  l10n.applicationFoundation,
                   textAlign: TextAlign.center,
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
@@ -52,11 +54,11 @@ class FoundationScreen extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: () =>
                         context.push(AppRoutePaths.navigationCheck),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.arrow_forward,
-                      semanticLabel: 'Next',
+                      semanticLabel: l10n.nextAction,
                     ),
-                    label: const Text('Next'),
+                    label: Text(l10n.nextAction),
                   ),
                 ),
                 const SizedBox(height: AppSpacing.medium),
@@ -65,11 +67,11 @@ class FoundationScreen extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: () =>
                         context.pushNamed(AppRouteNames.navigationCheck),
-                    icon: const Icon(
+                    icon: Icon(
                       Icons.route_outlined,
-                      semanticLabel: 'Route',
+                      semanticLabel: l10n.routeIconLabel,
                     ),
-                    label: const Text('By name'),
+                    label: Text(l10n.namedRouteAction),
                   ),
                 ),
               ],

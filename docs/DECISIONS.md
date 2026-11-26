@@ -159,3 +159,20 @@ storage; the backend is not initialized, so no production host is known.
 Effect on users: No current travel feature or language change. Automated
 configuration and mock-storage checks pass; actual Android secure storage and
 physical-device behavior remain for 1C.8, and API connectivity for 1F.
+
+### D13 — Generate paired English and Nepali resources before switching
+Date: 26/11/2026
+Decision: Use Flutter's built-in `gen-l10n` with paired `app_en.arb` and
+`app_ne.arb`, track generated localization classes, and register their delegate
+plus the SDK Material, Widgets and Cupertino delegates in `MaterialApp.router`.
+Keep the stored language preference disconnected until 1C.8B. Include `en`
+and `ne` in iOS locale metadata.
+Options considered: Handwritten string maps or immediate preference-driven
+switching.
+Reason: Generated APIs enforce key coverage and the installed Flutter SDK
+supports Nepali across all required delegates. The separate checkpoint keeps
+preference behavior testable in 1C.8B.
+Effect on users: Current temporary screens can follow the device locale and
+show English or Nepali. This does not implement an interactive language
+selector or a completed Figma screen. Nepali copy and font appearance need
+real-device and user review in 1C.8C.
