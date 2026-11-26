@@ -38,7 +38,8 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | Sub-phase | Status |
 |---|---|
 | 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B–3I | Pending |
+| 3B — Shared UI components | In Progress — assets retrieved; components not started |
+| 3C–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -46,6 +47,17 @@ reviewed, about 11 reusable layouts were mapped, and missing illustrations and
 design conflicts were recorded as pending requirements per sub-phase. No app
 code changed and no Figma screen has been built yet. Next: 3B, after the
 original illustrations are exported.
+
+### Illustration assets
+
+Original Figma artwork is in `assets/images/` as transparent PNGs named
+`artwork_<name>.png`, at 140 dp base size with `2.0x/` and `3.0x/` variants:
+place, bus, done (star) and help (warning). They are not yet listed in
+`pubspec.yaml`; they are registered when 3B components use them. Home, centre,
+market, walk, Traveller, Caretaker and phone artwork are held outside the app
+in the Git-ignored `docs/frontend/pending-assets/` folder until provenance,
+licence and usage are confirmed. See
+FD15 in [frontend decisions](../docs/frontend/DECISIONS.md).
 
 ## Current state
 

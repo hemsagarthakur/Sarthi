@@ -9,7 +9,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | Sub-phase | Description | Status |
 |---|---|---|
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
-| 3B | Shared UI components | Pending |
+| 3B | Shared UI components | In Progress — preparation and asset retrieval done; components not started |
 | 3C | Onboarding and authentication interfaces | Pending |
 | 3D | Traveller module | Pending |
 | 3E | Caretaker module | Pending |
@@ -60,6 +60,36 @@ map and conflicts C1–C12 are in [PHASE_3_PLAN.md](PHASE_3_PLAN.md#design-basel
 listed by sub-phase under
 [Pending requirements](PHASE_3_PLAN.md#pending-requirements-by-sub-phase).
 Illustration export is required before 3B.
+
+## 3B preparation record (26/11/2026)
+
+**Figma MCP verification:** read-only access to file `P28J8SqayXLxend6sMRFpS`
+confirmed: 117 frames, 20 components, colour variables matching
+`app_colors.dart`, typography and dimensions per layer. Nothing in Figma was
+modified.
+
+**Design findings:** body text is 24 px (C11 closed); headings 30 px; T01
+supporting text 17–19 px; step labels are regular ink in Figma; the header is
+specified in FD14. The "empty" panels (C9) contain white phone artwork.
+Decisions FD11–FD15 approved; FD16 proposed.
+
+**Assets tracked in the app:** place, bus, done (star) and help (warning) as
+1×/2×/3× transparent PNGs in `app/assets/images/` (12 files). The existing
+logo is unchanged.
+
+**Held separately** in the Git-ignored `docs/frontend/pending-assets/` (not
+bundled, not committed): home, centre, market and walk (provenance
+unconfirmed), person and caregiver (licence unconfirmed), and phone (white
+artwork; burgundy panel proposed in FD16).
+
+**Verification:** every file passed PNG integrity checks, is RGBA with a
+transparent background, and has the exact 140/280/420 px size. Each matched
+Figma's own render of the 140 dp instance (mean difference ≤ 1.1 of 255). No
+temporary Figma URL appears in the repository. `pubspec.yaml` and
+`pubspec.lock` are unchanged. Analysis and tests are recorded in the AI usage
+log entry for this session.
+
+**Not started:** shared UI components and asset registration in `pubspec.yaml`.
 
 ## Physical-device milestones
 

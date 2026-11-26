@@ -84,3 +84,57 @@ text from `app_ne.arb`. The NP01–NP07 frames are a translation reference, not
 separate layouts. Their differences (text list on NP01, "सहयोग" second buttons)
 are recorded as pending wording checks for 3G.
 Reason: Gives Nepali users the same features and keeps one code path per screen.
+
+### FD11 — Keep 24 dp body and 34 dp heading sizes
+Status: Approved by student (26/11/2026)
+Decision: Figma inspection confirms 24 px body text (C11 closed) and shows
+30 px headings. The app keeps its existing 24 dp body and 34 dp headings.
+Reason: Larger headings support the users' accessibility needs and stay within
+the design system's documented 30–36 px heading range.
+
+### FD12 — Use the existing accessible theme for authentication fields
+Status: Approved by student (26/11/2026)
+Decision: Sign-in fields and supporting text use the existing theme (18 dp
+field labels, 20 dp field text, 24 dp body) rather than the smaller 19 px and
+17 px sizes found in the T01 frame.
+Reason: Keeps supporting text readable and consistent across screens.
+
+### FD13 — Bold burgundy journey step labels
+Status: Approved by student (26/11/2026)
+Decision: "STEP n OF m" labels use bold burgundy styling as documented in
+`design-system.md`, not the regular ink text found in the frames.
+Reason: A distinct label helps travellers see their progress at a glance.
+
+### FD14 — Follow the actual Figma header design
+Status: Approved by student (26/11/2026)
+Decision: The shared header follows the frames: 52 dp logo tile, "Sarthi" in
+26 dp bold burgundy, and a 158 × 56 dp blue language pill (radius 28) with
+20 dp bold Noto Sans Devanagari "EN / नेपाली". Below it, Listen and HELP are
+two 184 × 68 dp buttons with a 16 dp gap. Existing branding and theme
+configuration are unchanged.
+Reason: Matches the verified design while reusing the existing tokens.
+
+### FD15 — Illustration assets: 140 dp base, transparent PNG variants
+Status: Approved by student (26/11/2026), including the naming convention,
+PNG resolution variants and conversion method (proposed by Claude Code)
+Decision: Original artwork is stored as transparent PNG at 140/280/420 px in
+`app/assets/images/` with `2.0x/` and `3.0x/` variants, named
+`artwork_<figma name>.png`. PNGs are rasterised locally from the Figma SVG
+export with only the export's canvas background removed. Artwork whose
+provenance, licence or usage is unresolved (home, centre, market, walk,
+person, caregiver, phone) is held in the Git-ignored
+`docs/frontend/pending-assets/` folder and is neither bundled nor committed. The existing
+logo is reused unchanged. No new package is added.
+Reason: PNG needs no SVG package; 140 dp is the largest on-frame size; Figma's
+PNG export is not transparent; separating unresolved assets prevents them
+from shipping by accident.
+
+### FD16 — Proposed: burgundy panel for the white phone artwork
+Status: Proposed — awaiting visual verification on a real device
+Decision: Show the white phone artwork (`1:136`) on a burgundy (`#671313`)
+illustration panel instead of the white panel used in Figma. White on
+burgundy has a 12.5 : 1 contrast ratio (design-system.md), matching the
+existing HELP button. Applies to T06, T07, H03, H05, C11 and C20.
+Reason: The Figma panels show white artwork on white, so the picture is
+invisible. Visual verification is needed before adoption, because a dark
+panel differs from the other illustration panels.

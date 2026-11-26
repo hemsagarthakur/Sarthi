@@ -57,9 +57,9 @@ automated gate:
 
 | | |
 |---|---|
-| Scope | Shared widgets in `lib/widgets/`: Sarthi screen scaffold (header with logo tile, "Sarthi" and language pill), Listen/HELP row, primary/secondary/brand/info buttons, picture card, illustration panel, step label, list row, text field with label, code display and confirmation layout. Add exported illustrations to `assets/images/` once supplied. Listen and HELP fire callbacks only; no TTS or calls yet. |
+| Scope | Shared widgets in `lib/widgets/`: Sarthi screen scaffold (header with logo tile, "Sarthi" and language pill), Listen/HELP row, primary/secondary/brand/info buttons, picture card, illustration panel, step label, list row, text field with label, code display and confirmation layout. Register the retrieved illustrations in `assets/images/` (already exported) when components use them. The header follows the Figma frame (FD14); journey step labels are bold burgundy (FD13). Listen and HELP fire callbacks only; no TTS or calls yet. |
 | Acceptance criteria | Components match the Figma sizes and colours (68 dp main buttons, 18 dp radius, 28 dp side padding); every action has an icon and a semantics label; no white text on gold; all strings in both ARBs; layouts stay usable at 320 dp and 2× text scale. |
-| Dependencies | 3A approval; illustrations exported manually (see the asset table below). |
+| Dependencies | 3A approval (done); approved illustrations retrieved (done); decisions on the Traveller/Caretaker icon licence and the phone artwork. |
 | Automated tests | Widget tests per component: rendering, semantics labels, minimum sizes, contrast pairs, both locales, 320 dp/2× text overflow, tap callbacks. Optional temporary gallery route for review, removed or excluded before 3I. |
 | Manual verification | **Device milestone 1.** Components on the Realme phone: legibility, Devanagari rendering, tap comfort, system large-font setting. |
 
@@ -149,23 +149,56 @@ automated gate:
 |---|---|---|
 | Sarthi logo | **Available** `assets/images/sarthi_logo.png` | S01, header, E08 |
 | Inter, Noto Sans Devanagari | **Available** `assets/fonts/` with licences | All text |
-| House (Home) | Missing, export needed | D01, O01, O05, O06 |
-| School building, labelled "SCHOOL" | Missing, export needed | D01 Work/Centre, J06, C14, O13–O18, NP02, NP06 |
-| Market stall | Missing, export needed | D01, O07, O11, O12 |
-| Map pin with plus (New / saved place) | Missing, export needed | D01, N01, C13, X01, X04, X07 |
-| Walking person | Missing, export needed | J03, O02, O08, O14, R02, R06, NP03 |
-| Blue microbus | Missing, export needed | J04, J05, P02, C06, O03/O04, R01, R03–R05, R07, NP04–NP05 |
-| Gold star | Missing, export needed | T08, T09, N03, J07, J08, H06, Y02, E02, E05, E06, C10, C15, C18, C21, C22, X03, X06, X09, X10, NP07 |
-| Warning triangle | Missing, export needed | T03, P01, H01, B02, C09, X02, X05, X08 |
-| Person with heart (Traveller) | Missing, export needed; source/licence to confirm | S02, T04, B01, E07, C03, C05, home profile icon |
-| Adult with child (Caretaker) | Missing, export needed; source/licence to confirm | S02, T10, N02, H02, H04, E03, E04, C02, C04 |
-| Small phone/call glyph | In component row only, not used visibly; confirm whether needed | — |
+| House (Home) | **Held, provenance unconfirmed**: `docs/frontend/pending-assets/` | D01, O01, O05, O06 |
+| School building, labelled "SCHOOL" | **Held, provenance unconfirmed**: `docs/frontend/pending-assets/` | D01 Work/Centre, J06, C14, O13–O18, NP02, NP06 |
+| Market stall | **Held, provenance unconfirmed**: `docs/frontend/pending-assets/` | D01, O07, O11, O12 |
+| Map pin with plus (New / saved place) | **Retrieved** `assets/images/artwork_place.png` (+ `2.0x/`, `3.0x/`) | D01, N01, C13, X01, X04, X07 |
+| Walking person | **Held, provenance unconfirmed**: `docs/frontend/pending-assets/` | J03, O02, O08, O14, R02, R06, NP03 |
+| Blue microbus | **Retrieved** `assets/images/artwork_bus.png` (+ `2.0x/`, `3.0x/`) | J04, J05, P02, C06, O03/O04, R01, R03–R05, R07, NP04–NP05 |
+| Gold star | **Retrieved** `assets/images/artwork_done.png` (+ `2.0x/`, `3.0x/`) | T08, T09, N03, J07, J08, H06, Y02, E02, E05, E06, C10, C15, C18, C21, C22, X03, X06, X09, X10, NP07 |
+| Warning triangle | **Retrieved** `assets/images/artwork_help.png` (+ `2.0x/`, `3.0x/`) | T03, P01, H01, B02, C09, X02, X05, X08 |
+| Person with heart (Traveller) | **Held, licence unconfirmed**: `docs/frontend/pending-assets/` | S02, T04, B01, E07, C03, C05, home profile icon |
+| Adult with child (Caretaker) | **Held, licence unconfirmed**: `docs/frontend/pending-assets/` | S02, T10, N02, H02, H04, E03, E04, C02, C04 |
+| Phone with arrow (white) | **Held, usage undecided**: `docs/frontend/pending-assets/`. White artwork, invisible on the white panels where Figma places it. Proposed: burgundy panel (FD16) | T06, T07, H03, H05, C11, C20 |
 | Audio | None (`assets/audio/` empty); Listen needs TTS or recordings | All steps |
 | Icons | None in `assets/icons/`; Material icons available in the SDK | Buttons |
 
-Export each illustration from the original Figma file as SVG (or PNG at 3×)
-without edits. Exporting SVG would need an SVG package for Flutter, which is a
-dependency decision. PNG at 1×/2×/3× needs none.
+**Retrieval method (Phase 3B preparation, 26/11/2026).** Each "Original
+artwork" component was exported read-only from Figma as SVG. Every illustration
+appears at 140 × 140 dp in the frames, so 140 dp is the 1× size: 1× = 140 px,
+2× = 280 px, 3× = 420 px, in Flutter's `2.0x/` and `3.0x/` variant folders.
+Figma's PNG export flattens the canvas background, so the PNGs were rasterised
+locally from the SVGs (macOS `sips`) after removing only the canvas-colour
+background rectangle the export adds. The market and star outlines were set to
+the width Figma draws them at in the 140 dp frames, because Figma does not scale
+stroke width when a component is resized. Each variant was checked against
+Figma's own render of the 140 dp instance (mean difference ≤ 1.1 of 255) and
+for transparency, RGBA mode, exact dimensions and PNG integrity. No temporary
+Figma URL is referenced by the app. Only artwork with confirmed usage is
+tracked in `app/assets/images/`; everything else stays in the Git-ignored
+`docs/frontend/pending-assets/` folder. The assets are not yet registered in
+`pubspec.yaml`; registration happens in 3B with the components that use them.
+
+| Asset | Figma component | Frame instance compared |
+|---|---|---|
+| home | `1:46` | `1:3046` |
+| centre | `1:85` | `1:4622` |
+| market | `1:100` | `1:3312` |
+| place | `1:103` | `1:714` |
+| walk | `1:120` | `1:901` |
+| bus | `1:126` | `1:992` |
+| done (star) | `1:130` | `1:791` |
+| help (warning) | `1:133` | `1:4272` |
+| phone (held) | `1:136` | `1:506` |
+| person (held) | `1:139` | `1:398` |
+| caregiver (held) | `1:143` | `1:753` |
+
+**Provenance note.** Figma names all of these "Original artwork". Visually,
+the house, school building, market stall and walking person resemble a
+published flat emoji style, and the person and caregiver icons resemble a
+standard icon set. This has not been verified. The student should confirm the
+source of each illustration before release and add any required licence
+notices.
 
 ### Frame-to-layout map
 
@@ -197,9 +230,9 @@ About 11 reusable layouts cover all 117 frames.
 | C6 | Button wording differs between J and O journeys ("I got off safely" vs "I got off", "Pause trip" vs "Pause", "Bus is late" vs "Need help", "Walk to the bus stop" vs "Walk to the stop"). | J03–J06, O, R |
 | C7 | Demo-only controls and text: "Try incorrect password", "Use sample details", "Send demo code", "Use code 2468", "Show accepted/declined", "Mum answered/No answer", "Fill sample Library", "Save sample changes", "See traveller approval demo", "Demo call. No real call is made.", "… in this demo". These need real or omitted equivalents. | T02, T04, T06–T08, C02, C04, H03, C11, C13, X01–X10, L05 |
 | C8 | Outdated authentication screens. No PIN-based frame exists in the exports or docs. The closest are T02 (separate password-entry demo, which the planning spec says must not be on the normal login path) and T07/T08 (fixed 4-digit code 2468). Please confirm which screens are retired. | T02, T03, T07, T08 |
-| C9 | Illustration panels are empty. | T06, T07, H03, H05, C11, C20 |
+| C9 | Illustration panels look empty. Figma inspection shows they contain the phone artwork (`1:136`), which is white and so invisible on the white panel. | T06, T07, H03, H05, C11, C20 |
 | C10 | States the spec requires but no frame shows: expired/incorrect link code, unlink confirmation, no saved places, offline/loading/error, permission denied, caretaker sign-out confirmation. | — |
-| C11 | Body text in frames looks smaller than the 24 px stated in the design system (rendered at about 18 px). The app theme uses 24 px; confirm with Figma Inspect. | Most frames |
+| C11 | **Closed.** Figma inspection confirms body text is 24 px (the 3A estimate was wrong). Related findings were recorded as FD11–FD14. | — |
 | C12 | Names ("Anish", "Mum", "Maya") are hard-coded in titles and buttons ("Call Mum", "Anish's journey"). The app must take names from data. | Many |
 
 ### Status after 3A approval
@@ -211,6 +244,8 @@ About 11 reusable layouts cover all 117 frames.
   T02 password-entry demo and the fixed code 2468 in T07/T08 appear in the app
   is still to be decided in 3C.
 - **C1** is decided for code only (FD1). User-facing wording remains pending.
+- **C11 closed** after Figma inspection (body text 24 px).
+- **C9 explained:** the panels hold white phone artwork; how to show it is pending.
 - All other conflicts stay open as pending requirements, listed below.
 
 ## Pending requirements by sub-phase
@@ -220,18 +255,19 @@ belong to can be marked Completed.
 
 | Sub-phase | Pending requirement | Source |
 |---|---|---|
-| 3B | Manual PNG export (1×/2×/3×) of the original illustrations: house, school building, market stall, map pin with plus, walking person, blue microbus, gold star, warning triangle, Traveller and Caretaker icons | Asset inventory |
-| 3B | Confirm source and licence of the Traveller and Caretaker icons | Asset inventory |
-| 3B | Confirm body text size against Figma Inspect (24 px vs about 18 px rendered) | C11 |
-| 3B | Decide whether the small phone/call icon is needed | Asset inventory |
+| 3B | Confirm source and licence of the Traveller and Caretaker icons (needed for S02 picture cards) | Asset inventory |
+| 3B | Confirm provenance of the house, school building, market stall and walking person (needed for D01 cards and journey steps) | Provenance note |
+| 3B | Verify the proposed burgundy panel for the white phone artwork on a real device (FD16) | C9 |
+| 3B | Register the approved artwork in `pubspec.yaml` when components use it | Asset inventory |
+| Before release | Add any licence notices required by the confirmed sources | Provenance note |
 | 3C | "Caregiver" vs "Caretaker" UI wording on sign-in and account screens | C1 |
 | 3C | Whether T02 and the T07/T08 fixed code appear in the app, and real equivalents for "Try incorrect password", "Use sample details", "Send demo code" | C7, C8 |
-| 3C | Artwork for the empty T06 and T07 panels, or approval to leave them empty | C9 |
+| 3C | Phone artwork on T06 and T07 panels (depends on the 3B phone decision) | C9 |
 | 3D | Same building used for Work/Centre and Library | C2 |
 | 3D | Empty states (no saved places, no trips) | C10 |
 | 3D, 3E | Names taken from data rather than fixed text | C12 |
 | 3E | Real equivalents for "Fill sample Library", "Save sample changes", "Demo call" (C11 screen) | C7 |
-| 3E | Artwork for the empty C11 and C20 panels | C9 |
+| 3E | Phone artwork on C11 and C20 panels (depends on the 3B phone decision) | C9 |
 | 3E | Caretaker sign-out confirmation state | C10 |
 | 3F | L01–L08 header, Listen and HELP; profile icon in D01/C06 headers | C3 |
 | 3F | Expired/incorrect code and unlink confirmation states; "Show accepted/declined", "See traveller approval demo" | C7, C10 |
@@ -239,5 +275,5 @@ belong to can be marked Completed.
 | 3G | Button wording between J, O and R journeys | C6 |
 | 3G | Nepali wording and spelling for NP screens | C4 |
 | 3H | Packages for Listen (TTS) and real calls need approval | Plan 3H |
-| 3H | "Mum answered / No answer" and the empty H03/H05 panels | C7, C9 |
+| 3H | "Mum answered / No answer"; phone artwork on H03/H05 panels | C7, C9 |
 | 3H | Offline, loading, error and permission-denied states | C10 |
