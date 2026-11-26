@@ -10,7 +10,15 @@ reference, not evidence that a feature works.
 |---|---|---|
 | 1A — Documentation and project structure | Keep the Flutter scaffold; reserve backend and database directories; align docs and ignore rules. | Structure and links inspected; historical decisions retained; no later-phase initialization. |
 | 1B — Git initialisation | Initialize the repository, review ignore behavior and stage a clean baseline. | Git status shows only intended source/docs, with generated and credential files excluded; baseline commit recorded. |
-| 1C — Flutter initialisation | Add app folders, assets, localization, theme, routing and state foundations; replace demo entry/test. | Flutter analysis and tests pass; Android/iOS scaffold still builds. |
+| 1C — Flutter initialisation | Complete sub-phases 1C.1–1C.8 in order. | Each sub-phase is verified; final analysis, tests and Android build pass. |
+| 1C.1 — Toolchain and baseline verification | Check Flutter/Dart, SDK channel, Android/Java/Gradle, licences, ADB, device detection and the unchanged scaffold. | Analysis, tests and debug APK build pass; document warnings and defer physical Android launch to 1C.8. |
+| 1C.2 — Modular folder structure | Create the planned Flutter source and asset directories without app features. | Structure matches project guidance and remains analyzable. |
+| 1C.3 — Essential dependency installation | Add only selected frontend packages and record versions/permissions. | Dependencies resolve and lockfile is reviewed. |
+| 1C.4 — Application entry point | Replace the generated counter entry point and baseline test with Sarthi bootstrap. | App starts and a meaningful smoke test passes. |
+| 1C.5 — Theme, typography and assets | Implement design tokens, text scaling and essential visual assets. | Contrast, asset loading and large-target checks pass. |
+| 1C.6 — GoRouter navigation | Add route definitions and initial navigation paths. | Navigation tests cover expected entry and back behavior. |
+| 1C.7 — Provider and application configuration | Wire state and configuration boundaries without secrets. | State and configuration tests pass. |
+| 1C.8 — Localization and final verification | Add English/Nepali resources and verify the Phase 1C foundation. | Analysis, tests, Android build and physical-device checks pass. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
 | 1F — Integration and verification | Connect frontend, API and development database with explicit local configuration. | End-to-end smoke path and each layer's checks pass on supported development setup. |

@@ -56,10 +56,10 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A and 1B are complete: the monorepo structure and documentation are
-prepared, and a local Git repository is initialized on `main` with a reviewed
-baseline. The Flutter app remains the generated counter demo. Backend and MySQL
-are not initialized, and no Sarthi feature is built.
+Phases 1A, 1B and 1C.1 are complete. The automated baseline checks passed;
+physical Android device verification is deferred to 1C.8. The Flutter app remains
+the generated counter demo. Backend and MySQL are not initialized, and no
+Sarthi feature is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -67,7 +67,15 @@ The detailed phase scope and verification gates are in
 |---|---|---|
 | 1A | Documentation and project structure | Completed |
 | 1B | Git initialisation | Completed |
-| 1C | Flutter initialisation | Pending |
+| 1C | Flutter initialisation | In Progress |
+| 1C.1 | Toolchain and baseline verification | Completed (device check deferred to 1C.8) |
+| 1C.2 | Modular folder structure | Pending |
+| 1C.3 | Essential dependency installation | Pending |
+| 1C.4 | Application entry point | Pending |
+| 1C.5 | Theme, typography and assets | Pending |
+| 1C.6 | GoRouter navigation | Pending |
+| 1C.7 | Provider and application configuration | Pending |
+| 1C.8 | Localization and final verification | Pending |
 | 1D | Backend initialisation | Pending |
 | 1E | MySQL initialisation | Pending |
 | 1F | Integration and verification | Pending |
@@ -94,6 +102,17 @@ The detailed phase scope and verification gates are in
   and ignore behavior, excluded private academic originals and generated files,
   and committed the development baseline. Flutter analysis and the existing
   counter-demo test passed without fetching dependencies.
+- **1C.1 (26/11/2026):** Verified Flutter/Dart, Android SDK, Java/Gradle,
+  project configuration and Git. Analysis, the existing widget test and the
+  offline debug APK build passed. Physical-device launch is deferred to 1C.8.
+
+### Current verification gate
+
+- **Deferred to 1C.8:** Manual launch on a physical Android phone is still
+  unverified because none was connected. The toolchain reports an unknown
+  `[user-branch]` Flutter channel, unaccepted Android licences, two ADB
+  binaries, and a Java native-access warning during the successful build.
+  Xcode/CocoaPods warnings concern iOS, not the Android baseline.
 
 ## Basic development instructions
 
