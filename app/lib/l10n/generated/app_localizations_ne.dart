@@ -486,12 +486,108 @@ class AppLocalizationsNe extends AppLocalizations {
   String get notReadyTitle => 'अझै तयार छैन';
 
   @override
-  String get recentTripsNotReady => 'हालका यात्राहरू पछिको संस्करणमा थपिनेछन्।';
-
-  @override
   String get settingsNotReady => 'सेटिङ पछिको संस्करणमा थपिनेछ।';
 
   @override
-  String get placeRequestNotReady =>
-      'नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। यो पछिको संस्करणमा थपिनेछ।';
+  String placeRequestTitle(String name) {
+    return '$nameलाई ठाउँ माग्नुहोस्';
+  }
+
+  @override
+  String placeRequestMessage(String name) {
+    return '$nameलाई अनुरोध पठाउनुहोस्।';
+  }
+
+  @override
+  String get sendRequestAction => 'अनुरोध पठाउनुहोस्';
+
+  @override
+  String get cancelAction => 'रद्द गर्नुहोस्';
+
+  @override
+  String get placeRequestSentTitle => 'अनुरोध पठाइयो';
+
+  @override
+  String placeRequestSentMessage(String name) {
+    return '$nameले अब ठाउँ थप्ने तपाईंको अनुरोध देख्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String get backHomeAction => 'गृहपृष्ठमा फर्कनुहोस्';
+
+  @override
+  String get placeRequestPendingTitle => 'अनुरोध पहिले नै पठाइएको छ';
+
+  @override
+  String placeRequestPendingMessage(String name) {
+    return 'तपाईंले $nameलाई पहिले नै ठाउँ माग्नुभएको छ। उहाँले थप्दासम्म पर्खनुहोस्।';
+  }
+
+  @override
+  String get noCaretakerTitle => 'कुनै हेरचाहकर्ता जोडिएको छैन';
+
+  @override
+  String get noCaretakerMessage =>
+      'नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get placeRequestUnavailable =>
+      'अहिले अनुरोध पठाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get loadingMessage => 'खुल्दैछ…';
+
+  @override
+  String get loadFailed => 'यो खुल्न सकेन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get noTripsYet =>
+      'तपाईंका यात्राहरू अझै छैनन्। सकिएका यात्राहरू यहाँ देखिनेछन्।';
+
+  @override
+  String tripRoute(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get tripArrived => 'पुगियो';
+
+  @override
+  String get tripEndedEarly => 'बीचमै रोकियो';
+
+  @override
+  String get today => 'आज';
+
+  @override
+  String get yesterday => 'हिजो';
+
+  @override
+  String tripSummary(String day, String outcome) {
+    return '$day · $outcome';
+  }
+
+  @override
+  String tripTimes(String day, String start, String end) {
+    return '$day · $start–$end';
+  }
+
+  @override
+  String repeatTripAction(String place) {
+    return '$place यात्रा फेरि गर्नुहोस्';
+  }
+
+  @override
+  String get viewLastTripAction => 'पछिल्लो यात्रा हेर्नुहोस्';
+
+  @override
+  String get tripCompletedTitle => 'यात्रा पूरा भयो';
+
+  @override
+  String get tripEndedTitle => 'यात्रा रोकियो';
+
+  @override
+  String get tripNotFoundTitle => 'यात्रा भेटिएन';
+
+  @override
+  String get tripNotFound => 'यो यात्रा तपाईंका हालका यात्राहरूमा छैन।';
 }

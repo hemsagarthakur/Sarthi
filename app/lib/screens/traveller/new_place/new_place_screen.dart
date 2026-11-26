@@ -9,8 +9,7 @@ import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/status_message_layout.dart';
 
 /// N01 "Choose a new place" (Figma `1:686`). Figma's "Library" is a sample
-/// place (FD23) and "Ask Mum to add a place" needs a linked caretaker (3F),
-/// so the request opens an honest "not ready yet" screen for now.
+/// place (FD23); "Ask your caretaker to add a place" opens N02.
 class NewPlaceScreen extends StatelessWidget {
   const NewPlaceScreen({super.key});
 
@@ -26,9 +25,7 @@ class NewPlaceScreen extends StatelessWidget {
           key: const Key('ask-caretaker-place'),
           label: l10n.askCaretakerPlaceAction,
           icon: Icons.add_location_alt_outlined,
-          onPressed: () => context.push(
-            AppRoutePaths.travellerNotReady(TravellerFeature.placeRequest),
-          ),
+          onPressed: () => context.push(AppRoutePaths.travellerPlaceRequest),
         ),
         SarthiButton(
           key: const Key('new-place-back'),

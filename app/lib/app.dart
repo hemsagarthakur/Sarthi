@@ -5,14 +5,18 @@ import 'package:provider/provider.dart';
 import 'config/app_config.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'mock/mock_auth_service.dart';
+import 'mock/mock_place_request_service.dart';
 import 'mock/mock_places_service.dart';
+import 'mock/mock_trip_history_service.dart';
 import 'providers/app_state.dart';
 import 'providers/session_state.dart';
 import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
+import 'services/place_request_service.dart';
 import 'services/places_service.dart';
+import 'services/trip_history_service.dart';
 import 'services/secure_token_store.dart';
 import 'theme/app_theme.dart';
 
@@ -23,6 +27,8 @@ class SarthiApp extends StatefulWidget {
     this.appState,
     this.authService,
     this.placesService,
+    this.placeRequestService,
+    this.tripHistoryService,
     this.initialLocation = AppRoutePaths.root,
   });
 
@@ -35,6 +41,11 @@ class SarthiApp extends StatefulWidget {
   /// Defaults to the temporary [MockPlacesService] (sample places per
   /// traveller for this session) until the backend places API exists.
   final PlacesService? placesService;
+
+  /// Default mocks: no caretaker linked (linking is 3F) and no trips (no
+  /// journeys until 3G).
+  final PlaceRequestService? placeRequestService;
+  final TripHistoryService? tripHistoryService;
 
   /// First route; tests use it to open a screen directly.
   final String initialLocation;
@@ -51,6 +62,10 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AuthService _authService = widget.authService ?? MockAuthService();
   late final PlacesService _placesService =
       widget.placesService ?? MockPlacesService();
+  late final PlaceRequestService _placeRequestService =
+      widget.placeRequestService ?? MockPlaceRequestService();
+  late final TripHistoryService _tripHistoryService =
+      widget.tripHistoryService ?? MockTripHistoryService();
   late final SessionState _session = SessionState();
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
@@ -76,6 +91,8 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<SecureTokenStore>.value(value: _tokenStore),
         Provider<AuthService>.value(value: _authService),
         Provider<PlacesService>.value(value: _placesService),
+        Provider<PlaceRequestService>.value(value: _placeRequestService),
+        Provider<TripHistoryService>.value(value: _tripHistoryService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
       ],
       child: Consumer<AppState>(

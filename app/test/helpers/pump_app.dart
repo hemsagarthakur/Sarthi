@@ -4,7 +4,9 @@ import 'package:sarthi/app.dart';
 import 'package:sarthi/constants/preference_keys.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/services/auth_service.dart';
+import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
+import 'package:sarthi/services/trip_history_service.dart';
 import 'package:sarthi/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -19,6 +21,8 @@ Future<AppState> pumpApp(
   double textScale = 1,
   AuthService? authService,
   PlacesService? placesService,
+  PlaceRequestService? placeRequestService,
+  TripHistoryService? tripHistoryService,
 }) async {
   SharedPreferences.setMockInitialValues({
     PreferenceKeys.languageCode: language,
@@ -38,6 +42,8 @@ Future<AppState> pumpApp(
         appState: state,
         authService: authService,
         placesService: placesService,
+        placeRequestService: placeRequestService,
+        tripHistoryService: tripHistoryService,
         initialLocation: location,
       ),
     ),

@@ -977,20 +977,176 @@ abstract class AppLocalizations {
   /// Not-ready message.
   ///
   /// In en, this message translates to:
-  /// **'Recent trips will be added in a later version.'**
-  String get recentTripsNotReady;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
   /// **'Settings will be added in a later version.'**
   String get settingsNotReady;
 
-  /// Not-ready message for N02.
+  /// Title of N02 with the linked caretaker's name.
   ///
   /// In en, this message translates to:
-  /// **'Asking for a new place needs a linked caretaker. This will be added in a later version.'**
-  String get placeRequestNotReady;
+  /// **'Ask {name} for a place'**
+  String placeRequestTitle(String name);
+
+  /// Message on N02.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a request to {name}.'**
+  String placeRequestMessage(String name);
+
+  /// Sends a place request on N02.
+  ///
+  /// In en, this message translates to:
+  /// **'Send request'**
+  String get sendRequestAction;
+
+  /// Leaves a screen without doing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancelAction;
+
+  /// Title of N03, shown only after the service confirms.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get placeRequestSentTitle;
+
+  /// Message on N03.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can now see your request to add a place.'**
+  String placeRequestSentMessage(String name);
+
+  /// Returns to the traveller home.
+  ///
+  /// In en, this message translates to:
+  /// **'Back home'**
+  String get backHomeAction;
+
+  /// Shown when a place request is still waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Request already sent'**
+  String get placeRequestPendingTitle;
+
+  /// Shown when a place request is still waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already asked {name} for a place. Please wait for them to add it.'**
+  String placeRequestPendingMessage(String name);
+
+  /// Shown when no caretaker is linked.
+  ///
+  /// In en, this message translates to:
+  /// **'No caretaker linked'**
+  String get noCaretakerTitle;
+
+  /// Shown when no caretaker is linked.
+  ///
+  /// In en, this message translates to:
+  /// **'To ask for a new place, you need a linked caretaker. Linking will be added in a later version.'**
+  String get noCaretakerMessage;
+
+  /// Shown when a place request cannot be sent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your request could not be sent right now. Please try again later.'**
+  String get placeRequestUnavailable;
+
+  /// Generic loading text.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingMessage;
+
+  /// Generic loading failure.
+  ///
+  /// In en, this message translates to:
+  /// **'This could not be loaded. Please try again.'**
+  String get loadFailed;
+
+  /// Empty state of Y01.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no trips yet. Your finished trips will appear here.'**
+  String get noTripsYet;
+
+  /// Trip places on Y01/Y02.
+  ///
+  /// In en, this message translates to:
+  /// **'{from} → {to}'**
+  String tripRoute(String from, String to);
+
+  /// Outcome of a finished trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrived'**
+  String get tripArrived;
+
+  /// Outcome of a trip ended before arrival.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended early'**
+  String get tripEndedEarly;
+
+  /// Relative day.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// Relative day.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
+
+  /// Trip row detail on Y01.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {outcome}'**
+  String tripSummary(String day, String outcome);
+
+  /// Trip times on Y02.
+  ///
+  /// In en, this message translates to:
+  /// **'{day} · {start}–{end}'**
+  String tripTimes(String day, String start, String end);
+
+  /// Starts choosing the same destination again.
+  ///
+  /// In en, this message translates to:
+  /// **'Repeat {place} trip'**
+  String repeatTripAction(String place);
+
+  /// Opens the newest trip.
+  ///
+  /// In en, this message translates to:
+  /// **'View last trip'**
+  String get viewLastTripAction;
+
+  /// Title of Y02 for an arrived trip.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip completed'**
+  String get tripCompletedTitle;
+
+  /// Title of Y02 for a trip ended early.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip ended'**
+  String get tripEndedTitle;
+
+  /// Title when a trip is not one of the traveller's.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip not found'**
+  String get tripNotFoundTitle;
+
+  /// Message when a trip is not one of the traveller's.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is not in your recent trips.'**
+  String get tripNotFound;
 }
 
 class _AppLocalizationsDelegate

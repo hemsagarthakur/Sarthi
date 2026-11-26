@@ -170,7 +170,7 @@ void main() {
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
   });
 
-  testWidgets('New place leads to N01 and an honest not-ready screen', (
+  testWidgets('New place leads to N01, then N02 (no caretaker linked)', (
     tester,
   ) async {
     await openHome(tester);
@@ -183,23 +183,25 @@ void main() {
     expect(find.text('Library'), findsNothing);
 
     await tapVisible(tester, find.byKey(const Key('ask-caretaker-place')));
-    expect(find.text('Not ready yet'), findsOneWidget);
-    expect(find.textContaining('needs a linked caretaker'), findsOneWidget);
+    // The default mock has no linked caretaker until 3F.
+    expect(find.text('No caretaker linked'), findsOneWidget);
+    expect(find.byKey(const Key('place-request-send')), findsNothing);
     await systemBack(tester);
     await tapVisible(tester, find.byKey(const Key('new-place-back')));
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
   });
 
-  testWidgets('Recent trips and Settings say they are not ready', (
+  testWidgets('Recent trips opens Y01; Settings says it is not ready', (
     tester,
   ) async {
     await openHome(tester);
     await tapVisible(tester, find.byKey(const Key('recent-trips')));
+    // No journeys exist until 3G, so the default history is empty.
     expect(
-      find.text('Recent trips will be added in a later version.'),
+      find.text('You have no trips yet. Your finished trips will appear here.'),
       findsOneWidget,
     );
-    await tapVisible(tester, find.byKey(const Key('not-ready-back')));
+    await tapVisible(tester, find.byKey(const Key('trips-back')));
     await tapVisible(tester, find.byKey(const Key('settings')));
     expect(
       find.text('Settings will be added in a later version.'),

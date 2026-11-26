@@ -29,9 +29,7 @@ enum AuthStep {
 
 /// Traveller features that are planned for a later phase.
 enum TravellerFeature {
-  recentTrips('recent-trips'),
-  settings('settings'),
-  placeRequest('place-request');
+  settings('settings');
 
   const TravellerFeature(this.segment);
 
@@ -65,6 +63,15 @@ abstract final class AppRoutePaths {
 
   /// N01 "Choose a new place".
   static const travellerNewPlace = '/traveller/new-place';
+
+  /// N02 ask the caretaker for a place; N03 only after the service confirms.
+  static const travellerPlaceRequest = '/traveller/new-place/request';
+  static const travellerPlaceRequestSent = '/traveller/new-place/request/sent';
+
+  /// Y01 recent trips and Y02 one trip.
+  static const travellerTrips = '/traveller/trips';
+  static String travellerTrip(String tripId) =>
+      '/traveller/trips/${Uri.encodeComponent(tripId)}';
 
   static String travellerNotReady(TravellerFeature feature) =>
       '/traveller/not-ready/${feature.segment}';

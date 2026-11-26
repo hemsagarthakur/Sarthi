@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../models/auth_flow_data.dart';
 import '../models/user_role.dart';
 import '../providers/session_state.dart';
+import '../services/place_request_service.dart';
 import '../screens/authentication/forgot_password/forgot_password_screen.dart';
 import '../screens/authentication/new_password/new_password_screen.dart';
 import '../screens/authentication/password_changed/password_changed_screen.dart';
@@ -25,6 +26,10 @@ import '../screens/onboarding/welcome/welcome_screen.dart';
 import '../screens/traveller/destination/destination_screen.dart';
 import '../screens/traveller/home/traveller_home_screen.dart';
 import '../screens/traveller/new_place/new_place_screen.dart';
+import '../screens/traveller/place_request/place_request_screen.dart';
+import '../screens/traveller/place_request_sent/place_request_sent_screen.dart';
+import '../screens/traveller/trip_detail/trip_detail_screen.dart';
+import '../screens/traveller/trip_history/trip_history_screen.dart';
 import 'app_route_names.dart';
 
 abstract final class AppRouter {
@@ -66,6 +71,28 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutePaths.travellerNewPlace,
         builder: (context, state) => const NewPlaceScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerPlaceRequest,
+        builder: (context, state) => const PlaceRequestScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerPlaceRequestSent,
+        // Only with the service's confirmation; otherwise back to N02.
+        redirect: (context, state) => state.extra is PlaceRequestSent
+            ? null
+            : AppRoutePaths.travellerPlaceRequest,
+        builder: (context, state) =>
+            PlaceRequestSentScreen(result: state.extra! as PlaceRequestSent),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerTrips,
+        builder: (context, state) => const TripHistoryScreen(),
+      ),
+      GoRoute(
+        path: '/traveller/trips/:tripId',
+        builder: (context, state) =>
+            TripDetailScreen(tripId: state.pathParameters['tripId']!),
       ),
       GoRoute(
         path: '/traveller/not-ready/:feature',

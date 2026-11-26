@@ -222,7 +222,101 @@
   "newPlaceMessage": "तपाईंको हेरचाहकर्ताले चिनेको ठाउँ सुरक्षित गर्न मद्दत गर्न सक्नुहुन्छ।",
   "askCaretakerPlaceAction": "हेरचाहकर्तालाई ठाउँ थप्न भन्नुहोस्",
   "notReadyTitle": "अझै तयार छैन",
-  "recentTripsNotReady": "हालका यात्राहरू पछिको संस्करणमा थपिनेछन्।",
   "settingsNotReady": "सेटिङ पछिको संस्करणमा थपिनेछ।",
-  "placeRequestNotReady": "नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। यो पछिको संस्करणमा थपिनेछ।"
+  "placeRequestTitle": "{name}लाई ठाउँ माग्नुहोस्",
+  "@placeRequestTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "placeRequestMessage": "{name}लाई अनुरोध पठाउनुहोस्।",
+  "@placeRequestMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sendRequestAction": "अनुरोध पठाउनुहोस्",
+  "cancelAction": "रद्द गर्नुहोस्",
+  "placeRequestSentTitle": "अनुरोध पठाइयो",
+  "placeRequestSentMessage": "{name}ले अब ठाउँ थप्ने तपाईंको अनुरोध देख्न सक्नुहुन्छ।",
+  "@placeRequestSentMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "backHomeAction": "गृहपृष्ठमा फर्कनुहोस्",
+  "placeRequestPendingTitle": "अनुरोध पहिले नै पठाइएको छ",
+  "placeRequestPendingMessage": "तपाईंले {name}लाई पहिले नै ठाउँ माग्नुभएको छ। उहाँले थप्दासम्म पर्खनुहोस्।",
+  "@placeRequestPendingMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "noCaretakerTitle": "कुनै हेरचाहकर्ता जोडिएको छैन",
+  "noCaretakerMessage": "नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।",
+  "placeRequestUnavailable": "अहिले अनुरोध पठाउन सकिएन। कृपया पछि फेरि प्रयास गर्नुहोस्।",
+  "loadingMessage": "खुल्दैछ…",
+  "loadFailed": "यो खुल्न सकेन। कृपया फेरि प्रयास गर्नुहोस्।",
+  "noTripsYet": "तपाईंका यात्राहरू अझै छैनन्। सकिएका यात्राहरू यहाँ देखिनेछन्।",
+  "tripRoute": "{from} → {to}",
+  "@tripRoute": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "tripArrived": "पुगियो",
+  "tripEndedEarly": "बीचमै रोकियो",
+  "today": "आज",
+  "yesterday": "हिजो",
+  "tripSummary": "{day} · {outcome}",
+  "@tripSummary": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "outcome": {
+        "type": "String"
+      }
+    }
+  },
+  "tripTimes": "{day} · {start}–{end}",
+  "@tripTimes": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "start": {
+        "type": "String"
+      },
+      "end": {
+        "type": "String"
+      }
+    }
+  },
+  "repeatTripAction": "{place} यात्रा फेरि गर्नुहोस्",
+  "@repeatTripAction": {
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "viewLastTripAction": "पछिल्लो यात्रा हेर्नुहोस्",
+  "tripCompletedTitle": "यात्रा पूरा भयो",
+  "tripEndedTitle": "यात्रा रोकियो",
+  "tripNotFoundTitle": "यात्रा भेटिएन",
+  "tripNotFound": "यो यात्रा तपाईंका हालका यात्राहरूमा छैन।"
 }

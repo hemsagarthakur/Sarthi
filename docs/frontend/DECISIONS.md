@@ -283,3 +283,23 @@ Decision:
   the caretaker through the backend.
 Reason: Delivers D01 and selection without inventing routes, data or
 endpoints, and without dead ends.
+
+### FD31 — New-place requests and recent trips (3D.2)
+Status: Approved by student (26/11/2026), including all items marked *; Repeat
+trip appears only while the destination is still a saved place
+Decision:
+- N02/N03 use the linked caretaker's name from the service instead of
+  "Mum" (C12). * N03's text is "<name> can now see your request to add a
+  place." rather than Figma's promise "Mum will help you add a place."
+- * Without a linked caretaker, N02 shows "No caretaker linked" with Back;
+  a waiting request shows "Request already sent". Neither is in Figma.
+- Y01 rows reuse the linked-person row (title and status with a chevron) for
+  "From → To" and "Day · Outcome"; the 3E list row may replace it.
+- * Y02 titles a trip ended early "Trip ended" and shows no star; Figma
+  only shows a completed trip.
+- * "Repeat <place> trip" appears only when the last trip went to one of
+  the traveller's saved places and opens that destination.
+- Mock trips start empty and mock requests have no linked caretaker, so on a
+  device Y01 shows "no trips yet" and N02 "No caretaker linked".
+Reason: Follows the frames without inventing journeys, links or delivered
+notifications.

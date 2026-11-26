@@ -18,8 +18,8 @@ import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
 
 /// D01 "Where are you going?" (Figma `1:627`): the signed-in traveller's
-/// saved places as picture cards, plus New place. Recent trips and Settings
-/// open honest "not ready yet" screens until 3D.2 and 3H. Sign out is a
+/// saved places as picture cards, plus New place. Recent trips opens Y01;
+/// Settings opens an honest "not ready yet" screen until 3H. Sign out is a
 /// temporary action until Settings (E01) exists.
 class TravellerHomeScreen extends StatefulWidget {
   const TravellerHomeScreen({super.key});
@@ -108,9 +108,7 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
           key: const Key('recent-trips'),
           label: l10n.recentTripsAction,
           icon: Icons.history,
-          onPressed: () => context.push(
-            AppRoutePaths.travellerNotReady(TravellerFeature.recentTrips),
-          ),
+          onPressed: () => context.push(AppRoutePaths.travellerTrips),
         ),
         SarthiButton(
           key: const Key('settings'),

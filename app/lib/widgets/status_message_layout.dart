@@ -15,6 +15,7 @@ class StatusMessageLayout extends StatelessWidget {
     this.artwork,
     required this.message,
     required this.actions,
+    this.footer,
   });
 
   final String title;
@@ -23,6 +24,9 @@ class StatusMessageLayout extends StatelessWidget {
   final AppArtwork? artwork;
   final String message;
   final List<Widget> actions;
+
+  /// Optional extra content under the message, such as an inline notice.
+  final Widget? footer;
 
   @override
   Widget build(BuildContext context) {
@@ -40,6 +44,10 @@ class StatusMessageLayout extends StatelessWidget {
             liveRegion: true,
             child: Text(message, style: AppTypography.body),
           ),
+          if (footer case final footer?) ...[
+            const SizedBox(height: AppSpacing.medium),
+            footer,
+          ],
         ],
       ),
       actions: actions,

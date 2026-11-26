@@ -485,13 +485,108 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notReadyTitle => 'Not ready yet';
 
   @override
-  String get recentTripsNotReady =>
-      'Recent trips will be added in a later version.';
-
-  @override
   String get settingsNotReady => 'Settings will be added in a later version.';
 
   @override
-  String get placeRequestNotReady =>
-      'Asking for a new place needs a linked caretaker. This will be added in a later version.';
+  String placeRequestTitle(String name) {
+    return 'Ask $name for a place';
+  }
+
+  @override
+  String placeRequestMessage(String name) {
+    return 'Send a request to $name.';
+  }
+
+  @override
+  String get sendRequestAction => 'Send request';
+
+  @override
+  String get cancelAction => 'Cancel';
+
+  @override
+  String get placeRequestSentTitle => 'Request sent';
+
+  @override
+  String placeRequestSentMessage(String name) {
+    return '$name can now see your request to add a place.';
+  }
+
+  @override
+  String get backHomeAction => 'Back home';
+
+  @override
+  String get placeRequestPendingTitle => 'Request already sent';
+
+  @override
+  String placeRequestPendingMessage(String name) {
+    return 'You have already asked $name for a place. Please wait for them to add it.';
+  }
+
+  @override
+  String get noCaretakerTitle => 'No caretaker linked';
+
+  @override
+  String get noCaretakerMessage =>
+      'To ask for a new place, you need a linked caretaker. Linking will be added in a later version.';
+
+  @override
+  String get placeRequestUnavailable =>
+      'Your request could not be sent right now. Please try again later.';
+
+  @override
+  String get loadingMessage => 'Loading…';
+
+  @override
+  String get loadFailed => 'This could not be loaded. Please try again.';
+
+  @override
+  String get noTripsYet =>
+      'You have no trips yet. Your finished trips will appear here.';
+
+  @override
+  String tripRoute(String from, String to) {
+    return '$from → $to';
+  }
+
+  @override
+  String get tripArrived => 'Arrived';
+
+  @override
+  String get tripEndedEarly => 'Ended early';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
+
+  @override
+  String tripSummary(String day, String outcome) {
+    return '$day · $outcome';
+  }
+
+  @override
+  String tripTimes(String day, String start, String end) {
+    return '$day · $start–$end';
+  }
+
+  @override
+  String repeatTripAction(String place) {
+    return 'Repeat $place trip';
+  }
+
+  @override
+  String get viewLastTripAction => 'View last trip';
+
+  @override
+  String get tripCompletedTitle => 'Trip completed';
+
+  @override
+  String get tripEndedTitle => 'Trip ended';
+
+  @override
+  String get tripNotFoundTitle => 'Trip not found';
+
+  @override
+  String get tripNotFound => 'This trip is not in your recent trips.';
 }

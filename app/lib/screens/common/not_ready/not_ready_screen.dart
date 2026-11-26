@@ -20,9 +20,7 @@ class NotReadyScreen extends StatelessWidget {
     return StatusMessageLayout(
       title: l10n.notReadyTitle,
       message: switch (feature) {
-        TravellerFeature.recentTrips => l10n.recentTripsNotReady,
         TravellerFeature.settings => l10n.settingsNotReady,
-        TravellerFeature.placeRequest => l10n.placeRequestNotReady,
       },
       actions: [
         SarthiButton(

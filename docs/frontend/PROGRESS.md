@@ -11,7 +11,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3A | Frontend preparation and baseline verification | Completed (26/11/2026) |
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
-| 3D | Traveller module | In Progress — 3D.1 (dashboard and destination selection) done |
+| 3D | Traveller module | In Progress — 3D.1 and 3D.2 done |
 | 3E | Caretaker module | Pending |
 | 3F | Account linking and consent | Pending |
 | 3G | Routes and journey navigation | Pending |
@@ -39,7 +39,11 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | D01 | `1:627` | `screens/traveller/home/` (replaces the traveller placeholder) | 3D.1 |
 | N01 | `1:686` | `screens/traveller/new_place/` | 3D.1 |
 | — | no frame | `traveller/destination/` — chosen place until J01 (3G) | 3D.1 |
-| — | no frame | `common/not_ready/` — honest "not ready yet" for later features | 3D.1 |
+| — | no frame | `common/not_ready/` — honest "not ready yet" (now only Settings) | 3D.1 |
+| N02 | `1:725` | `screens/traveller/place_request/` (with no-caretaker and pending states) | 3D.2 |
+| N03 | `1:763` | `screens/traveller/place_request_sent/` | 3D.2 |
+| Y01 | `1:1533` | `screens/traveller/trip_history/` | 3D.2 |
+| Y02 | `1:1569` | `screens/traveller/trip_detail/` | 3D.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -434,3 +438,54 @@ registration test also checks the greeting shows the registered name.
 **Gate:** format clean (98 files), analysis clean, 154/154 tests passed,
 debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
 `app/` and `docs/frontend/`.
+
+## 3D.2 record (26/11/2026) — new-place requests and recent trips
+
+**Checkpoint before this:** 3D.1 committed as `945c3eb`; FD30 approved.
+
+**Figma inspected (read-only):** N02 `1:725`, N03 `1:763`, Y01 `1:1533`,
+Y02 `1:1569`. "Mum", "Kalanki → Ratnapark", the times and "Sample journey"
+are sample content and are not used.
+
+**New-place request (N01 → N02 → N03):** `PlaceRequestService.status`
+returns no caretaker linked, ready to ask (caretaker name), or pending.
+N02 shows "Ask <name> for a place" / "Send a request to <name>." with Send
+request and Cancel; "No caretaker linked" (linking in 3F) with only Back; or
+"Request already sent" with Back. N03 "Request sent" — "<name> can now see
+your request to add a place." — opens only with the service's
+`PlaceRequestSent` confirmation (a direct link returns to N02); it replaces
+N02, and Back or "Back home" go to D01. A failed send says it could not be
+sent; double taps while sending are ignored.
+
+**Recent trips (D01 → Y01 → Y02):** Y01 lists the signed-in traveller's
+trips newest first as rows ("From → To", "Today · Arrived"), with loading,
+failure-with-retry and empty states. "Repeat <place> trip" (only when the
+last trip went to a saved place) opens that destination, which still says
+routes are not ready; "View last trip" and each row open Y02. Y02 shows
+"Trip completed" with the star, or "Trip ended" without it, the places and
+times; Back is the main action as in Figma. Another traveller's trip id
+shows "Trip not found".
+
+**Models and mocks:** `TripRecord` (places' names, times, outcome, optional
+saved-place id — no route or coordinates), `TripHistoryService`,
+`PlaceRequestService` with sealed status/result types. `MockTripHistoryService`
+is empty by default (no journeys until 3G; no invented trips).
+`MockPlaceRequestService` has no linked caretaker by default (linking is 3F),
+so on a device N02 shows "No caretaker linked"; tests pass linked caretakers
+and trips per traveller id. Pending requests live in memory for the session;
+nothing is delivered to a person or server.
+
+**Tests:** 20 new (174 total): request success, pending, per-traveller
+scoping, failure with an in-flight double tap, unconfirmed N03 link, Nepali
+name, trip list order and scoping, Y02 for both outcomes, repeat, another
+traveller's trip, empty, failure/retry, Nepali digits, 320 dp at 2× in both
+languages, signed-out guard. Two 3D.1 tests now expect N02 and Y01 instead of
+"not ready" screens.
+
+**After approval:** Repeat now also checks that the destination is still one
+of the traveller's saved places (FD31), with one more test.
+
+**Gate:** format clean (109 files), analysis clean, 175/175 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; caretaker placeholder and authentication
+unchanged.
