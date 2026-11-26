@@ -222,3 +222,13 @@ AppError normalization. Helmet and CORS behavior remained intact; JavaScript
 syntax checks and `npm ls --depth=0` passed. Dependencies and lockfile did not
 change. The full persistent Jest suite belongs to 1D.7. Phase 1D remains in
 progress; deferred Android checks remain assigned to 1F.
+
+Phase 1D.7 adds Jest/Supertest tests independent of local dotenv files and
+running servers. Four suites and 31 tests passed twice. Coverage excluding
+listener-only `server.js` is 97.59% statements, 95.58% branches, 100% functions
+and 98.76% lines. Syntax checks, dependency listing, controlled start/dev
+health checks and app-import separation passed. Full and production npm audits
+reported zero vulnerabilities; newer Jest/nodemon versions remain available
+without an upgrade. Dependencies and lockfile stayed unchanged. Phase 1D and
+all seven checkpoints are completed. Phase 1E is next; the deferred physical
+Android checks remain assigned to 1F. Phase 1 overall remains in progress.

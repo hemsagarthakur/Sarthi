@@ -84,14 +84,14 @@ The detailed phase scope and verification gates are in
 | 1C.8A | Localization configuration | Completed (device visual review deferred to 1C.8C) |
 | 1C.8B | Language switching and preference verification | Completed (device review deferred to 1C.8C) |
 | 1C.8C | Final integration and physical-device verification | Completed checkpoint (remaining device checks deferred to 1F) |
-| 1D | Backend initialisation | In Progress |
+| 1D | Backend initialisation | Completed |
 | 1D.1 | Node.js and npm environment verification | Completed |
 | 1D.2 | Backend initialization and modular folder structure | Completed |
 | 1D.3 | Essential backend dependency installation | Completed |
 | 1D.4 | Express server and health-check endpoint | Completed |
 | 1D.5 | Environment configuration and security middleware | Completed |
 | 1D.6 | Centralized error handling and response structure | Completed |
-| 1D.7 | Automated testing and final backend verification | Pending |
+| 1D.7 | Automated testing and final backend verification | Completed |
 | 1E | MySQL initialisation | Pending |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
@@ -219,6 +219,20 @@ The detailed phase scope and verification gates are in
   intact. Syntax checks and `npm ls --depth=0` passed; dependencies and lockfile
   are unchanged. The full Jest suite remains for 1D.7. Android checks remain
   deferred to 1F. Phase 1D is in progress. Next: 1D.7.
+- **1D.7 (26/11/2026):** Added isolated CommonJS Jest configuration and
+  focused environment, error, response, health, security and CORS tests. All
+  4 suites and 31 tests pass, including a repeat run. Coverage (excluding the
+  listener-only `server.js`) is 97.59% statements, 95.58% branches, 100%
+  functions and 98.76% lines. `npm start` and `npm run dev` each returned the
+  unchanged health JSON on separate controlled localhost ports; both stopped
+  cleanly. Syntax checks and dependency listing passed. Full and production
+  npm audits found 0 vulnerabilities. Newer Jest and nodemon releases are
+  available but remain intentionally pinned; no package or lockfile changed.
+  Phase 1D is completed. Run from `backend/`: `npm test`,
+  `npm run test:coverage`, or `npm start`, then
+  `curl -i http://127.0.0.1:3000/api/health`. The backend has no database,
+  authentication or application APIs yet. Android checks remain in 1F.
+  Next: Phase 1E — MySQL initialisation.
 
 ### Current verification gate
 

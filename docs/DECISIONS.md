@@ -287,3 +287,17 @@ Reason: Future API clients need predictable machine-readable failures without
 leaking request content, exception messages or stack traces.
 Effect on users: Health remains compatible; unknown routes and bad request
 bodies now receive concise JSON errors. Application APIs remain unimplemented.
+
+### D22 — Test the backend foundation without local environment or listener dependence
+Date: 26/11/2026
+Decision: Use CommonJS Jest configuration, mock dotenv for environment unit
+tests, mock validated configuration in API integration tests, and use Supertest
+against an imported app or isolated error harness. Exclude listener-only
+`server.js` from coverage and verify startup separately on controlled ports.
+Options considered: Tests that read the developer's `.env` or bind the default
+port during every suite.
+Reason: Test results should be deterministic and must not disturb an existing
+server or disclose local configuration. Separate startup checks cover the
+listener boundary without inflating API coverage claims.
+Effect on users: The backend foundation has repeatable local checks; this does
+not establish database, authentication or travel API behavior.

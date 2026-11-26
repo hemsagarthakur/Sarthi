@@ -1,8 +1,8 @@
 # Sarthi backend
 
 This directory contains the local Node.js and Express.js REST foundation for
-Sarthi's traveller and caregiver application. Phase 1D.4 adds a runnable
-localhost server and one API-process health route. Database, authentication
+Sarthi's traveller and caregiver application. Phase 1D provides a runnable
+localhost server, one API-process health route and automated tests. Database, authentication
 and application APIs are not implemented.
 
 ## Requirements and conventions
@@ -11,10 +11,11 @@ and application APIs are not implemented.
 - Use CommonJS (`require` and `module.exports`) consistently. `package.json`
   explicitly sets `"type": "commonjs"`.
 - The entry point is `src/server.js`; `src/app.js` exports the Express app
-  without listening so it can be tested independently later.
-- The development server binds to `127.0.0.1:3000` only.
-- Keep credentials out of Git. A future `.env.example` may document variable
-  names without real values; local `.env` files are ignored.
+  without listening so Supertest can import it independently.
+- The default development server binds to `127.0.0.1:3000`; use a validated
+  `HOST` and `PORT` override when appropriate.
+- Keep credentials out of Git. `.env.example` documents variable names without
+  real values; local `.env` files are ignored.
 
 ## Structure
 
@@ -123,10 +124,25 @@ curl -i -X POST -H 'Content-Type: application/json' --data '{bad' http://127.0.0
 head -c 110000 /dev/zero | tr '\0' a | curl -i -X POST -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:3000/api/health
 ```
 
-Use a different configured `PORT` if 3000 is occupied. The 500 case was
-verified with an isolated in-memory harness; there is no public route that
-intentionally fails. The full Jest test suite is Phase 1D.7; there is still
-no `npm test` script.
+Use a different configured `PORT` if 3000 is occupied. The 500 case is
+covered with an isolated in-memory harness; there is no public route that
+intentionally fails.
+
+## Tests and verification
+
+Run `npm test` for the four Jest suites and `npm run test:coverage` for the
+coverage report. `npm run test:watch` is available for interactive development.
+Tests use Supertest without a persistent listener, mock dotenv loading and
+environment configuration, and do not read or write the developer's `.env`.
+On 26/11/2026, 31 tests passed in 4 suites. Coverage excluding the separate
+listener in `src/server.js`: 97.59% statements, 95.58% branches, 100% functions,
+98.76% lines. Uncovered branches include a malformed `HOST`, an already-sent
+error response, and the default argument in the success helper. Listener
+startup was checked separately through `npm start` and `npm run dev` on
+controlled ports; each served the exact health response and was stopped.
+Both `npm audit` and `npm audit --omit=dev` found 0 vulnerabilities. `npm
+outdated` reports newer Jest and nodemon releases; current reviewed versions
+remain pinned. No dependencies or lockfile changed in Phase 1D.7.
 
 Inspect package metadata with `npm pkg get name version private type main`
 and resolved packages with `npm ls --depth=0`.
