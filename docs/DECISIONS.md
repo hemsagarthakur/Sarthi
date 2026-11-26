@@ -85,3 +85,19 @@ when a remote is added later. Review sharing rights and personal information
 before changing this decision.
 Effect on users: No application behavior changes. Collaborators need authorized
 access to the originals separately to reproduce visual details.
+
+### D8 — Lock pre-JNI Android implementation packages for Phase 1C.3
+Date: 26/11/2026
+Decision: Keep the requested direct Flutter packages at compatible stable
+releases. Lock `shared_preferences_android` 2.4.28 and `path_provider_android`
+2.2.23 in `pubspec.lock`, using verified pub.dev archive hashes. Do not add
+direct constraints or dependency overrides for these transitive packages.
+Options considered: Latest Android implementations, which pulled in JNI and
+required Android CMake; older minimum versions, which requested SDK Platform 34.
+Reason: The chosen pre-JNI releases resolve with Flutter 3.47/Dart 3.13 and
+build an Android debug APK using the available SDK components.
+Effect on users: No feature behavior yet. A future broad package upgrade must
+recheck native Android toolchain requirements and storage behavior.
+Build incident: Early build attempts automatically prepared CMake 3.22.1 and
+Android Platform 34. They were interrupted; Platform 34 completed installation
+and CMake did not. No SDK version was manually selected or upgraded.

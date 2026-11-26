@@ -29,7 +29,8 @@ flutter test
 
 The Android and iOS Flutter scaffold exists. `lib/main.dart` and
 `test/widget_test.dart` still contain the generated counter demo. No Sarthi
-screens, actual assets, localization files or app-specific packages are installed.
+screens, actual assets or localization files are implemented. Phase 1C.3
+packages are installed but not yet wired into application logic.
 The modular directories exist but contain only `.gitkeep` files. The frontend
 foundation is planned for later Phase 1C sub-phases. See the root
 [README](../README.md) for the full stack and phase tracker.
@@ -55,8 +56,26 @@ test/             # unit and widget tests
 Create individual screen folders within the appropriate `screens/` group when
 implementing them. `assets/data/` can be added when route data is needed.
 
-The planned frontend packages are Provider, GoRouter, Dio, Flutter Map,
-Geolocator, sqflite, Flutter TTS, Audioplayers and Flutter Local Notifications.
-Select versions and configure required Android/iOS permissions in their
-implementation phases. Backend, database and real-time features are planned
-in later phases; none are currently connected to this scaffold.
+## Installed foundation packages
+
+| Package | Resolved version | Planned role |
+|---|---|---|
+| provider | 6.1.5+1 | App state |
+| go_router | 18.1.4 | Navigation |
+| dio | 5.11.1 | REST requests |
+| flutter_secure_storage | 11.2.0 | Sensitive local values |
+| shared_preferences | 2.5.6 | Non-sensitive preferences |
+| flutter_localizations | Flutter SDK | English/Nepali localization support |
+| intl | 0.20.3 | Locale-aware formatting; matches Flutter SDK constraint |
+
+The lockfile holds `shared_preferences_android` at 2.4.28 and
+`path_provider_android` at 2.2.23. These stable pre-JNI implementations use
+the existing Android SDK for the debug build. A generic `flutter pub upgrade`
+may select JNI-based releases that require Android CMake; review this before
+upgrading. A build attempt also installed Android Platform 34 automatically
+before it could be stopped; the final successful build did not use CMake.
+
+Flutter Map, Geolocator, sqflite, Flutter TTS, Audioplayers and Flutter Local
+Notifications remain planned for later phases. Permissions will be configured
+when those features are implemented. Backend, database and real-time features
+are not connected to this scaffold.

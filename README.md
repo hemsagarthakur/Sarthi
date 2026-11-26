@@ -56,8 +56,8 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B, 1C.1 and 1C.2 are complete. The automated baseline checks passed,
-and modular source and asset directories are in place. Physical Android device
+Phases 1A, 1B and 1C.1–1C.3 are complete. The Flutter dependency foundation is
+resolved and its automated checks pass. Physical Android device
 verification is deferred to 1C.8. The Flutter app remains the generated counter
 demo; backend and MySQL are not initialized, and no Sarthi feature is built.
 The detailed phase scope and verification gates are in
@@ -70,7 +70,7 @@ The detailed phase scope and verification gates are in
 | 1C | Flutter initialisation | In Progress |
 | 1C.1 | Toolchain and baseline verification | Completed (device check deferred to 1C.8) |
 | 1C.2 | Modular folder structure | Completed |
-| 1C.3 | Essential dependency installation | Pending |
+| 1C.3 | Essential dependency installation | Completed |
 | 1C.4 | Application entry point | Pending |
 | 1C.5 | Theme, typography and assets | Pending |
 | 1C.6 | GoRouter navigation | Pending |
@@ -108,6 +108,10 @@ The detailed phase scope and verification gates are in
 - **1C.2 (26/11/2026):** Added the requested modular `lib/` groups and asset
   directories with trackable `.gitkeep` files. Existing app logic and package
   configuration were unchanged; Flutter analysis and tests passed.
+- **1C.3 (26/11/2026):** Added Provider, GoRouter, Dio, secure storage,
+  preferences, Flutter localizations and intl. Dependency resolution, analysis,
+  tests and debug APK build passed. Android implementation packages were locked
+  to compatible pre-JNI releases; see the app README and decision D8.
 
 ### Current verification gate
 
@@ -116,6 +120,11 @@ The detailed phase scope and verification gates are in
   `[user-branch]` Flutter channel, unaccepted Android licences, two ADB
   binaries, and a Java native-access warning during the successful build.
   Xcode/CocoaPods warnings concern iOS, not the Android baseline.
+- **1C.3 build note:** Two interrupted build attempts tried to prepare CMake
+  3.22.1 and Android Platform 34. Platform 34 completed installation before the
+  process stopped; CMake remains incomplete. The final build succeeded without
+  JNI/CMake using the reviewed lockfile. No SDK or toolchain version was changed
+  manually. See decision D8 before upgrading the locked Android implementations.
 
 ## Basic development instructions
 
