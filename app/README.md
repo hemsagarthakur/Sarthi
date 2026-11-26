@@ -25,6 +25,28 @@ flutter analyze
 flutter test
 ```
 
+## Phase 3 frontend development
+
+Phase 3 (Flutter UI from the Figma prototype) is developed on branch
+`feature/frontend`. Its plan, progress, decisions and AI-use record are in
+[`docs/frontend/`](../docs/frontend/):
+[plan](../docs/frontend/PHASE_3_PLAN.md) ·
+[progress](../docs/frontend/PROGRESS.md) ·
+[decisions](../docs/frontend/DECISIONS.md) ·
+[AI usage](../docs/frontend/AI_USAGE_LOG.md).
+
+| Sub-phase | Status |
+|---|---|
+| 3A — Frontend preparation and baseline verification | Completed (26/11/2026) |
+| 3B–3I | Pending |
+
+3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
+analyze` found no issues and all 26 tests passed. The Figma exports were
+reviewed, about 11 reusable layouts were mapped, and missing illustrations and
+design conflicts were recorded as pending requirements per sub-phase. No app
+code changed and no Figma screen has been built yet. Next: 3B, after the
+original illustrations are exported.
+
 ## Current state
 
 The Android and iOS Flutter scaffold exists. `lib/main.dart` loads non-sensitive
