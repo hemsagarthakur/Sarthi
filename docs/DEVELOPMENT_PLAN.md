@@ -23,6 +23,13 @@ reference, not evidence that a feature works.
 | 1C.8B — Language switching and preference verification | Wire selected language to Provider and persistent preferences; add temporary accessible controls. | Switching, restoration, invalid-value fallback, save-failure, rapid-change, navigation-history and narrow-layout tests pass; analysis and debug APK build pass. |
 | 1C.8C — Final integration and physical-device verification | Audit the foundation and perform an initial physical Android check. | Automated checks and APK asset inspection pass; student confirms install, launch and visual basics on a real phone; remaining native checks are tracked for 1F. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
+| 1D.1 — Node.js and npm environment verification | Check local Node/npm/npx, registry/cache, port 3000, backend placeholder and ignore rules. | Runtime and registry checks pass; backend remains uninitialized and port status is recorded. |
+| 1D.2 — Backend initialization and modular folder structure | Establish package metadata, scripts and modular source/test directories. | Intended structure and metadata are reviewed without installing application dependencies. |
+| 1D.3 — Essential backend dependency installation | Add the approved Express foundation packages. | Dependency graph and lockfile resolve cleanly with documented versions. |
+| 1D.4 — Express server and health-check endpoint | Start the minimal server and health route. | Health response and startup behavior pass focused checks. |
+| 1D.5 — Environment configuration and security middleware | Add validated configuration and baseline security middleware. | Development and production settings reject unsafe values; middleware checks pass. |
+| 1D.6 — Centralized error handling and response structure | Standardize API success and failure responses. | Errors are safe, consistent and covered by tests. |
+| 1D.7 — Automated testing and final backend verification | Run the complete backend test and startup gates. | Tests, health endpoint and documented local commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
 | 1F — Integration and verification | Connect frontend, API and development database with explicit local configuration. | End-to-end smoke path and each layer's checks pass on supported development setup. |
 | 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
@@ -143,3 +150,15 @@ The scaffold's generic package description, default Android launcher icon
 and debug release signing remain delivery polish for Phase 12; they do not
 affect this debug verification and must not be mistaken for a release-ready
 configuration.
+
+Phase 1D.1 environment verification on 26/11/2026: Node.js v24.13.0,
+npm/npx 11.6.2, `darwin`/`arm64`, executable `/usr/local/bin/node` and npm
+`/usr/local/bin/npm`. The runtime smoke test passed. The registry is
+`https://registry.npmjs.org/` and `npm ping` returned PONG in 379 ms; the
+cache at `/Users/harshitthakur/.npm` exists and is writable. No process was
+listening on port 3000. `backend/` still contains only `.gitkeep`; the root
+ignore rules cover Node dependencies, environment secrets, logs and coverage,
+while `package-lock.json` remains trackable. Node 24 exceeds
+[Express 5's documented Node 18 minimum](https://expressjs.com/en/5x/starter/installing/).
+No backend package or dependency was created.
+Proceed next to 1D.2.

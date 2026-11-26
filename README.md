@@ -85,6 +85,13 @@ The detailed phase scope and verification gates are in
 | 1C.8B | Language switching and preference verification | Completed (device review deferred to 1C.8C) |
 | 1C.8C | Final integration and physical-device verification | Completed checkpoint (remaining device checks deferred to 1F) |
 | 1D | Backend initialisation | In Progress |
+| 1D.1 | Node.js and npm environment verification | Completed |
+| 1D.2 | Backend initialization and modular folder structure | Pending |
+| 1D.3 | Essential backend dependency installation | Pending |
+| 1D.4 | Express server and health-check endpoint | Pending |
+| 1D.5 | Environment configuration and security middleware | Pending |
+| 1D.6 | Centralized error handling and response structure | Pending |
+| 1D.7 | Automated testing and final backend verification | Pending |
 | 1E | MySQL initialisation | Pending |
 | 1F | Integration and verification | Pending |
 | 2 | Database and backend foundation | Pending |
@@ -166,6 +173,12 @@ The detailed phase scope and verification gates are in
   on a Realme RMX3471 (Android 14) and verified the logo, theme, typography,
   both languages, switching and navigation screen appearance. Four unverified
   device checks are tracked for Phase 1F.
+- **1D.1 (26/11/2026):** Verified Node.js v24.13.0 and npm/npx 11.6.2 on
+  macOS ARM64. Runtime execution and npm registry ping passed; the npm cache
+  is writable and port 3000 has no listener. The reserved `backend/` contains
+  only `.gitkeep`; ignore rules exclude generated and secret files while
+  leaving `package-lock.json` trackable. No backend package was initialized.
+  Next: 1D.2.
 
 ### Current verification gate
 
