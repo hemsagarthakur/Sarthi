@@ -96,8 +96,37 @@ of `npm start`; stop it with Ctrl+C. The health route returns HTTP 200,
 It indicates only that the API process responds. It does not check MySQL or
 other services.
 
-Centralized error responses follow in 1D.6. The full backend test foundation
-and verification are 1D.7; there is no `npm test` script yet.
+## API response and error convention
+
+Successful responses use `{ "success": true, "message": "..." }` plus only
+route-specific fields. The health response keeps its existing `status` field
+and exact JSON contract. Errors use
+`{ "success": false, "message": "...", "code": "STABLE_CODE" }`.
+Current errors are 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
+`PAYLOAD_TOO_LARGE`, and 500 `INTERNAL_SERVER_ERROR`. Future handlers can
+throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
+arguments normalize to a generic 500. Unexpected exceptions never send their
+message or stack to the client. The server logs only a generic marker for
+unexpected errors, without request content.
+
+Middleware runs in this order: Helmet/CORS, 100 KB JSON parser, API routes,
+not-found handler, error handler. Express 5 forwards rejected asynchronous
+handlers to the error middleware. If headers were already sent, handling is
+delegated to Express rather than attempting a second response.
+
+After starting `npm start` in `backend/`, check the current responses with:
+
+```bash
+curl -i http://127.0.0.1:3000/api/health
+curl -i http://127.0.0.1:3000/api/missing
+curl -i -X POST -H 'Content-Type: application/json' --data '{bad' http://127.0.0.1:3000/api/health
+head -c 110000 /dev/zero | tr '\0' a | curl -i -X POST -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:3000/api/health
+```
+
+Use a different configured `PORT` if 3000 is occupied. The 500 case was
+verified with an isolated in-memory harness; there is no public route that
+intentionally fails. The full Jest test suite is Phase 1D.7; there is still
+no `npm test` script.
 
 Inspect package metadata with `npm pkg get name version private type main`
 and resolved packages with `npm ls --depth=0`.

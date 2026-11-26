@@ -212,3 +212,13 @@ worked, and the verification processes were stopped. A pre-existing port 3000
 process was left alone. The default Express error body/logging for rejected
 payloads remains until centralized error handling in 1D.6. Dependencies and
 lockfile stayed unchanged; deferred Android checks remain assigned to 1F.
+
+Phase 1D.6 centralizes response helpers, validated expected errors, 404
+handling and safe error translation after the existing routes. Controlled
+local HTTP checks returned the unchanged health 200, JSON 400, unknown route
+404 and body-size 413 with stable JSON codes. An isolated Express 5 async
+harness verified expected 422 and generic 500 errors, including invalid
+AppError normalization. Helmet and CORS behavior remained intact; JavaScript
+syntax checks and `npm ls --depth=0` passed. Dependencies and lockfile did not
+change. The full persistent Jest suite belongs to 1D.7. Phase 1D remains in
+progress; deferred Android checks remain assigned to 1F.

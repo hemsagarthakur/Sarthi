@@ -90,7 +90,7 @@ The detailed phase scope and verification gates are in
 | 1D.3 | Essential backend dependency installation | Completed |
 | 1D.4 | Express server and health-check endpoint | Completed |
 | 1D.5 | Environment configuration and security middleware | Completed |
-| 1D.6 | Centralized error handling and response structure | Pending |
+| 1D.6 | Centralized error handling and response structure | Completed |
 | 1D.7 | Automated testing and final backend verification | Pending |
 | 1E | MySQL initialisation | Pending |
 | 1F | Integration and verification | Pending |
@@ -210,6 +210,15 @@ The detailed phase scope and verification gates are in
   start` and `npm run dev` passed. No dependencies or lockfile changed. The
   existing process on port 3000 was not terminated. Express's default error
   output for oversized bodies remains until 1D.6. Next: 1D.6.
+- **1D.6 (26/11/2026):** Added shared success/error response helpers, a
+  validated `AppError`, and not-found/error middleware after the health route.
+  The health JSON remains unchanged. Controlled HTTP checks passed for 200,
+  400 `INVALID_JSON`, 404 `NOT_FOUND` and 413 `PAYLOAD_TOO_LARGE`; an isolated
+  async harness verified safe 422 application errors and generic 500 responses.
+  Helmet, absent `X-Powered-By` and allowlisted/denied CORS behavior remained
+  intact. Syntax checks and `npm ls --depth=0` passed; dependencies and lockfile
+  are unchanged. The full Jest suite remains for 1D.7. Android checks remain
+  deferred to 1F. Phase 1D is in progress. Next: 1D.7.
 
 ### Current verification gate
 

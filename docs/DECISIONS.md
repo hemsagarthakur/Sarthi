@@ -274,3 +274,16 @@ settings should fail before listening. Helmet alone does not supply HTTPS or
 access control.
 Effect on users: The health route remains available locally; no account or
 travel feature was added. Centralized error output follows in 1D.6.
+
+### D21 — Centralize safe API responses and errors
+Date: 26/11/2026
+Decision: Use small shared response helpers, a validated `AppError` for
+expected failures, and final not-found/error middleware after the API routes.
+Keep the existing health JSON exactly as published. Translate parser failures
+to stable 400/413 codes and unexpected failures to a generic 500; log only a
+generic marker for unexpected exceptions.
+Options considered: Express default HTML errors or logging full exceptions.
+Reason: Future API clients need predictable machine-readable failures without
+leaking request content, exception messages or stack traces.
+Effect on users: Health remains compatible; unknown routes and bad request
+bodies now receive concise JSON errors. Application APIs remain unimplemented.
