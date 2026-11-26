@@ -71,9 +71,9 @@ allowed-origin checks. Confirm `Content-Security-Policy` is present,
 `Access-Control-Allow-Origin`. An unapproved origin should receive no such
 header. Invalid environment settings stop startup with a clear error.
 
-The production dependencies are Express 5.3.0, dotenv 18.0.10, cors 2.8.6 and
-helmet 8.3.0. Development dependencies are nodemon 3.1.11, Jest 29.7.0 and
-supertest 7.3.2. Jest and nodemon are pinned to exact versions; use `npm ci`
+The production dependencies are Express 5.3.0, dotenv 18.0.10, cors 2.8.6,
+Helmet 8.3.0 and mysql2 3.24.6. Development dependencies are nodemon 3.1.11,
+Jest 29.7.0 and supertest 7.3.2. Jest and nodemon are pinned to exact versions; use `npm ci`
 with the tracked `package-lock.json` when a
 reproducible install is needed. Jest and nodemon are held below newer releases
 because the newer dependency graph produced 19 moderate audit findings; the
@@ -146,3 +146,20 @@ remain pinned. No dependencies or lockfile changed in Phase 1D.7.
 
 Inspect package metadata with `npm pkg get name version private type main`
 and resolved packages with `npm ls --depth=0`.
+
+## MySQL driver boundary
+
+Phase 1E.3 installs `mysql2` as the CommonJS-compatible production driver.
+Both `require('mysql2')` and `require('mysql2/promise')` load on Node 24.13.0,
+and the promise entry point provides `createPool`. This checkpoint does not
+create a pool, load a password, connect to MySQL or execute SQL. Configuration
+and pool construction belong to Phase 1E.4; live MySQL 9.5 connectivity is
+verified later.
+
+Verify only the installed interfaces with:
+
+```bash
+npm ls mysql2
+node -e "require('mysql2'); console.log('mysql2: PASS')"
+node -e "const mysql = require('mysql2/promise'); console.log(typeof mysql.createPool === 'function' ? 'MySQL Promise pool: PASS' : 'FAIL')"
+```

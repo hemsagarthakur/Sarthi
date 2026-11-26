@@ -133,6 +133,7 @@ SELECT 1 AS connection_test;
 SHOW TABLES;
 ```
 
-The student reported the expected non-secret results. Phase 1E.3 will install
-the MySQL driver; connection configuration, pooling, health integration and
-migrations remain future checkpoints.
+The student reported the expected non-secret results. Phase 1E.3 installed
+mysql2 3.24.6 and verified its CommonJS and promise interfaces without making
+a database connection. Connection configuration, pooling, health integration
+and migrations remain future checkpoints.

@@ -270,3 +270,13 @@ backend/database work, while Phase 3 Flutter UI work proceeds independently on
 `app/README.md` and `docs/frontend/` remain outside Codex's write scope. Shared
 design sources stay read-only, and unmerged frontend work is not completion
 evidence. Any Phase 1F Flutter edit requires branch coordination first.
+
+Phase 1E.3 is completed. Stable mysql2 3.24.6 is recorded as a production
+dependency and its Node `>=8` declaration covers the verified Node 24.13.0
+runtime. CommonJS loading and the promise `createPool` interface passed. The
+lockfile added the driver and its required transitive packages while existing
+direct dependency versions stayed fixed. All 31 backend tests passed, and both
+full and production-only npm audits found zero vulnerabilities. No credential,
+pool, live connection or SQL operation was used, so server-level MySQL 9.5
+driver connectivity remains unclaimed. Phase 1E stays in progress; 1E.4 is
+next. Parallel ownership and Phase 1F Android deferrals remain unchanged.

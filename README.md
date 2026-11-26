@@ -96,7 +96,7 @@ The detailed phase scope and verification gates are in
 | 1E | MySQL initialisation | In Progress |
 | 1E.1 | MySQL environment and server verification | Completed |
 | 1E.2 | Sarthi database and restricted database user | Completed |
-| 1E.3 | MySQL driver installation | Pending |
+| 1E.3 | MySQL driver installation | Completed |
 | 1E.4 | Database configuration and connection pool | Pending |
 | 1E.5 | Database connectivity and health verification | Pending |
 | 1E.6 | Database testing and final verification | Pending |
@@ -292,7 +292,21 @@ so its phase remains In Progress. Codex will not edit `app/`, `app/README.md`
 or `docs/frontend/`, and will not switch, merge, rebase or push either branch
 without explicit student authorization. Phase 1F changes that require Flutter
 files must be coordinated before implementation. The next approved
-backend/database checkpoint is Phase 1E.3; it has not started.
+backend/database checkpoint is Phase 1E.4; it has not started.
+
+### Phase 1E.3 completion checkpoint (26/11/2026)
+
+The backend now includes stable `mysql2` 3.24.6 as a production dependency.
+Its declared Node requirement is `>=8`, and it loads through CommonJS on Node
+24.13.0. The `mysql2/promise` entry point exposes `createPool` as expected.
+Installation added the driver and seven required transitive packages without
+changing the resolved versions of existing direct dependencies.
+
+All 31 backend tests pass. Full and production-only npm audits report zero
+vulnerabilities. No credential was read, no pool was created and no database
+connection or SQL operation was attempted. MySQL 9.5 server connectivity and
+authentication through the driver remain for later checkpoints. Phase 1E
+stays In Progress; Phase 1E.4 is next and has not started.
 
 ### Current verification gate
 

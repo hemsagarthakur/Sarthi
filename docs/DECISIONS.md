@@ -340,3 +340,14 @@ Reason: Explicit ownership reduces merge conflicts and prevents either stream
 from treating unmerged changes as verified shared state.
 Effect on users: Phase 3 remains In Progress until independently verified and
 merged. Phase 1F Flutter changes require coordination before editing.
+
+### D26 — Use mysql2's promise interface for future database access
+Date: 26/11/2026
+Decision: Install stable mysql2 3.24.6 as a production dependency and use its
+CommonJS `mysql2/promise` interface when the connection pool is implemented.
+Options considered: Callback-only mysql2 usage or a different MySQL driver.
+Reason: The installed driver supports the existing CommonJS backend, loads on
+Node 24.13.0 and exposes promise-based pool operations suitable for Express
+services. Pool configuration remains a separate checkpoint.
+Effect on users: No database request occurs yet. MySQL 9.5 connectivity through
+the driver must be demonstrated in a later verification phase.
