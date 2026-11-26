@@ -37,7 +37,10 @@ reference, not evidence that a feature works.
 | 1E.4 — Database configuration and connection pool | Add validated non-secret settings and a bounded connection pool. | Safe configuration and pool behavior pass focused checks. |
 | 1E.5 — Database connectivity and health verification | Verify database reachability through the backend using the restricted account. | Local connection and truthful health reporting pass without leaking credentials. |
 | 1E.6 — Database testing and final verification | Complete database foundation tests and documentation. | Repeatable database and backend checks pass; remaining limitations are recorded. |
-| 1F — Integration and verification | Connect frontend, API and development database with explicit local configuration. | End-to-end smoke path and each layer's checks pass on supported development setup. |
+| 1F — Integration and verification | Complete checkpoints 1F.1–1F.3 without expanding into Phase 2. | Preflight, native full-stack checks and final regressions all pass; Phase 1 evidence is documented. |
+| 1F.1 — Context recovery, integration preflight and connectivity preparation | Recover repository state; inspect Flutter, Express and MySQL boundaries; regress backend/database; verify the toolchain; prepare the Android plan. | Read-only architecture findings, 73 tests, live database verification, controlled HTTP checks and tool versions are recorded; native gaps and approvals are explicit. |
+| 1F.2 — Full-stack integration and native Android verification | Use local Express, ADB reverse and a physical Android device to verify success, failure/recovery and deferred native checks. | Approved device-side connectivity evidence and every deferred Android checklist item pass without exposing secrets or disturbing unrelated processes. |
+| 1F.3 — Final regression testing, documentation and Phase 1 completion | Rerun final Flutter/backend/database checks and reconcile completion records. | All gates pass, working trees and credentials remain safe, and Phase 1 is marked Completed only from verified evidence. |
 | 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
 | 3 — Flutter UI foundation | Build shared accessible components and app flows from the design system. | Screens match documented IDs; semantics, contrast, scaling and widget tests reviewed. |
 | 4 — Authentication and registration | Implement traveller/caretaker sign-up and sign-in using JWT and bcrypt. | Auth tests cover success, failure, token handling and role authorization. |
@@ -320,5 +323,46 @@ ready 200 contracts; isolated database failure returned sanitized 503 in
 98.32% statements, 93.85% branches, 100% functions and 99.4% lines. Full and
 production audits find zero vulnerabilities. Dependencies and lockfile are
 unchanged, credentials remain ignored, and no database state changed. Overall
-Phase 1 remains In Progress; Phase 1F is Pending. Deferred Android checks and
-parallel frontend ownership remain unchanged.
+Phase 1 remained In Progress and Phase 1F was Pending at the close of 1E.
+Deferred Android checks and parallel frontend ownership remained unchanged.
+
+Phase 1F.1 is completed. Context recovery confirmed clean `main` at `1dad4a9`
+and the separate active `feature/frontend` worktree; no frontend file or
+worktree was changed. The existing app uses a compile-time
+`SARTHI_API_BASE_URL`, debug-only localhost cleartext policy and a configured
+Dio transport, but it has no endpoint method or network call. The backend
+retains exact `/api/health` liveness and `/api/ready` database-readiness
+contracts, and the database verifier remains read-only under `sarthi_app`.
+
+Nine Jest suites and 73 tests passed. `npm run test:db` passed the connection,
+identity, MySQL 9.5.0, encoding/collation, least-privilege grants, zero-table
+inspection, reuse and shutdown checks. The reviewed eight-package direct
+dependency graph resolved. A controlled listener on port 43117 returned exact
+HTTP 200 health and readiness bodies and was stopped cleanly. Available tools
+are Flutter 3.47.0, Dart 3.13.0, Android SDK 36.0.0/command-line tools 21.0,
+ADB 37.0.1, Android Studio OpenJDK 25.0.4.1, Node 24.13.0, npm 11.6.2 and
+MySQL 9.5.0. Existing Flutter-channel, Android-licence, duplicate-ADB and iOS
+warnings remain documented and did not block preflight.
+
+Phase 1F.2 uses a loopback Express listener on port 3000, the SDK-owned ADB,
+`adb reverse tcp:3000 tcp:3000`, and
+`--dart-define=SARTHI_API_BASE_URL=http://localhost:3000`. The normal app cannot
+prove connectivity because it makes no request. Student approval and frontend
+coordination are therefore required before adding the single proposed
+debug-only `app/tool/api_connectivity_probe.dart`; no existing Flutter file,
+screen, route, package or production behavior needs to change. The probe will
+reuse the existing configuration/client, verify exact 200 health/readiness and
+expected 503 readiness contracts, emit safe output and close Dio. Diagnostic
+expectation modes cover success, server unavailability and database
+unavailability. Failure checks stop only their own backend process; database
+failure uses a temporary unused DB port override, not a MySQL service or state
+change, before restoring and rechecking the normal configuration.
+
+The native checkpoint must cover device success, backend failure/recovery,
+database-readiness failure/recovery, the existing secure-storage probe,
+English and Nepali restoration after restart, large system text, path/named
+forward navigation, on-screen and Android system Back, and walkthrough
+stability. Stop only verification-owned processes and record model, Android
+version, date and outcomes without a full device serial or private data.
+Phase 1F.3 performs the final regressions and documentation gate. Overall
+Phase 1 remains In Progress and Phase 2 remains Pending.

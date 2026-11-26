@@ -56,7 +56,9 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B, 1C, 1D and 1E are complete; Phase 1F is pending.
+Phases 1A, 1B, 1C, 1D and 1E are complete. Phase 1F is in progress:
+the 1F.1 context-recovery and integration-preflight checkpoint is complete,
+while native full-stack verification remains for 1F.2.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
@@ -101,7 +103,10 @@ The detailed phase scope and verification gates are in
 | 1E.4 | Database configuration and connection pool | Completed |
 | 1E.5 | Database connectivity and health verification | Completed |
 | 1E.6 | Database testing and final verification | Completed |
-| 1F | Integration and verification | Pending |
+| 1F | Integration and verification | In Progress |
+| 1F.1 | Context recovery, integration preflight and connectivity preparation | Completed |
+| 1F.2 | Full-stack integration and native Android verification | Pending |
+| 1F.3 | Final regression testing, documentation and Phase 1 completion | Pending |
 | 2 | Database and backend foundation | Pending |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Pending |
@@ -372,7 +377,118 @@ and production-only audits report zero vulnerabilities. Dependency versions
 and `package-lock.json` are unchanged. No schema object, record, account,
 password, privilege or grant changed. Known limits: application schema,
 migrations, seed data and application APIs remain for later phases; Phase 1F
-is next and has not started.
+was the next checkpoint and had not started when Phase 1E closed.
+
+### Phase 1F.1 completion checkpoint (26/11/2026)
+
+The Phase 1F preflight recovered the project from clean `main` at `1dad4a9`
+and confirmed the separate `feature/frontend` worktree. That worktree contains
+active committed and uncommitted Phase 3 Flutter changes, so `app/`,
+`app/README.md` and `docs/frontend/` remained read-only and no branch, merge,
+rebase, cherry-pick or push operation was performed.
+
+Read-only inspection confirmed that `AppConfig` accepts
+`SARTHI_API_BASE_URL`, debug Android permits cleartext only for `localhost`,
+and the Dio `ApiClient` is configured but deliberately has no endpoint method
+or request call. Express keeps exact, separate contracts:
+`GET /api/health` returns HTTP 200 with
+`{"success":true,"message":"Sarthi API is running","status":"healthy"}`;
+`GET /api/ready` returns HTTP 200 with
+`{"success":true,"message":"Sarthi API is ready","status":"ready"}` when
+MySQL is available, or safe HTTP 503 `DATABASE_UNAVAILABLE` JSON otherwise.
+The existing `npm run test:db` script uses only the restricted runtime account
+and read-only queries.
+
+Backend regression passed 9 suites and 73 tests. Live database verification
+passed `SELECT 1`, restricted identity, MySQL 9.5.0, database encoding and
+collation, the exact four DML grants, zero-table inspection, pool reuse and
+shutdown. `npm ls --depth=0` resolved the eight reviewed direct packages. A
+controlled server on `127.0.0.1:43117` returned the exact health and readiness
+HTTP 200 bodies, was stopped by its owning check, and released the port.
+
+The available development toolchain is Flutter 3.47.0 on the existing unknown
+`[user-branch]`, Dart 3.13.0, Android SDK 36.0.0 with command-line tools 21.0,
+ADB 37.0.1, Android Studio OpenJDK 25.0.4.1, Node.js 24.13.0, npm 11.6.2 and
+MySQL 9.5.0. The physical Android phone was detected during preflight but was
+not used for 1F.2 checks. Existing warnings remain: the Flutter channel is
+unknown, some Android licences are unaccepted, two ADB installations are
+present, and iOS setup is incomplete. No installation, upgrade or tracked
+Flutter command was run.
+
+Use the SDK-owned ADB consistently for the approved 1F.2 run. First ensure no
+student-owned listener is using port 3000; never terminate one implicitly.
+Start the backend in one terminal:
+
+```bash
+cd /Users/harshitthakur/Desktop/sarthi/backend
+lsof -nP -iTCP:3000 -sTCP:LISTEN
+HOST=127.0.0.1 PORT=3000 npm start
+```
+
+In a second terminal, substitute the serial reported by `devices -l` without
+recording the full serial in Git:
+
+```bash
+SARTHI_ADB=/Users/harshitthakur/Documents/Build_with_ai/.tooling/android-sdk/platform-tools/adb
+"$SARTHI_ADB" devices -l
+SARTHI_DEVICE_ID='<phone-serial>'
+"$SARTHI_ADB" -s "$SARTHI_DEVICE_ID" reverse tcp:3000 tcp:3000
+"$SARTHI_ADB" -s "$SARTHI_DEVICE_ID" reverse --list
+cd /Users/harshitthakur/Desktop/sarthi/app
+flutter run --debug --no-pub -d "$SARTHI_DEVICE_ID" -t lib/main.dart \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
+```
+
+The normal app currently makes no network request, so launching it cannot
+prove Flutter-to-Express connectivity. Before 1F.2, the student must approve
+and coordinate one new frontend-owned file,
+`app/tool/api_connectivity_probe.dart`. The proposed debug-only entry point
+will reuse `AppConfig` and `ApiClient`, call `/api/health` and `/api/ready`,
+validate their exact success and expected 503 contracts, report only safe
+PASS/FAIL output, close Dio, and store no data. A compile-time diagnostic mode
+will distinguish `success`, `server-unavailable` and `database-unavailable`
+expectations. It will then run with the same ADB reverse and API URL command by
+replacing `-t lib/main.dart` with `-t tool/api_connectivity_probe.dart` and
+adding `--dart-define=SARTHI_CONNECTIVITY_EXPECTATION=<mode>`. No permanent
+screen, route, package or production behavior is proposed.
+
+```bash
+cd /Users/harshitthakur/Desktop/sarthi/app
+flutter run --debug --no-pub -d "$SARTHI_DEVICE_ID" \
+  -t tool/api_connectivity_probe.dart \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000 \
+  --dart-define=SARTHI_CONNECTIVITY_EXPECTATION=success
+```
+
+Replace only the final value with `server-unavailable` or
+`database-unavailable` for those controlled checks.
+
+For 1F.2, run the probe first with `success`. Stop only the backend started in
+the owning terminal with Ctrl+C, run `server-unavailable`, restart the normal
+backend and rerun `success`. To isolate database unavailability without
+stopping or changing MySQL, stop the verification backend, confirm port 65534
+has no listener, and start a temporary verification-owned process:
+
+```bash
+cd /Users/harshitthakur/Desktop/sarthi/backend
+lsof -nP -iTCP:65534 -sTCP:LISTEN
+HOST=127.0.0.1 PORT=3000 DB_PORT=65534 DB_CONNECT_TIMEOUT=250 npm start
+```
+
+Run the probe with `database-unavailable`; it must observe health 200 and the
+exact readiness 503 error. Stop that process with Ctrl+C, restart the normal
+backend, and rerun `success`. Reinstall `lib/main.dart` after the probe. These
+steps change no database state and never require administrative credentials.
+
+Phase 1F.2 must verify successful device connectivity; backend-unavailable
+failure and recovery; database-unavailable readiness 503 while health remains
+200, followed by recovery; native secure-storage write/read/delete; English
+and Nepali restoration after force-stop/reopen; large system text without
+overflow or unreachable content; path-based and named forward navigation;
+on-screen Back and Android system Back; and stability throughout. Only
+processes started for the check may be stopped. Phase 1F.3 then reruns final
+regressions and closes Phase 1 only if all evidence passes. Phase 2 remains
+out of scope.
 
 ### Current verification gate
 

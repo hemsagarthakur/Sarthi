@@ -396,3 +396,36 @@ rather than requiring, an empty table count keeps the command useful after
 Phase 2 introduces migrations.
 Effect on users: Developers have one safe command for the local database
 boundary. It does not create tables, records, accounts or privileges.
+
+### D30 — Use three explicit Phase 1F checkpoints
+Date: 26/11/2026
+Decision: Limit Phase 1F to 1F.1 context recovery and preflight, 1F.2 native
+full-stack verification, and 1F.3 final regression/documentation. Keep overall
+Phase 1 In Progress until all three pass, and do not begin Phase 2 from any
+Phase 1F checkpoint.
+Options considered: One undifferentiated integration phase or additional
+micro-checkpoints.
+Reason: Three gates distinguish preparation, device evidence and final closure
+without obscuring whether physical verification has actually occurred.
+Effect on users: Phase 1F.1 can record a verified plan without claiming native
+success; the app and Phase 1 are not marked complete prematurely.
+
+### D31 — Gate native connectivity proof behind a debug-only frontend probe
+Date: 26/11/2026
+Decision: Make no Flutter change during 1F.1. Before 1F.2, require student
+approval and coordination with the `feature/frontend` owner for one proposed
+file, `app/tool/api_connectivity_probe.dart`. It will reuse `AppConfig` and
+`ApiClient`, validate exact health/readiness success and expected readiness
+failure contracts over ADB reverse, emit only safe diagnostic output, close
+Dio and persist nothing. Compile-time diagnostic expectation modes cover
+success, server unavailability and database unavailability. Do not add a
+screen, route, package or production request solely for this checkpoint.
+Options considered: Treating app launch as connectivity evidence, adding a
+permanent diagnostic screen, or using host-side curl as proof of Android
+network connectivity.
+Reason: The current Dio object has no API method or call, so neither ordinary
+app launch nor host curl proves that the physical Android process reached
+Express. A separate debug entry point follows the existing secure-storage
+probe pattern while minimizing merge and user-facing behavior risk.
+Effect on users: 1F.2 is blocked only on this explicit approval/coordination
+step. Phase 3's active Flutter worktree remains untouched by Phase 1F.1.
