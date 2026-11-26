@@ -56,13 +56,14 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B, 1C.1–1C.7 and 1C.8A are complete. The Flutter app starts at a
-temporary themed Sarthi foundation screen with the original logo. GoRouter
+Phases 1A, 1B, 1C.1–1C.7, 1C.8A and 1C.8B are complete. The Flutter app starts
+at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
 app state and configuration services. English and Nepali resources cover these
-temporary views. Tests and the debug build pass. User-selected language
-switching belongs to 1C.8B; physical Android verification to 1C.8C. Backend
-and MySQL are not initialized, and no Figma screen or travel feature is built.
+temporary views, and a temporary control switches the saved language. Tests
+and the debug build pass. Physical Android verification belongs to 1C.8C.
+Backend and MySQL are not initialized, and no Figma screen or travel feature
+is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -80,7 +81,7 @@ The detailed phase scope and verification gates are in
 | 1C.7 | Provider and application configuration | Completed (device/API checks deferred) |
 | 1C.8 | Localization and final verification | In Progress |
 | 1C.8A | Localization configuration | Completed (device visual review deferred to 1C.8C) |
-| 1C.8B | Language switching and preference verification | Pending |
+| 1C.8B | Language switching and preference verification | Completed (device review deferred to 1C.8C) |
 | 1C.8C | Final integration and physical-device verification | Pending |
 | 1D | Backend initialisation | Pending |
 | 1E | MySQL initialisation | Pending |
@@ -151,6 +152,14 @@ The detailed phase scope and verification gates are in
   Noto font covers all Devanagari code points used in the ARB. Saved language
   preference behavior is unchanged; interactive switching remains for 1C.8B
   and real-device visual review for 1C.8C.
+- **1C.8B (26/11/2026):** Connected the saved language to `MaterialApp.router`
+  through Provider and added accessible English/Nepali controls to the
+  temporary foundation view. Language changes update immediately, save in
+  selection order, and restore before startup; missing or invalid values use
+  English. A failed save leaves the current language usable and shows a
+  localized retry message. Localization generation, formatting, analysis,
+  all 26 tests and the Android debug APK build passed. Navigation history
+  survives switching. Physical-device review remains for 1C.8C.
 
 ### Current verification gate
 

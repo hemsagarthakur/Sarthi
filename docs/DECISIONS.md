@@ -176,3 +176,20 @@ Effect on users: Current temporary screens can follow the device locale and
 show English or Nepali. This does not implement an interactive language
 selector or a completed Figma screen. Nepali copy and font appearance need
 real-device and user review in 1C.8C.
+
+### D14 — Apply saved language without resetting navigation
+Date: 26/11/2026
+Decision: Use the existing `AppState` as the source of `MaterialApp.router`'s
+explicit locale, while keeping the GoRouter instance stable. Add temporary
+English and Nepali choices to the foundation view. Update the selected locale
+immediately and serialize preference writes. On save failure, keep the selected
+language for the current session, show a localized retry message, and restore
+the last saved value on a future launch.
+Options considered: Recreating the root router on locale changes or waiting
+for storage before changing the visible language.
+Reason: Route history should survive switching, and the choice should feel
+responsive. Ordered writes prevent rapid taps from leaving an older language
+saved. A visible failure message avoids implying the choice was stored.
+Effect on users: Temporary verification views switch between English and
+Nepali with a clear selected state. Physical-device readability and storage
+behavior still need review in 1C.8C; no final language-selection screen exists.

@@ -175,6 +175,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get backAction;
+
+  /// Heading for the temporary language verification control.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageLabel;
+
+  /// English language option, shown by its own name.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get englishOption;
+
+  /// Nepali language option, shown by its own name.
+  ///
+  /// In en, this message translates to:
+  /// **'नेपाली'**
+  String get nepaliOption;
+
+  /// Indicates the currently selected language.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected language: {language}'**
+  String selectedLanguage(String language);
+
+  /// Shown when saving a language choice fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Language could not be saved. Choose it again to retry.'**
+  String get languageSaveFailed;
 }
 
 class _AppLocalizationsDelegate

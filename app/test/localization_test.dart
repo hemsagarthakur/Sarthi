@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/app.dart';
 import 'package:sarthi/l10n/generated/app_localizations.dart';
+import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/screens/common/foundation_screen.dart';
 import 'package:sarthi/screens/common/navigation_verification_screen.dart';
 
@@ -34,6 +35,11 @@ void main() {
       'returnToFoundation',
       'homeAction',
       'backAction',
+      'languageLabel',
+      'englishOption',
+      'nepaliOption',
+      'selectedLanguage',
+      'languageSaveFailed',
     };
     for (final language in ['en', 'ne']) {
       final arb = jsonDecode(
@@ -75,6 +81,7 @@ void main() {
     );
     expect(find.text('Application foundation'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('Next'));
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.byType(NavigationVerificationScreen), findsOneWidget);
@@ -85,8 +92,10 @@ void main() {
   testWidgets('Nepali resources render on temporary and unknown views', (
     tester,
   ) async {
-    useTestLocale(tester, const Locale('ne'));
-    await tester.pumpWidget(const SarthiApp());
+    useTestLocale(tester, const Locale('en'));
+    final state = AppState();
+    await state.setLanguagePreference('ne');
+    await tester.pumpWidget(SarthiApp(appState: state));
     await tester.pumpAndSettle();
 
     var context = tester.element(find.byType(FoundationScreen));
@@ -95,6 +104,7 @@ void main() {
     expect(find.text('तपाईंको यात्रा साथी'), findsOneWidget);
     expect(find.text('सार्थी एपको आधार'), findsOneWidget);
 
+    await tester.ensureVisible(find.text('अर्को'));
     await tester.tap(find.text('अर्को'));
     await tester.pumpAndSettle();
     expect(find.text('पृष्ठ जाँच'), findsOneWidget);
@@ -113,7 +123,9 @@ void main() {
   testWidgets('bundled Nepali font is registered and text lays out at 2x', (
     tester,
   ) async {
-    useTestLocale(tester, const Locale('ne'));
+    useTestLocale(tester, const Locale('en'));
+    final state = AppState();
+    await state.setLanguagePreference('ne');
     tester.view.physicalSize = const Size(320, 640);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -122,7 +134,7 @@ void main() {
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: const SarthiApp(),
+        child: SarthiApp(appState: state),
       ),
     );
     await tester.pumpAndSettle();

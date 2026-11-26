@@ -47,4 +47,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backAction => 'Back';
+
+  @override
+  String get languageLabel => 'Language';
+
+  @override
+  String get englishOption => 'English';
+
+  @override
+  String get nepaliOption => 'नेपाली';
+
+  @override
+  String selectedLanguage(String language) {
+    return 'Selected language: $language';
+  }
+
+  @override
+  String get languageSaveFailed =>
+      'Language could not be saved. Choose it again to retry.';
 }

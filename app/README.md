@@ -29,16 +29,17 @@ flutter test
 
 The Android and iOS Flutter scaffold exists. `lib/main.dart` loads non-sensitive
 preferences and launches `SarthiApp` from `lib/app.dart`. A temporary
-`screens/common/foundation_screen.dart` displays the original logo and three
-verification labels using the Phase 1C.5 theme. Two widget tests check loading,
-theme values and a narrow screen at 2× text scale. Four navigation tests cover
-the initial route, path and named forward navigation, Back, and unknown paths.
+`screens/common/foundation_screen.dart` displays the original logo, three
+verification labels and temporary language controls using the Sarthi theme.
+Widget tests check loading, theme values and a narrow screen at 2× text scale.
+Navigation tests cover the initial route, path and named forward navigation,
+Back, and unknown paths.
 These are temporary checks, not Figma screens or travel features. English and
 Nepali resources cover every current temporary-view message. GoRouter and
-Provider are wired into the root app. Preference state, secure storage and Dio
-are prepared; no API endpoint,
-authentication flow or language switch is active. Other modular directories
-still contain only `.gitkeep` files. See the root
+Provider are wired into the root app. English/Nepali selection is active and
+persisted; secure storage and Dio are prepared, but no API endpoint or
+authentication flow is active. Other modular directories still contain only
+`.gitkeep` files. See the root
 [README](../README.md) for the full stack and phase tracker.
 
 ## Application state and configuration
@@ -48,9 +49,15 @@ with safe defaults (`en`, off). It notifies listeners when values change.
 `PreferencesService` persists only these non-sensitive settings through
 SharedPreferences and falls back on missing or invalid stored values. The root
 provides stable `AppState`, `AppConfig`, `ApiClient` and `SecureTokenStore`
-instances without recreating GoRouter on state changes. The system locale can
-select English or Nepali; wiring the saved preference to user-controlled
-switching belongs to 1C.8B. Large-text controls remain for a later phase.
+instances without recreating GoRouter on state changes. The saved language
+drives `MaterialApp.router` through Provider, so a selection updates the app
+immediately without resetting the route or Back history. Writes are serialized
+to keep rapid choices in order. If saving fails, the chosen language remains
+active for this session and a localized message invites a retry; on the next
+launch, the last saved language is restored. Missing or invalid saved values
+default to English. The temporary foundation controls display both choices,
+the selected choice and its screen-reader selected state. Large-text controls
+remain for a later phase.
 
 ## Localization
 
@@ -74,9 +81,9 @@ flutter test --no-pub
 The iOS Info.plist declares `en` and `ne`; iOS device behavior was not tested.
 Automated tests verify key parity, both locale views, 320 dp layout at 2× text
 scale, the bundled font registration and the Devanagari characters in use.
-Actual visual glyph shaping and readability still need a physical-device check
-in 1C.8C. The existing `AppState.languageCode` preference is not applied to
-`MaterialApp.router` until 1C.8B.
+Tests also cover live switching, persistence, save failure, route history and
+both language controls at 320 dp/2× text scaling. Actual visual glyph shaping,
+readability and storage behavior still need a physical-device check in 1C.8C.
 
 `SecureTokenStore` reserves read, write and delete methods for a future access
 token using FlutterSecureStorage. Tests use a fake backend; no token or login

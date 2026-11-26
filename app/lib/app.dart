@@ -44,11 +44,14 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<ApiClient>.value(value: _apiClient),
         Provider<SecureTokenStore>.value(value: _tokenStore),
       ],
-      child: MaterialApp.router(
-        theme: AppTheme.light,
-        routerConfig: _router,
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
+      child: Consumer<AppState>(
+        builder: (context, appState, child) => MaterialApp.router(
+          theme: AppTheme.light,
+          routerConfig: _router,
+          locale: Locale(appState.languageCode),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+        ),
       ),
     );
   }

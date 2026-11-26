@@ -25,5 +25,18 @@
   "homeAction": "Home",
   "@homeAction": {"description": "Returns from an unknown route to the foundation view."},
   "backAction": "Back",
-  "@backAction": {"description": "Returns from the navigation check to the previous view."}
+  "@backAction": {"description": "Returns from the navigation check to the previous view."},
+  "languageLabel": "Language",
+  "@languageLabel": {"description": "Heading for the temporary language verification control."},
+  "englishOption": "English",
+  "@englishOption": {"description": "English language option, shown by its own name."},
+  "nepaliOption": "नेपाली",
+  "@nepaliOption": {"description": "Nepali language option, shown by its own name."},
+  "selectedLanguage": "Selected language: {language}",
+  "@selectedLanguage": {
+    "description": "Indicates the currently selected language.",
+    "placeholders": {"language": {"type": "String"}}
+  },
+  "languageSaveFailed": "Language could not be saved. Choose it again to retry.",
+  "@languageSaveFailed": {"description": "Shown when saving a language choice fails."}
 }

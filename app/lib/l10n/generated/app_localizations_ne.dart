@@ -47,4 +47,22 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get backAction => 'पछाडि';
+
+  @override
+  String get languageLabel => 'भाषा';
+
+  @override
+  String get englishOption => 'English';
+
+  @override
+  String get nepaliOption => 'नेपाली';
+
+  @override
+  String selectedLanguage(String language) {
+    return 'छानिएको भाषा: $language';
+  }
+
+  @override
+  String get languageSaveFailed =>
+      'भाषा सेभ हुन सकेन। फेरि छानेर प्रयास गर्नुहोस्।';
 }

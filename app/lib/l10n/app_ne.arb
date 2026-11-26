@@ -12,5 +12,13 @@
   "pageUnavailable": "यो पृष्ठ उपलब्ध छैन",
   "returnToFoundation": "सार्थीको सुरु पृष्ठमा फर्कनुहोस्।",
   "homeAction": "सुरु",
-  "backAction": "पछाडि"
+  "backAction": "पछाडि",
+  "languageLabel": "भाषा",
+  "englishOption": "English",
+  "nepaliOption": "नेपाली",
+  "selectedLanguage": "छानिएको भाषा: {language}",
+  "@selectedLanguage": {
+    "placeholders": {"language": {"type": "String"}}
+  },
+  "languageSaveFailed": "भाषा सेभ हुन सकेन। फेरि छानेर प्रयास गर्नुहोस्।"
 }

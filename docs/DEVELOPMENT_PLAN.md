@@ -20,7 +20,7 @@ reference, not evidence that a feature works.
 | 1C.7 — Provider and application configuration | Wire app preference state, safe storage boundaries, compile-time API URL validation and a no-request Dio client. | Mocked state, persistence, secure storage, configuration, Dio and router-stability tests pass; debug APK builds without new dependencies. |
 | 1C.8 — Localization and final verification | Complete checkpoints A–C in order. | English/Nepali resources, language switching, final integration and physical-device checks pass. |
 | 1C.8A — Localization configuration | Generate English/Nepali resources and externalize temporary-view strings without changing preference behavior. | Generation, translation coverage, both-locale widget tests, analysis and debug APK build pass. |
-| 1C.8B — Language switching and preference verification | Wire selected language to Provider and persistent preferences. | Interactive language switching and restored preference tests pass. |
+| 1C.8B — Language switching and preference verification | Wire selected language to Provider and persistent preferences; add temporary accessible controls. | Switching, restoration, invalid-value fallback, save-failure, rapid-change, navigation-history and narrow-layout tests pass; analysis and debug APK build pass. |
 | 1C.8C — Final integration and physical-device verification | Verify the completed Phase 1C foundation on a real Android phone. | Automated checks plus physical-device navigation, typography, assets and secure storage checks pass. |
 | 1D — Backend initialisation | Create Express project, scripts, environment template, health endpoint and test foundation. | Server starts with documented configuration; health and test commands pass. |
 | 1E — MySQL initialisation | Add schema migrations, seeds and connection configuration without real credentials. | Migrations and seed data run against a development database and can be repeated safely. |
@@ -109,3 +109,15 @@ unknown paths, font registration and 320 dp/2× layout. The bundled font's
 cmap contains all Devanagari code points used in the current ARB. Tests do
 not establish physical-device glyph appearance; visual, pronunciation and
 secure-storage checks belong to 1C.8C. No finished Figma screen is claimed.
+
+Phase 1C.8B applies `AppState.languageCode` to `MaterialApp.router` through
+Provider. The temporary foundation view offers full-width English and Nepali
+choices with visible and semantic selection state. A choice updates the UI
+before persistence completes; writes are serialized so rapid changes retain
+the final saved value. Missing or invalid saved values default to English.
+If storage fails, the current session keeps its chosen language and displays
+a localized retry message; the next launch restores the last saved choice.
+The stable GoRouter retains the current route and Back history. Generated
+translations, formatting, analysis, 26 tests and the Android debug APK build
+passed. Real-device font appearance, readability, navigation and storage
+behavior remain for 1C.8C; Phase 1C remains in progress.

@@ -18,6 +18,7 @@ void main() {
     final router = GoRouter.of(foundationContext);
     expect(foundationContext.read<AppState>(), same(state));
 
+    await tester.ensureVisible(find.text('Next'));
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
     expect(find.byType(NavigationVerificationScreen), findsOneWidget);

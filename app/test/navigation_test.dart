@@ -30,6 +30,7 @@ void main() {
     await tester.pumpWidget(const SarthiApp());
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('Next'));
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
 
@@ -48,6 +49,7 @@ void main() {
     await tester.pumpWidget(const SarthiApp());
     await tester.pumpAndSettle();
 
+    await tester.ensureVisible(find.text('By name'));
     await tester.tap(find.text('By name'));
     await tester.pumpAndSettle();
 

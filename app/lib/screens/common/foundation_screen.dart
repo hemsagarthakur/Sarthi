@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../constants/app_assets.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../../providers/app_state.dart';
 import '../../routes/app_route_names.dart';
 import '../../theme/app_spacing.dart';
 
@@ -13,6 +15,9 @@ class FoundationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final appState = context.watch<AppState>();
+    final isEnglish = appState.languageCode == 'en';
+    final selectedName = isEnglish ? l10n.englishOption : l10n.nepaliOption;
     return Scaffold(
       body: SafeArea(
         child: Center(
@@ -49,6 +54,47 @@ class FoundationScreen extends StatelessWidget {
                   style: Theme.of(context).textTheme.bodyLarge,
                 ),
                 const SizedBox(height: AppSpacing.large),
+                Text(
+                  l10n.languageLabel,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyLarge,
+                ),
+                const SizedBox(height: AppSpacing.small),
+                Text(
+                  l10n.selectedLanguage(selectedName),
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+                const SizedBox(height: AppSpacing.medium),
+                _languageButton(
+                  key: const Key('language-en'),
+                  label: l10n.englishOption,
+                  selected: isEnglish,
+                  onPressed: () async {
+                    await appState.setLanguagePreference('en');
+                  },
+                ),
+                const SizedBox(height: AppSpacing.medium),
+                _languageButton(
+                  key: const Key('language-ne'),
+                  label: l10n.nepaliOption,
+                  selected: !isEnglish,
+                  onPressed: () async {
+                    await appState.setLanguagePreference('ne');
+                  },
+                ),
+                if (appState.languageSaveFailed) ...[
+                  const SizedBox(height: AppSpacing.medium),
+                  Semantics(
+                    liveRegion: true,
+                    child: Text(
+                      l10n.languageSaveFailed,
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodyMedium,
+                    ),
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.large),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
@@ -77,6 +123,36 @@ class FoundationScreen extends StatelessWidget {
               ],
             ),
           ),
+        ),
+      ),
+    );
+  }
+
+  Widget _languageButton({
+    required Key key,
+    required String label,
+    required bool selected,
+    required VoidCallback onPressed,
+  }) {
+    final icon = selected ? Icons.check_circle_outline : Icons.language;
+    return SizedBox(
+      width: double.infinity,
+      child: MergeSemantics(
+        child: Semantics(
+          selected: selected,
+          child: selected
+              ? FilledButton.icon(
+                  key: key,
+                  onPressed: onPressed,
+                  icon: Icon(icon),
+                  label: Text(label),
+                )
+              : OutlinedButton.icon(
+                  key: key,
+                  onPressed: onPressed,
+                  icon: Icon(icon),
+                  label: Text(label),
+                ),
         ),
       ),
     );
