@@ -1,0 +1,8 @@
+{
+  "name": "sarthi-backend",
+  "version": "0.1.0",
+  "description": "Backend REST API for the Sarthi accessible travel assistance application",
+  "private": true,
+  "main": "src/server.js",
+  "type": "commonjs"
+}

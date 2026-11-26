@@ -40,7 +40,7 @@ hosting and operational details are covered by later phases.
 ```text
 sarthi/
 ├── app/                 # Existing Flutter Android/iOS scaffold
-├── backend/             # Reserved for Node.js + Express.js
+├── backend/             # Initialized Node.js package and modular folders
 ├── database/            # Reserved for MySQL migrations and seeds
 ├── docs/                # Assignment, design, decisions and development plan
 ├── AGENTS.md            # Project rules for AI-assisted work
@@ -62,9 +62,9 @@ at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
 app state and configuration services. English and Nepali resources cover these
 temporary views, and a temporary control switches the saved language. Tests
-and the debug build pass. Physical Android verification belongs to 1C.8C.
-Backend and MySQL are not initialized, and no Figma screen or travel feature
-is built.
+and the debug build pass. Remaining physical Android checks belong to 1F.
+The backend package and folder structure are initialized; Express and MySQL
+are not. No Figma screen or travel feature is built.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -86,7 +86,7 @@ The detailed phase scope and verification gates are in
 | 1C.8C | Final integration and physical-device verification | Completed checkpoint (remaining device checks deferred to 1F) |
 | 1D | Backend initialisation | In Progress |
 | 1D.1 | Node.js and npm environment verification | Completed |
-| 1D.2 | Backend initialization and modular folder structure | Pending |
+| 1D.2 | Backend initialization and modular folder structure | Completed |
 | 1D.3 | Essential backend dependency installation | Pending |
 | 1D.4 | Express server and health-check endpoint | Pending |
 | 1D.5 | Environment configuration and security middleware | Pending |
@@ -179,6 +179,12 @@ The detailed phase scope and verification gates are in
   only `.gitkeep`; ignore rules exclude generated and secret files while
   leaving `package-lock.json` trackable. No backend package was initialized.
   Next: 1D.2.
+- **1D.2 (26/11/2026):** Initialized private CommonJS package
+  `sarthi-backend` v0.1.0 with a planned `src/server.js` entry point, added
+  eight source and two test directories, and documented their roles. Metadata
+  and Node loading checks passed; `npm ls --depth=0` is empty. No server,
+  dependencies or package lockfile exists yet. Ignore rules remain valid.
+  Next: 1D.3.
 
 ### Current verification gate
 

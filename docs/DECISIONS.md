@@ -220,3 +220,16 @@ Reason: The reported physical basics and 26 passing automated tests support
 backend development, while the remaining checks need explicit device evidence.
 Effect on users: No new app behavior. The deferred checks retain open status
 until observed on the physical device.
+
+### D17 — Use CommonJS for the backend foundation
+Date: 26/11/2026
+Decision: Set `backend/package.json` to `"type": "commonjs"` and use
+`require`/`module.exports` throughout future backend modules. Reserve
+`src/server.js` as the entry point without creating it in Phase 1D.2.
+Options considered: Native ECMAScript modules or leaving the module type
+implicit.
+Reason: Explicit CommonJS avoids mixed-module ambiguity as the small Express
+foundation is added in later checkpoints. A different module system would
+require a deliberate migration decision.
+Effect on users: No runtime API exists yet; this establishes a consistent
+backend code convention.

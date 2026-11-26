@@ -162,3 +162,15 @@ while `package-lock.json` remains trackable. Node 24 exceeds
 [Express 5's documented Node 18 minimum](https://expressjs.com/en/5x/starter/installing/).
 No backend package or dependency was created.
 Proceed next to 1D.2.
+
+Phase 1D.2 initialized the private `sarthi-backend` v0.1.0 CommonJS package
+with planned entry point `src/server.js`. It created `src/config`,
+`controllers`, `routes`, `middleware`, `services`, `models`, `validators`,
+`utils`, and `tests/unit` and `tests/integration`, each tracked with `.gitkeep`.
+The redundant root backend placeholder was removed. `npm pkg get` reported
+the expected fields, Node loaded `package.json`, and `npm ls --depth=0`
+reported no dependencies. The root ignore rules exclude generated packages,
+secrets, logs and coverage while leaving a future `package-lock.json`
+trackable. No server or API implementation exists. Proceed next to 1D.3;
+Phase 1D remains in progress. The four Android checks deferred to 1F remain
+open.
