@@ -42,7 +42,8 @@ account state shared by travellers and caretakers.
 | `phone_e164` | `VARCHAR(16)` | Null | E.164-form phone; unique when present. |
 | `password_hash` | `VARCHAR(255)` | Not null | bcrypt output only; never a password or reversible value. |
 | `account_status` | `ENUM('pending_verification','active','disabled')` | `pending_verification` | Disabled accounts cannot authenticate or access data. |
-| `verified_at` | `DATETIME(6)` | Null | Set after the selected identifier is verified. |
+| `activated_at` | `DATETIME(6)` | Null | Account-access activation time. Required for active accounts; does not prove contact verification. |
+| `verified_at` | `DATETIME(6)` | Null | Set only after genuine contact verification. Immediate local activation leaves this null. |
 | `created_at` | `DATETIME(6)` | Not null | Creation audit timestamp. |
 | `updated_at` | `DATETIME(6)` | Not null | Latest account change. |
 
@@ -56,8 +57,7 @@ alert records.
 - `UNIQUE (email)` and `UNIQUE (phone_e164)`; MySQL permits multiple `NULL`
   values.
 - `CHECK (email IS NOT NULL OR phone_e164 IS NOT NULL)`.
-- `CHECK ((account_status = 'active' AND verified_at IS NOT NULL) OR
-  account_status <> 'active')`.
+- `CHECK (account_status <> 'active' OR activated_at IS NOT NULL)`.
 - Index `idx_users_role_status (role, account_status)` for role-scoped account
   queries.
 - The service lowercases/normalizes email and validates E.164 before storage.
@@ -230,7 +230,7 @@ created or maintained by an authorized linked caretaker.
 | `created_by_user_id` | `BIGINT UNSIGNED` | Not null | FK to traveller or currently authorized caretaker. |
 | `updated_by_user_id` | `BIGINT UNSIGNED` | Not null | FK to latest authorized editor. |
 | `active` | `BOOLEAN` | `TRUE` | False hides a removed place while preserving journey references. |
-| `created_at` | `DATETIME(6)` | Not null | Creation time. |
+| `created_at` | `DATETIME(6)` | Not null | Creation timestamp. |
 | `updated_at` | `DATETIME(6)` | Not null | Latest edit/removal time. |
 
 **Relationships and cardinality:** One traveller owns many places. A place may
@@ -549,10 +549,14 @@ storing raw one-time tokens.
 **Relationships and cardinality:** One user may have many historical tokens.
 
 **Constraints and indexes:** Primary/FK, `UNIQUE (token_hash)`, positive expiry,
-and `idx_verification_tokens_user_purpose (user_id, purpose, expires_at)`. The
-Phase 4 service will rate-limit issuance and invalidate superseded tokens.
+and `idx_verification_tokens_user_purpose (user_id, purpose, expires_at)`. A
+future real-delivery service must rate-limit issuance and invalidate superseded
+tokens. Phase 4 does not create this table because verification and password
+recovery are explicitly deferred.
 
-### `auth_refresh_sessions` (future, Phase 4)
+## Phase 4 authentication extension
+
+### `auth_refresh_sessions` (implemented, Phase 4)
 
 **Purpose:** Supports revocable, rotated refresh sessions without persisting a
 raw JWT/refresh secret.
@@ -566,15 +570,22 @@ raw JWT/refresh secret.
 | `device_label` | `VARCHAR(120)` | Null | User-readable device/session label; no fingerprinting claim. |
 | `expires_at` | `DATETIME(6)` | Not null | Session expiry. |
 | `revoked_at` | `DATETIME(6)` | Null | Logout/reuse/administrative revoke time. |
-| `created_at` | `DATETIME(6)` | Not null | Creation time. |
+| `active_family_guard` | Generated `TINYINT` | Generated | `1` only for an unrevoked row; null for retained rotated/revoked rows. |
+| `created_at` | `DATETIME(6)` | Not null, no default | UTC creation time supplied explicitly by the authentication service. |
 | `last_used_at` | `DATETIME(6)` | Null | Latest successful rotation/use. |
 
 **Relationships and cardinality:** One user can have many device sessions and
 many rotated rows in a family.
 
-**Constraints and indexes:** Primary/FK, `UNIQUE (token_hash)`, indexes
-`(user_id, revoked_at, expires_at)` and `(token_family_id, created_at)`, with
-positive expiry. Exact rotation/reuse behavior is finalized in Phase 4.
+**Constraints and indexes:** Primary/FK, `UNIQUE (token_hash)`, generated
+`UNIQUE (token_family_id, active_family_guard)` for one current token per
+family, indexes `(user_id, revoked_at, expires_at)` and
+`(token_family_id, created_at)`, positive expiry and valid revoked/last-used
+timestamps. Rotation retains the old hash as revoked; reuse revokes the whole
+family. At most five unrevoked, unexpired families may exist per user, enforced
+transactionally by the service.
+
+## Optional future tables (continued)
 
 ### `place_requests` (future, Phase 6)
 

@@ -1,6 +1,6 @@
 # Backend architecture and API conventions
 
-Status: **Phase 2 foundation finalized**
+Status: **Phase 2 foundation finalized; Phase 4 authentication implemented**
 
 This document defines the required boundary for future Sarthi backend features.
 It describes how new code must fit the existing Express, mysql2 and MySQL
@@ -100,7 +100,7 @@ depend on parsing a raw MySQL error string.
 
 ## Authentication and authorization boundary
 
-Future authentication middleware will validate the credential and create a
+Authentication middleware validates the credential and creates a
 server-owned context containing at least the authenticated user ID and role.
 Controllers may pass that context to services; they must never build it from
 request body fields. Services must also confirm that the account remains active.
@@ -118,9 +118,11 @@ Authorization is feature-specific and deny-by-default:
   or approved relationship scope, and unauthorized cross-owner resources are
   normally concealed as not found.
 
-JWT and bcrypt are planned for Phase 4, not installed or implemented by this
-foundation. CORS, a valid token, Flutter role selection and Android location
-permission are not substitutes for server-side authorization.
+Phase 4 uses bcrypt cost 12, 15-minute HS256 access JWTs and rotating opaque
+refresh tokens. Every protected request checks the referenced MySQL session;
+the token role must match the current database role. CORS, a syntactically
+valid token, Flutter role selection and Android location permission are not
+substitutes for server-side authorization.
 
 ## Pagination
 
@@ -150,32 +152,20 @@ small, immutable administrative list and must be documented with that feature.
 - Prototype and Phase 2.3 seed routes remain inactive drafts until real route
   provenance has been verified through a separately approved workflow.
 
-## Phase 4 prerequisites
+## Phase 4 policy boundary
 
-Authentication and registration must not begin until its checkpoint resolves
-and documents all of the following:
+The approved implementation accepts email, E.164 mobile or both; immediately
+activates local-development accounts without claiming contact verification;
+uses a 15-character/72-byte password boundary and local compromised-password
+hash list; and applies account, account/IP and IP-wide login throttles. Access
+and refresh tokens are returned in JSON for the native Flutter client and must
+be stored only in Flutter Secure Storage.
 
-1. Choose the supported MVP login identifier(s): email, E.164 mobile, or both;
-   define canonicalization, uniqueness and account-enumeration-safe responses.
-2. Choose a real verification/reset delivery channel. The prototype's sample
-   phone code is not acceptable evidence or implementation data.
-3. Approve accessible password rules, bcrypt work factor, login/reset rate
-   limits and lockout/backoff behavior that does not strand supported users.
-4. Approve JWT signing algorithm, secret/key storage, issuer/audience, short
-   access-token lifetime and rotation procedure.
-5. Decide whether refresh sessions are required. If so, approve and migrate the
-   deferred `auth_refresh_sessions` table plus rotation, reuse detection,
-   revocation and logout behavior before issuing refresh tokens.
-6. Approve and migrate hashed, expiring, single-use verification/reset token
-   storage before implementing verification or password recovery.
-7. Define authentication middleware and the immutable request auth context,
-   including disabled-account handling and role enforcement.
-8. Add Phase 4 tests for registration conflicts, generic login/reset failures,
-   password hashing, valid/expired/tampered tokens, disabled accounts, rate
-   limits, logout/session revocation and traveller/caretaker role denial.
-
-The Phase 2.3 fictional hashes have no known shared password and must not be
-used as Phase 4 login fixtures. Phase 4 tests must create isolated credentials.
+Public production registration, contact verification and password recovery
+remain blocked until a genuine email/SMS channel, hashed verification tokens
+and persistent/distributed rate limiting exist. The Figma sample OTP is not an
+accepted credential. The Phase 2.3 fictional hashes have no known password and
+must not be used as login fixtures.
 
 ## Phase 2 evidence boundary
 
@@ -185,7 +175,8 @@ connection release and transactional seed path. Phase 1 already verified the
 generic response/error middleware and readiness behavior. Per the Phase 2.4
 instruction, these checks were reviewed rather than repeated.
 
-Feature validators, repositories, authentication/authorization middleware and
-application endpoints do not yet exist. Their behavior and access-control tests
-belong to the feature phase that introduces them; this document is their
-mandatory contract, not proof that they are implemented.
+Phase 4 now implements the authentication-specific validator, repository,
+service, controllers, middleware and endpoints. Profile, account-linking and
+all later feature repositories/endpoints remain unimplemented. Authentication
+automated verification and Flutter integration are pending and must not be
+reported as passed from implementation alone.

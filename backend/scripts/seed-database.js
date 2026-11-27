@@ -16,7 +16,7 @@ const fixturePath = path.join(
 const migrationsDirectory = path.join(rootDirectory, 'database/migrations');
 const routeVerificationSource =
   'Fictional demonstration route; not verified live transport information.';
-const verifiedAt = '2026-11-27 07:30:00.000000';
+const activatedAt = '2026-11-27 07:30:00.000000';
 
 class SeedDataError extends Error {
   constructor(message, code = 'SEED_DATA_CONFLICT') {
@@ -179,6 +179,7 @@ async function seedUsers(connection, fixture, mode, counts, ids) {
       selectSql: `
         SELECT id, role, display_name, email, phone_e164, password_hash,
           account_status,
+          DATE_FORMAT(activated_at, '%Y-%m-%d %H:%i:%s.%f') AS activated_at,
           DATE_FORMAT(verified_at, '%Y-%m-%d %H:%i:%s.%f') AS verified_at
         FROM users
         WHERE email = ?`,
@@ -190,19 +191,20 @@ async function seedUsers(connection, fixture, mode, counts, ids) {
         phone_e164: null,
         password_hash: user.password_hash,
         account_status: 'active',
-        verified_at: verifiedAt,
+        activated_at: activatedAt,
+        verified_at: null,
       },
       insertSql: `
         INSERT INTO users
           (role, display_name, email, phone_e164, password_hash,
-           account_status, verified_at)
-        VALUES (?, ?, ?, NULL, ?, 'active', ?)`,
+           account_status, activated_at, verified_at)
+        VALUES (?, ?, ?, NULL, ?, 'active', ?, NULL)`,
       insertParameters: [
         user.role,
         user.display_name,
         user.email,
         user.password_hash,
-        verifiedAt,
+        activatedAt,
       ],
     });
     ids.users[user.key] = id;

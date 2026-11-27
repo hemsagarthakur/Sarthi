@@ -6,13 +6,15 @@ localhost server and automated tests; Phase 1E adds restricted MySQL
 connectivity and separate readiness reporting. Phase 2.2 adds the approved
 application tables and a separate administrative migration command. Phase 2.3
 adds development-only demonstration seeds and a reusable data-access boundary.
-Authentication and application APIs are not implemented.
+Phase 4 adds the authentication and registration backend. Its automated
+verification and Flutter integration remain pending.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
 controllers, services, repositories, responses, errors, ownership, pagination,
 transactions, privacy and Phase 4 authentication prerequisites. It documents
-future requirements without adding a feature endpoint or auth behavior.
+the conventions followed by the implemented authentication feature. Travel
+domain endpoints remain future work.
 
 ## Requirements and conventions
 
@@ -73,6 +75,7 @@ variables take precedence over values loaded by dotenv. Supported values:
 | `DB_PASSWORD` | none | Required; no default and never tracked |
 | `DB_CONNECTION_LIMIT` | `10` | Integer 1–100 |
 | `DB_CONNECT_TIMEOUT` | `10000` | Milliseconds, integer 1–120000 |
+| `JWT_ACCESS_SECRET` | none | Required for auth; base64url text decoding to at least 32 random bytes |
 
 For example, `CORS_ORIGINS=http://localhost:4200` permits that browser
 origin during local development. An empty list grants no browser origin.
@@ -98,8 +101,10 @@ allowed-origin checks. Confirm `Content-Security-Policy` is present,
 header. Invalid environment settings stop startup with a clear error.
 
 The production dependencies are Express 5.3.0, dotenv 18.0.10, cors 2.8.6,
-Helmet 8.3.0 and mysql2 3.24.6. Development dependencies are nodemon 3.1.11,
-Jest 29.7.0 and supertest 7.3.2. Jest and nodemon are pinned to exact versions; use `npm ci`
+Helmet 8.3.0, mysql2 3.24.6, bcrypt 6.0.0, jsonwebtoken 9.0.3 and
+libphonenumber-js 1.13.17. Development dependencies are nodemon 3.1.11, Jest
+29.7.0 and supertest 7.3.2. The three authentication dependencies plus Jest
+and nodemon are pinned to exact versions; use `npm ci`
 with the tracked `package-lock.json` when a
 reproducible install is needed. Jest and nodemon are held below newer releases
 because the newer dependency graph produced 19 moderate audit findings; the
@@ -155,20 +160,21 @@ migration records, checksum changes, missing tracked tables, untracked partial
 tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
 the `_schema_migrations` ledger when the database is empty, and applies the 13
 ordered files in `database/migrations/`. Re-running it skips all recorded
-versions. `migrate:verify` requires all 13 versions, verifies file and live
-schema checksums, inspects structural counts, confirms every application table
-is empty and checks that `sarthi_app@127.0.0.1` still has only DML privileges.
-That empty-data assertion captured the Phase 2.2 pre-seed baseline. After Phase
-2.3, use `migrate:status` for migration/schema drift and `seed:verify` for the
-expected development data; `migrate:verify` is expected to reject the now
-non-empty application tables.
+versions. The runner now supports ordered `ALTER TABLE` migrations and more
+than one migration per target table. `migrate:verify` requires all 16 versions,
+verifies file and current live-schema checksums, inspects structural counts and
+checks that `sarthi_app@127.0.0.1` still has only DML privileges. Existing
+application data is permitted; use `seed:verify` separately for the expected
+development fixture.
 
 MySQL DDL causes implicit commits, so the complete migration set is not an
-atomic transaction and there is no automatic down/rollback command. Each file
-creates one table to reduce the failure boundary. If a migration fails, do not
-rerun or manually drop objects: preserve the reported state, run `npm run
-migrate:status`, inspect the table/ledger mismatch and prepare a separately
-reviewed forward recovery migration.
+atomic transaction and there is no automatic down/rollback command. If a
+migration fails, preserve the reported state and inspect it before recovery.
+Migration 014 was deliberately made repeat-safe after its first execution
+committed the ledger-index and column changes before a later statement failed;
+the reviewed forward recovery then completed migrations 014 and 015. Migration
+016 removes the session-clock default so the service must explicitly insert a
+UTC `created_at`, avoiding local/UTC constraint conflicts.
 
 ## Development seed data
 
@@ -181,7 +187,7 @@ npm run seed:verify
 
 Both commands load only ignored `backend/.env` and therefore must authenticate
 as `sarthi_app` against `sarthi`. They refuse non-development environments and
-require the exact 13-file migration ledger. `seed` inserts the fixture in one
+require the exact 16-file migration ledger. `seed` inserts the fixture in one
 transaction; `seed:verify` performs the same stable-key and field checks without
 inserting. A normal rerun reports 47 existing and zero inserted records.
 
@@ -204,10 +210,75 @@ returns and attempts rollback on every failure. Driver details are translated
 to stable, non-sensitive database errors; caller validation and domain errors
 remain distinguishable.
 
-Future repositories belong in `src/repositories/` and may contain static SQL
+Repositories belong in `src/repositories/` and may contain static SQL
 and row mapping only. HTTP behavior, authorization and business workflows stay
-outside repositories. Phase 2.3 intentionally creates no feature repository,
-authentication handler or application endpoint.
+outside repositories. `auth.repository.js` is the first feature repository and
+uses only parameterized statements through the shared transaction boundary.
+
+## Authentication API
+
+The Phase 4 API is implemented under `/api/auth`. It supports unified
+traveller/caretaker registration, email or E.164-mobile login, 15-minute HS256
+access tokens, rotating 30-day refresh sessions, current/all-session logout and
+`GET /me`. See [AUTH_API.md](AUTH_API.md) for exact request/response bodies,
+status codes, error codes and authentication requirements.
+
+Generate a local secret without printing it into source control, place it only
+in ignored `backend/.env`, and never reuse the example placeholder:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"
+```
+
+Registration immediately issues access and refresh tokens in development.
+Production registration is blocked until genuine contact verification exists;
+password recovery and delivery are deferred. Refresh tokens travel in JSON and
+only their SHA-256 hashes are stored. Protected requests validate both the JWT
+and its active database session. Authentication responses are marked
+`no-store`, and tokens must never be logged. Flutter integration must use
+Flutter Secure Storage for both tokens.
+
+The login limiter allows five failures per normalized identifier, ten total
+attempts per identifier/IP pair and 50 total attempts per IP in each rolling
+15-minute window. It is intentionally in-memory and requires replacement with
+a persistent shared limiter before multi-instance or public deployment.
+
+Secret rotation requires changing `JWT_ACCESS_SECRET` and revoking every
+active row in `auth_refresh_sessions`; existing access tokens then fail
+signature validation and existing refresh tokens fail session validation.
+Automated authentication verification was explicitly deferred for this
+implementation checkpoint, so Phase 4 is not yet marked Completed.
+
+Independent student verification may use the following sequence after placing
+valid restricted database credentials and the generated JWT secret in ignored
+`backend/.env`. Use disposable local credentials and do not paste returned
+tokens into chat, source files, screenshots or shared shell history:
+
+```bash
+npm run migrate:status
+npm start
+
+# In a separate terminal, use the bodies from AUTH_API.md:
+curl -i -X POST http://127.0.0.1:3000/api/auth/register \
+  -H 'Content-Type: application/json' --data @/path/to/private-register.json
+curl -i -X POST http://127.0.0.1:3000/api/auth/login \
+  -H 'Content-Type: application/json' --data @/path/to/private-login.json
+curl -i -X POST http://127.0.0.1:3000/api/auth/refresh \
+  -H 'Content-Type: application/json' --data @/path/to/private-refresh.json
+curl -i http://127.0.0.1:3000/api/auth/me \
+  -H 'Authorization: Bearer <access-token>'
+curl -i -X POST http://127.0.0.1:3000/api/auth/logout \
+  -H 'Authorization: Bearer <access-token>'
+```
+
+Independently confirm: registration returns 201 and unverified user metadata;
+login/refresh return 200 and rotated tokens; the old refresh token returns 401
+and revokes that family; `/me` works only while its referenced session remains
+active; logout makes its access token fail; duplicate identifiers return 409;
+the 6th account-wide failure and 11th identifier/IP or 51st IP attempt return
+429 with `Retry-After`. Also verify responses have `Cache-Control: no-store`
+and contain no password/session hashes. Running these checks creates local test
+records and is intentionally left to the separate verification checkpoint.
 
 ## API response and error convention
 
@@ -215,8 +286,9 @@ Successful responses use `{ "success": true, "message": "..." }` plus only
 route-specific fields. The health response keeps its existing `status` field
 and exact JSON contract. Errors use
 `{ "success": false, "message": "...", "code": "STABLE_CODE" }`.
-Current errors are 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
-`PAYLOAD_TOO_LARGE`, and 500 `INTERNAL_SERVER_ERROR`. Future handlers can
+Foundation errors include 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
+`PAYLOAD_TOO_LARGE`, and 500 `INTERNAL_SERVER_ERROR`. Authentication-specific
+statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md). Handlers can
 throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
 arguments normalize to a generic 500. Unexpected exceptions never send their
 message or stack to the client. The server logs only a generic marker for

@@ -42,7 +42,8 @@ technology is installed. Phase 1 verified this implemented baseline:
 | Database boundary | MySQL Community Server 9.5.0; mysql2 3.24.6 promise API; restricted `sarthi_app@127.0.0.1` account |
 | Verification | Flutter test; Jest 29.7.0; Supertest 7.3.2; physical Android 14 device through ADB reverse |
 
-JWT, bcrypt, Socket.IO, maps/GPS, SQLite, TTS, audio, notifications, hosting
+Phase 4 added bcrypt 6.0.0, jsonwebtoken 9.0.3 and libphonenumber-js 1.13.17
+to the backend. Socket.IO, maps/GPS, SQLite, TTS, audio, notifications, hosting
 and signed release delivery remain assigned to later phases.
 
 ## Project structure
@@ -71,11 +72,14 @@ the evidence and documentation gate on 27/11/2026 without repeating the final
 regressions already recorded in 1F.2. Phase 2 is Completed on `main`: Phase 2.1
 approved the schema, Phase 2.2 implemented migrations, Phase 2.3 established
 development seeds and data access, and Phase 2.4 finalized the architecture
-contract. The local `sarthi` database contains the 13 approved essential
-tables, its migration ledger and 47 clearly namespaced fictional demonstration
-records. The four demonstration routes are inactive drafts and are not verified
-live transport information. No authentication or application API has been
-created. Phase 3
+contract. Phase 4 backend implementation now provides registration, login,
+refresh rotation, logout, all-session logout and authenticated-user APIs. The
+local `sarthi` database contains the 13 approved essential tables, the new
+authentication refresh-session table, its 16-entry migration ledger and 47
+clearly namespaced fictional demonstration records. The four demonstration
+routes are inactive drafts and are not verified live transport information.
+Phase 4 automated verification and Flutter integration remain pending, so
+Phase 4 is not marked Completed. Phase 3
 frontend work continues independently on its unmerged branch.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
@@ -87,8 +91,8 @@ Realme RMX3471 in 1F.2.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
-No merged Figma screen, live route data, authentication or travel API feature
-is claimed. Future backend features must follow
+No merged Figma screen, live route data or travel-domain API feature is
+claimed. Future backend features must follow
 [`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md).
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
@@ -135,7 +139,7 @@ The detailed phase scope and verification gates are in
 | 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Completed |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
-| 4 | Authentication and registration | Pending |
+| 4 | Authentication and registration | Implemented (automated verification and Flutter integration pending) |
 | 5 | Profiles and account linking | Pending |
 | 6 | Destinations and route management | Pending |
 | 7 | Step-by-step journey navigation | Pending |
@@ -736,6 +740,48 @@ tests remain mandatory in their implementation phases. No prior check was
 repeated in 2.4, and no source, dependency, schema, database state, Flutter file
 or frontend worktree changed. Phase 2 and 2.4 are **Completed**; Phase 4 was not
 started.
+
+### Phase 4 authentication and registration backend (27/11/2026)
+
+Phase 4 now implements the approved backend boundary at `/api/auth`: unified
+traveller/caretaker registration, normalized email or E.164 mobile login,
+15-minute HS256 access JWTs, 30-day rotating refresh sessions, current/all
+session logout and authenticated user details. Registration immediately creates
+a refresh session for the local prototype while keeping `verified_at` null.
+Production registration remains disabled until genuine email or SMS
+verification exists; password recovery and delivery are also deliberately
+deferred, with no fake OTP behavior.
+
+The backend enforces 15-character/72-byte password limits, bcrypt cost 12, a
+local compromised-password blocklist, duplicate-account prevention, strict
+request shapes and generic authentication failures. Login protection applies
+the approved rolling limits: five failures per normalized identifier, ten
+total attempts per identifier/IP pair and 50 total attempts per IP in 15
+minutes. The in-memory limiter is for single-instance development only.
+
+Migrations 014–016 separate account activation from contact verification, add
+hashed rotating refresh sessions and require the service to supply their UTC
+creation time. The first 014 attempt exposed MySQL's
+implicit-commit boundary after the ledger index and `activated_at` column were
+committed but before the old check constraint allowed the data correction. The
+migration was made repeat-safe for that exact forward-recovery state, then
+014–015 applied successfully. A final timezone review found the local MySQL
+session is `SYSTEM` (+05:30), so the empty refresh table was hardened by 016
+before any session data existed. The ledger now contains 16 versions. No atomic
+rollback is claimed.
+
+The complete request/response, status, error and authentication contract is in
+[`backend/AUTH_API.md`](backend/AUTH_API.md). Flutter must exchange refresh
+tokens through JSON, store both tokens only in Flutter Secure Storage and keep
+them out of logs, analytics and caches. Server responses carry `no-store`.
+`JWT_ACCESS_SECRET` must be an ignored base64url secret decoding to at least 32
+random bytes; rotation requires revoking all refresh sessions.
+
+Only essential migration execution and non-test syntax/module-load checks were
+performed, as requested. Automated authentication tests and Flutter integration
+were not run or implemented. Consequently the Phase 4 backend is
+**Implemented**, but Phase 4 remains open until its acceptance tests and client
+integration pass. Phase 5 was not started.
 
 ## Basic development instructions
 

@@ -28,6 +28,15 @@ contract is documented in
 authentication, application APIs and their access-control tests remain assigned
 to Phase 4 and later phases; no database object or record changed in 2.4.
 
+Phase 4 backend implementation adds three approved migrations. Migration 014
+separates account activation (`activated_at`) from genuine contact verification
+(`verified_at`), migration 015 adds `auth_refresh_sessions`, and migration 016
+requires the service to supply a UTC session creation time. The local database
+now has 14 application tables and 16 migration-ledger records. Contact
+verification and password recovery tables remain deferred until a real
+email/SMS delivery workflow is approved. Automated authentication verification
+and Flutter integration are pending, so Phase 4 is not marked Completed.
+
 ## Development demonstration seeds
 
 The organized fixture and its scope notes are in `seeds/`. From `backend/`, run:
@@ -95,8 +104,9 @@ and requests are verified by `npm run seed:verify` without displaying hashes.
 
 ## Versioned migrations
 
-The `migrations/` directory contains one forward-only SQL file for each
-essential table in approved foreign-key order. From `backend/`, use:
+The `migrations/` directory contains the 13 original forward-only table
+migrations followed by the three approved Phase 4 authentication migrations.
+From `backend/`, use:
 
 ```bash
 npm run migrate:status
@@ -113,23 +123,20 @@ untracked partial DDL. `migrate` uses an advisory lock and records version,
 filename, target table, file checksum, live `SHOW CREATE TABLE` checksum and
 execution time. A recorded version is skipped on every later run.
 
-`migrate:verify` requires exactly the 13 essential tables plus the ledger,
-checks all migration/file/live-schema checksums, confirms the application
-tables contain no rows and rechecks the runtime account's exact DML-only
-privileges. The completed run reported 137 columns, 70 indexes, 30 foreign
-keys and 30 check constraints.
+`migrate:verify` requires all 16 recorded versions, checks migration-file and
+current live-schema checksums and rechecks the runtime account's exact DML-only
+privileges. It permits existing rows; fixture consistency remains the separate
+responsibility of `npm run seed:verify`.
 
-The no-row condition is historical Phase 2.2 acceptance evidence. Once the
-approved Phase 2.3 fixture is present, use `npm run migrate:status` for a
-read-only migration/schema-drift check and `npm run seed:verify` for fixture
-verification. `migrate:verify` deliberately still rejects non-empty tables and
-is therefore not a post-seed command.
-
-MySQL DDL performs implicit commits. The 13-file sequence is not atomic and the
+MySQL DDL performs implicit commits. The 16-file sequence is not atomic and the
 project intentionally has no automatic down migration. If a file fails, stop:
-do not drop tables or edit the ledger. Record the runner's actual table and
-version output, run the read-only status command and prepare a separately
-reviewed forward recovery migration.
+do not claim rollback. Record the runner's actual table and version output and
+inspect the state before a reviewed forward recovery. The first migration 014
+attempt committed its ledger-index and `activated_at` changes before a later
+constraint conflict stopped it. The file was made repeat-safe for that exact
+partial state and then 014–015 completed successfully. A subsequent read-only
+timezone check found `SYSTEM` at +05:30 and zero session rows, so migration 016
+removed the mixed-clock default before authentication data existed.
 
 ### Independent student verification
 
@@ -164,9 +171,10 @@ SHOW CREATE TABLE sarthi.journey_sharing_consents;
 SHOW GRANTS FOR 'sarthi_app'@'127.0.0.1';
 ```
 
-Expected inventory: `_schema_migrations` plus the 13 names in
-[DATA_DICTIONARY.md](DATA_DICTIONARY.md), 13 ordered ledger rows, and no
-deferred tables. `SHOW GRANTS` may include global `USAGE`, which grants no
+Expected inventory: `_schema_migrations`, the 13 Phase 2 names in
+[DATA_DICTIONARY.md](DATA_DICTIONARY.md), and `auth_refresh_sessions`, with 16
+ordered ledger rows. No contact-verification/recovery table is expected.
+`SHOW GRANTS` may include global `USAGE`, which grants no
 capability; the only `sarthi.*` privileges must be `SELECT`, `INSERT`, `UPDATE`
 and `DELETE`, without grant option.
 

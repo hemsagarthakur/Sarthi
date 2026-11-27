@@ -522,3 +522,41 @@ rate-limit and role-denial tests. None was implemented. No automated test or
 database verification was rerun, and no dependency, source, schema, record,
 Flutter file or frontend worktree changed. Phase 2 is Completed; Phase 4 still
 requires separate authorization.
+
+Phase 4 backend implementation was authorized and completed on 27/11/2026,
+but the phase remains open against its acceptance gate. The approved policy is:
+at least one normalized unique email/E.164 mobile identifier; immediate local
+prototype activation without false verification; 15–72-byte-safe Unicode
+passwords with bcrypt cost 12 and a local compromised-password blocklist;
+15-minute HS256 access JWTs; and rotating, hash-only refresh sessions with a
+30-day absolute lifetime, five-session limit and token-family reuse response.
+Protected requests validate the referenced live session so logout, rotation or
+revocation also disables an already-issued access token.
+
+The API now provides unified registration, login, refresh, current-session
+logout, all-session logout and authenticated-user endpoints. Registration
+creates its first refresh session and returns tokens. Login throttling enforces
+five failures per normalized identifier, ten total attempts per identifier/IP
+pair and 50 total attempts per IP in 15 minutes; the process-local mechanism
+must become a persistent shared limiter before public/multi-instance use.
+Request/response and error contracts are fixed in `backend/AUTH_API.md`.
+
+Migrations 014–016 separate activation from verification, add refresh sessions
+and require their creation time to be supplied in UTC. The first 014 run
+demonstrated the documented MySQL implicit-commit
+boundary: early DDL persisted before a later check-constraint conflict. The
+migration was made repeat-safe for the inspected partial state and the forward
+recovery completed 014–015. A targeted check then found the local MySQL session
+at +05:30 with zero refresh rows, so 016 removed the mixed-clock default before
+any session data existed. All 16 ledger entries are applied. Runtime
+database credentials remain DML-only and Express never loads the admin file.
+
+No automated suite was run under this checkpoint's restriction. Non-test
+syntax and module-load checks passed, and essential migration execution
+completed. Flutter integration is also pending: the native client must exchange
+refresh tokens in JSON, store both token types only in Flutter Secure Storage
+and exclude them from logs/caches. Production registration additionally
+requires real contact verification; password recovery/delivery, persistent
+distributed throttling and secret-rotation operations remain prerequisites.
+Phase 4 is therefore recorded as **Implemented — automated verification and
+Flutter integration pending**, not Completed. Phase 5 was not started.

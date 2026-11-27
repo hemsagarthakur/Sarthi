@@ -25,6 +25,10 @@ function sanitizeDatabaseError(
     return error;
   }
 
+  if (error?.code === 'ER_DUP_ENTRY') {
+    return new DatabaseAccessError('Database conflict.', 'DATABASE_CONFLICT');
+  }
+
   return isDatabaseDriverError(error) ? new DatabaseAccessError(message, code) : error;
 }
 

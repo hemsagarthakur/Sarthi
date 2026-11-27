@@ -13,23 +13,25 @@ const DATABASE_DIRECTORY = path.resolve(__dirname, '../../database');
 const ADMIN_ENV_PATH = path.join(DATABASE_DIRECTORY, '.env.admin');
 const MIGRATIONS_DIRECTORY = path.join(DATABASE_DIRECTORY, 'migrations');
 const EXPECTED_MIGRATIONS = [
-  ['001', 'users'],
-  ['002', 'user_preferences'],
-  ['003', 'link_codes'],
-  ['004', 'link_requests'],
-  ['005', 'traveller_caretaker_links'],
-  ['006', 'places'],
-  ['007', 'routes'],
-  ['008', 'route_steps'],
-  ['009', 'journeys'],
-  ['010', 'journey_events'],
-  ['011', 'journey_sharing_consents'],
-  ['012', 'alerts'],
-  ['013', 'alert_recipients'],
+  ['001', '001_create_users.sql', 'users', 'create'],
+  ['002', '002_create_user_preferences.sql', 'user_preferences', 'create'],
+  ['003', '003_create_link_codes.sql', 'link_codes', 'create'],
+  ['004', '004_create_link_requests.sql', 'link_requests', 'create'],
+  ['005', '005_create_traveller_caretaker_links.sql', 'traveller_caretaker_links', 'create'],
+  ['006', '006_create_places.sql', 'places', 'create'],
+  ['007', '007_create_routes.sql', 'routes', 'create'],
+  ['008', '008_create_route_steps.sql', 'route_steps', 'create'],
+  ['009', '009_create_journeys.sql', 'journeys', 'create'],
+  ['010', '010_create_journey_events.sql', 'journey_events', 'create'],
+  ['011', '011_create_journey_sharing_consents.sql', 'journey_sharing_consents', 'create'],
+  ['012', '012_create_alerts.sql', 'alerts', 'create'],
+  ['013', '013_create_alert_recipients.sql', 'alert_recipients', 'create'],
+  ['014', '014_separate_user_activation.sql', 'users', 'alter'],
+  ['015', '015_create_auth_refresh_sessions.sql', 'auth_refresh_sessions', 'create'],
+  ['016', '016_require_refresh_session_created_at.sql', 'auth_refresh_sessions', 'alter'],
 ];
 const DEFERRED_TABLES = new Set([
   'verification_tokens',
-  'auth_refresh_sessions',
   'place_requests',
   'journey_locations',
 ]);
@@ -79,27 +81,30 @@ function loadAdminConfig() {
 }
 
 function readMigrations() {
-  const expectedNames = EXPECTED_MIGRATIONS.map(
-    ([version, table]) => `${version}_create_${table}.sql`,
-  );
+  const expectedNames = EXPECTED_MIGRATIONS.map(([, name]) => name);
   const actualNames = fs.readdirSync(MIGRATIONS_DIRECTORY)
     .filter((name) => name.endsWith('.sql'))
     .sort();
 
   if (JSON.stringify(actualNames) !== JSON.stringify(expectedNames)) {
-    throw new Error('Migration files do not match the approved 13-table order.');
+    throw new Error('Migration files do not match the approved order.');
   }
 
-  return EXPECTED_MIGRATIONS.map(([version, tableName], index) => {
-    const name = expectedNames[index];
+  return EXPECTED_MIGRATIONS.map(([version, name, tableName, kind]) => {
     const sql = fs.readFileSync(path.join(MIGRATIONS_DIRECTORY, name), 'utf8').trim();
     const createMatches = [...sql.matchAll(/\bCREATE\s+TABLE\s+`?([a-z0-9_]+)`?/gi)];
 
-    if (createMatches.length !== 1 || createMatches[0][1] !== tableName) {
+    if (
+      kind === 'create' &&
+      (createMatches.length !== 1 || createMatches[0][1] !== tableName)
+    ) {
       throw new Error(`${name} must create exactly the approved ${tableName} table.`);
     }
-    if (!sql.endsWith(';') || sql.slice(0, -1).includes(';')) {
-      throw new Error(`${name} must contain exactly one create-table statement.`);
+    if (kind === 'alter' && createMatches.length !== 0) {
+      throw new Error(`${name} must not create a table.`);
+    }
+    if (!sql.endsWith(';')) {
+      throw new Error(`${name} must end with a statement terminator.`);
     }
     for (const deferredTable of DEFERRED_TABLES) {
       if (new RegExp(`\\b${deferredTable}\\b`, 'i').test(sql)) {
@@ -111,10 +116,18 @@ function readMigrations() {
       version,
       name,
       tableName,
+      kind,
       sql,
       checksum: sha256(`${sql}\n`),
     };
   });
+}
+
+function splitStatements(sql) {
+  return sql
+    .split(';')
+    .map((statement) => statement.trim())
+    .filter(Boolean);
 }
 
 async function connectToTarget() {
@@ -210,7 +223,7 @@ async function showCreateTable(connection, tableName) {
   return Object.values(rows[0])[1];
 }
 
-async function inspectState(connection, migrations) {
+async function inspectState(connection, migrations, options = {}) {
   const tables = await listTables(connection);
   const hasMigrationTable = tables.includes(MIGRATION_TABLE);
 
@@ -250,22 +263,38 @@ async function inspectState(connection, migrations) {
     throw new Error(`Unexpected tables found: ${unexpectedTables.join(', ')}.`);
   }
 
+  const latestAppliedByTable = new Map();
+  for (const migration of migrations) {
+    if (appliedByVersion.has(migration.version)) {
+      latestAppliedByTable.set(migration.tableName, migration);
+    }
+  }
+
   for (const migration of migrations) {
     const record = appliedByVersion.get(migration.version);
     const tableExists = tables.includes(migration.tableName);
     if (record && !tableExists) {
       throw new Error(`Applied migration ${migration.version} is missing its table.`);
     }
-    if (!record && tableExists) {
+    if (!record && tableExists && migration.kind === 'create') {
       throw new Error(
         `Table ${migration.tableName} exists without migration ${migration.version}.`,
       );
     }
-    if (record) {
+    if (record && latestAppliedByTable.get(migration.tableName) === migration) {
       const liveCreate = normalizeCreateTable(
         await showCreateTable(connection, migration.tableName),
       );
-      if (sha256(liveCreate) !== record.schema_checksum) {
+      const hasPendingAlter = migrations.some(
+        (item) =>
+          item.kind === 'alter' &&
+          item.tableName === migration.tableName &&
+          !appliedByVersion.has(item.version),
+      );
+      if (
+        sha256(liveCreate) !== record.schema_checksum &&
+        !(options.allowPendingAlterDrift && hasPendingAlter)
+      ) {
         throw new Error(`Schema drift detected for ${migration.tableName}.`);
       }
     }
@@ -330,11 +359,15 @@ async function applyMigrations(connection, migrations) {
   if (lock.acquired !== 1) throw new Error('Could not acquire the migration lock.');
 
   try {
-    let state = await inspectState(connection, migrations);
+    let state = await inspectState(connection, migrations, {
+      allowPendingAlterDrift: true,
+    });
     if (!state.hasMigrationTable) {
       console.log(`Creating ${MIGRATION_TABLE}.`);
       await createMigrationTable(connection);
-      state = await inspectState(connection, migrations);
+      state = await inspectState(connection, migrations, {
+        allowPendingAlterDrift: true,
+      });
     }
 
     console.log(
@@ -346,7 +379,9 @@ async function applyMigrations(connection, migrations) {
       console.log(`Applying ${migration.name}.`);
       const startedAt = process.hrtime.bigint();
       try {
-        await connection.query(migration.sql);
+        for (const statement of splitStatements(migration.sql)) {
+          await connection.query(statement);
+        }
         const liveCreate = normalizeCreateTable(
           await showCreateTable(connection, migration.tableName),
         );
@@ -399,8 +434,8 @@ async function verifySchema(connection, migrations) {
     throw new Error('The target database table inventory is not exact.');
   }
 
-  const placeholders = migrations.map(() => '?').join(', ');
-  const tableNames = migrations.map((migration) => migration.tableName);
+  const tableNames = [...new Set(migrations.map((migration) => migration.tableName))];
+  const placeholders = tableNames.map(() => '?').join(', ');
   const [[structure]] = await connection.execute(
     `SELECT
        (SELECT COUNT(*) FROM INFORMATION_SCHEMA.COLUMNS
@@ -424,15 +459,6 @@ async function verifySchema(connection, migrations) {
       ...tableNames,
     ],
   );
-
-  for (const tableName of tableNames) {
-    const [[count]] = await connection.query(
-      `SELECT COUNT(*) AS row_count FROM ${mysql.escapeId(tableName)}`,
-    );
-    if (count.row_count !== 0) {
-      throw new Error(`Expected ${tableName} to contain no seed/application rows.`);
-    }
-  }
 
   const expectedPrivileges = ['DELETE', 'INSERT', 'SELECT', 'UPDATE'];
   const [schemaPrivileges] = await connection.execute(
@@ -466,14 +492,13 @@ async function verifySchema(connection, migrations) {
     throw new Error('Restricted runtime account has unexpected global privileges.');
   }
 
-  console.log(`Essential tables: PASS (${migrations.length})`);
+  console.log(`Tracked application tables: PASS (${tableNames.length})`);
   console.log(`Migration records and file checksums: PASS (${migrations.length})`);
   console.log('Live schema checksums: PASS');
   console.log(`Columns present: PASS (${structure.column_count})`);
   console.log(`Indexes present: PASS (${structure.index_count})`);
   console.log(`Foreign keys present: PASS (${structure.foreign_key_count})`);
   console.log(`Check constraints present: PASS (${structure.check_count})`);
-  console.log('No seed or application rows: PASS');
   console.log('Restricted runtime privileges: PASS');
 }
 

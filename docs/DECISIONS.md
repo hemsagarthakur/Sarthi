@@ -672,3 +672,86 @@ tested truthfully before the feature exists, while all intended Phase 2
 foundation evidence is already committed.
 Effect on users: Phase 2 closes without overstating product capability. Phase 4
 remains a separately authorized security checkpoint with explicit prerequisites.
+
+### D47 — Separate prototype activation from genuine contact verification
+Date: 27/11/2026
+Decision: Register `traveller` or `caretaker` through one endpoint with at
+least one unique normalized email or canonical E.164 mobile number. Local
+development accounts become active immediately through `activated_at`, while
+`verified_at` remains null until a real contact-verification event. Block public
+production registration until genuine email/SMS delivery exists; defer password
+recovery and never accept a sample/fake OTP. Roles cannot be changed through
+authentication requests.
+Options considered: Treating activation as verification, requiring both
+identifiers, or implementing placeholder OTP/recovery behavior.
+Reason: The prototype needs a usable local flow without making a false security
+claim or coupling future production delivery to the current checkpoint.
+Effect on users: Local registration works immediately and accurately reports
+unverified contact status; production registration remains intentionally
+unavailable until verification is real.
+
+### D48 — Use bounded bcrypt passwords and database-backed rotating sessions
+Date: 27/11/2026
+Decision: Require passwords of at least 15 Unicode characters and at most 72
+UTF-8 bytes, allow spaces/Unicode, reject exact local compromised-list matches
+and hash with bcrypt cost 12. Issue 15-minute HS256 JWTs with exact issuer,
+audience and algorithm checks. Store only SHA-256 refresh-token hashes; rotate
+on every use, keep a 30-day absolute family lifetime, cap active sessions at
+five and revoke a family on reuse. Validate the session row on every protected
+request and support current/all-session logout.
+Options considered: Stateless long-lived JWTs, plaintext/reusable refresh
+tokens, bcrypt truncation, permanent lockout or refresh rotation without reuse
+detection.
+Reason: The approved native-client model needs revocable sessions, explicit
+password-byte handling and predictable local security without new
+infrastructure.
+Effect on users: Logout and refresh rotation immediately invalidate the linked
+access token; compromised family reuse ends the whole affected family.
+
+### D49 — Apply layered login throttling and JSON-native token handling
+Date: 27/11/2026
+Decision: In each rolling 15-minute window allow at most five failed attempts
+per normalized identifier across IPs, ten total attempts per identifier/IP pair
+and 50 total attempts per IP. Return generic failures and HTTP 429 with
+`Retry-After`. The in-memory limiter is local/single-instance only. Exchange
+refresh tokens in JSON, return `no-store` responses and require Flutter Secure
+Storage; never log or cache tokens.
+Options considered: Failure-only IP counting, cookies intended for browsers,
+SharedPreferences token storage or silently claiming distributed protection.
+Reason: Layered accounting covers account targeting, a single account/IP pair
+and broad IP abuse while matching a native Flutter client.
+Effect on users: Local login abuse is bounded without permanent lockout;
+persistent shared throttling remains mandatory before public/multi-instance use.
+
+### D50 — Recover Phase 4 DDL forward from its inspected partial state
+Date: 27/11/2026
+Decision: Extend the migration runner to support ordered alter migrations and
+multiple recorded versions per target table. After the first migration 014 run
+implicitly committed the ledger-index removal and `activated_at` column before
+the legacy check constraint rejected a later update, inspect the actual state,
+make 014 repeat-safe for that state, and complete 014–015 forward. A targeted
+check then found `SYSTEM` at +05:30 and zero refresh rows; add migration 016 to
+remove the table's local-clock default and require the service's explicit UTC
+creation timestamp. Do not claim an atomic rollback. Verification now permits
+existing application data and checks all 16 migrations independently of seed
+verification.
+Options considered: Dropping committed objects, editing the ledger manually,
+claiming transaction rollback or leaving the database partially migrated.
+Reason: MySQL DDL commits implicitly; truthful recovery must preserve the
+observed state and safely finish the authorized change.
+Effect on users: Activation and refresh sessions are now consistently migrated
+with a 16-entry ledger and one UTC time basis, while the recovery history
+remains explicit.
+
+### D51 — Record Phase 4 as implemented until its verification gate passes
+Date: 27/11/2026
+Decision: Distinguish backend implementation from Phase 4 completion. Record
+the endpoints, dependencies and applied migrations as Implemented, but do not
+mark the phase Completed until automated authentication/authorization tests and
+Flutter integration satisfy its acceptance criteria.
+Options considered: Calling implementation alone Completed or running the
+prohibited automated suites during this checkpoint.
+Reason: The approved task explicitly deferred automated verification and
+Flutter work, while the development plan requires test evidence for completion.
+Effect on users: Project records show what exists without overstating verified
+end-to-end functionality; Phase 5 remains unstarted.

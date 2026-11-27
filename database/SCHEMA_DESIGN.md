@@ -6,9 +6,9 @@ Checkpoint: **2.1 — Database schema design and planning**
 
 Date: **27/11/2026**
 
-This document proposes the relational MySQL model for Sarthi. It is a design
-record only: no table, migration, seed record, API or database state has been
-created. The detailed column definitions are in
+This document records the approved relational MySQL model for Sarthi. Phase 2
+implemented the essential core; Phase 4 later added the approved account-
+activation change and refresh-session table. The detailed column definitions are in
 [DATA_DICTIONARY.md](DATA_DICTIONARY.md).
 
 ## Phase 2 checkpoints
@@ -62,8 +62,7 @@ These are documented but excluded from the Phase 2.2 essential migration:
 
 | Table | Earliest phase | Reason for deferral |
 |---|---|---|
-| `verification_tokens` | Phase 4 | Email/mobile verification and password recovery need a real delivery channel and authentication design. |
-| `auth_refresh_sessions` | Phase 4 | Refresh-token rotation and device-session policy belong with JWT authentication. |
+| `verification_tokens` | Future production registration/recovery | Email/mobile verification and password recovery remain deferred until a real delivery channel is selected. |
 | `place_requests` | Phase 6 | The traveller request flow is required, but place-management behavior and notification delivery are implemented later. |
 | `journey_locations` | Phase 8 | GPS, Android permissions and real-time delivery are later-phase features; the table must remain ephemeral when introduced. |
 
@@ -111,12 +110,31 @@ erDiagram
     JOURNEYS ||--o{ JOURNEY_LOCATIONS : temporarily_contains
 ```
 
-Optional future entities are shown so their relationship to the approved core
-is visible; they are not part of the Phase 2.2 migration proposal.
+Future entities are shown so their relationship to the approved core is
+visible. `AUTH_REFRESH_SESSIONS` is now implemented by Phase 4; the other
+future entities remain absent.
 
 Every optional table has foreign keys only to essential parents. No essential
 table has a foreign key to an optional table, so deferral does not make the
 13-table essential migration structurally incomplete.
+
+## Phase 4 authentication evolution
+
+Local prototype registration may activate an account immediately without
+claiming that its email/mobile was verified. Migration 014 adds
+`users.activated_at`, changes the active-account check to require activation
+rather than `verified_at`, and clears the known fictional seed verification
+timestamps. `verified_at` remains null until genuine contact verification.
+Public production registration is blocked until that workflow exists.
+
+Migration 015 adds `auth_refresh_sessions` for hashed opaque refresh tokens,
+30-day absolute session expiry, rotation families, reuse revocation and
+current/all-session logout. Access JWTs reference a session row, and protected
+requests revalidate that row so revoked sessions cannot continue using an
+otherwise unexpired access token. No verification-token table or fake OTP was
+created. Migration 016 removes the database-session-clock default for session
+creation; the service inserts `created_at` with `UTC_TIMESTAMP(6)` so creation,
+expiry, rotation and revocation constraints use one time basis.
 
 ## Cardinality and ownership
 
