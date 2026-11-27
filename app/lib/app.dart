@@ -143,7 +143,16 @@ class _SarthiAppState extends State<SarthiApp> {
     // journey step (or pause, delay, end) stops speech about the old one.
     _appState.addListener(_stopSpeech);
     _journey.addListener(_stopSpeech);
+    // Leaving Sarthi (home button, incoming call, notification shade,
+    // another app) stops speech; it never restarts by itself (3I.2A).
+    _lifecycle = AppLifecycleListener(
+      onStateChange: (state) {
+        if (state != AppLifecycleState.resumed) _speech.stop();
+      },
+    );
   }
+
+  late final AppLifecycleListener _lifecycle;
 
   void _stopSpeech() {
     if (_speech.speaking) _speech.stop();
@@ -153,6 +162,7 @@ class _SarthiAppState extends State<SarthiApp> {
   void dispose() {
     _appState.removeListener(_stopSpeech);
     _journey.removeListener(_stopSpeech);
+    _lifecycle.dispose();
     _router.dispose();
     _speech.dispose();
     _journey.dispose();

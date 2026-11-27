@@ -213,22 +213,22 @@ See BACKEND_INTEGRATION_READINESS.md for the full inventory.
 
 | ID | Issue | Recommended action |
 |---|---|---|
-| M-1 | Launcher shows the default Flutter icon and the label "sarthi". | Generate launcher icons from the approved logo (no package needed) and set the label to "Sarthi", with approval. |
+| M-1 | Launcher shows the default Flutter icon and the label "sarthi". | Generate launcher icons from the approved logo (no package needed) and set the label to "Sarthi", with approval. **Resolved in 3I.2A** (logo icons, adaptive; label "SARTHI" as requested); device check pending. |
 | M-2 | Seven artwork items are temporary icons (home, centre, market, walk, person, caregiver, phone). | Confirm their provenance and approve them, or replace them. |
-| M-3 | `ApiClient.describeError` returns English strings. | Return error categories and localize in the UI before integration. |
-| M-4 | Speech continues if the app is backgrounded (home button, incoming call). | Stop speech on `AppLifecycleState.paused`/`hidden`; check on a device. |
-| M-5 | T03 lacks "Ask caretaker for help"; HELP is inactive before sign-in. | Decide on honest offline guidance (ask a nearby trusted adult; Sarthi cannot contact anyone before sign-in). |
-| M-6 | Testing builds are all versionName 1.0.0, versionCode 1. | Bump the version for each tester build, with approval; meanwhile identify builds by file name and checksum. |
+| M-3 | `ApiClient.describeError` returns English strings. | Return error categories and localize in the UI before integration. **Resolved in 3I.2A** (`ApiErrorKind` + localized labels). |
+| M-4 | Speech continues if the app is backgrounded (home button, incoming call). | Stop speech on `AppLifecycleState.paused`/`hidden`; check on a device. **Resolved in 3I.2A** (every non-resumed state; tested with fakes); device check pending. |
+| M-5 | T03 lacks "Ask caretaker for help"; HELP is inactive before sign-in. | Decide on honest offline guidance (ask a nearby trusted adult; Sarthi cannot contact anyone before sign-in). **Resolved in 3I.2A** (general help, FD44 proposed); human safety review pending. |
+| M-6 | Testing builds are all versionName 1.0.0, versionCode 1. | Bump the version for each tester build, with approval; meanwhile identify builds by file name and checksum. **Resolved in 3I.2A** (1.0.0+2; policy in FD44). |
 | M-7 | Journey state is in memory; the app process ending loses the trip. | Design journey resume with `journeys` and `journey_events` (idempotency keys) at integration. |
 | M-8 | Model mapping gaps with the schema: PlaceKind vs `places` (no kind; `image_ref`); StepKind vs `step_type` (`wait`, `alight`, `arrive`); `delayed`/`waiting` vs `status` plus `delay_reported`; AlertKind `runningLate` vs `delay`; no sharing-default column. | Agree mapping and columns with the backend (see the readiness document). |
-| M-9 | No single full-app 320 dp/2× sweep (3I acceptance criterion). | Add a sweep test in 3I.2. |
+| M-9 | No single full-app 320 dp/2× sweep (3I acceptance criterion). | Add a sweep test in 3I.2. **Resolved in 3I.2A** (`responsive_sweep_test`, 56 tests). |
 | M-10 | PROGRESS.md still listed `common/not_ready/` and "L08 folded into C06". | **Fixed in this checkpoint (records only).** |
 
 **Low**
 
 | ID | Issue | Recommended action |
 |---|---|---|
-| L-1 | HELP is visible but inactive on caretaker screens and before sign-in. | Decide to hide it, or explain it, for those cases. |
+| L-1 | HELP is visible but inactive on caretaker screens and before sign-in. | Decide to hide it, or explain it, for those cases. **Resolved in 3I.2A** (guidance screens for both cases). |
 | L-2 | FD16 (phone artwork panel) still deferred. | Resolve together with M-2. |
 | L-3 | System Back on D01/C06 closes the app. | Observe in participant testing; no change unless it causes confusion. |
 | L-4 | Language and text size are device-wide, while `user_preferences` stores `locale` and `large_text_enabled` per user. | Decide the sync direction at integration. |
@@ -266,3 +266,50 @@ See PROGRESS.md "3I.1 record" for the exact run.
    - agree on H-6, M-7 and M-8 with the backend phase.
 6. **Re-run the gate, build a new testing APK and repeat the device checklist.**
    Participant sessions start only after the device checklist passes.
+
+## 10. 3I.2A resolution status (27/11/2026)
+
+**Resolved in code:**
+
+| Finding | What was done |
+|---|---|
+| M-1 | SARTHI launcher icon and the label "SARTHI" |
+| M-3 | Network errors returned as categories and shown in the app language |
+| M-4 | Speech stops when the app leaves the screen |
+| M-5 | T03 help and HELP before sign-in |
+| M-6 | Version 1.0.0+2 |
+| M-9 | Full responsive sweep test |
+| L-1 | HELP for caretakers and before sign-in |
+
+M-10 was already fixed in 3I.1.
+
+**Still open:**
+
+| Kind | Findings |
+|---|---|
+| Critical | C-1 |
+| High | H-1 to H-6 (backend, route data, Nepali review) |
+| Medium | M-2 (artwork, see §11), M-7, M-8 |
+| Low | L-2 to L-5 |
+
+The 3I.2A records are in PROGRESS.md and FD44.
+
+## 11. Artwork review (3I.2A)
+
+No approval for these items is recorded in DECISIONS.md. All seven stay in
+the ignored `pending-assets/` folder and keep their Material icons. None is
+bundled; the release APK contains only `place`, `bus`, `done`, `help` and
+the logo.
+
+| Artwork | Figma | Fallback icon | Where it appears | Needs |
+|---|---|---|---|---|
+| home | `1:46` | `home_outlined` | Saved-place pictures for the "home" kind: D01 picture cards, J01, C12, C13/X01 kind picker | Provenance confirmed (it resembles a published emoji style), or a replacement |
+| centre | `1:85` | `school_outlined` | Same, for the "centre" kind | Same |
+| market | `1:100` | `storefront_outlined` | Same, for the "market" kind | Same |
+| walk | `1:120` | `directions_walk` | Walking steps (J03), practice intro | Same |
+| person | `1:139` | `person_outline` | S02 role card, registration, C06, L05, L07, journey steps | Source and licence confirmed |
+| caregiver | `1:143` | `family_restroom` | S02 role card, registration, T10, N02, journey sharing screen, H02 | Source and licence confirmed |
+| phone | `1:136` | `phone_in_talk_outlined` | Call screen, forgot password, reset code | The above, plus the FD16 panel decision (white artwork on white panels) |
+
+**Reused approved artwork:** the new general and caretaker help screens use
+the approved `help` artwork at the standard 140 dp panel size.

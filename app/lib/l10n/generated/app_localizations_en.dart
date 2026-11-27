@@ -1839,4 +1839,53 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get smsDetailOff => 'Off';
+
+  @override
+  String get askCaretakerHelpAction => 'Ask a caretaker for help';
+
+  @override
+  String get generalHelpTitle => 'Getting help';
+
+  @override
+  String get generalHelpMessage =>
+      'Sarthi cannot contact anyone until you sign in. Ask a person you trust to help you: your caretaker, someone in your family, or a teacher. Show them this screen.';
+
+  @override
+  String get generalHelpPasswordNote =>
+      'If you forgot your password, they can help you make a new one with Forgot password?.';
+
+  @override
+  String get backToSignInAction => 'Back to sign in';
+
+  @override
+  String get caretakerHelpTitle => 'Help for caretakers';
+
+  @override
+  String get caretakerHelpMessage =>
+      'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.';
+
+  @override
+  String get caretakerHelpSafety =>
+      'Sarthi is not an emergency service. If a traveller may be in danger, call them yourself or contact local emergency services.';
+
+  @override
+  String get openAlertsAction => 'Open alerts';
+
+  @override
+  String get apiErrorTimeout =>
+      'The connection took too long. Please try again.';
+
+  @override
+  String get apiErrorNoConnection =>
+      'Could not connect. Check your internet and try again.';
+
+  @override
+  String get apiErrorServiceFailed =>
+      'The service could not finish this. Please try again later.';
+
+  @override
+  String get apiErrorCancelled => 'The request was stopped.';
+
+  @override
+  String get apiErrorUnknown => 'Something went wrong. Please try again.';
 }

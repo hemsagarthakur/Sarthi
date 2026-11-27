@@ -16,7 +16,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
 | 3H | Safety, settings and accessibility | Implementation complete (27/11/2026) — 3H.1 HELP and assistance; 3H.2 text-to-speech and calling; 3H.3 settings and preferences (FD43 approved). Outstanding: phone checks (help, settings, TalkBack, largest font, native speech and dialler) and backend dependencies (SMS and remote notification delivery, server-side preferences) |
-| 3I | Final frontend verification | In Progress — 3I.1 audit and integration readiness (27/11/2026); 3I.2 not started |
+| 3I | Final frontend verification | In Progress — 3I.1 audit and 3I.2A UI refinement done (27/11/2026; FD44 approved). The planned frontend UI is implemented, subject to physical-device testing, TalkBack, artwork approval, native Nepali review, human safety validation and corrections found during backend integration (all pending) |
 
 ## Built screens
 
@@ -1538,3 +1538,128 @@ built; no package, code or lockfile change; changes only in
 
 **Next:** 3I.2 is not started. The recommended sequence is in
 FRONTEND_AUDIT.md §9.
+
+## 3I.2A record (27/11/2026) — final UI refinement and frontend corrections
+
+**Checkpoint before this:** 3I.1 audit committed as `e77e7e7`; tree clean.
+FD44 approved in full by the student (27/11/2026); committed as
+"feat: finalize frontend UI accessibility and branding".
+
+**Corrections (audit findings):**
+- **M-5, L-1 — HELP by role (FD44 proposed).**
+  - T03 has **Ask a caretaker for help**. It opens general help
+    (`/help?role=…`), which tells the person to ask someone they trust and
+    to show them the screen.
+  - It shows no account data and no numbers, and sends nothing.
+  - It offers Back to sign in and Forgot password.
+  - HELP before sign-in opens the same guidance.
+  - Caretaker HELP opens a guidance screen (`/caretaker/help`) that links to
+    Alerts and never raises an alert.
+  - Traveller H02 is unchanged; practice isolation is unchanged.
+- **M-4 — speech lifecycle.**
+  - `SarthiApp` stops speech on every lifecycle state except resumed, and
+    never restarts it.
+  - `SpeechController` also cancels a speak that is still starting.
+  - Navigation, language and journey cancellation are unchanged.
+- **M-1 — branding.**
+  - Launcher icons are redrawn from the logo vector (Figma `1:41`, read from
+    the SVG export).
+  - Legacy icons at mdpi–xxxhdpi, plus an adaptive icon (Android 8.0+) with
+    background #DAD0C7 and foreground and monochrome layers inside the safe
+    zone.
+  - Generated locally with Pillow; no package added.
+  - The label is "SARTHI"; `com.sarthi.sarthi` is unchanged.
+- **M-6 — versioning.**
+  - The version is 1.0.0+2 (versionName 1.0.0, versionCode 2).
+  - Policy (FD44): the build number goes up by one for every tester APK.
+  - The checkpoint folder and the progress record name the build and its
+    base commit.
+  - The version name stays 1.0.0 until a release.
+- **M-3 — localized network errors.**
+  - `ApiClient.classifyError` returns an `ApiErrorKind`.
+  - `utils/api_error_labels.dart` gives the wording in the app language
+    (5 new keys in EN and NE).
+  - No screen uses it yet.
+- **M-9 — full sweep test.** Done (see the tests below).
+
+**Reviews with no code change:**
+- **Artwork (M-2, L-2).** No new approval is recorded, so all seven items
+  keep their Material icons and stay in the ignored pending folder:
+
+  | Item | Figma node | Status |
+  |---|---|---|
+  | home | `1:46` | Provenance not confirmed |
+  | centre | `1:85` | Provenance not confirmed |
+  | market | `1:100` | Provenance not confirmed |
+  | walk | `1:120` | Provenance not confirmed |
+  | person (traveller) | `1:139` | Source and licence not confirmed |
+  | caregiver | `1:143` | Source and licence not confirmed |
+  | phone | `1:136` | FD16 deferred |
+
+  The new help screens reuse the approved help artwork. Details are in
+  FRONTEND_AUDIT.md §11.
+- **Localization.**
+  - 533 keys, with EN/NE parity and none unused.
+  - The 18 identical values are language names or placeholder-only
+    patterns (L-5).
+  - Terminology is consistent: caretaker/हेरचाहकर्ता, alert/सूचना,
+    trip/journey/यात्रा, sign in/साइन इन, and no "caregiver" or "log in".
+  - The native Nepali review is still pending.
+- **UI consistency (code level).**
+  - Every colour, font size and button height comes from `lib/theme`.
+  - The only fixed size is in the debug-only foundation screen.
+  - Buttons share one style, with 68 dp main buttons and a 48 dp minimum.
+  - The new screens reuse `StatusMessageLayout`.
+  - No confirmed inconsistency was found, so nothing else changed.
+  - A visual comparison against Figma on a phone is still manual.
+
+**Tests:** 543 pass (+78).
+- `lifecycle_help_test` (21): lifecycle states in Android order, no
+  restart, a pending speak cancelled, HELP for each role, T03 help content,
+  320 dp/2× in EN/NE.
+- `responsive_sweep_test` (56): 10 signed-out, 21 traveller and 20 caretaker
+  routes.
+  - Run at 320/412/480 dp × normal, 2× and Large text × EN/NE.
+  - Checks: no layout error, no redirect, every button can be scrolled on
+    screen and is ≥48 dp high, and the labelled and Android tap-target
+    guidelines.
+  - Plus sign-in and reset forms with a 300 px keyboard.
+- The 3H.1 assistance test now expects the FD44 behaviour.
+- Foundation test: error categories and their wording in both languages.
+- Not covered by the sweep: journey steps, arrival and confirmation results
+  (they need data from earlier screens; their module tests cover them).
+- Mocked native services only: no claim about native speech, the dialler,
+  TalkBack or device fonts.
+
+**Gate:**
+- Format clean (235 files), analysis clean, 543/543 tests, debug APK built.
+- Changes only in `app/` and `docs/frontend/`.
+- The only pubspec change is the version; the lockfile is unchanged; no
+  backend file touched.
+
+**Testing APKs** — `app/build/sarthi-testing/checkpoint-3i2a-build2/`:
+
+| File | Size | SHA-256 |
+|---|---|---|
+| `sarthi-prototype-1.0.0-build2-3i2a-arm64-v8a.apk` | 19,712,598 bytes | `68c5e01c05e641e2240a77f0e73b2ebb18b00b09f7ac2bb93649686bfbef0fe8` |
+| `sarthi-prototype-1.0.0-build2-3i2a-universal.apk` | 54,400,960 bytes | `8e39a6d18df51b7d2c7a0db5214b666803b6bb7bf037a10bb64cee7913b51eb0` |
+
+- Both are release builds with the HTTPS placeholder define.
+- versionCode 2, label "SARTHI", adaptive icon.
+- Same debug certificate (`2038b4e4…`), so they install over build 1.
+- Permissions: INTERNET only (plus AndroidX's internal receiver
+  permission).
+- `libapp.so` contains the placeholder and no localhost URL or debug
+  routes. The one bare `localhost` token is a Dart runtime symbol, also in
+  build 1.
+- Only the four approved artwork images and the logo are bundled.
+- The previous APKs are unchanged (checksums match).
+- Built from the working tree (base `e77e7e7`).
+- **Not launched (no device).**
+
+**Outstanding:**
+- Every Part 2 device check, including the new ones: launcher icon on
+  device, speech on Home, T03 help.
+- Native Nepali review; human safety review of the help wording.
+- Artwork approvals (temporary Material icons stay until licensing is
+  confirmed, FD44).

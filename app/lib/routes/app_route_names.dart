@@ -115,6 +115,16 @@ abstract final class AppRoutePaths {
   static const travellerUnlinked = '/traveller/unlinked';
 
   /// H02 help, the assistance screen for one situation and H06 sent (3H.1).
+  /// General help before sign-in (3I.2A): guidance only, no account data
+  /// and nothing sent. [role] (from an account screen) adds "Back to sign
+  /// in" and "Forgot password?".
+  static const generalHelp = '/help';
+  static String generalHelpFor(UserRole role) =>
+      '$generalHelp?role=${role.name}';
+
+  /// Caretaker guidance opened by HELP (3I.2A); sends nothing.
+  static const caretakerHelp = '/caretaker/help';
+
   static const travellerHelp = '/traveller/help';
   static String travellerAssist(AssistKind kind) =>
       '/traveller/help/${kind.segment}';

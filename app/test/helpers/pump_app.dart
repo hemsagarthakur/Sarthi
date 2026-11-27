@@ -26,6 +26,9 @@ Future<AppState> pumpApp(
   String language = 'en',
   Size size = figmaPhone,
   double textScale = 1,
+
+  /// Height of a simulated on-screen keyboard.
+  double keyboardHeight = 0,
   AuthService? authService,
   PlacesService? placesService,
   PlaceRequestService? placeRequestService,
@@ -50,7 +53,10 @@ Future<AppState> pumpApp(
 
   await tester.pumpWidget(
     MediaQuery(
-      data: MediaQueryData(textScaler: TextScaler.linear(textScale)),
+      data: MediaQueryData(
+        textScaler: TextScaler.linear(textScale),
+        viewInsets: EdgeInsets.only(bottom: keyboardHeight),
+      ),
       child: SarthiApp(
         appState: state,
         authService: authService,

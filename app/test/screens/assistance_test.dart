@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:sarthi/screens/caretaker/help/caretaker_help_screen.dart';
+import 'package:sarthi/screens/common/general_help/general_help_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
@@ -153,10 +155,12 @@ void main() {
   testWidgets('HELP opens H02 for travellers only', (tester) async {
     final w = World();
     await open(tester, w);
-    // Not signed in: HELP stays inactive.
+    // Not signed in: HELP opens general guidance, never H02 (FD44).
     go(tester, AppRoutePaths.travellerSignIn);
     await tester.pumpAndSettle();
-    expect(helpButton(tester).onPressed, isNull);
+    await tap(tester, 'help-button');
+    expect(find.byType(GeneralHelpScreen), findsOneWidget);
+    expect(find.text('Help is here'), findsNothing);
 
     await signIn(tester, w, traveller);
     await tap(tester, 'help-button');
@@ -179,8 +183,11 @@ void main() {
     await tester.pumpAndSettle();
     await tap(tester, 'sign-out');
     await tap(tester, 'confirm-sign-out');
+    // Caretakers get their own guidance screen, which sends nothing.
     await signIn(tester, w, carer);
-    expect(helpButton(tester).onPressed, isNull);
+    await tap(tester, 'help-button');
+    expect(find.byType(CaretakerHelpScreen), findsOneWidget);
+    expect(find.text('Help is here'), findsNothing);
   });
 
   testWidgets('a help request is shown as sent only after the service', (

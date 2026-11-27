@@ -35,7 +35,7 @@ phone (see FINAL_TESTING_CHECKLIST.md).
 | S02 | `1:208` | role · Who are you? | `onboarding/role_choice/` | Implemented | — |
 | T01 | `1:256` | login · Welcome back | `authentication/sign_in/` (traveller) | Implemented | FD9, FD26 |
 | T02 | `1:295` | password · Enter your password | Sample-account demo; real sign-in uses T01 only | Omitted | FD23, FD27 |
-| T03 | `1:333` | password-error · Try again | `authentication/sign_in_failed/` — Try again, Forgot password? | Implemented, **"Ask caregiver for help" missing** | FD28 moved it to 3H; not delivered (audit issue M-5) |
+| T03 | `1:333` | password-error · Try again | `authentication/sign_in_failed/` — Try again, Ask a caretaker for help (→ `common/general_help/`), Forgot password? | Implemented (3I.2A) | FD44 proposed: guidance only; nothing sent before sign-in |
 | T04 | `1:370` | register · Create your account | `authentication/register/` (real form, no sample fill) | Implemented | FD23, FD27 |
 | T05 | `1:407` | register-check · Check your details | `authentication/register_review/` | Implemented | FD27 |
 | T06 | `1:441` | reset · Reset password | `authentication/forgot_password/` (honest "not available" from mock) | Implemented | FD28 |
@@ -216,8 +216,8 @@ There are also two unlinking screens with no frame: `common/unlink_confirm/` and
 | Omitted by approved decision | 4 | T02, H04, H05, E09 |
 | **Total** | **117** | |
 
-No frame lacks a screen. The only missing **action** is "Ask caregiver for
-help" on T03, which FD28 moved to 3H and 3H did not deliver.
+No frame lacks a screen. T03's "Ask caregiver for help" action was added in
+3I.2A (guidance only, FD44), so no action is missing.
 
 ## Components and artwork (not screens)
 
@@ -231,7 +231,7 @@ help" on T03, which FD28 moved to 3H and 3H did not deliver.
 | `1:154` | Card / Destination | `PictureCard`, `PictureCardGrid` | Implemented |
 | `75:2641` | Field / account credential | `LabelledTextField` | Implemented |
 | `76:2633` | Row / linked person | `LinkedPersonRow` | Implemented |
-| `1:41` | Original artwork / logo | `assets/images` logo (header, S01) | Implemented |
+| `1:41` | Original artwork / logo | `assets/images` logo (header, S01); Android launcher icon (3I.2A) | Implemented |
 | `1:103`, `1:126`, `1:130`, `1:133` | place, bus, done, help | Original PNG assets | Implemented |
 | `1:46`, `1:85`, `1:100`, `1:120` | home, centre, market, walk | Temporary Material icons; PNGs held in `pending-assets/` (provenance unconfirmed) | **Pending approval** (FD20) |
 | `1:136` | phone | Temporary icon; white-on-white in Figma | **Pending** (FD16 deferred) |

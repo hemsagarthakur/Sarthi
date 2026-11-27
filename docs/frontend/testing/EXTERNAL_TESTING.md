@@ -5,54 +5,53 @@
 > **not** a travel guide for real streets or buses and **not** an emergency
 > service. Do not rely on it to travel or to get help in danger.
 
-**Current testing build: checkpoint 3H.3.** Built 27/11/2026 from commit
-`fd9c5ca` with:
+**Current testing build: checkpoint 3I.2A, version 1.0.0 (build 2).** Built
+27/11/2026 from the `feature/frontend` working tree (base commit `e77e7e7`
+plus the 3I.2A changes, which are awaiting approval to commit). Commands:
 
 ```
 flutter build apk --release --target-platform=android-arm64 --dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid
+flutter build apk --release --dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid
 ```
 
 The address is reserved and never resolves; the prototype makes no network
-calls.
+calls. This is an **internal testing build, not a production release.**
 
-Both this build and the previous one report **version 1.0.0 (build 1)** in
-Android settings; the version was not changed. Tell them apart by file name
-and SHA-256.
-Signed with the developer's debug key — for testing only, not for a store.
-The app appears on the phone as "sarthi". Needs Android 7.0 (API 24) or
-later.
+Android settings → Apps → SARTHI shows **version 1.0.0**; the build number
+is **2** (earlier builds were 1). Version 1.0.0 stays the same until a
+release; the build number goes up by one for every APK given to testers.
+Signed with the developer's debug key, the same certificate as the earlier
+builds, so it installs over them. The app appears on the phone as
+**"SARTHI"** with the SARTHI logo. Needs Android 7.0 (API 24) or later.
 
 ## Which file to install
 
-**Recommended:** `checkpoint-3h3-fd9c5ca/sarthi-prototype-1.0.0-build1-3h3-fd9c5ca-arm64-v8a.apk`
+**Recommended:** `checkpoint-3i2a-build2/sarthi-prototype-1.0.0-build2-3i2a-arm64-v8a.apk`
 - For almost all current 64-bit phones.
-- Size: 19,618,337 bytes (19.62 MB).
-- SHA-256: `13fd467521b0c6c7b8fb5063fdb52113d318f1b8884fd6fa3c275b21d1a0db99`
-  (also in `SHA256SUMS.txt` in that folder).
-- Signed with the same debug certificate as the previous build, so it
-  installs over it.
+- Size: 19,712,598 bytes (19.71 MB).
+- SHA-256: `68c5e01c05e641e2240a77f0e73b2ebb18b00b09f7ac2bb93649686bfbef0fe8`
 
-**Changes since the previous testing build** (`73622cb`, 3H.2 packaging):
-- Settings for travellers (language, text size, journey sharing, trusted
-  caretakers) and caretakers (language, text size, SMS updates, linked
-  travellers).
-- Large text option.
-- Journey sharing default, which can be changed before a trip.
-- The SMS preference is stored, but no SMS is sent.
-- "Sign out?" confirmation for both roles.
-- The "Not ready yet" Settings screen is removed.
+**If unsure which phone type:** `checkpoint-3i2a-build2/sarthi-prototype-1.0.0-build2-3i2a-universal.apk`
+- Works on 64-bit, older 32-bit phones and emulators.
+- Size: 54,400,960 bytes (54.40 MB).
+- SHA-256: `8e39a6d18df51b7d2c7a0db5214b666803b6bb7bf037a10bb64cee7913b51eb0`
 
-**Previous build (`73622cb`), kept unchanged for comparison** (no other
-architectures were rebuilt for 3H.3):
+Both checksums are in `SHA256SUMS.txt` in this folder.
 
-| File | For | Size |
-|---|---|---|
-| `sarthi-prototype-1.0.0-build1-arm64-v8a.apk` | 64-bit phones | 19,578,894 bytes (19.58 MB) |
-| `sarthi-prototype-1.0.0-build1-universal.apk` | Any phone, if unsure | 54,191,535 bytes (54.19 MB) |
-| `sarthi-prototype-1.0.0-build1-armeabi-v7a.apk` | Older 32-bit phones | 17,118,584 bytes (17.12 MB) |
-| `sarthi-prototype-1.0.0-build1-x86_64.apk` | Emulators / Intel devices | 21,013,469 bytes (21.01 MB) |
+**Changes since the previous testing build** (3H.3, `fd9c5ca`, build 1):
+- Launcher icon is the SARTHI logo (adaptive on Android 8.0+, with a
+  themed/monochrome layer); the app name is "SARTHI".
+- After a failed sign-in: **Ask a caretaker for help** explains how to get
+  help from a trusted person. It sends nothing and shows no account details.
+- HELP now works before sign-in (general guidance) and for caretakers (a
+  guidance screen with a link to Alerts). Traveller HELP is unchanged.
+- Listen stops when the app goes to the background or the screen locks, and
+  does not start again by itself.
+- Version build number 2.
 
-Checksums for the previous build are in `SHA256SUMS.txt` next to those files.
+**Earlier builds, kept unchanged:** `checkpoint-3h3-fd9c5ca/` (3H.3) and the
+3H.2 files in this folder's parent. Their checksums still match their own
+`SHA256SUMS.txt` files.
 
 ## Install (Android 7.0 or later)
 
@@ -73,11 +72,16 @@ Use two made-up accounts (no real personal details). Register with a mobile
 number of a phone you own if you want to test Call.
 
 1. The app opens on **Welcome**; Start → choose **I am travelling**.
-2. **Create account** (Traveller), then sign in.
+2. **Create account** (Traveller), then sign in. Try a wrong password once
+   and tap **Ask a caretaker for help**; read it, then go back.
 3. Tap the language pill — screens switch between English and नेपाली.
 4. Tap **Listen** on any screen — it reads aloud; tap **Stop**. Note whether
-   Nepali is spoken or a "no Nepali voice" message appears.
+   Nepali is spoken or a "no Nepali voice" message appears. Tap Listen again
+   and press the phone's Home button: speech should stop and not restart
+   when you come back.
 5. Tap **HELP** — "Help is here"; read the emergency note; tap Back.
+   Also tap HELP on the sign-in screen (before signing in) and as a
+   caretaker: each shows guidance and sends nothing.
 6. **Practice a trip**: step through, try **Pause trip**, **Bus is late**,
    **I missed my stop**, then **End trip** (Keep travelling first).
 7. Profile → **Link a caretaker** — note the code.
@@ -130,8 +134,8 @@ Screenshot attached: yes / no
   Accounts registered with an email have no number to call.
 - Listen depends on the phone's text-to-speech voices; Nepali may be missing.
 - The SMS updates choice is only saved; no SMS or push notification is sent.
-- "Ask caretaker for help" after a failed sign-in is not available yet.
-- The launcher shows the Flutter icon and the name "sarthi".
+- "Ask a caretaker for help" after a failed sign-in gives guidance only;
+  Sarthi cannot contact anyone before sign-in.
 - Some pictures are temporary icons; Nepali wording awaits native review.
 - Signed with a debug key: updates must come from the same developer
   machine; not suitable for Google Play.

@@ -617,3 +617,42 @@ Decision:
 Reason: Gives each role simple, honest settings that respect the phone's
 accessibility settings and the traveller's control over sharing, without
 claiming delivery the prototype cannot perform.
+
+### FD44 — HELP by role, speech lifecycle, launcher branding and build numbers (3I.2A)
+Status: Approved by the student in full (27/11/2026), including temporary
+Material artwork until licensing is confirmed and no new dependencies
+Decision:
+- **HELP by role.**
+  - Signed-in travellers keep H02 and help requests (FD41).
+  - Caretakers get a guidance screen that links to the chosen traveller's
+    Alerts and never raises an alert.
+  - Before sign-in, HELP and T03's **Ask a caretaker for help** open general
+    guidance: ask a trusted person (caretaker, family, teacher) and show
+    them the screen.
+  - It shows no account data or numbers and sends nothing.
+  - From an account screen it offers Back to sign in and Forgot password.
+  - HELP is inactive on the help screens themselves.
+- **Speech lifecycle.** Speech stops whenever the app is not in the
+  foreground (inactive, hidden, paused, detached) and never restarts by
+  itself; the person taps Listen again.
+- **Launcher.**
+  - The icon is the SARTHI logo (`1:41`), redrawn from its vector with
+    Pillow (no package).
+  - The adaptive icon uses the logo's own tile colour #DAD0C7 as background
+    and adds a monochrome layer.
+  - The label is "SARTHI"; the application ID is unchanged.
+- **Versions.**
+  - versionName stays 1.0.0 until a release; versionCode goes up by one for
+    every APK given to testers (now 2).
+  - Each tester build goes in its own `checkpoint-<phase>-build<code>`
+    folder.
+  - PROGRESS.md records the base commit and checksums.
+  - Signing is unchanged (debug key; not a production release).
+- **Network errors.**
+  - `ApiClient` returns a technical category (`ApiErrorKind`).
+  - Screens show the localized wording.
+Reason:
+- Gives every role an honest HELP that never pretends to contact anyone.
+- Stops speech from talking in the background.
+- Makes the app recognisable on the home screen.
+- Lets testers tell builds apart and update in place.

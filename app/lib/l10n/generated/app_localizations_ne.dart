@@ -1845,4 +1845,53 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get smsDetailOff => 'बन्द';
+
+  @override
+  String get askCaretakerHelpAction => 'हेरचाहकर्तासँग सहयोग माग्नुहोस्';
+
+  @override
+  String get generalHelpTitle => 'सहयोग पाउने तरिका';
+
+  @override
+  String get generalHelpMessage =>
+      'साइन इन नगरेसम्म सार्थीले कसैलाई सम्पर्क गर्न सक्दैन। आफूले भरोसा गर्ने व्यक्तिलाई सहयोग माग्नुहोस्: तपाईंको हेरचाहकर्ता, परिवारको कोही, वा शिक्षक। उहाँलाई यो स्क्रिन देखाउनुहोस्।';
+
+  @override
+  String get generalHelpPasswordNote =>
+      'पासवर्ड बिर्सनुभयो भने, पासवर्ड बिर्सनुभयो? बाट नयाँ बनाउन उहाँले सहयोग गर्न सक्नुहुन्छ।';
+
+  @override
+  String get backToSignInAction => 'साइन इनमा फर्कनुहोस्';
+
+  @override
+  String get caretakerHelpTitle => 'हेरचाहकर्ताका लागि सहयोग';
+
+  @override
+  String get caretakerHelpMessage =>
+      'तपाईंका यात्रीका सहयोग अनुरोध र जानकारी सार्थीमा, सूचनाहरू र यात्रा स्क्रिनमा देखिन्छन्। सार्थीले SMS पठाउँदैन र तपाईंका लागि कसैलाई फोन गर्दैन।';
+
+  @override
+  String get caretakerHelpSafety =>
+      'सार्थी आपतकालीन सेवा होइन। यात्री खतरामा हुन सक्छन् भने, आफैँ उहाँलाई फोन गर्नुहोस् वा स्थानीय आपतकालीन सेवामा सम्पर्क गर्नुहोस्।';
+
+  @override
+  String get openAlertsAction => 'सूचनाहरू खोल्नुहोस्';
+
+  @override
+  String get apiErrorTimeout =>
+      'जडानमा धेरै समय लाग्यो। फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorNoConnection =>
+      'जडान हुन सकेन। इन्टरनेट जाँच गरेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorServiceFailed =>
+      'सेवाले यो काम पूरा गर्न सकेन। पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorCancelled => 'अनुरोध रोकियो।';
+
+  @override
+  String get apiErrorUnknown => 'केही गडबड भयो। फेरि प्रयास गर्नुहोस्।';
 }

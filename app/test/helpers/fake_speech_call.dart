@@ -9,6 +9,9 @@ class FakeSpeechService implements SpeechService {
   /// Languages with no installed voice.
   final Set<String> unavailable = {};
   bool broken = false;
+
+  /// When set, [speak] waits for it (speech still starting).
+  Completer<void>? hold;
   final spoken = <(String, String)>[];
   int stops = 0;
   void Function()? _onDone;
@@ -24,6 +27,7 @@ class FakeSpeechService implements SpeechService {
     String text, {
     required String languageCode,
   }) async {
+    await hold?.future;
     if (broken) return SpeechResult.failed;
     if (unavailable.contains(languageCode)) {
       return SpeechResult.languageUnavailable;

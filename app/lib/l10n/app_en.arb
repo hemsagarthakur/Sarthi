@@ -2643,5 +2643,61 @@
   "smsDetailOff": "Off",
   "@smsDetailOff": {
     "description": "Short line under a Settings menu row."
+  },
+  "askCaretakerHelpAction": "Ask a caretaker for help",
+  "@askCaretakerHelpAction": {
+    "description": "T03 button: opens simple guidance; sends nothing."
+  },
+  "generalHelpTitle": "Getting help",
+  "@generalHelpTitle": {
+    "description": "Help before sign-in (no account data)."
+  },
+  "generalHelpMessage": "Sarthi cannot contact anyone until you sign in. Ask a person you trust to help you: your caretaker, someone in your family, or a teacher. Show them this screen.",
+  "@generalHelpMessage": {
+    "description": "Help before sign-in."
+  },
+  "generalHelpPasswordNote": "If you forgot your password, they can help you make a new one with Forgot password?.",
+  "@generalHelpPasswordNote": {
+    "description": "Help before sign-in, shown when the role is known."
+  },
+  "backToSignInAction": "Back to sign in",
+  "@backToSignInAction": {
+    "description": "Return to the sign-in screen."
+  },
+  "caretakerHelpTitle": "Help for caretakers",
+  "@caretakerHelpTitle": {
+    "description": "Caretaker HELP screen."
+  },
+  "caretakerHelpMessage": "Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.",
+  "@caretakerHelpMessage": {
+    "description": "Caretaker HELP screen."
+  },
+  "caretakerHelpSafety": "Sarthi is not an emergency service. If a traveller may be in danger, call them yourself or contact local emergency services.",
+  "@caretakerHelpSafety": {
+    "description": "Caretaker HELP screen."
+  },
+  "openAlertsAction": "Open alerts",
+  "@openAlertsAction": {
+    "description": "Caretaker HELP: opens the alert list for the chosen traveller."
+  },
+  "apiErrorTimeout": "The connection took too long. Please try again.",
+  "@apiErrorTimeout": {
+    "description": "Network error: the request timed out."
+  },
+  "apiErrorNoConnection": "Could not connect. Check your internet and try again.",
+  "@apiErrorNoConnection": {
+    "description": "Network error: no connection to the service."
+  },
+  "apiErrorServiceFailed": "The service could not finish this. Please try again later.",
+  "@apiErrorServiceFailed": {
+    "description": "Network error: the service returned an error."
+  },
+  "apiErrorCancelled": "The request was stopped.",
+  "@apiErrorCancelled": {
+    "description": "Network error: the request was cancelled."
+  },
+  "apiErrorUnknown": "Something went wrong. Please try again.",
+  "@apiErrorUnknown": {
+    "description": "Network error: any other failure."
   }
 }

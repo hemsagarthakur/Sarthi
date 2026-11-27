@@ -2,6 +2,9 @@ import 'package:dio/dio.dart';
 
 import '../config/app_config.dart';
 
+/// Technical error categories, kept separate from the localized wording.
+enum ApiErrorKind { timeout, noConnection, serviceFailed, cancelled, unknown }
+
 /// Configured transport only; endpoints and authentication are later phases.
 class ApiClient {
   ApiClient(AppConfig config)
@@ -15,23 +18,18 @@ class ApiClient {
 
   final Dio dio;
 
-  /// Returns safe categories without exposing URLs, headers or response bodies.
-  static String describeError(DioException error) {
-    switch (error.type) {
-      case DioExceptionType.connectionTimeout:
-      case DioExceptionType.sendTimeout:
-      case DioExceptionType.receiveTimeout:
-        return 'The connection timed out. Please try again.';
-      case DioExceptionType.connectionError:
-        return 'Could not connect. Check your connection and try again.';
-      case DioExceptionType.badResponse:
-        return 'The service could not complete the request.';
-      case DioExceptionType.cancel:
-        return 'The request was cancelled.';
-      default:
-        return 'Something went wrong. Please try again.';
-    }
-  }
+  /// Maps a transport failure to a safe category; never exposes URLs,
+  /// headers or response bodies. The screen turns the category into words in
+  /// the app language (see `utils/api_error_labels.dart`).
+  static ApiErrorKind classifyError(DioException error) => switch (error.type) {
+    DioExceptionType.connectionTimeout ||
+    DioExceptionType.sendTimeout ||
+    DioExceptionType.receiveTimeout => ApiErrorKind.timeout,
+    DioExceptionType.connectionError => ApiErrorKind.noConnection,
+    DioExceptionType.badResponse => ApiErrorKind.serviceFailed,
+    DioExceptionType.cancel => ApiErrorKind.cancelled,
+    _ => ApiErrorKind.unknown,
+  };
 
   void dispose() => dio.close(force: true);
 }

@@ -45,7 +45,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
 | 3G — Routes and journey navigation | Implementation complete — device milestone 4 and verified route data outstanding |
 | 3H — Safety, settings and accessibility | Implementation complete — phone checks (help, settings, TalkBack, largest font, speech and calling) and backend SMS/notification delivery outstanding |
-| 3I — Final frontend verification | In Progress — 3I.1 audit and integration readiness done; 3I.2 not started |
+| 3I — Final frontend verification | In Progress — 3I.1 audit done; 3I.2A UI refinement done (FD44 approved); UI implementation complete, subject to device testing, artwork approval, Nepali review and integration corrections |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -182,6 +182,20 @@ sent yet. Format, analysis, 465 tests and the debug APK build pass.
 New ARM64 testing APK in
 `build/sarthi-testing/checkpoint-3h3-fd9c5ca/`. No build has run on a phone
 yet.
+
+3I.2A (27/11/2026):
+- After a failed sign-in, **Ask a caretaker for help** gives guidance only.
+- HELP works before sign-in (guidance) and for caretakers (guidance and
+  Alerts).
+- Listen stops when the app leaves the screen.
+- The launcher shows the SARTHI logo and the name "SARTHI".
+- Version 1.0.0+2.
+- Network error wording is localized.
+- A responsive sweep tests every screen template at 320/412/480 dp with
+  normal, 2× and Large text in both languages.
+- Format, analysis, 543 tests and the debug APK pass.
+- Testing APKs (ARM64 and universal) are in
+  `build/sarthi-testing/checkpoint-3i2a-build2/`. Not run on a phone.
 
 ### External testing APKs (27/11/2026)
 

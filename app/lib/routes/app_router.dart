@@ -53,6 +53,8 @@ import '../screens/common/foundation_screen.dart';
 import '../screens/common/navigation_verification_screen.dart';
 import '../screens/caretaker/settings/caretaker_settings_screen.dart';
 import '../screens/caretaker/sms_settings/sms_settings_screen.dart';
+import '../screens/caretaker/help/caretaker_help_screen.dart';
+import '../screens/common/general_help/general_help_screen.dart';
 import '../screens/common/settings_language/settings_language_screen.dart';
 import '../screens/common/sign_out/sign_out_screen.dart';
 import '../screens/common/text_size/text_size_screen.dart';
@@ -111,6 +113,18 @@ abstract final class AppRouter {
         builder: (context, state) => const RoleChoiceScreen(),
       ),
       for (final step in AuthStep.values) _authRoute(step),
+      GoRoute(
+        path: AppRoutePaths.generalHelp,
+        builder: (context, state) => GeneralHelpScreen(
+          role: UserRole.values
+              .where((r) => r.name == state.uri.queryParameters['role'])
+              .firstOrNull,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerHelp,
+        builder: (context, state) => const CaretakerHelpScreen(),
+      ),
       GoRoute(
         path: AppRoutePaths.home(UserRole.traveller),
         builder: (context, state) => const TravellerHomeScreen(),

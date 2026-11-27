@@ -5,12 +5,13 @@ import '../../../constants/app_artwork.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/user_role.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../widgets/listen_help_row.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/status_message_layout.dart';
 
-/// T03 "Try your password again" (Figma `1:333`), for both roles. Figma's
-/// "Ask caregiver for help" joins the HELP flow in 3H; until then the second
-/// action offers password recovery.
+/// T03 "Try your password again" (Figma `1:333`), for both roles: Try
+/// again, Figma's "Ask caregiver for help" (general guidance before sign-in,
+/// nothing sent; FD44) and password recovery.
 class SignInFailedScreen extends StatelessWidget {
   const SignInFailedScreen({super.key, required this.role});
 
@@ -31,6 +32,13 @@ class SignInFailedScreen extends StatelessWidget {
           onPressed: () => context.canPop()
               ? context.pop()
               : context.go(AppRoutePaths.auth(role, AuthStep.signIn)),
+        ),
+        SarthiButton(
+          key: const Key('sign-in-failed-help'),
+          label: l10n.askCaretakerHelpAction,
+          icon: ListenHelpRow.helpIcon,
+          variant: SarthiButtonVariant.secondary,
+          onPressed: () => context.push(AppRoutePaths.generalHelpFor(role)),
         ),
         SarthiButton(
           key: const Key('sign-in-failed-forgot'),

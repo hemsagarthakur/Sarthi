@@ -3211,6 +3211,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Off'**
   String get smsDetailOff;
+
+  /// T03 button: opens simple guidance; sends nothing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask a caretaker for help'**
+  String get askCaretakerHelpAction;
+
+  /// Help before sign-in (no account data).
+  ///
+  /// In en, this message translates to:
+  /// **'Getting help'**
+  String get generalHelpTitle;
+
+  /// Help before sign-in.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi cannot contact anyone until you sign in. Ask a person you trust to help you: your caretaker, someone in your family, or a teacher. Show them this screen.'**
+  String get generalHelpMessage;
+
+  /// Help before sign-in, shown when the role is known.
+  ///
+  /// In en, this message translates to:
+  /// **'If you forgot your password, they can help you make a new one with Forgot password?.'**
+  String get generalHelpPasswordNote;
+
+  /// Return to the sign-in screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to sign in'**
+  String get backToSignInAction;
+
+  /// Caretaker HELP screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Help for caretakers'**
+  String get caretakerHelpTitle;
+
+  /// Caretaker HELP screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.'**
+  String get caretakerHelpMessage;
+
+  /// Caretaker HELP screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi is not an emergency service. If a traveller may be in danger, call them yourself or contact local emergency services.'**
+  String get caretakerHelpSafety;
+
+  /// Caretaker HELP: opens the alert list for the chosen traveller.
+  ///
+  /// In en, this message translates to:
+  /// **'Open alerts'**
+  String get openAlertsAction;
+
+  /// Network error: the request timed out.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection took too long. Please try again.'**
+  String get apiErrorTimeout;
+
+  /// Network error: no connection to the service.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect. Check your internet and try again.'**
+  String get apiErrorNoConnection;
+
+  /// Network error: the service returned an error.
+  ///
+  /// In en, this message translates to:
+  /// **'The service could not finish this. Please try again later.'**
+  String get apiErrorServiceFailed;
+
+  /// Network error: the request was cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was stopped.'**
+  String get apiErrorCancelled;
+
+  /// Network error: any other failure.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get apiErrorUnknown;
 }
 
 class _AppLocalizationsDelegate

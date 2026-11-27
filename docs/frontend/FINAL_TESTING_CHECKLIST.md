@@ -1,8 +1,10 @@
-# Testing audit and final testing checklist (Phase 3I.1)
+# Testing audit and final testing checklist (Phase 3I.1, updated 3I.2A)
 
 Audit date 27/11/2026, code at `fd9c5ca`.
 
-**Part 1** reviews the 465 automated tests. **Part 2** is the manual checklist
+**Part 1** reviews the automated tests (465 at 3I.1; 543 after 3I.2A, adding
+`lifecycle_help_test` (21) and `responsive_sweep_test` (56) plus one
+localization test). **Part 2** is the manual checklist
 for a physical Android phone.
 
 **Nothing in Part 2 has been performed yet.** Mark an item passed only after
@@ -70,8 +72,8 @@ There are no API-backed services. When they are added, they need:
 
 | Gap | Priority |
 |---|---|
-| No single 320 dp/2× sweep of **every** route in both languages (only per module) | Medium (3I acceptance) |
-| Speech on app background/resume is not tested and not handled (M-4) | Medium |
+| Sweep of every route template: **added in 3I.2A** (`responsive_sweep_test`: 320/412/480 dp × normal/2×/Large × EN/NE); journey steps, arrival and confirmation results rely on module tests | Covered |
+| Speech on app background/resume: **handled and tested with fakes in 3I.2A** (`lifecycle_help_test`); native behaviour needs E5 | Device check |
 | No test of system Back on root screens (D01/C06 close the app) | Low |
 | Release-mode behaviour (`AppConfig` HTTPS only) is unit-tested; release UI is not run | Covered by the device check |
 | No visual or golden comparison against Figma | Low; covered by the manual visual pass |
@@ -96,8 +98,9 @@ Automated tests assert the wording and logic. A person must still judge it.
 ## Part 2 — Manual testing checklist (physical Android phone)
 
 **Setup**
-- APK: `app/build/sarthi-testing/checkpoint-3h3-fd9c5ca/sarthi-prototype-1.0.0-build1-3h3-fd9c5ca-arm64-v8a.apk`.
-  Check its SHA-256 against `SHA256SUMS.txt` in the same folder.
+- APK (3I.2A, version 1.0.0 build 2): `app/build/sarthi-testing/checkpoint-3i2a-build2/sarthi-prototype-1.0.0-build2-3i2a-arm64-v8a.apk`
+  (or the universal APK in the same folder). Check its SHA-256 against
+  `SHA256SUMS.txt` in that folder.
 - Use made-up names. Use a mobile number only for a phone you own.
 - Data is lost when the app closes, so do each section in one sitting.
 
@@ -107,13 +110,20 @@ Record each item as **Pass / Fail / Not done**, with notes.
 - [ ] A1 Installs on Android 7.0+; "Install unknown apps" prompt understood.
 - [ ] A2 Opens on Welcome with no error screen (checks the release HTTPS
   placeholder).
-- [ ] A3 Launcher icon and name noted (currently the Flutter icon and "sarthi"; M-1).
+- [ ] A3 Launcher shows the SARTHI logo and the name "SARTHI"; on Android 8+
+  the icon is not cropped badly in round or squircle masks; with themed
+  icons on (Android 13+), the monochrome icon is recognisable.
+- [ ] A5 Installs over the previous build (build 1) without uninstalling;
+  Settings → Apps → SARTHI shows version 1.0.0.
 - [ ] A4 Close and reopen: signed out, language and text size kept.
 
 ### B. Onboarding and accounts (both roles)
 - [ ] B1 Start → role choice → each role's sign-in.
 - [ ] B2 Register a traveller (T04 → T05 → registered) and sign in.
 - [ ] B3 Wrong password → T03 → Try again; Forgot password → says not available.
+- [ ] B6 T03 → Ask a caretaker for help: guidance only, no account details or
+  numbers, nothing claimed as sent; Back to sign in and Forgot password work.
+- [ ] B7 HELP before sign-in (role choice, sign-in): general guidance only.
 - [ ] B4 Register a caretaker by email and by mobile.
 - [ ] B5 A traveller account cannot sign in on caretaker sign-in (and the reverse).
 
@@ -139,13 +149,17 @@ Record each item as **Pass / Fail / Not done**, with notes.
 - [ ] D7 Journey progress and history (needs a shared, non-practice trip; not
   possible without route data — record as Not done).
 - [ ] D8 L08 connected account → Unlink → confirm; the other side loses access.
+- [ ] D9 Caretaker HELP: guidance screen; Open alerts goes to Alerts; no
+  alert is created.
 
 ### E. Listen (native speech)
 - [ ] E1 Listen reads the screen in English; the button shows Stop; Stop works.
 - [ ] E2 Speech stops on navigation, language change and step change.
 - [ ] E3 Nepali: spoken, or the "no Nepali voice" message (record which, and the engine).
 - [ ] E4 Nothing is spoken without a tap; the password is never read.
-- [ ] E5 Press Home while speaking: record whether speech continues (M-4).
+- [ ] E5 Press Home while speaking: speech stops and does not restart on
+  return; Listen shows again. Repeat with the screen lock and an incoming
+  call.
 
 ### F. Calling (native dialler)
 - [ ] F1 Traveller HELP → Call: the dialler opens with the caretaker's number;
