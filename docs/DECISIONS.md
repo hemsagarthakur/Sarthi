@@ -478,3 +478,84 @@ Effect on users: Phase 1 now has an auditable completion boundary. The verified
 stack remains a local foundation, not a claim that application schema,
 authentication, domain APIs, deployment, release signing, iOS or later target
 features are complete.
+
+### D35 — Divide Phase 2 into four approval and implementation gates
+Date: 27/11/2026
+Decision: Use 2.1 for schema design/approval, 2.2 for migration infrastructure
+and essential schema implementation, 2.3 for seed data and the database access
+layer, and 2.4 for backend foundation finalization. Keep 2.1 documentation-only
+and do not commit or start 2.2 until the student accepts the proposal.
+Options considered: Implementing the schema in the same checkpoint as its
+design, or keeping one undifferentiated Phase 2.
+Reason: Separate gates allow privacy, authorization, ownership and deletion
+rules to be reviewed before they become persistent database behavior.
+Effect on users: No application behavior changes in 2.1. Later implementation
+has an explicit accepted contract and cannot be presented as complete early.
+
+### D36 — Separate link requests from approved relationships
+Date: 27/11/2026
+Decision: Model a hashed, expiring `link_codes` record, a caretaker-initiated
+`link_requests` record and a unique `traveller_caretaker_links` relationship as
+three separate concepts. Only the identified traveller may approve or decline;
+either linked party may unlink themselves. Support many travellers per
+caretaker and many caretakers per traveller. Defer delegated/supported approval.
+Options considered: Treating a valid short code as immediate access, storing a
+single caretaker on the traveller, or placing request and approved-link state
+in one row.
+Reason: The documented privacy flow says a code grants no access. Separating
+request evidence from the relationship makes pending/declined requests
+non-authorizing and preserves the unique many-to-many access boundary.
+Effect on users: A traveller remains in control of every new relationship, and
+either participant can end their own link without deleting minimal history.
+
+### D37 — Scope sharing consent to one journey and one approved link
+Date: 27/11/2026
+Decision: Keep account linking, journey-progress sharing and GPS consent
+separate. Store an append-only `journey_sharing_consents` interval for each
+grant scope, journey and approved link, with a uniqueness guard allowing at
+most one active interval per scope. GPS is not granted by default and may be
+granted/revoked only by the journey's traveller while the journey and link are
+active. Automatic journey-end/unlink revocation closes the interval without
+deleting its minimal audit fields.
+Options considered: Global location sharing on the user preference, automatic
+GPS access after linking, or one consent covering every caretaker/journey.
+Reason: The student approved explicit per-journey/per-caretaker consent and the
+design says sharing can be stopped. Relationship approval alone is too broad
+for sensitive live location.
+Effect on users: Each caretaker sees only the journey data explicitly shared
+with that relationship; revocation or unlinking immediately removes access.
+
+### D38 — Make raw journey locations ephemeral and defer their table
+Date: 27/11/2026
+Decision: Define `journey_locations` as an optional Phase 8 table, not an
+essential Phase 2.2 table. When implemented, accept samples only during an
+active/paused journey with active location consent. Delete all raw samples when
+the journey ends or no authorized consent remains. Retain non-location journey
+summaries and minimal consent grant/revocation fields, but no historical GPS
+trail, derived path or coordinate logs.
+Options considered: Retaining a configurable location-history window, storing
+GPS in journey events, or creating the raw-location table before the GPS phase.
+Reason: Raw location is unnecessary for the current backend foundation and has
+the highest privacy cost. The approved policy requires immediate purpose-bound
+deletion rather than historical tracking.
+Effect on users: Later live monitoring can work during an explicitly shared
+journey without building a location history after sharing ends.
+
+### D39 — Keep the essential schema small and traveller-scoped
+Date: 27/11/2026
+Decision: Propose 13 essential tables covering accounts/preferences, linking,
+places/routes/steps, journeys/events/consent and alerts/recipients. Enforce
+traveller ownership with composite keys, use generated uniqueness guards for
+pending requests, selectable route versions, active journeys and active consent
+intervals, retain referenced records through inactive/retired state, and use
+idempotent immutable journey events. Defer verification tokens, refresh
+sessions, place requests and raw journey locations to their feature phases;
+those future tables may depend on the essential core, but no essential table
+depends on them.
+Options considered: Creating every possible future integration table now, or a
+minimal schema containing only users and journeys.
+Reason: The selected model covers the documented Sarthi flows and privacy
+boundaries without committing to unselected SMS/push providers or later-phase
+authentication/GPS implementation details.
+Effect on users: Later features have clear data ownership and history while the
+first migration avoids unnecessary personal data and infrastructure.

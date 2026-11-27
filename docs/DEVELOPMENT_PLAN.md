@@ -43,6 +43,10 @@ reference, not evidence that a feature works.
 | 1F.2 — Full-stack integration and native Android verification | Use local Express, ADB reverse and a physical Android device to verify success, failure/recovery and deferred native checks. | Approved device-side connectivity evidence and every deferred Android checklist item pass without exposing secrets or disturbing unrelated processes. |
 | 1F.3 — Final documentation and Phase 1 completion | Review the committed final regressions from 1F.2 and reconcile Phase 1 records without repeating verified work. | Every acceptance gate maps to recorded evidence; limitations and next phase are explicit; Phase 1 is marked Completed. |
 | 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
+| 2.1 — Database schema design and planning | Reconcile requirements; propose essential and future tables, relationships, authorization boundaries, indexes, deletion policy, Mermaid ER diagram and data dictionary. | Student accepts the documentation-only proposal and its privacy rules; no SQL, tables, seeds, APIs or tests are created/run. |
+| 2.2 — Migration infrastructure and schema implementation | Select a migration mechanism and implement the approved essential schema through an authorized migration workflow. | Forward and rollback verification matches the approved dictionary; the runtime account remains DML-only. |
+| 2.3 — Seed data and database access layer | Add clearly labelled non-production seed data and parameterized repositories/services for approved tables. | Deterministic seed and database checks pass; prototype routes are not represented as verified production data. |
+| 2.4 — Backend foundation finalization | Finalize validation, transactions, authorization boundaries and API contracts for the database foundation. | Backend/database tests cover validation, errors and access control without implementing later feature phases prematurely. |
 | 3 — Flutter UI foundation | Build shared accessible components and app flows from the design system. | Screens match documented IDs; semantics, contrast, scaling and widget tests reviewed. |
 | 4 — Authentication and registration | Implement traveller/caretaker sign-up and sign-in using JWT and bcrypt. | Auth tests cover success, failure, token handling and role authorization. |
 | 5 — Profiles and account linking | Implement profiles and consent-based linking. | Traveller approval and revocation are enforced and tested. |
@@ -420,3 +424,26 @@ features remain unimplemented; and Phase 3 UI work remains unmerged in its
 separate worktree. Existing toolchain warnings remain recorded. Phase 2 —
 database and backend foundation — is the next sequential phase and will define
 core schema migrations and API contracts. No Phase 2 work began here.
+
+Phase 2.1 began on 27/11/2026 as a documentation-only design checkpoint. Phase
+2 is split into four explicit gates: schema design/approval (2.1), migration
+infrastructure and essential schema implementation (2.2), seed data and the
+database access layer (2.3), and backend foundation finalization (2.4). The
+proposal defines 13 essential tables for accounts/preferences, request-based
+many-to-many linking, familiar places/routes/steps, journeys/events/consent and
+alerts/recipients. Four tables are explicitly deferred: verification tokens,
+refresh sessions, place requests and ephemeral raw journey locations.
+
+The student approved the authorization and privacy basis before the proposal:
+caretakers initiate requests; only travellers approve or decline; either party
+can unlink; linking never grants GPS access; supported/delegated approval is
+future scope; and GPS is opt-in for each journey and linked caretaker. Raw GPS
+samples are deleted when the journey ends or no authorized location consent
+remains, while non-location summaries and minimal consent audit records may be
+retained. The proposal is recorded in `database/SCHEMA_DESIGN.md` and
+`database/DATA_DICTIONARY.md`. After student approval, the final consistency
+review strengthened composite ownership foreign keys, pending-request and
+active-journey uniqueness, append-only consent intervals, revocation/deletion
+behavior and the one-way dependency from future tables to the essential core.
+No SQL, schema object, seed, API, Flutter file or test changed or ran. Phase 2.1
+is Completed; Phase 2.2 has not started and requires separate authorization.

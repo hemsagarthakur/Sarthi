@@ -6,6 +6,12 @@ Phase 1E uses a local MySQL database named `sarthi`, with `utf8mb4` and
 loopback host. Phase 1E.2 created the database and restricted account but no
 tables, seed data or application schema.
 
+Phase 2.1 now has an approved documentation-only schema design. See
+[SCHEMA_DESIGN.md](SCHEMA_DESIGN.md) for scope, relationships, authorization
+and deletion policy, and [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for approved
+columns, keys, constraints and indexes. Phase 2.1 is **Completed**. These files
+are not migrations and have not changed the database.
+
 The student manually verified MySQL 9.5.0 at `127.0.0.1:3306`, the configured
 character set and collation, the exact account host, its four schema-level
 privileges, successful restricted-user authentication, `SELECT 1`, and an

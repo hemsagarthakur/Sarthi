@@ -68,8 +68,10 @@ because variants reuse layouts.
 
 Phase 1 project initialization is Completed across 1A–1F. Phase 1F.3 closed
 the evidence and documentation gate on 27/11/2026 without repeating the final
-regressions already recorded in 1F.2. Phase 2 is the next sequential phase on
-`main`; Phase 3 frontend work continues independently on its unmerged branch.
+regressions already recorded in 1F.2. Phase 2 has started on `main` with the
+documentation-only 2.1 schema design, which is now approved and Completed. No
+table, migration, seed record or application API has been created. Phase 3
+frontend work continues independently on its unmerged branch.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
@@ -120,7 +122,11 @@ The detailed phase scope and verification gates are in
 | 1F.1 | Context recovery, integration preflight and connectivity preparation | Completed |
 | 1F.2 | Full-stack integration and native Android verification | Completed |
 | 1F.3 | Final documentation and Phase 1 completion | Completed |
-| 2 | Database and backend foundation | Next |
+| 2 | Database and backend foundation | In Progress |
+| 2.1 | Database schema design and planning | Completed |
+| 2.2 | Migration infrastructure and schema implementation | Pending |
+| 2.3 | Seed data and database access layer | Pending |
+| 2.4 | Backend foundation finalization | Pending |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Pending |
 | 5 | Profiles and account linking | Pending |
@@ -592,12 +598,45 @@ will define the first application schema, migrations and API contracts. Phase
   concern iOS rather than the Android baseline.
 - **1F.3 evidence review (27/11/2026):** All Phase 1 records and acceptance
   criteria reconcile with committed verification evidence. Phase 1 and 1F are
-  Completed; Phase 2 is next.
+  Completed; Phase 2 was the next phase at that checkpoint.
 - **1C.3 build note:** Two interrupted build attempts tried to prepare CMake
   3.22.1 and Android Platform 34. Platform 34 completed installation before the
   process stopped; CMake remains incomplete. The final build succeeded without
   JNI/CMake using the reviewed lockfile. No SDK or toolchain version was changed
   manually. See decision D8 before upgrading the locked Android implementations.
+
+### Phase 2.1 approved schema design (27/11/2026)
+
+Phase 2 is divided into four checkpoints: 2.1 schema design and planning, 2.2
+migration infrastructure and schema implementation, 2.3 seed data and the
+database access layer, and 2.4 backend foundation finalization. The proposed
+schema and complete data dictionary are in
+[`database/SCHEMA_DESIGN.md`](database/SCHEMA_DESIGN.md) and
+[`database/DATA_DICTIONARY.md`](database/DATA_DICTIONARY.md).
+
+The essential proposal covers accounts and accessibility preferences;
+caretaker-initiated link requests with traveller-only decisions; unique
+many-to-many traveller/caretaker links; traveller-owned places, verified route
+options and bilingual ordered steps; journey state and idempotent progress
+events; per-journey/per-link sharing consent; and alerts with per-caretaker
+delivery/acknowledgement. Authentication tokens, refresh sessions, place
+requests and raw journey locations are documented as optional later-phase
+tables rather than included in the essential Phase 2.2 migration.
+
+The approved privacy boundary keeps GPS disabled by default and separate from
+account linking. Location requires explicit consent for one journey and one
+approved link, is valid only while the journey and link remain active, and can
+be revoked by the traveller. Raw samples must be deleted when the journey ends
+or no authorized location consent remains; journey summaries and minimal
+consent audit fields contain no coordinates and may remain. Historical GPS
+trails are prohibited.
+
+The student approved the architecture, and a final consistency review tightened
+cross-owner foreign keys, account-link/request uniqueness, one-active-journey
+enforcement and append-only consent intervals. Optional later tables depend on
+the essential core; no essential table depends on an optional table. No SQL was
+executed and no automated test was run in 2.1, as required. Phase 2.1 is
+**Completed**. Phase 2.2 remains Pending and requires a separate instruction.
 
 ## Basic development instructions
 
