@@ -9,11 +9,14 @@ import 'package:sarthi/services/account_link_service.dart';
 import 'package:sarthi/services/journey_monitor_service.dart';
 import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
+import 'package:sarthi/services/call_service.dart';
 import 'package:sarthi/services/route_service.dart';
+import 'package:sarthi/services/speech_service.dart';
 import 'package:sarthi/services/trip_history_service.dart';
 import 'package:sarthi/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'fake_speech_call.dart';
 import 'pump_sarthi.dart';
 
 /// Pumps the whole app (real router and providers) opened at [location].
@@ -31,6 +34,8 @@ Future<AppState> pumpApp(
   JourneyMonitorService? journeyMonitorService,
   AlertService? alertService,
   RouteService? routeService,
+  SpeechService? speechService,
+  CallService? callService,
 }) async {
   SharedPreferences.setMockInitialValues({
     PreferenceKeys.languageCode: language,
@@ -56,6 +61,9 @@ Future<AppState> pumpApp(
         journeyMonitorService: journeyMonitorService,
         alertService: alertService,
         routeService: routeService,
+        // Fakes by default: tests never reach the native plugins.
+        speechService: speechService ?? FakeSpeechService(),
+        callService: callService ?? FakeCallService(),
         initialLocation: location,
       ),
     ),

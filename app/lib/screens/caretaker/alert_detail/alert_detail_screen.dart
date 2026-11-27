@@ -230,9 +230,7 @@ class _AlertDetailScreenState extends State<AlertDetailScreen> {
               key: const Key('alert-call'),
               label: l10n.callTravellerAction(name),
               icon: Icons.phone_outlined,
-              onPressed: () => context.push(
-                AppRoutePaths.caretakerNotReady(CaretakerFeature.call),
-              ),
+              onPressed: () => context.push(AppRoutePaths.caretakerCall),
             ),
             if (alert.isOpen)
               SarthiButton(

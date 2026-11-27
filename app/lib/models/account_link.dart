@@ -13,6 +13,8 @@ class AccountLink {
     required this.caretakerId,
     required this.caretakerName,
     required this.status,
+    this.travellerPhone,
+    this.caretakerPhone,
   });
 
   final String id;
@@ -22,6 +24,11 @@ class AccountLink {
   final String caretakerName;
   final LinkStatus status;
 
+  /// The mobile number each person signed up with, when they used one;
+  /// shown and dialled only to the other side of an active link (3H.2).
+  final String? travellerPhone;
+  final String? caretakerPhone;
+
   AccountLink withStatus(LinkStatus value) => AccountLink(
     id: id,
     travellerId: travellerId,
@@ -29,6 +36,8 @@ class AccountLink {
     caretakerId: caretakerId,
     caretakerName: caretakerName,
     status: value,
+    travellerPhone: travellerPhone,
+    caretakerPhone: caretakerPhone,
   );
 }
 

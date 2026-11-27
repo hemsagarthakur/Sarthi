@@ -563,3 +563,32 @@ Decision:
 Reason: Gives quick, calm help without inventing directions or claiming
 emergency response or delivery, and keeps journey information under the
 traveller's control.
+
+### FD42 — Text-to-speech and phone calling (3H.2)
+Status: Approved by the student in full (27/11/2026), including flutter_tts
+4.2.5 and url_launcher 6.3.3, immediate Listen, the Android dialler, removing
+the simulated answered/no-answer screens, authorized contact lookup with
+revalidation, honest call messages and practice isolation; native-device
+verification remains pending
+Decision:
+- Packages: flutter_tts 4.2.5 and url_launcher 6.3.3 (approved in
+  principle; licences MIT and BSD-3-Clause). Both sit behind
+  `SpeechService` and `CallService` so tests use fakes.
+- Listen speaks the current screen's main text directly (no E09 screen),
+  shows "Stop" while speaking, and stops on navigation, language change and
+  journey changes. A missing Nepali/English voice is explained in a dialog;
+  the person can add a voice in the phone's settings.
+- Calling opens Android's dialler with the number (`tel:`); the person
+  presses call. No CALL_PHONE permission. H03/C11's demo controls and H04/H05
+  (answered / no answer) are not built, because the app cannot know the
+  outcome; the call screen says so and offers Send help request.
+- Phone numbers are the mobile numbers people signed up with, kept on the
+  link and given only to the other side of an active link. Email sign-ups
+  have no callable number ("<name> has no phone number in Sarthi"). The
+  number is shown masked.
+- Traveller call buttons sit where Figma has "Call Mum" (H02, H01/assistance,
+  P01 late bus, H06); caretaker calls from C07, C08, C09, C10.
+- Practice never opens the dialler.
+Reason: Uses the phone's own speech and dialler with no paid or cloud
+services, keeps the person in control of every call, and never claims an
+outcome the app cannot see.

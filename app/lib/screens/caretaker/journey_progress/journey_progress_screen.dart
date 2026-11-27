@@ -74,8 +74,7 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
       key: const Key('journey-call'),
       label: l10n.callTravellerAction(name),
       icon: Icons.phone_outlined,
-      onPressed: () =>
-          context.push(AppRoutePaths.caretakerNotReady(CaretakerFeature.call)),
+      onPressed: () => context.push(AppRoutePaths.caretakerCall),
     );
     final checkAgain = SarthiButton(
       key: const Key('journey-check-again'),

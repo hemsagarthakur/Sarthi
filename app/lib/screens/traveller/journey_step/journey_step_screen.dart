@@ -13,6 +13,7 @@ import '../../../services/caretaker_link_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/route_format.dart';
+import '../../../widgets/call_caretaker_button.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -135,6 +136,7 @@ class JourneyStepScreen extends StatelessWidget {
             icon: Icons.hourglass_empty,
             onPressed: journey.keepWaiting,
           ),
+          const CallCaretakerButton(),
           SarthiButton(
             key: const Key('choose-another-route'),
             label: l10n.chooseAnotherRouteAction,
@@ -263,10 +265,21 @@ class _Step extends StatelessWidget {
     final waitingForBus =
         step.kind == StepKind.board || step.kind == StepKind.transfer;
 
+    final locale = Localizations.localeOf(context).toString();
     return SarthiScreenLayout(
       // A new key per step so screen readers start at the new step.
       key: ValueKey('journey-step-$index'),
       title: title,
+      // Listen reads the practice label, step count and instruction.
+      listenText: [
+        if (plan.isPractice) l10n.practiceBanner,
+        title,
+        l10n.stepIndicatorSemantics(
+          routeNumber(locale, index + 1),
+          routeNumber(locale, steps.length),
+        ),
+        step.instruction,
+      ].join('. '),
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

@@ -14,21 +14,27 @@ import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
 import 'providers/app_state.dart';
 import 'providers/journey_state.dart';
+import 'providers/speech_controller.dart';
 import 'providers/session_state.dart';
 import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
 import 'routes/help_launcher.dart';
+import 'routes/speech_route_observer.dart';
 import 'services/alert_service.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
+import 'services/call_service.dart';
 import 'services/caretaker_link_service.dart';
+import 'services/flutter_tts_speech_service.dart';
 import 'services/journey_monitor_service.dart';
 import 'services/journey_reporter.dart';
 import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
 import 'services/route_service.dart';
+import 'services/speech_service.dart';
+import 'services/url_launcher_call_service.dart';
 import 'services/trip_history_service.dart';
 import 'services/secure_token_store.dart';
 import 'theme/app_theme.dart';
@@ -46,6 +52,8 @@ class SarthiApp extends StatefulWidget {
     this.journeyMonitorService,
     this.alertService,
     this.routeService,
+    this.speechService,
+    this.callService,
     this.initialLocation = AppRoutePaths.root,
   });
 
@@ -74,6 +82,10 @@ class SarthiApp extends StatefulWidget {
 
   /// Default mock: no routes until verified route data exists (3G).
   final RouteService? routeService;
+
+  /// Native text-to-speech and the phone's dialler (3H.2); tests pass fakes.
+  final SpeechService? speechService;
+  final CallService? callService;
 
   /// First route; tests use it to open a screen directly.
   final String initialLocation;
@@ -111,14 +123,36 @@ class _SarthiAppState extends State<SarthiApp> {
       trips: _tripHistoryService,
     ),
   );
+  late final SpeechController _speech = SpeechController(
+    widget.speechService ?? FlutterTtsSpeechService(),
+  );
+  late final CallService _calls =
+      widget.callService ?? const UrlLauncherCallService();
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
     initialLocation: widget.initialLocation,
+    observers: [SpeechRouteObserver(_speech)],
   );
 
   @override
+  void initState() {
+    super.initState();
+    // Changing the language stops speech in the old language, and a new
+    // journey step (or pause, delay, end) stops speech about the old one.
+    _appState.addListener(_stopSpeech);
+    _journey.addListener(_stopSpeech);
+  }
+
+  void _stopSpeech() {
+    if (_speech.speaking) _speech.stop();
+  }
+
+  @override
   void dispose() {
+    _appState.removeListener(_stopSpeech);
+    _journey.removeListener(_stopSpeech);
     _router.dispose();
+    _speech.dispose();
     _journey.dispose();
     _session.dispose();
     _apiClient.dispose();
@@ -147,6 +181,8 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<RouteService>.value(value: _routeService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
         ChangeNotifierProvider<JourneyState>.value(value: _journey),
+        ChangeNotifierProvider<SpeechController>.value(value: _speech),
+        Provider<CallService>.value(value: _calls),
         // HELP on traveller screens opens H02 (3H.1).
         Provider<HelpLauncher>.value(value: HelpLauncher(_session)),
       ],

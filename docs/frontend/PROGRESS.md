@@ -15,7 +15,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
-| 3H | Safety, settings and accessibility | In Progress — 3H.1 HELP, journey assistance and caretaker alerts built (27/11/2026); 3H.2 onwards not started |
+| 3H | Safety, settings and accessibility | In Progress — 3H.1 HELP and assistance (27/11/2026); 3H.2 text-to-speech and phone calling (27/11/2026); 3H.3 onwards not started |
 | 3I | Final frontend verification | Pending |
 
 ## Built screens
@@ -78,6 +78,9 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | H02 | `1:1269` | `screens/traveller/help/` (opened by HELP on traveller screens) | 3H.1 |
 | H01 | `1:1230` | `screens/traveller/assist/` — one assistance screen: lost, missed stop, cannot find it, ask for help | 3H.1 |
 | H06 | `1:1421` | `screens/traveller/help_sent/` | 3H.1 |
+| H03 / C11 | `1:1309`, `1:2332` | `screens/common/call/` — real dialler hand-off for both roles (H04 `1:1348`, H05 `1:1384` not shown; FD42) | 3H.2 |
+| — | no frame | `traveller/call_choice/` — choose a caretaker when several are linked | 3H.2 |
+| E09 | `1:1920` | not a screen: Listen speaks directly (FD42) | 3H.2 |
 | E04–E06 | `1:1720`, `1:1760`, `1:1796` | `screens/traveller/journey_sharing/` (on/off status line; FD40) | 3G.3 |
 | L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
 | — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
@@ -1243,3 +1246,78 @@ guidance now reads "Stay calm and stay on the bus for now. Ask the driver or
 conductor for help. Contact your caretaker before you get off somewhere you
 do not know." (Nepali updated; a test checks the English text). 409 tests
 pass.
+
+## 3H.2 record (27/11/2026) — text-to-speech and phone calling
+
+**Checkpoint before this:** 3H.1 committed as `aae56c3` (FD41 approved; the
+missed-stop guidance revised to stay calm, ask the driver or conductor, and
+contact the caretaker before getting off somewhere unfamiliar).
+
+**Packages (approved in principle, checked before installing):**
+- `flutter_tts` 4.2.5 (MIT; Android, iOS; Dart ≥3.4; no other packages).
+- `url_launcher` 6.3.3 (BSD-3-Clause, Flutter Favorite; Flutter ≥3.41,
+  Dart ^3.11 — compatible with Flutter 3.47) with its federated parts
+  `url_launcher_android` 6.3.35, `_ios` 6.4.2, `_linux` 3.2.3, `_macos`
+  3.2.6, `_platform_interface` 2.3.2, `_web` 2.4.3, `_windows` 3.1.6.
+- A dry run first showed 9 additions and no changed versions; `pubspec.lock`
+  gained exactly those 9 entries. No other packages were added.
+
+**Android:** `AndroidManifest.xml` gained three `<queries>` intents
+(TTS_SERVICE for the speech engine; DIAL and VIEW for `tel:`), needed on
+Android 11+. No CALL_PHONE or other permission was added; the merged
+manifest still has only INTERNET (and AndroidX's internal
+DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION).
+
+**Figma inspected (read-only):** H03 "call · Calling Mum" `1:1309`, H04
+"answered · Talk to Mum" `1:1348`, H05 "no-answer · No answer yet" `1:1384`,
+C11 "c-call · Calling Anish" `1:2332`, E09 "listen · Listen to this step"
+`1:1920`. H03/C11 are demo screens ("Demo call. No real call is made.",
+"Mum answered / No answer"); H04/H05 assume knowledge of the call outcome.
+
+**Text-to-speech:** `SpeechService` (interface) with
+`FlutterTtsSpeechService` (on-device engine; no cloud). Listen works on
+every screen: a tap reads the screen's `listenText` (title by default;
+"title. message" on message screens; the practice label, "Step n of m" and
+the instruction on journey steps; numbered steps on J02; the guidance and
+emergency note on help screens) in the app language (en-US / ne-NP). The
+button becomes "Stop" while speaking. Speech stops on navigation (route
+observer), on a language change, and when the journey changes step or phase;
+one speech at a time. Nothing speaks without a tap. Field values (such as
+passwords) are never read. A missing voice shows "This phone has no Nepali
+(English) voice…", and engine failures are reported.
+
+**Calling:** `CallService` with `UrlLauncherCallService` (`tel:` link opens
+Android's dialler; the person presses call). Numbers come only from the
+mobile number each account signed up with, stored on the link and returned
+by `AccountLinkService.contactFor` for an active link only (checked again
+just before dialling); email sign-ups have no number and get an honest
+state. One call screen for both roles shows the masked number, says Sarthi
+cannot tell whether the call is answered, and after opening says only "The
+phone app was opened."; failures say the phone app could not open; a double
+tap opens once. Call entry points: H02, the assistance screen, the late-bus
+screen and H06 (traveller); C07, C08, C09 and C10 (caretaker). Several
+caretakers → a choice list. The call "not ready" screen was removed.
+
+**Practice:** Listen reads practice steps (with the practice label); calling
+during practice shows "Practice: no call is made…" and "Practise calling",
+never opens the dialler and creates no alert.
+
+**Tests:** 23 new (432 total): flutter_tts adapter against a fake engine
+(language, missing voice, errors), speech controller, contact lookup (mobile
+vs email, pending, strangers, removed links); screens: Listen on tap only,
+Stop, journey step text, stop on step change, navigation and language,
+sign-in never reads typed text, Nepali speech and missing-voice message,
+engine failure, practice speech; traveller and caretaker calling, double
+tap, launch failure, no number, several caretakers, strangers and removed
+links, call during a trip returns to the step, practice simulation, 320 dp/2×
+both languages. Two caretaker tests now expect the call screen. **These
+tests use fakes for the speech engine and dialler; they do not prove that
+speech or the dialler work on a phone.**
+
+**Gate:** format clean (219 files), analysis clean, 432/432 tests passed,
+debug APK built; dependency and manifest changes as above; changes limited
+to `app/` and `docs/frontend/`; authentication and linking flows unchanged
+apart from storing sign-up mobile numbers on new links.
+
+**Required phone checks (not yet done):** see app/README.md "Speech and
+calling check on Android".

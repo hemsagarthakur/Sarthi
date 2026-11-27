@@ -123,6 +123,14 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
         final place = data.place;
         return SarthiScreenLayout(
           title: l10n.routeOverviewTitle(placeLabel(l10n, place)),
+          listenText: [
+            l10n.routeOverviewTitle(placeLabel(l10n, place)),
+            for (final (index, step) in chosen.steps.indexed)
+              l10n.routeStepLine(
+                routeNumber(locale, index + 1),
+                step.instruction,
+              ),
+          ].join('. '),
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

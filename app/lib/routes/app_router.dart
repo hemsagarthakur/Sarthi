@@ -44,6 +44,7 @@ import '../screens/authentication/registered/registered_screen.dart';
 import '../screens/authentication/reset_code/reset_code_screen.dart';
 import '../screens/authentication/sign_in/sign_in_screen.dart';
 import '../screens/authentication/sign_in_failed/sign_in_failed_screen.dart';
+import '../screens/common/call/call_screen.dart';
 import '../screens/common/component_gallery/component_gallery_screen.dart';
 import '../screens/common/connected_account/connected_account_screen.dart';
 import '../screens/common/unlink_confirm/unlink_confirm_screen.dart';
@@ -56,6 +57,7 @@ import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
 import '../providers/journey_state.dart';
 import '../screens/traveller/assist/assist_screen.dart';
+import '../screens/traveller/call_choice/call_choice_screen.dart';
 import '../screens/traveller/help/help_screen.dart';
 import '../screens/traveller/help_sent/help_sent_screen.dart';
 import '../screens/traveller/journey_end/journey_end_screen.dart';
@@ -79,8 +81,10 @@ abstract final class AppRouter {
   static GoRouter createRouter({
     required SessionState session,
     String initialLocation = AppRoutePaths.root,
+    List<NavigatorObserver> observers = const [],
   }) => GoRouter(
     initialLocation: initialLocation,
+    observers: observers,
     refreshListenable: session.authChanges,
     redirect: (context, state) => _guard(session, state.uri.path),
     routes: [
@@ -131,6 +135,25 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutePaths.travellerJourneySharing,
         builder: (context, state) => const JourneySharingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerCall,
+        builder: (context, state) => const CallChoiceScreen(),
+      ),
+      GoRoute(
+        path: '/traveller/call/:caretakerId',
+        builder: (context, state) => CallScreen(
+          role: UserRole.traveller,
+          otherId: state.pathParameters['caretakerId']!,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerCall,
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) => CallScreen(
+          role: UserRole.caretaker,
+          otherId: session.selectedTraveller!.id,
+        ),
       ),
       GoRoute(
         path: AppRoutePaths.travellerHelp,

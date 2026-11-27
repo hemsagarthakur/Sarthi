@@ -1304,12 +1304,6 @@ abstract class AppLocalizations {
   /// **'Place requests'**
   String get placeRequestsAction;
 
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Calling from the app will be added in a later version.'**
-  String get callNotReady;
-
   /// Gallery section heading (debug only).
   ///
   /// In en, this message translates to:
@@ -2899,6 +2893,114 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} cannot find the place'**
   String alertCannotFindTitle(String name);
+
+  /// Listen while speaking: stops speech.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop'**
+  String get stopListenAction;
+
+  /// No voice installed for the app language.
+  ///
+  /// In en, this message translates to:
+  /// **'This phone has no {language} voice, so Sarthi cannot read this aloud. A voice can be added in the phone\'s text-to-speech settings.'**
+  String speechUnavailable(String language);
+
+  /// Speech engine failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi could not read this aloud on this phone.'**
+  String get speechFailed;
+
+  /// Language name in messages.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageNameEnglish;
+
+  /// Language name in messages.
+  ///
+  /// In en, this message translates to:
+  /// **'Nepali'**
+  String get languageNameNepali;
+
+  /// Closes a message.
+  ///
+  /// In en, this message translates to:
+  /// **'OK'**
+  String get okAction;
+
+  /// Call when several caretakers are linked.
+  ///
+  /// In en, this message translates to:
+  /// **'Call a caretaker'**
+  String get callCaretakerChoose;
+
+  /// Caretaker picker.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose who to call.'**
+  String get chooseCaretakerToCall;
+
+  /// Call screen explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone app will open with {name}\'s number. You press call yourself. Sarthi cannot tell if the call is answered.'**
+  String callExplain(String name);
+
+  /// Masked number on the call screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Number: {number}'**
+  String callNumber(String number);
+
+  /// Opens the dialler.
+  ///
+  /// In en, this message translates to:
+  /// **'Open phone app'**
+  String get openPhoneAppAction;
+
+  /// After opening the dialler (traveller).
+  ///
+  /// In en, this message translates to:
+  /// **'The phone app was opened. If no one answers, stay in a safe place and try again or send a help request.'**
+  String get callOpened;
+
+  /// After opening the dialler (caretaker).
+  ///
+  /// In en, this message translates to:
+  /// **'The phone app was opened.'**
+  String get callOpenedCaretaker;
+
+  /// Dialler could not open.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone app could not be opened on this phone.'**
+  String get callFailed;
+
+  /// No number for the linked person.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no phone number in Sarthi, so they cannot be called from here.'**
+  String callNoNumber(String name);
+
+  /// Call screen in practice mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: no call is made and the phone app does not open.'**
+  String get practiceCallNote;
+
+  /// Practice call button.
+  ///
+  /// In en, this message translates to:
+  /// **'Practise calling'**
+  String get practiceCallAction;
+
+  /// After the practice call button.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: in a real trip, your phone app would open now.'**
+  String get practiceCallDone;
 }
 
 class _AppLocalizationsDelegate

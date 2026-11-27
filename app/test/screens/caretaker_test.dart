@@ -223,7 +223,7 @@ void main() {
       expect(find.text('Call Asha'), findsOneWidget);
 
       for (final (key, message) in [
-        ('tool-call', 'Calling from the app will be added'),
+        ('tool-call', 'has no phone number in Sarthi'),
         ('tool-settings', 'Settings will be added'),
       ]) {
         await tapVisible(tester, find.byKey(Key(key)));
@@ -368,7 +368,8 @@ void main() {
         AppRoutePaths.home(UserRole.caretaker),
         AppRoutePaths.caretakerProfile,
         AppRoutePaths.caretakerTools,
-        AppRoutePaths.caretakerNotReady(CaretakerFeature.call),
+        AppRoutePaths.caretakerNotReady(CaretakerFeature.settings),
+        AppRoutePaths.caretakerCall,
         AppRoutePaths.caretakerJourney,
         AppRoutePaths.caretakerAlerts,
         AppRoutePaths.caretakerHistory,

@@ -7,6 +7,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/journey_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../widgets/call_caretaker_button.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/status_message_layout.dart';
@@ -49,6 +50,7 @@ class HelpSentScreen extends StatelessWidget {
                 message: l10n.emergencyNote,
               ),
         actions: [
+          if (!practice) const CallCaretakerButton(),
           SarthiButton(
             key: const Key('help-sent-back'),
             label: inJourney ? l10n.backToStepAction : l10n.backHomeAction,

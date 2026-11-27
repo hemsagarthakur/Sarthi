@@ -680,9 +680,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get placeRequestsAction => 'ठाउँका अनुरोधहरू';
 
   @override
-  String get callNotReady => 'एपबाट फोन गर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
-
-  @override
   String get galleryMenuRows => 'मेनु पङ्क्तिहरू';
 
   @override
@@ -1668,4 +1665,68 @@ class AppLocalizationsNe extends AppLocalizations {
   String alertCannotFindTitle(String name) {
     return '$nameले ठाउँ भेट्नुभएन';
   }
+
+  @override
+  String get stopListenAction => 'रोक्नुहोस्';
+
+  @override
+  String speechUnavailable(String language) {
+    return 'यो फोनमा $language आवाज छैन, त्यसैले सार्थीले यो पढेर सुनाउन सक्दैन। फोनको टेक्स्ट-टु-स्पिच सेटिङमा आवाज थप्न सकिन्छ।';
+  }
+
+  @override
+  String get speechFailed => 'सार्थीले यो फोनमा पढेर सुनाउन सकेन।';
+
+  @override
+  String get languageNameEnglish => 'अङ्ग्रेजी';
+
+  @override
+  String get languageNameNepali => 'नेपाली';
+
+  @override
+  String get okAction => 'ठिक छ';
+
+  @override
+  String get callCaretakerChoose => 'हेरचाहकर्तालाई फोन गर्नुहोस्';
+
+  @override
+  String get chooseCaretakerToCall => 'कसलाई फोन गर्ने छान्नुहोस्।';
+
+  @override
+  String callExplain(String name) {
+    return '$nameको नम्बरसहित फोन एप खुल्नेछ। फोन तपाईं आफैँ थिच्नुहुन्छ। फोन उठ्यो कि उठेन सार्थीलाई थाहा हुँदैन।';
+  }
+
+  @override
+  String callNumber(String number) {
+    return 'नम्बर: $number';
+  }
+
+  @override
+  String get openPhoneAppAction => 'फोन एप खोल्नुहोस्';
+
+  @override
+  String get callOpened =>
+      'फोन एप खुल्यो। कसैले फोन उठाएन भने सुरक्षित ठाउँमा बस्नुहोस् र फेरि प्रयास गर्नुहोस् वा सहयोग अनुरोध पठाउनुहोस्।';
+
+  @override
+  String get callOpenedCaretaker => 'फोन एप खुल्यो।';
+
+  @override
+  String get callFailed => 'यो फोनमा फोन एप खुल्न सकेन।';
+
+  @override
+  String callNoNumber(String name) {
+    return '$nameको फोन नम्बर सार्थीमा छैन, त्यसैले यहाँबाट फोन गर्न सकिँदैन।';
+  }
+
+  @override
+  String get practiceCallNote => 'अभ्यास: फोन गरिँदैन र फोन एप खुल्दैन।';
+
+  @override
+  String get practiceCallAction => 'फोन गर्ने अभ्यास गर्नुहोस्';
+
+  @override
+  String get practiceCallDone =>
+      'अभ्यास: वास्तविक यात्रामा अहिले फोन एप खुल्थ्यो।';
 }

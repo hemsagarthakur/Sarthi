@@ -13,10 +13,14 @@ class ListenHelpRow extends StatelessWidget {
     super.key,
     required this.onListen,
     required this.onHelp,
+    this.listening = false,
   });
 
   final VoidCallback? onListen;
   final VoidCallback? onHelp;
+
+  /// While speaking, the Listen button says "Stop" and stops the speech.
+  final bool listening;
 
   static const listenIcon = Icons.volume_up;
   static const helpIcon = Icons.support_agent;
@@ -26,8 +30,8 @@ class ListenHelpRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context);
     final listen = SarthiButton(
       key: const Key('listen-button'),
-      label: l10n.listenAction,
-      icon: listenIcon,
+      label: listening ? l10n.stopListenAction : l10n.listenAction,
+      icon: listening ? Icons.stop : listenIcon,
       variant: SarthiButtonVariant.listen,
       onPressed: onListen,
     );

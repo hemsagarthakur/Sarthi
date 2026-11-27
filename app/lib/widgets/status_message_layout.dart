@@ -37,6 +37,7 @@ class StatusMessageLayout extends StatelessWidget {
     return SarthiScreenLayout(
       title: title,
       autoHelp: autoHelp,
+      listenText: '$title. $message',
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

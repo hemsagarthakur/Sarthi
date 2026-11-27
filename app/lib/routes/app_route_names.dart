@@ -57,7 +57,6 @@ enum AssistKind implements FeatureSegment {
 
 /// Caretaker features that are planned for a later checkpoint.
 enum CaretakerFeature implements FeatureSegment {
-  call('call'),
   settings('settings');
 
   const CaretakerFeature(this.segment);
@@ -140,6 +139,13 @@ abstract final class AppRoutePaths {
   static String travellerAssist(AssistKind kind) =>
       '/traveller/help/${kind.segment}';
   static const travellerHelpSent = '/traveller/help/sent';
+
+  /// Calling a linked person (3H.2): the traveller picks a caretaker when
+  /// several are linked; the caretaker calls the chosen traveller.
+  static const travellerCall = '/traveller/call';
+  static String travellerCallCaretaker(String caretakerId) =>
+      '/traveller/call/${Uri.encodeComponent(caretakerId)}';
+  static const caretakerCall = '/caretaker/call';
 
   static String travellerNotReady(TravellerFeature feature) =>
       '/traveller/not-ready/${feature.segment}';

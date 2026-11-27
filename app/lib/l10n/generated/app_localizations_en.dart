@@ -679,10 +679,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeRequestsAction => 'Place requests';
 
   @override
-  String get callNotReady =>
-      'Calling from the app will be added in a later version.';
-
-  @override
   String get galleryMenuRows => 'Menu rows';
 
   @override
@@ -1663,4 +1659,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String alertCannotFindTitle(String name) {
     return '$name cannot find the place';
   }
+
+  @override
+  String get stopListenAction => 'Stop';
+
+  @override
+  String speechUnavailable(String language) {
+    return 'This phone has no $language voice, so Sarthi cannot read this aloud. A voice can be added in the phone\'s text-to-speech settings.';
+  }
+
+  @override
+  String get speechFailed => 'Sarthi could not read this aloud on this phone.';
+
+  @override
+  String get languageNameEnglish => 'English';
+
+  @override
+  String get languageNameNepali => 'Nepali';
+
+  @override
+  String get okAction => 'OK';
+
+  @override
+  String get callCaretakerChoose => 'Call a caretaker';
+
+  @override
+  String get chooseCaretakerToCall => 'Choose who to call.';
+
+  @override
+  String callExplain(String name) {
+    return 'Your phone app will open with $name\'s number. You press call yourself. Sarthi cannot tell if the call is answered.';
+  }
+
+  @override
+  String callNumber(String number) {
+    return 'Number: $number';
+  }
+
+  @override
+  String get openPhoneAppAction => 'Open phone app';
+
+  @override
+  String get callOpened =>
+      'The phone app was opened. If no one answers, stay in a safe place and try again or send a help request.';
+
+  @override
+  String get callOpenedCaretaker => 'The phone app was opened.';
+
+  @override
+  String get callFailed => 'The phone app could not be opened on this phone.';
+
+  @override
+  String callNoNumber(String name) {
+    return '$name has no phone number in Sarthi, so they cannot be called from here.';
+  }
+
+  @override
+  String get practiceCallNote =>
+      'Practice: no call is made and the phone app does not open.';
+
+  @override
+  String get practiceCallAction => 'Practise calling';
+
+  @override
+  String get practiceCallDone =>
+      'Practice: in a real trip, your phone app would open now.';
 }

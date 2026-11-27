@@ -313,9 +313,13 @@ void main() {
       expect(find.textContaining('Ratnapark'), findsNothing);
       await expectAccessibleGuidelines(tester);
 
+      // Call opens the call screen; these fixtures have no phone number.
       await tapVisible(tester, find.byKey(const Key('journey-call')));
       expect(
-        find.text('Calling from the app will be added in a later version.'),
+        find.text(
+          'Asha has no phone number in Sarthi, so they cannot be called from '
+          'here.',
+        ),
         findsOneWidget,
       );
     });

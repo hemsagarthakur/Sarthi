@@ -16,6 +16,7 @@ import '../../../services/caretaker_link_service.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../widgets/call_caretaker_button.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -143,6 +144,7 @@ class _AssistScreenState extends State<AssistScreen> {
         return SarthiScreenLayout(
           title: title,
           autoHelp: false,
+          listenText: '$title. $message ${l10n.emergencyNote}',
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -218,6 +220,7 @@ class _AssistScreenState extends State<AssistScreen> {
                 icon: Icons.support_agent,
                 onPressed: _sending ? null : _send,
               ),
+            if (loaded && linked) const CallCaretakerButton(),
             back,
           ],
         );

@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../l10n/generated/app_localizations.dart';
+import '../providers/speech_controller.dart';
 import '../routes/help_launcher.dart';
+import '../services/speech_service.dart';
 
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -24,6 +27,7 @@ class SarthiScreenLayout extends StatelessWidget {
     this.onListen,
     this.onHelp,
     this.autoHelp = true,
+    this.listenText,
     this.headerTrailing,
     this.headerTrailingWidth = 0,
   });
@@ -43,9 +47,52 @@ class SarthiScreenLayout extends StatelessWidget {
   /// help screen). Help screens themselves turn this off.
   final bool autoHelp;
 
+  /// What Listen reads when [onListen] is null: the screen's main
+  /// instruction or message (default: the title). Never field values.
+  final String? listenText;
+
   /// Optional control after the language pill (see [BrandHeader]).
   final Widget? headerTrailing;
   final double headerTrailingWidth;
+
+  /// Listen with the app's speech (3H.2): a tap speaks, a second tap stops.
+  VoidCallback? _autoListen(BuildContext context) {
+    final speech = Provider.of<SpeechController?>(context, listen: false);
+    if (speech == null) return null;
+    return () async {
+      if (speech.speaking) {
+        await speech.stop();
+        return;
+      }
+      final l10n = AppLocalizations.of(context);
+      final language = Localizations.localeOf(context).languageCode;
+      final result = await speech.speak(listenText ?? title, language);
+      if (result == SpeechResult.started || !context.mounted) return;
+      await showDialog<void>(
+        context: context,
+        builder: (context) => AlertDialog(
+          content: Text(
+            result == SpeechResult.languageUnavailable
+                ? l10n.speechUnavailable(
+                    language == 'ne'
+                        ? l10n.languageNameNepali
+                        : l10n.languageNameEnglish,
+                  )
+                : l10n.speechFailed,
+            key: const Key('speech-message'),
+            style: AppTypography.body,
+          ),
+          actions: [
+            TextButton(
+              key: const Key('speech-message-ok'),
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l10n.okAction, style: AppTypography.button),
+            ),
+          ],
+        ),
+      );
+    };
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +116,12 @@ class SarthiScreenLayout extends StatelessWidget {
                     if (showListenHelp) ...[
                       const SizedBox(height: AppSpacing.section),
                       ListenHelpRow(
-                        onListen: onListen,
+                        listening:
+                            onListen == null &&
+                            (Provider.of<SpeechController?>(context)
+                                    ?.speaking ??
+                                false),
+                        onListen: onListen ?? _autoListen(context),
                         onHelp:
                             onHelp ??
                             (autoHelp

@@ -6,6 +6,17 @@ import '../models/linked_traveller.dart';
 import '../models/signed_in_account.dart';
 import '../models/user_role.dart';
 import '../services/account_link_service.dart';
+import '../utils/credential_validator.dart';
+
+/// The mobile number an account signed up with, or null for an email.
+String? phoneOf(SignedInAccount account) {
+  final identifier = account.identifier.trim();
+  if (identifier.isEmpty || CredentialValidator.isEmail(identifier)) {
+    return null;
+  }
+  final digits = identifier.replaceAll(RegExp(r'[^0-9+]'), '');
+  return digits.isEmpty ? null : digits;
+}
 
 /// TEMPORARY in-memory account links for this app session only (FD8, 3F).
 ///
@@ -24,10 +35,12 @@ class MockAccountLinkService implements AccountLinkService {
        _clock = clock ?? DateTime.now,
        _random = random ?? Random.secure();
 
-  /// Test fixtures: active links listed by caretaker id.
+  /// Test fixtures: active links listed by caretaker id; [phones] (account
+  /// id → number) are test values only.
   factory MockAccountLinkService.byCaretaker(
     Map<String, List<LinkedTraveller>> links, {
     Map<String, String> caretakerNames = const {},
+    Map<String, String> phones = const {},
     DateTime Function()? clock,
   }) => MockAccountLinkService(
     clock: clock,
@@ -41,6 +54,8 @@ class MockAccountLinkService implements AccountLinkService {
             caretakerId: caretakerId,
             caretakerName: caretakerNames[caretakerId] ?? caretakerId,
             status: LinkStatus.active,
+            travellerPhone: phones[traveller.id],
+            caretakerPhone: phones[caretakerId],
           ),
     ],
   );
@@ -49,6 +64,7 @@ class MockAccountLinkService implements AccountLinkService {
   factory MockAccountLinkService.byTraveller(
     Map<String, List<LinkedCaretaker>> links, {
     Map<String, String> travellerNames = const {},
+    Map<String, String> phones = const {},
   }) => MockAccountLinkService(
     links: [
       for (final MapEntry(key: travellerId, value: caretakers) in links.entries)
@@ -60,6 +76,8 @@ class MockAccountLinkService implements AccountLinkService {
             caretakerId: caretaker.id,
             caretakerName: caretaker.name,
             status: LinkStatus.active,
+            travellerPhone: phones[travellerId],
+            caretakerPhone: phones[caretaker.id],
           ),
     ],
   );
@@ -135,11 +153,13 @@ class MockAccountLinkService implements AccountLinkService {
     );
     _codes[digits] = code;
     _names[traveller.id] = traveller.name;
+    _phones[traveller.id] = phoneOf(traveller);
     return LinkCodeCreated(code);
   }
 
-  /// Names the travellers gave when they made a code.
+  /// Names and mobile numbers the travellers had when they made a code.
   final Map<String, String> _names = {};
+  final Map<String, String?> _phones = {};
 
   @override
   Future<LinkCode?> currentCode(String travellerId) async {
@@ -190,6 +210,8 @@ class MockAccountLinkService implements AccountLinkService {
       caretakerId: caretaker.id,
       caretakerName: caretaker.name,
       status: LinkStatus.pending,
+      travellerPhone: _phones[found.travellerId],
+      caretakerPhone: phoneOf(caretaker),
     );
     _links.add(link);
     return LinkRequestSent(link);
@@ -262,6 +284,31 @@ class MockAccountLinkService implements AccountLinkService {
     );
     if (index < 0) return const UnlinkNotLinked();
     return Unlinked(_links.removeAt(index));
+  }
+
+  @override
+  Future<ContactResult> contactFor({
+    required SignedInAccount account,
+    required String otherId,
+  }) async {
+    for (final link in _active()) {
+      final String? phone;
+      if (account.role == UserRole.traveller &&
+          link.travellerId == account.id &&
+          link.caretakerId == otherId) {
+        phone = link.caretakerPhone;
+      } else if (account.role == UserRole.caretaker &&
+          link.caretakerId == account.id &&
+          link.travellerId == otherId) {
+        phone = link.travellerPhone;
+      } else {
+        continue;
+      }
+      return phone == null || phone.isEmpty
+          ? const ContactNoNumber()
+          : ContactNumber(phone);
+    }
+    return const ContactNotLinked();
   }
 
   /// Ends a link without either account acting, so tests can check that

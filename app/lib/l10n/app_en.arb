@@ -945,10 +945,6 @@
   "@placeRequestsAction": {
     "description": "C07: place requests from the traveller (later)."
   },
-  "callNotReady": "Calling from the app will be added in a later version.",
-  "@callNotReady": {
-    "description": "Not-ready message."
-  },
   "galleryMenuRows": "Menu rows",
   "@galleryMenuRows": {
     "description": "Gallery section heading (debug only)."
@@ -2415,5 +2411,97 @@
         "type": "String"
       }
     }
+  },
+  "stopListenAction": "Stop",
+  "@stopListenAction": {
+    "description": "Listen while speaking: stops speech."
+  },
+  "speechUnavailable": "This phone has no {language} voice, so Sarthi cannot read this aloud. A voice can be added in the phone's text-to-speech settings.",
+  "@speechUnavailable": {
+    "description": "No voice installed for the app language.",
+    "placeholders": {
+      "language": {
+        "type": "String"
+      }
+    }
+  },
+  "speechFailed": "Sarthi could not read this aloud on this phone.",
+  "@speechFailed": {
+    "description": "Speech engine failed."
+  },
+  "languageNameEnglish": "English",
+  "@languageNameEnglish": {
+    "description": "Language name in messages."
+  },
+  "languageNameNepali": "Nepali",
+  "@languageNameNepali": {
+    "description": "Language name in messages."
+  },
+  "okAction": "OK",
+  "@okAction": {
+    "description": "Closes a message."
+  },
+  "callCaretakerChoose": "Call a caretaker",
+  "@callCaretakerChoose": {
+    "description": "Call when several caretakers are linked."
+  },
+  "chooseCaretakerToCall": "Choose who to call.",
+  "@chooseCaretakerToCall": {
+    "description": "Caretaker picker."
+  },
+  "callExplain": "Your phone app will open with {name}'s number. You press call yourself. Sarthi cannot tell if the call is answered.",
+  "@callExplain": {
+    "description": "Call screen explanation.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "callNumber": "Number: {number}",
+  "@callNumber": {
+    "description": "Masked number on the call screen.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "openPhoneAppAction": "Open phone app",
+  "@openPhoneAppAction": {
+    "description": "Opens the dialler."
+  },
+  "callOpened": "The phone app was opened. If no one answers, stay in a safe place and try again or send a help request.",
+  "@callOpened": {
+    "description": "After opening the dialler (traveller)."
+  },
+  "callOpenedCaretaker": "The phone app was opened.",
+  "@callOpenedCaretaker": {
+    "description": "After opening the dialler (caretaker)."
+  },
+  "callFailed": "The phone app could not be opened on this phone.",
+  "@callFailed": {
+    "description": "Dialler could not open."
+  },
+  "callNoNumber": "{name} has no phone number in Sarthi, so they cannot be called from here.",
+  "@callNoNumber": {
+    "description": "No number for the linked person.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "practiceCallNote": "Practice: no call is made and the phone app does not open.",
+  "@practiceCallNote": {
+    "description": "Call screen in practice mode."
+  },
+  "practiceCallAction": "Practise calling",
+  "@practiceCallAction": {
+    "description": "Practice call button."
+  },
+  "practiceCallDone": "Practice: in a real trip, your phone app would open now.",
+  "@practiceCallDone": {
+    "description": "After the practice call button."
   }
 }

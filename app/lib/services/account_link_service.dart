@@ -113,6 +113,27 @@ final class UnlinkUnavailable extends UnlinkResult {
   const UnlinkUnavailable();
 }
 
+sealed class ContactResult {
+  const ContactResult();
+}
+
+/// The other person's mobile number, for an active link only.
+final class ContactNumber extends ContactResult {
+  const ContactNumber(this.phoneNumber);
+
+  final String phoneNumber;
+}
+
+/// Linked, but the other person signed up without a mobile number.
+final class ContactNoNumber extends ContactResult {
+  const ContactNoNumber();
+}
+
+/// No active link with that person (never linked, or unlinked).
+final class ContactNotLinked extends ContactResult {
+  const ContactNotLinked();
+}
+
 /// The one source of caretaker–traveller relationships (3F).
 ///
 /// It also answers the older read-only interfaces, so traveller profiles,
@@ -157,6 +178,13 @@ abstract interface class AccountLinkService
   /// traveller, a traveller id for a caretaker). Either side may unlink;
   /// nobody else can. Other links and both accounts' own data are kept.
   Future<UnlinkResult> unlink({
+    required SignedInAccount account,
+    required String otherId,
+  });
+
+  /// The phone number of [otherId] for [account], checked against the
+  /// active links on every call (3H.2). Numbers are never invented.
+  Future<ContactResult> contactFor({
     required SignedInAccount account,
     required String otherId,
   });

@@ -12,6 +12,7 @@ import '../../../routes/app_route_names.dart';
 import '../../../services/caretaker_link_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../widgets/call_caretaker_button.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -19,9 +20,8 @@ import '../../../widgets/sarthi_screen_layout.dart';
 
 /// H02 "Help is here" (Figma `1:1269`), opened by HELP on any traveller
 /// screen. It names the linked caretaker (from the link store), says Sarthi
-/// is not an emergency service, and offers Send help request, I feel lost
-/// and Back. A journey in progress is left exactly as it was. Figma's
-/// "Call Mum" waits for calling in 3H.2.
+/// is not an emergency service, and offers Call (3H.2), Send help request,
+/// I feel lost and Back. A journey in progress is left exactly as it was.
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
 
@@ -61,6 +61,7 @@ class HelpScreen extends StatelessWidget {
         return SarthiScreenLayout(
           title: l10n.helpTitle,
           autoHelp: false,
+          listenText: '${l10n.helpTitle}. $message ${l10n.emergencyNote}',
           content: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
@@ -92,11 +93,16 @@ class HelpScreen extends StatelessWidget {
             ],
           ),
           actions: [
+            if (caretakers.isNotEmpty)
+              const CallCaretakerButton(variant: SarthiButtonVariant.primary),
             if (canAsk)
               SarthiButton(
                 key: const Key('help-send'),
                 label: l10n.sendHelpAction,
                 icon: Icons.support_agent,
+                variant: caretakers.isNotEmpty
+                    ? SarthiButtonVariant.secondary
+                    : SarthiButtonVariant.primary,
                 onPressed: () => context.push(
                   AppRoutePaths.travellerAssist(AssistKind.needHelp),
                 ),

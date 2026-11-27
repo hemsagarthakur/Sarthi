@@ -158,6 +158,37 @@ caretakers' alerts in Sarthi (nothing is sent outside the app), and every
 help screen says Sarthi is not an emergency service. Format, analysis, 409
 tests and the debug APK build pass.
 
+3H.2 (27/11/2026): Listen reads the current screen aloud with the phone's
+own voice (English or Nepali, if installed) and can be stopped; Call opens
+the phone app with a linked person's number, and the person presses call.
+Packages added: flutter_tts 4.2.5 and url_launcher 6.3.3. Format, analysis,
+432 tests and the debug APK build pass (tests use fakes for speech and the
+dialler).
+
+### Speech and calling check on Android (3H.2; not yet done)
+
+Automated tests do not prove these work on a phone. On the phone:
+1. Settings → System → Text-to-speech: note the engine and whether English
+   and Nepali voices are installed.
+2. In Sarthi (English): tap Listen on the home screen — it reads "Where are
+   you going?"; the button shows Stop; tap Stop — speech stops.
+3. Start a practice trip; tap Listen — it reads the practice label, step
+   count and instruction; tap the step button while speaking — speech stops.
+4. Tap Listen, then open another screen — speech stops; tap Listen, then
+   switch to नेपाली — speech stops.
+5. In Nepali: tap Listen — Nepali is spoken, or the "no Nepali voice"
+   message appears if none is installed (record which).
+6. Confirm nothing is spoken without tapping Listen, and that the sign-in
+   screen never reads a typed password.
+7. Register a traveller and a caretaker with mobile numbers (use your own
+   test numbers), link them, then as the traveller tap HELP → Call: the phone
+   app opens with the caretaker's number and no call starts until you press
+   call. Return to Sarthi — it says only "The phone app was opened."
+8. As the caretaker: More → Call: the traveller's number opens in the phone
+   app.
+9. With an account registered by email: Call says there is no phone number.
+10. During a practice trip, Call never opens the phone app.
+
 ### Journey walkthrough on Android (device milestone 4)
 
 Pending. Use Practice a trip (no verified routes exist yet), in English and
