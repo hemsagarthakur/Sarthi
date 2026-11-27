@@ -46,3 +46,10 @@ class RequestToClose {
   final String requestId;
   final String travellerName;
 }
+
+/// Carried to C10 only after the alert service confirmed the alert is seen.
+class AlertSeenOutcome {
+  const AlertSeenOutcome(this.travellerName);
+
+  final String travellerName;
+}

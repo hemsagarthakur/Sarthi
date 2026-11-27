@@ -5,6 +5,12 @@ import 'package:go_router/go_router.dart';
 import '../models/auth_flow_data.dart';
 import '../models/place_flow_data.dart';
 import '../models/saved_place.dart';
+import '../screens/caretaker/alert_detail/alert_detail_screen.dart';
+import '../screens/caretaker/alert_seen/alert_seen_screen.dart';
+import '../screens/caretaker/alerts/alerts_screen.dart';
+import '../screens/caretaker/journey_history/journey_history_screen.dart';
+import '../screens/caretaker/journey_progress/journey_progress_screen.dart';
+import '../screens/caretaker/journey_trip/journey_trip_screen.dart';
 import '../screens/caretaker/add_place/add_place_screen.dart';
 import '../screens/caretaker/check_place/check_place_screen.dart';
 import '../screens/caretaker/close_request/close_request_screen.dart';
@@ -232,6 +238,42 @@ abstract final class AppRouter {
               ),
         builder: (context, state) =>
             CloseRequestScreen(target: state.extra! as RequestToClose),
+      ),
+      // Journey, alerts and history are about the chosen traveller (3E.3).
+      GoRoute(
+        path: AppRoutePaths.caretakerJourney,
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) => const JourneyProgressScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerAlerts,
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) => const AlertsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerAlertSeen,
+        redirect: (context, state) => state.extra is AlertSeenOutcome
+            ? null
+            : AppRoutePaths.caretakerAlerts,
+        builder: (context, state) =>
+            AlertSeenScreen(outcome: state.extra! as AlertSeenOutcome),
+      ),
+      GoRoute(
+        path: '/caretaker/alerts/:alertId',
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) =>
+            AlertDetailScreen(alertId: state.pathParameters['alertId']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerHistory,
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) => const JourneyHistoryScreen(),
+      ),
+      GoRoute(
+        path: '/caretaker/history/:tripId',
+        redirect: (context, state) => _needsTraveller(session),
+        builder: (context, state) =>
+            JourneyTripScreen(tripId: state.pathParameters['tripId']!),
       ),
       GoRoute(
         path: '/caretaker/not-ready/:feature',

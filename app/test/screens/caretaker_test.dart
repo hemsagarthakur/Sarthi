@@ -137,7 +137,9 @@ void main() {
     ) async {
       await signInAs(tester);
       expect(find.text('Asha’s journey'), findsOneWidget);
-      expect(find.byKey(const Key('no-journey-info')), findsOneWidget);
+      // The default journey and alert mocks are empty (3G/3H).
+      expect(find.byKey(const Key('not-on-journey')), findsOneWidget);
+      expect(find.byKey(const Key('new-alert')), findsNothing);
       // Nothing from Figma's sample journey or alert count.
       expect(find.textContaining('microbus'), findsNothing);
       expect(find.textContaining('1 new'), findsNothing);
@@ -148,16 +150,16 @@ void main() {
       await expectAccessibleGuidelines(tester);
     });
 
-    testWidgets('journey entry points open honest not-ready screens', (
+    testWidgets('journey entry points open C08 and the alert list', (
       tester,
     ) async {
       await signInAs(tester);
-      for (final (key, message) in [
-        ('view-progress', 'Following a journey will be added'),
-        ('alerts', 'Alerts will be added'),
+      for (final (key, title) in [
+        ('view-progress', 'Journey progress'),
+        ('alerts', 'Alerts'),
       ]) {
         await tapVisible(tester, find.byKey(Key(key)));
-        expect(find.textContaining(message), findsOneWidget, reason: key);
+        expect(find.text(title), findsOneWidget, reason: key);
         await systemBack(tester);
         expect(find.byType(CaretakerDashboardScreen), findsOneWidget);
       }
@@ -191,7 +193,8 @@ void main() {
       expect(find.byKey(const Key('travellers-load-failed')), findsOneWidget);
       await tapVisible(tester, find.byKey(const Key('travellers-retry')));
       expect(find.text('Asha’s journey'), findsOneWidget);
-      expect(travellers.calls, 2);
+      // The journey and alert services also check the link (3E.3).
+      expect(travellers.calls, greaterThanOrEqualTo(2));
     });
 
     testWidgets('loading is announced until the list arrives', (tester) async {
@@ -218,7 +221,6 @@ void main() {
 
       for (final (key, message) in [
         ('tool-call', 'Calling from the app will be added'),
-        ('tool-history', 'Journey history will be added'),
         ('tool-settings', 'Settings will be added'),
       ]) {
         await tapVisible(tester, find.byKey(Key(key)));
@@ -286,7 +288,7 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('travellers-retry')));
       await tapVisible(tester, find.byKey(const Key('open-profile')));
       expect(find.text('Asha'), findsOneWidget);
-      expect(travellers.calls, 3);
+      expect(travellers.calls, greaterThanOrEqualTo(3));
     });
 
     testWidgets('actions: link and settings not ready, back, sign out', (
@@ -363,7 +365,10 @@ void main() {
         AppRoutePaths.home(UserRole.caretaker),
         AppRoutePaths.caretakerProfile,
         AppRoutePaths.caretakerTools,
-        AppRoutePaths.caretakerNotReady(CaretakerFeature.alerts),
+        AppRoutePaths.caretakerNotReady(CaretakerFeature.call),
+        AppRoutePaths.caretakerJourney,
+        AppRoutePaths.caretakerAlerts,
+        AppRoutePaths.caretakerHistory,
       ]) {
         go(tester, location);
         await tester.pumpAndSettle();

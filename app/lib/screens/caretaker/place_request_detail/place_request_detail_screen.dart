@@ -31,6 +31,13 @@ class PlaceRequestDetailScreen extends StatefulWidget {
 class _PlaceRequestDetailScreenState extends State<PlaceRequestDetailScreen> {
   Future<NamedPlaceRequest?>? _request;
 
+  // The router reuses this screen when only the id in the link changes.
+  @override
+  void didUpdateWidget(covariant PlaceRequestDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.requestId != widget.requestId) _request = _load()..ignore();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -52,7 +59,7 @@ class _PlaceRequestDetailScreenState extends State<PlaceRequestDetailScreen> {
   }
 
   void _retry() {
-    final request = _load();
+    final request = _load()..ignore();
     setState(() {
       _request = request;
     });

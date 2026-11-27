@@ -4,8 +4,10 @@ import 'package:provider/provider.dart';
 
 import 'config/app_config.dart';
 import 'l10n/generated/app_localizations.dart';
+import 'mock/mock_alert_service.dart';
 import 'mock/mock_auth_service.dart';
 import 'mock/mock_caretaker_link_service.dart';
+import 'mock/mock_journey_monitor_service.dart';
 import 'mock/mock_linked_traveller_service.dart';
 import 'mock/mock_place_request_service.dart';
 import 'mock/mock_places_service.dart';
@@ -14,9 +16,11 @@ import 'providers/app_state.dart';
 import 'providers/session_state.dart';
 import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
+import 'services/alert_service.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'services/caretaker_link_service.dart';
+import 'services/journey_monitor_service.dart';
 import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
@@ -35,6 +39,8 @@ class SarthiApp extends StatefulWidget {
     this.tripHistoryService,
     this.caretakerLinkService,
     this.linkedTravellerService,
+    this.journeyMonitorService,
+    this.alertService,
     this.initialLocation = AppRoutePaths.root,
   });
 
@@ -59,6 +65,10 @@ class SarthiApp extends StatefulWidget {
   /// Default mock: no linked travellers until linking exists (3F).
   final LinkedTravellerService? linkedTravellerService;
 
+  /// Default mocks: no journeys (3G) and no alerts (3G/3H) are invented.
+  final JourneyMonitorService? journeyMonitorService;
+  final AlertService? alertService;
+
   /// First route; tests use it to open a screen directly.
   final String initialLocation;
 
@@ -78,11 +88,17 @@ class _SarthiAppState extends State<SarthiApp> {
       widget.placeRequestService ??
       MockPlaceRequestService(links: _linkedTravellerService);
   late final TripHistoryService _tripHistoryService =
-      widget.tripHistoryService ?? MockTripHistoryService();
+      widget.tripHistoryService ??
+      MockTripHistoryService(links: _linkedTravellerService);
   late final CaretakerLinkService _caretakerLinkService =
       widget.caretakerLinkService ?? MockCaretakerLinkService();
   late final LinkedTravellerService _linkedTravellerService =
       widget.linkedTravellerService ?? MockLinkedTravellerService();
+  late final JourneyMonitorService _journeyMonitorService =
+      widget.journeyMonitorService ??
+      MockJourneyMonitorService(links: _linkedTravellerService);
+  late final AlertService _alertService =
+      widget.alertService ?? MockAlertService(links: _linkedTravellerService);
   late final SessionState _session = SessionState();
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
@@ -112,6 +128,8 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<TripHistoryService>.value(value: _tripHistoryService),
         Provider<CaretakerLinkService>.value(value: _caretakerLinkService),
         Provider<LinkedTravellerService>.value(value: _linkedTravellerService),
+        Provider<JourneyMonitorService>.value(value: _journeyMonitorService),
+        Provider<AlertService>.value(value: _alertService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
       ],
       child: Consumer<AppState>(

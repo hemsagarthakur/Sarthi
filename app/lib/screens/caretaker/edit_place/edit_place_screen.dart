@@ -5,12 +5,12 @@ import 'package:provider/provider.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/place_flow_data.dart';
 import '../../../models/saved_place.dart';
-import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/places_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/caretaker_navigation.dart';
 import '../../../utils/place_draft_validator.dart';
 import '../../../utils/place_labels.dart';
 import '../../../widgets/illustration_panel.dart';
@@ -42,6 +42,13 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
   String? _notice;
   var _saving = false;
 
+  // The router reuses this screen when only the id in the link changes.
+  @override
+  void didUpdateWidget(covariant EditPlaceScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.placeId != widget.placeId) _place = _load()..ignore();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -65,8 +72,9 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
     for (final candidate in places) {
       if (candidate.id == widget.placeId) place = candidate;
     }
-    if (place != null && mounted) {
-      _loaded = place;
+    if (!mounted) return place;
+    _loaded = place;
+    if (place != null) {
       _kind = place.kind;
       _name.text = place.name ?? '';
     }
@@ -74,7 +82,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
   }
 
   void _retry() {
-    final place = _load();
+    final place = _load()..ignore();
     setState(() {
       _place = place;
     });
@@ -171,8 +179,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
                 key: const Key('edit-place-dashboard'),
                 label: l10n.backToDashboardAction,
                 icon: Icons.home_outlined,
-                onPressed: () =>
-                    context.go(AppRoutePaths.home(UserRole.caretaker)),
+                onPressed: () => backToDashboardAfterLinkLost(context),
               ),
             ],
           );

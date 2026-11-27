@@ -887,10 +887,6 @@
   "@noLinkedTravellers": {
     "description": "Shown when a caretaker has no linked traveller."
   },
-  "noJourneyInfo": "No journey information yet. Following a journey will be added in a later version.",
-  "@noJourneyInfo": {
-    "description": "C06 status: no live journey data exists yet."
-  },
   "viewProgressAction": "View progress",
   "@viewProgressAction": {
     "description": "Opens journey progress (C08, later)."
@@ -959,18 +955,6 @@
   },
   "linkTravellerNotReady": "Linking a traveller will be added in a later version.",
   "@linkTravellerNotReady": {
-    "description": "Not-ready message."
-  },
-  "journeyProgressNotReady": "Following a journey will be added in a later version.",
-  "@journeyProgressNotReady": {
-    "description": "Not-ready message."
-  },
-  "alertsNotReady": "Alerts will be added in a later version.",
-  "@alertsNotReady": {
-    "description": "Not-ready message."
-  },
-  "journeyHistoryNotReady": "Journey history will be added in a later version.",
-  "@journeyHistoryNotReady": {
     "description": "Not-ready message."
   },
   "callNotReady": "Calling from the app will be added in a later version.",
@@ -1255,5 +1239,215 @@
   "requestDenied": "You are no longer linked to this traveller. Nothing was changed.",
   "@requestDenied": {
     "description": "Closing refused because the link was removed."
+  },
+  "notOnJourney": "{name} is not on a journey right now.",
+  "@notOnJourney": {
+    "description": "C06/C08: no active journey.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "onJourneyTo": "On the way to {place}",
+  "@onJourneyTo": {
+    "description": "C06: active journey.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "currentStepLine": "Now: {step}",
+  "@currentStepLine": {
+    "description": "C06: the traveller's current step.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "lastUpdateAt": "Last update: {time}",
+  "@lastUpdateAt": {
+    "description": "When the journey snapshot was last updated.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyStale": "The last update was at {time}. This may be out of date.",
+  "@journeyStale": {
+    "description": "Warning for an old journey snapshot.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "newAlertNotice": "There is a new alert.",
+  "@newAlertNotice": {
+    "description": "C06: at least one alert is not yet seen."
+  },
+  "notLinkedCannotShow": "You are no longer linked to {name}, so this cannot be shown.",
+  "@notLinkedCannotShow": {
+    "description": "Journey, alerts or history after the link was removed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyProgressTitle": "Journey progress",
+  "@journeyProgressTitle": {
+    "description": "C08 title."
+  },
+  "stepDone": "Completed",
+  "@stepDone": {
+    "description": "Step state label."
+  },
+  "stepNow": "Now",
+  "@stepNow": {
+    "description": "Step state label."
+  },
+  "stepNext": "Next",
+  "@stepNext": {
+    "description": "Step state label."
+  },
+  "stepLater": "Then",
+  "@stepLater": {
+    "description": "Step state label."
+  },
+  "stepLine": "{state} · {step}",
+  "@stepLine": {
+    "description": "One journey step with its state.",
+    "placeholders": {
+      "state": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "checkAgainAction": "Check again",
+  "@checkAgainAction": {
+    "description": "Reloads the journey."
+  },
+  "noAlerts": "There are no alerts for {name}.",
+  "@noAlerts": {
+    "description": "Alert list empty state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertHelpTitle": "{name} needs help",
+  "@alertHelpTitle": {
+    "description": "C09 title for a HELP alert.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLateTitle": "{name}’s trip is running late",
+  "@alertLateTitle": {
+    "description": "C09 title for a late alert.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertStatusNew": "New",
+  "@alertStatusNew": {
+    "description": "Alert not yet seen."
+  },
+  "alertStatusSeen": "Seen",
+  "@alertStatusSeen": {
+    "description": "Alert marked as seen."
+  },
+  "alertWhenStatus": "{when} · {status}",
+  "@alertWhenStatus": {
+    "description": "Alert row detail.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "alertNote": "“{note}”",
+  "@alertNote": {
+    "description": "The traveller's own words.",
+    "placeholders": {
+      "note": {
+        "type": "String"
+      }
+    }
+  },
+  "alertLastStep": "Last step: {step}",
+  "@alertLastStep": {
+    "description": "The last journey step reached.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "alertSent": "Sent: {when}",
+  "@alertSent": {
+    "description": "When the alert was raised.",
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
+  "markSeenAction": "Mark as seen",
+  "@markSeenAction": {
+    "description": "C09: acknowledge the alert."
+  },
+  "alertSeenTitle": "Alert marked as seen",
+  "@alertSeenTitle": {
+    "description": "C10 title."
+  },
+  "alertSeenMessage": "Contact {name} to help. {name} is not told automatically yet.",
+  "@alertSeenMessage": {
+    "description": "C10 message; no delivery is claimed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertAlreadySeen": "This alert was already marked as seen.",
+  "@alertAlreadySeen": {
+    "description": "C09: acknowledged elsewhere."
+  },
+  "alertNotAvailable": "This alert is no longer available.",
+  "@alertNotAvailable": {
+    "description": "C09: alert not found."
+  },
+  "backToAlertsAction": "Back to alerts",
+  "@backToAlertsAction": {
+    "description": "Returns to the alert list."
+  },
+  "noTripsForTraveller": "{name} has no finished trips yet.",
+  "@noTripsForTraveller": {
+    "description": "C17 empty state.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "tripNotInHistory": "This trip is not in this traveller’s history.",
+  "@tripNotInHistory": {
+    "description": "C18: trip not found."
   }
 }

@@ -41,7 +41,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3B — Shared UI components | Implementation complete — manual accessibility and visual checks outstanding |
 | 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
-| 3E — Caretaker module | In Progress — 3E.1 and 3E.2 built; phone check outstanding |
+| 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
 | 3F–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -107,6 +107,21 @@ traveller's D01 shows the changes. Place requests (C07) lists requests from
 linked travellers; adding the place answers one, or it can be closed. On a
 device no traveller is linked yet, so the lists are empty until 3F. Format,
 analysis, 260 tests and the debug APK build pass.
+
+3E.3 (27/11/2026): C06 shows the chosen traveller's latest journey update
+(marked "may be out of date" after 10 minutes) and any new alert. View
+progress shows each step as Completed, Now, Next or Then; Alerts lists alerts
+and lets the caretaker mark one as seen; Journey history lists finished
+trips. On a device there are no journeys or alerts until 3G/3H. Format,
+analysis, 292 tests and the debug APK build pass.
+
+### Caretaker walkthrough on Android (device milestone 3)
+
+Not yet performed. On the phone, with English and Nepali and the largest
+font: sign in as a caretaker; check C06 says no traveller is linked; open the
+profile (account details, Sign out), and check each "not ready yet" screen
+has Back. Linked travellers, places, requests, journeys and alerts can only
+be exercised on a device after linking (3F) and journeys (3G).
 
 ### 3C account walkthrough on Android (device milestone 2)
 

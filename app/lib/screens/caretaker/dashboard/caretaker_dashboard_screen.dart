@@ -4,15 +4,19 @@ import 'package:provider/provider.dart';
 
 import '../../../constants/app_artwork.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../models/journey_snapshot.dart';
 import '../../../models/linked_traveller.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/alert_service.dart';
+import '../../../services/journey_monitor_service.dart';
 import '../../../services/linked_traveller_service.dart';
 import '../../../services/traveller_selection.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
+import '../../../widgets/journey_update_line.dart';
 import '../../../widgets/linked_person_row.dart';
 import '../../../widgets/profile_button.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -21,10 +25,11 @@ import '../../../widgets/sarthi_screen_layout.dart';
 /// C06 caretaker dashboard (Figma `1:2140`) for the signed-in caretaker.
 ///
 /// With one linked traveller it shows "`name`'s journey"; with several it
-/// first asks which traveller to support; with none it says so. There is
-/// no live journey data yet, so the status says that instead of Figma's
-/// sample microbus update. View progress and Alerts open
-/// honest "not ready yet" screens; Saved places opens C12; More opens C07. The header's profile
+/// first asks which traveller to support; with none it says so. The status
+/// card shows the latest journey snapshot (or that there is no journey),
+/// marks an old snapshot as possibly out of date, and says when a new alert
+/// exists. View progress opens C08, Alerts the alert list, Saved places
+/// C12 and More C07. The header's profile
 /// button (Figma `76:2733`) opens L02.
 class CaretakerDashboardScreen extends StatefulWidget {
   const CaretakerDashboardScreen({super.key});
@@ -36,12 +41,7 @@ class CaretakerDashboardScreen extends StatefulWidget {
 
 class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
   Future<List<LinkedTraveller>>? _travellers;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _travellers ??= _load();
-  }
+  int? _linkCheck;
 
   Future<List<LinkedTraveller>> _load() => loadLinkedTravellers(
     context.read<SessionState>(),
@@ -49,7 +49,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
   );
 
   void _retry() {
-    final travellers = _load();
+    final travellers = _load()..ignore();
     // Block body: an arrow would return the Future to setState.
     setState(() {
       _travellers = travellers;
@@ -65,6 +65,13 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
     final chosen = context.select<SessionState, LinkedTraveller?>(
       (session) => session.selectedTraveller,
     );
+    // Load on first build, and again whenever a screen reported a lost
+    // link (FD35), so a removed traveller is never shown from old data.
+    final linkCheck = context.select<SessionState, int>((s) => s.linkCheck);
+    if (linkCheck != _linkCheck) {
+      _linkCheck = linkCheck;
+      _travellers = _load();
+    }
 
     return FutureBuilder<List<LinkedTraveller>>(
       future: _travellers,
@@ -120,7 +127,10 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
           actions = [_linkTraveller(l10n, SarthiButtonVariant.secondary)];
         } else {
           title = l10n.travellerJourneyTitle(current.name);
-          content = _JourneyStatus(traveller: current);
+          content = _JourneyStatus(
+            key: ValueKey(current.id),
+            traveller: current,
+          );
           actions = _journeyActions(l10n, canChange: travellers.length > 1);
         }
 
@@ -156,15 +166,16 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
       key: const Key('view-progress'),
       label: l10n.viewProgressAction,
       icon: Icons.route_outlined,
-      onPressed: () => _notReady(CaretakerFeature.journeyProgress),
+      onPressed: () => context.push(AppRoutePaths.caretakerJourney),
     ),
-    // Figma shows "Alerts · 1 new"; no count is shown until alerts exist.
+    // Figma's "Alerts · 1 new": a new alert is announced in the status
+    // card instead, in words, only when the alert service reports one.
     SarthiButton(
       key: const Key('alerts'),
       label: l10n.alertsAction,
       icon: Icons.notifications_none,
       variant: SarthiButtonVariant.secondary,
-      onPressed: () => _notReady(CaretakerFeature.alerts),
+      onPressed: () => context.push(AppRoutePaths.caretakerAlerts),
     ),
     SarthiButton(
       key: const Key('saved-places'),
@@ -218,31 +229,136 @@ class _TravellerChoices extends StatelessWidget {
   }
 }
 
-class _JourneyStatus extends StatelessWidget {
-  const _JourneyStatus({required this.traveller});
+typedef _Status = ({JourneySnapshot? journey, bool newAlert});
+
+/// The chosen traveller's journey status and whether a new alert exists,
+/// read from the journey and alert services (each checks the link).
+class _JourneyStatus extends StatefulWidget {
+  const _JourneyStatus({super.key, required this.traveller});
 
   final LinkedTraveller traveller;
 
   @override
+  State<_JourneyStatus> createState() => _JourneyStatusState();
+}
+
+class _JourneyStatusState extends State<_JourneyStatus> {
+  Future<_Status>? _status;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _status ??= _load();
+  }
+
+  Future<_Status> _load() async {
+    final caretakerId = context.read<SessionState>().account?.id ?? '';
+    final journeys = context.read<JourneyMonitorService>();
+    final alerts = context.read<AlertService>();
+    final journey = await journeys.currentJourney(
+      caretakerId: caretakerId,
+      travellerId: widget.traveller.id,
+    );
+    final list = await alerts.alerts(
+      caretakerId: caretakerId,
+      travellerId: widget.traveller.id,
+    );
+    return (journey: journey, newAlert: list.any((a) => a.isOpen));
+  }
+
+  void _retry() {
+    final status = _load()..ignore();
+    setState(() {
+      _status = status;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    final name = widget.traveller.name;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        // Figma shows the bus; with no journey data a traveller picture
-        // avoids implying they are on a bus.
+        // Figma shows the bus; a traveller picture avoids implying how they
+        // travel (FD33).
         const IllustrationPanel(
           artwork: AppArtwork.traveller,
           decorative: true,
         ),
         const SizedBox(height: AppSpacing.medium),
-        Semantics(
-          liveRegion: true,
-          child: Text(
-            l10n.noJourneyInfo,
-            key: const Key('no-journey-info'),
-            style: AppTypography.body,
-          ),
+        FutureBuilder<_Status>(
+          future: _status,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return Semantics(
+                liveRegion: true,
+                child: Text(l10n.loadingMessage, style: AppTypography.body),
+              );
+            }
+            final error = snapshot.error;
+            if (error is JourneyAccessDeniedException ||
+                error is AlertsAccessDeniedException) {
+              return InlineNotice(
+                key: const Key('journey-status-denied'),
+                message: l10n.notLinkedCannotShow(name),
+              );
+            }
+            if (snapshot.hasError) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  InlineNotice(
+                    key: const Key('journey-status-failed'),
+                    message: l10n.loadFailed,
+                  ),
+                  const SizedBox(height: AppSpacing.medium),
+                  SarthiButton(
+                    key: const Key('journey-status-retry'),
+                    label: l10n.tryAgainAction,
+                    icon: Icons.replay,
+                    variant: SarthiButtonVariant.secondary,
+                    onPressed: _retry,
+                  ),
+                ],
+              );
+            }
+            final (:journey, :newAlert) = snapshot.data!;
+            return Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (journey == null)
+                  Text(
+                    l10n.notOnJourney(name),
+                    key: const Key('not-on-journey'),
+                    style: AppTypography.body,
+                  )
+                else ...[
+                  Text(
+                    l10n.onJourneyTo(journey.toName),
+                    key: const Key('journey-to'),
+                    style: AppTypography.personName,
+                  ),
+                  if (journey.currentStep < journey.steps.length) ...[
+                    const SizedBox(height: AppSpacing.small),
+                    Text(
+                      l10n.currentStepLine(journey.steps[journey.currentStep]),
+                      style: AppTypography.body,
+                    ),
+                  ],
+                  const SizedBox(height: AppSpacing.small),
+                  JourneyUpdateLine(journey: journey),
+                ],
+                if (newAlert) ...[
+                  const SizedBox(height: AppSpacing.medium),
+                  InlineNotice(
+                    key: const Key('new-alert'),
+                    message: l10n.newAlertNotice,
+                  ),
+                ],
+              ],
+            );
+          },
         ),
       ],
     );

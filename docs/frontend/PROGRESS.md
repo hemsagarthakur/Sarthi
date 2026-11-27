@@ -12,7 +12,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3B | Shared UI components | Implementation complete (26/11/2026) — manual accessibility and visual checks outstanding (see below) |
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
-| 3E | Caretaker module | In Progress — 3E.1 dashboard, profile and traveller selection (26/11/2026); 3E.2 saved places and place requests (27/11/2026); 3E.3 onwards not started |
+| 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Pending |
 | 3G | Routes and journey navigation | Pending |
 | 3H | Safety, settings and accessibility | Pending |
@@ -56,6 +56,12 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | X02 | `1:4020` | `screens/caretaker/remove_place/` (one layout for X02/X05/X08) | 3E.2 |
 | X03, X10 | `1:4057`, `1:4317` | `screens/caretaker/place_changed/` (removed / updated; X06/X09 same layout) | 3E.2 |
 | — | no frame | `caretaker/place_requests/`, `place_request_detail/`, `close_request/`, `request_closed/` (FD34) | 3E.2 |
+| C08 | `1:2221` | `screens/caretaker/journey_progress/` (snapshot with update time and stale notice; FD35) | 3E.3 |
+| C09 | `1:2255` | `screens/caretaker/alert_detail/` ("Mark as seen") | 3E.3 |
+| C10 | `1:2294` | `screens/caretaker/alert_seen/` (no claim the traveller was told; FD35) | 3E.3 |
+| — | no frame | `caretaker/alerts/` — alert list (C06 Alerts) | 3E.3 |
+| C17 | `1:2591` | `screens/caretaker/journey_history/` | 3E.3 |
+| C18 | `1:2625` | `screens/caretaker/journey_trip/` | 3E.3 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -675,3 +681,84 @@ centre, market and warning artwork still temporary (FD20).
 **Backend dependencies:** caretaker places API (read/add/edit/remove with
 server-side link checks), incoming requests and resolve API; map location
 and familiar route with 3G.
+
+## 3E.3 record (27/11/2026) — journey monitoring, alerts, history and navigation
+
+**Checkpoint before this:** 3E.2 committed as `50088f3`; FD34 approved.
+
+**Figma inspected (read-only):** C08 `1:2221`, C09 `1:2255`, C10 `1:2294`,
+C11 `1:2332`, C17 `1:2591`, C18 `1:2625`.
+
+**Journey monitoring:** C06's status card now reads the new
+`JourneyMonitorService`: "On the way to <place>", the current step, and
+"Last update: Today · 08:12"; a snapshot older than 10 minutes shows "The
+last update was at … This may be out of date." instead, so old data is never
+shown as current. With no journey it says "<name> is not on a journey right
+now." View progress opens C08: route, update time or stale notice, and every
+step labelled Completed / Now / Next / Then in words with an icon (the
+current step also bold). Check again reloads; Call is not ready (3H).
+Loading, failure/retry and link-removed states. Figma's sample steps are not
+used; the default mock has no journeys (3G produces them).
+
+**Alerts:** C06 says "There is a new alert." only when the `AlertService`
+reports an unseen one. Alerts opens a list (newest first, each "New" or
+"Seen" in words) → C09: the traveller's words and last step when given, when
+it was sent, its state, Call (not ready, 3H), Mark as seen (Figma
+"Acknowledge alert"), Back. C10 opens only after the service confirms, and
+says "<name> is not told automatically yet" instead of Figma's "Anish knows
+you saw it". Already-seen, missing, failed and link-removed results are shown
+as notices, never as success. The default mock has no alerts.
+
+**History:** C07 Journey history → C17 (newest first, "Today · Arrived") and
+C18 (Y02 layout), read through `TripHistoryService.tripsForCaretaker` from
+the same records as the traveller's Y01.
+
+**Access and refresh:** every journey, alert and trip read and every
+acknowledgement checks the link. Screens about one traveller need a chosen
+traveller; C10 needs the service's confirmation. A screen that finds the
+link removed offers Back to dashboard, which drops the choice and makes C06
+reload the links (`SessionState.travellerAccessLost`). Detail screens reload
+when only the id in the link changes. Not-ready screens remain only for
+Call, Settings and Link a traveller.
+
+**Tests:** 32 new (292 total): stale threshold and step states; journey,
+alert and trip mocks (empty by default, scoping, removed links,
+acknowledging); C06 status (recent, stale, none, new alert, retry); C08
+(labels, loading, none → Check again, stale, retry, unlinked); alerts (empty,
+order, details, Mark as seen → C10, seen alert, failed and already-seen not
+reported as done, unlinked, another traveller's alert); C17/C18 (empty,
+order, details, retry, another traveller's trip, unlinked, same records as
+Y01); guards; switching traveller; 320 dp/2× in both languages; Nepali text.
+Two 3E.1 tests now expect C08/alerts instead of not-ready, and two link-call
+counts allow the extra link checks.
+
+**Gate:** format clean (161 files), analysis clean, 292/292 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; no traveller screen code changed (one traveller
+test fake now extends `Fake`).
+
+**3E acceptance review (plan criteria):**
+- Max about 5 choices per screen: C06 has at most five actions (View
+  progress, Alerts, Saved places, More, Choose another traveller); C07 four
+  rows; lists show data rows plus at most two actions. ✓
+- Confirmation before removal: X02 and Close request ask first. ✓
+- Parameterised place editing: one edit/remove/result flow for every
+  place (X01–X10). ✓
+- No claim of live data: journeys show their update time and a stale notice;
+  nothing is called live; C10 does not claim delivery. ✓
+- SMS shown as a preference only: not built — C19–C22 (settings and SMS)
+  and C11 (demo call) move to 3H with calling, notifications and Settings
+  (FD35, approved).
+- Automated tests: navigation, CRUD state changes in the mocks,
+  confirmations, both locales and 2× text. ✓
+
+**Outstanding (not passed):** device milestone 3 (full caretaker walkthrough
+on the phone, both languages, largest font); Nepali review of the new 3E
+strings; person, home, centre, market and warning artwork still temporary
+(FD20).
+
+**Backend and cross-phase dependencies:** journey snapshots and late alerts
+from 3G; HELP alerts, calling, notifications and Settings/SMS in 3H; linking
+and consent in 3F (the lists stay empty on a device until then); backend APIs
+for journeys, alerts, trips, places and requests with server-side link
+checks.

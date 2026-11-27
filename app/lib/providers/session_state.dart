@@ -12,6 +12,7 @@ import '../models/user_role.dart';
 class SessionState extends ChangeNotifier {
   SignedInAccount? _account;
   LinkedTraveller? _selectedTraveller;
+  int _linkCheck = 0;
 
   SignedInAccount? get account => _account;
   UserRole? get role => _account?.role;
@@ -46,6 +47,20 @@ class SessionState extends ChangeNotifier {
     if (_account == null) return;
     _account = null;
     _selectedTraveller = null;
+    notifyListeners();
+  }
+
+  /// Changes whenever a service reported that a link no longer exists, so
+  /// C06 reloads the caretaker's linked travellers instead of trusting what
+  /// it loaded before.
+  int get linkCheck => _linkCheck;
+
+  /// A service refused access to the chosen traveller: drop the choice and
+  /// ask C06 to check the links again.
+  void travellerAccessLost() {
+    if (_account?.role != UserRole.caretaker) return;
+    _selectedTraveller = null;
+    _linkCheck++;
     notifyListeners();
   }
 

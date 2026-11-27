@@ -45,9 +45,6 @@ enum TravellerFeature implements FeatureSegment {
 
 /// Caretaker features that are planned for a later checkpoint.
 enum CaretakerFeature implements FeatureSegment {
-  journeyProgress('journey-progress'),
-  alerts('alerts'),
-  history('history'),
   call('call'),
   settings('settings'),
   linkTraveller('link-traveller');
@@ -127,6 +124,17 @@ abstract final class AppRoutePaths {
       '/caretaker/requests/${Uri.encodeComponent(requestId)}';
   static String caretakerCloseRequest(String requestId) =>
       '${caretakerRequest(requestId)}/close';
+
+  /// C08 journey progress, alerts (list, C09 detail, C10 seen) and C17/C18
+  /// journey history of the chosen traveller (3E.3).
+  static const caretakerJourney = '/caretaker/journey';
+  static const caretakerAlerts = '/caretaker/alerts';
+  static const caretakerAlertSeen = '/caretaker/alerts/seen';
+  static String caretakerAlert(String alertId) =>
+      '/caretaker/alerts/${Uri.encodeComponent(alertId)}';
+  static const caretakerHistory = '/caretaker/history';
+  static String caretakerTrip(String tripId) =>
+      '/caretaker/history/${Uri.encodeComponent(tripId)}';
 
   static String caretakerNotReady(CaretakerFeature feature) =>
       '/caretaker/not-ready/${feature.segment}';

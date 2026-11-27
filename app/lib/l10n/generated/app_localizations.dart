@@ -1232,12 +1232,6 @@ abstract class AppLocalizations {
   /// **'No travellers are linked yet. Linking will be added in a later version.'**
   String get noLinkedTravellers;
 
-  /// C06 status: no live journey data exists yet.
-  ///
-  /// In en, this message translates to:
-  /// **'No journey information yet. Following a journey will be added in a later version.'**
-  String get noJourneyInfo;
-
   /// Opens journey progress (C08, later).
   ///
   /// In en, this message translates to:
@@ -1327,24 +1321,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Linking a traveller will be added in a later version.'**
   String get linkTravellerNotReady;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Following a journey will be added in a later version.'**
-  String get journeyProgressNotReady;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Alerts will be added in a later version.'**
-  String get alertsNotReady;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Journey history will be added in a later version.'**
-  String get journeyHistoryNotReady;
 
   /// Not-ready message.
   ///
@@ -1645,6 +1621,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are no longer linked to this traveller. Nothing was changed.'**
   String get requestDenied;
+
+  /// C06/C08: no active journey.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not on a journey right now.'**
+  String notOnJourney(String name);
+
+  /// C06: active journey.
+  ///
+  /// In en, this message translates to:
+  /// **'On the way to {place}'**
+  String onJourneyTo(String place);
+
+  /// C06: the traveller's current step.
+  ///
+  /// In en, this message translates to:
+  /// **'Now: {step}'**
+  String currentStepLine(String step);
+
+  /// When the journey snapshot was last updated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last update: {time}'**
+  String lastUpdateAt(String time);
+
+  /// Warning for an old journey snapshot.
+  ///
+  /// In en, this message translates to:
+  /// **'The last update was at {time}. This may be out of date.'**
+  String journeyStale(String time);
+
+  /// C06: at least one alert is not yet seen.
+  ///
+  /// In en, this message translates to:
+  /// **'There is a new alert.'**
+  String get newAlertNotice;
+
+  /// Journey, alerts or history after the link was removed.
+  ///
+  /// In en, this message translates to:
+  /// **'You are no longer linked to {name}, so this cannot be shown.'**
+  String notLinkedCannotShow(String name);
+
+  /// C08 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey progress'**
+  String get journeyProgressTitle;
+
+  /// Step state label.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get stepDone;
+
+  /// Step state label.
+  ///
+  /// In en, this message translates to:
+  /// **'Now'**
+  String get stepNow;
+
+  /// Step state label.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get stepNext;
+
+  /// Step state label.
+  ///
+  /// In en, this message translates to:
+  /// **'Then'**
+  String get stepLater;
+
+  /// One journey step with its state.
+  ///
+  /// In en, this message translates to:
+  /// **'{state} · {step}'**
+  String stepLine(String state, String step);
+
+  /// Reloads the journey.
+  ///
+  /// In en, this message translates to:
+  /// **'Check again'**
+  String get checkAgainAction;
+
+  /// Alert list empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no alerts for {name}.'**
+  String noAlerts(String name);
+
+  /// C09 title for a HELP alert.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} needs help'**
+  String alertHelpTitle(String name);
+
+  /// C09 title for a late alert.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s trip is running late'**
+  String alertLateTitle(String name);
+
+  /// Alert not yet seen.
+  ///
+  /// In en, this message translates to:
+  /// **'New'**
+  String get alertStatusNew;
+
+  /// Alert marked as seen.
+  ///
+  /// In en, this message translates to:
+  /// **'Seen'**
+  String get alertStatusSeen;
+
+  /// Alert row detail.
+  ///
+  /// In en, this message translates to:
+  /// **'{when} · {status}'**
+  String alertWhenStatus(String when, String status);
+
+  /// The traveller's own words.
+  ///
+  /// In en, this message translates to:
+  /// **'“{note}”'**
+  String alertNote(String note);
+
+  /// The last journey step reached.
+  ///
+  /// In en, this message translates to:
+  /// **'Last step: {step}'**
+  String alertLastStep(String step);
+
+  /// When the alert was raised.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent: {when}'**
+  String alertSent(String when);
+
+  /// C09: acknowledge the alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as seen'**
+  String get markSeenAction;
+
+  /// C10 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert marked as seen'**
+  String get alertSeenTitle;
+
+  /// C10 message; no delivery is claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact {name} to help. {name} is not told automatically yet.'**
+  String alertSeenMessage(String name);
+
+  /// C09: acknowledged elsewhere.
+  ///
+  /// In en, this message translates to:
+  /// **'This alert was already marked as seen.'**
+  String get alertAlreadySeen;
+
+  /// C09: alert not found.
+  ///
+  /// In en, this message translates to:
+  /// **'This alert is no longer available.'**
+  String get alertNotAvailable;
+
+  /// Returns to the alert list.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to alerts'**
+  String get backToAlertsAction;
+
+  /// C17 empty state.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} has no finished trips yet.'**
+  String noTripsForTraveller(String name);
+
+  /// C18: trip not found.
+  ///
+  /// In en, this message translates to:
+  /// **'This trip is not in this traveller’s history.'**
+  String get tripNotInHistory;
 }
 
 class _AppLocalizationsDelegate

@@ -641,10 +641,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'No travellers are linked yet. Linking will be added in a later version.';
 
   @override
-  String get noJourneyInfo =>
-      'No journey information yet. Following a journey will be added in a later version.';
-
-  @override
   String get viewProgressAction => 'View progress';
 
   @override
@@ -693,17 +689,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get linkTravellerNotReady =>
       'Linking a traveller will be added in a later version.';
-
-  @override
-  String get journeyProgressNotReady =>
-      'Following a journey will be added in a later version.';
-
-  @override
-  String get alertsNotReady => 'Alerts will be added in a later version.';
-
-  @override
-  String get journeyHistoryNotReady =>
-      'Journey history will be added in a later version.';
 
   @override
   String get callNotReady =>
@@ -890,4 +875,130 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get requestDenied =>
       'You are no longer linked to this traveller. Nothing was changed.';
+
+  @override
+  String notOnJourney(String name) {
+    return '$name is not on a journey right now.';
+  }
+
+  @override
+  String onJourneyTo(String place) {
+    return 'On the way to $place';
+  }
+
+  @override
+  String currentStepLine(String step) {
+    return 'Now: $step';
+  }
+
+  @override
+  String lastUpdateAt(String time) {
+    return 'Last update: $time';
+  }
+
+  @override
+  String journeyStale(String time) {
+    return 'The last update was at $time. This may be out of date.';
+  }
+
+  @override
+  String get newAlertNotice => 'There is a new alert.';
+
+  @override
+  String notLinkedCannotShow(String name) {
+    return 'You are no longer linked to $name, so this cannot be shown.';
+  }
+
+  @override
+  String get journeyProgressTitle => 'Journey progress';
+
+  @override
+  String get stepDone => 'Completed';
+
+  @override
+  String get stepNow => 'Now';
+
+  @override
+  String get stepNext => 'Next';
+
+  @override
+  String get stepLater => 'Then';
+
+  @override
+  String stepLine(String state, String step) {
+    return '$state · $step';
+  }
+
+  @override
+  String get checkAgainAction => 'Check again';
+
+  @override
+  String noAlerts(String name) {
+    return 'There are no alerts for $name.';
+  }
+
+  @override
+  String alertHelpTitle(String name) {
+    return '$name needs help';
+  }
+
+  @override
+  String alertLateTitle(String name) {
+    return '$name’s trip is running late';
+  }
+
+  @override
+  String get alertStatusNew => 'New';
+
+  @override
+  String get alertStatusSeen => 'Seen';
+
+  @override
+  String alertWhenStatus(String when, String status) {
+    return '$when · $status';
+  }
+
+  @override
+  String alertNote(String note) {
+    return '“$note”';
+  }
+
+  @override
+  String alertLastStep(String step) {
+    return 'Last step: $step';
+  }
+
+  @override
+  String alertSent(String when) {
+    return 'Sent: $when';
+  }
+
+  @override
+  String get markSeenAction => 'Mark as seen';
+
+  @override
+  String get alertSeenTitle => 'Alert marked as seen';
+
+  @override
+  String alertSeenMessage(String name) {
+    return 'Contact $name to help. $name is not told automatically yet.';
+  }
+
+  @override
+  String get alertAlreadySeen => 'This alert was already marked as seen.';
+
+  @override
+  String get alertNotAvailable => 'This alert is no longer available.';
+
+  @override
+  String get backToAlertsAction => 'Back to alerts';
+
+  @override
+  String noTripsForTraveller(String name) {
+    return '$name has no finished trips yet.';
+  }
+
+  @override
+  String get tripNotInHistory =>
+      'This trip is not in this traveller’s history.';
 }

@@ -642,10 +642,6 @@ class AppLocalizationsNe extends AppLocalizations {
       'अहिलेसम्म कुनै यात्री जोडिएको छैन। जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
 
   @override
-  String get noJourneyInfo =>
-      'अहिलेसम्म यात्राको जानकारी छैन। यात्रा हेर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
-
-  @override
   String get viewProgressAction => 'प्रगति हेर्नुहोस्';
 
   @override
@@ -694,16 +690,6 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get linkTravellerNotReady =>
       'यात्री जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
-
-  @override
-  String get journeyProgressNotReady =>
-      'यात्रा हेर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
-
-  @override
-  String get alertsNotReady => 'सूचनाहरू पछिको संस्करणमा थपिनेछन्।';
-
-  @override
-  String get journeyHistoryNotReady => 'यात्रा इतिहास पछिको संस्करणमा थपिनेछ।';
 
   @override
   String get callNotReady => 'एपबाट फोन गर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
@@ -889,4 +875,130 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get requestDenied =>
       'तपाईं अब यो यात्रीसँग जोडिनुभएको छैन। केही परिवर्तन भएन।';
+
+  @override
+  String notOnJourney(String name) {
+    return '$name अहिले यात्रामा हुनुहुन्न।';
+  }
+
+  @override
+  String onJourneyTo(String place) {
+    return '$place तर्फ जाँदै';
+  }
+
+  @override
+  String currentStepLine(String step) {
+    return 'अहिले: $step';
+  }
+
+  @override
+  String lastUpdateAt(String time) {
+    return 'पछिल्लो जानकारी: $time';
+  }
+
+  @override
+  String journeyStale(String time) {
+    return 'पछिल्लो जानकारी $time मा आएको थियो। यो पुरानो हुन सक्छ।';
+  }
+
+  @override
+  String get newAlertNotice => 'नयाँ सूचना छ।';
+
+  @override
+  String notLinkedCannotShow(String name) {
+    return 'तपाईं अब $nameसँग जोडिनुभएको छैन, त्यसैले यो देखाउन सकिँदैन।';
+  }
+
+  @override
+  String get journeyProgressTitle => 'यात्राको प्रगति';
+
+  @override
+  String get stepDone => 'पूरा भयो';
+
+  @override
+  String get stepNow => 'अहिले';
+
+  @override
+  String get stepNext => 'अर्को';
+
+  @override
+  String get stepLater => 'त्यसपछि';
+
+  @override
+  String stepLine(String state, String step) {
+    return '$state · $step';
+  }
+
+  @override
+  String get checkAgainAction => 'फेरि हेर्नुहोस्';
+
+  @override
+  String noAlerts(String name) {
+    return '$nameका लागि कुनै सूचना छैन।';
+  }
+
+  @override
+  String alertHelpTitle(String name) {
+    return '$nameलाई सहयोग चाहिन्छ';
+  }
+
+  @override
+  String alertLateTitle(String name) {
+    return '$nameको यात्रा ढिलो भइरहेको छ';
+  }
+
+  @override
+  String get alertStatusNew => 'नयाँ';
+
+  @override
+  String get alertStatusSeen => 'हेरिएको';
+
+  @override
+  String alertWhenStatus(String when, String status) {
+    return '$when · $status';
+  }
+
+  @override
+  String alertNote(String note) {
+    return '“$note”';
+  }
+
+  @override
+  String alertLastStep(String step) {
+    return 'पछिल्लो चरण: $step';
+  }
+
+  @override
+  String alertSent(String when) {
+    return 'पठाइएको: $when';
+  }
+
+  @override
+  String get markSeenAction => 'हेरेको भनी चिन्ह लगाउनुहोस्';
+
+  @override
+  String get alertSeenTitle => 'सूचना हेरेको भनी चिन्ह लगाइयो';
+
+  @override
+  String alertSeenMessage(String name) {
+    return 'सहयोग गर्न $nameलाई सम्पर्क गर्नुहोस्। $nameलाई अहिले स्वतः जानकारी दिइँदैन।';
+  }
+
+  @override
+  String get alertAlreadySeen =>
+      'यो सूचना पहिले नै हेरेको भनी चिन्ह लगाइएको छ।';
+
+  @override
+  String get alertNotAvailable => 'यो सूचना अब उपलब्ध छैन।';
+
+  @override
+  String get backToAlertsAction => 'सूचनाहरूमा फर्कनुहोस्';
+
+  @override
+  String noTripsForTraveller(String name) {
+    return '$nameका सकिएका यात्राहरू अझै छैनन्।';
+  }
+
+  @override
+  String get tripNotInHistory => 'यो यात्रा यस यात्रीको इतिहासमा छैन।';
 }

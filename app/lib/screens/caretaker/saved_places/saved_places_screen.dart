@@ -10,6 +10,7 @@ import '../../../routes/app_route_names.dart';
 import '../../../services/places_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/caretaker_navigation.dart';
 import '../../../utils/place_labels.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/menu_row.dart';
@@ -46,7 +47,7 @@ class _SavedPlacesScreenState extends State<SavedPlacesScreen> {
   }
 
   void _retry() {
-    final places = _load();
+    final places = _load()..ignore();
     setState(() {
       _places = places;
     });
@@ -96,8 +97,7 @@ class _SavedPlacesScreenState extends State<SavedPlacesScreen> {
               key: const Key('places-dashboard'),
               label: l10n.backToDashboardAction,
               icon: Icons.home_outlined,
-              onPressed: () =>
-                  context.go(AppRoutePaths.home(UserRole.caretaker)),
+              onPressed: () => backToDashboardAfterLinkLost(context),
             ),
           ];
         } else if (snapshot.hasError) {

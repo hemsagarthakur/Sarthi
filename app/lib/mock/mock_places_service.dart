@@ -2,6 +2,7 @@ import '../models/saved_place.dart';
 import '../services/linked_traveller_service.dart';
 import '../services/places_service.dart';
 import '../utils/place_draft_validator.dart';
+import 'link_check.dart';
 
 /// SAMPLE DATA for interface development only (FD8): the three D01 place
 /// kinds, with no names, addresses or coordinates. Labels are localized
@@ -43,12 +44,8 @@ class MockPlacesService implements PlacesService {
         : [],
   );
 
-  Future<bool> _isLinked(String caretakerId, String travellerId) async {
-    final links = this.links;
-    if (links == null) return false;
-    final travellers = await links.linkedTravellers(caretakerId);
-    return travellers.any((t) => t.id == travellerId);
-  }
+  Future<bool> _isLinked(String caretakerId, String travellerId) =>
+      isLinked(links, caretakerId, travellerId);
 
   @override
   Future<List<SavedPlace>> savedPlaces(String travellerId) async =>

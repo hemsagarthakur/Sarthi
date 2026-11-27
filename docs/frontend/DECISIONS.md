@@ -364,3 +364,28 @@ Decision:
   chosen one; Add a place chooses that traveller.
 Reason: Follows Figma where it exists, avoids invented addresses and demo
 controls, and never reports a change that the service did not confirm.
+
+### FD35 — Journey monitoring, alerts and history (3E.3)
+Status: Approved by the student in full (27/11/2026), including moving C11
+and C19–C22 to 3H, Mark as seen, the honest C10 wording, the alert list,
+the outdated-information warning with a provisional 10-minute threshold,
+shared trip history and link-based access checks
+Decision:
+- Journeys are snapshots with an update time. After 10 minutes without an
+  update C06 and C08 say the information may be out of date; nothing is
+  labelled live. Steps show Completed / Now / Next / Then in words and
+  icons. Check again reloads C08.
+- C06 announces a new alert in words in its status card ("There is a new
+  alert.") instead of a count on the Alerts button.
+- An alert list (no Figma frame) sits between C06 and C09. "Acknowledge
+  alert" is "Mark as seen". C10 says the alert is marked as seen and that
+  the traveller is not told automatically, instead of "Anish knows you saw
+  it", because nothing is sent until 3H.
+- Call stays not ready on C07, C08, C09 and C10. C11 (demo call) and
+  C19–C22 (settings and SMS preferences) move to 3H with calling,
+  notifications and Settings, so 3E has no demo call or settings screens.
+- When a screen finds that a link was removed, Back to dashboard drops the
+  chosen traveller and C06 reloads the links.
+Reason: Never presents old or invented journey data as current, never
+claims a delivery that did not happen, and keeps calling and notification
+work together in 3H.

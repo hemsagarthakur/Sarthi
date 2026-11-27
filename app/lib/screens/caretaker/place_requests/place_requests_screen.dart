@@ -46,7 +46,7 @@ class _PlaceRequestsScreenState extends State<PlaceRequestsScreen> {
   }
 
   void _retry() {
-    final requests = _load();
+    final requests = _load()..ignore();
     setState(() {
       _requests = requests;
     });

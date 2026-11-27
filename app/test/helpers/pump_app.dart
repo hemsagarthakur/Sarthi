@@ -3,8 +3,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/app.dart';
 import 'package:sarthi/constants/preference_keys.dart';
 import 'package:sarthi/providers/app_state.dart';
+import 'package:sarthi/services/alert_service.dart';
 import 'package:sarthi/services/auth_service.dart';
 import 'package:sarthi/services/caretaker_link_service.dart';
+import 'package:sarthi/services/journey_monitor_service.dart';
 import 'package:sarthi/services/linked_traveller_service.dart';
 import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
@@ -27,6 +29,8 @@ Future<AppState> pumpApp(
   TripHistoryService? tripHistoryService,
   CaretakerLinkService? caretakerLinkService,
   LinkedTravellerService? linkedTravellerService,
+  JourneyMonitorService? journeyMonitorService,
+  AlertService? alertService,
 }) async {
   SharedPreferences.setMockInitialValues({
     PreferenceKeys.languageCode: language,
@@ -50,6 +54,8 @@ Future<AppState> pumpApp(
         tripHistoryService: tripHistoryService,
         caretakerLinkService: caretakerLinkService,
         linkedTravellerService: linkedTravellerService,
+        journeyMonitorService: journeyMonitorService,
+        alertService: alertService,
         initialLocation: location,
       ),
     ),

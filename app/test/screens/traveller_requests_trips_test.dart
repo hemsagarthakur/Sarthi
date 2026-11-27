@@ -88,7 +88,8 @@ class _ScriptedRequests extends Fake implements PlaceRequestService {
   }
 }
 
-class _FlakyTrips implements TripHistoryService {
+// Traveller-side fake: caretaker calls are not used here.
+class _FlakyTrips extends Fake implements TripHistoryService {
   int calls = 0;
 
   @override

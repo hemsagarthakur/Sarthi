@@ -44,7 +44,7 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
   );
 
   void _retry() {
-    final travellers = _load();
+    final travellers = _load()..ignore();
     setState(() {
       _travellers = travellers;
     });
