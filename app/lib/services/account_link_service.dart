@@ -22,6 +22,13 @@ final class LinkCodeUnavailable extends LinkCodeResult {
   const LinkCodeUnavailable();
 }
 
+/// Too many new codes in a short time (backend 429
+/// `LINK_CODE_GENERATION_RATE_LIMITED`); the screen asks the person to wait,
+/// with no countdown.
+final class LinkCodeRateLimited extends LinkCodeResult {
+  const LinkCodeRateLimited();
+}
+
 sealed class LinkRequestResult {
   const LinkRequestResult();
 }
@@ -66,6 +73,12 @@ final class LinkRequestNotAllowed extends LinkRequestResult {
 
 final class LinkRequestUnavailable extends LinkRequestResult {
   const LinkRequestUnavailable();
+}
+
+/// Too many tries with wrong codes (backend 429
+/// `LINK_CODE_SUBMISSION_RATE_LIMITED`); no countdown is shown.
+final class LinkRequestRateLimited extends LinkRequestResult {
+  const LinkRequestRateLimited();
 }
 
 sealed class LinkDecisionResult {

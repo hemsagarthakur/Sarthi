@@ -45,7 +45,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
 | 3G — Routes and journey navigation | Implementation complete — device milestone 4 and verified route data outstanding |
 | 3H — Safety, settings and accessibility | Implementation complete — phone checks (help, settings, TalkBack, largest font, speech and calling) and backend SMS/notification delivery outstanding |
-| 3I — Final frontend verification | In Progress — 3I.1 audit done; 3I.2A UI refinement done (FD44 approved); UI implementation complete, subject to device testing, artwork approval, Nepali review and integration corrections |
+| 3I — Final frontend verification | In Progress — 3I.1 audit done; 3I.2A UI refinement done (FD44 approved); UI implementation complete, subject to device testing, artwork approval, Nepali review and integration corrections; 3I.2B integration foundation done (FD45 approved), no API connected |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -196,6 +196,20 @@ yet.
 - Format, analysis, 543 tests and the debug APK pass.
 - Testing APKs (ARM64 and universal) are in
   `build/sarthi-testing/checkpoint-3i2a-build2/`. Not run on a phone.
+
+3I.2B (27/11/2026), integration foundation; no API is connected yet:
+- Build modes with `--dart-define=SARTHI_MODE=…`:
+  - `prototype` (the default): mocks, as in the tester builds;
+  - `development`: a local backend at `http://localhost:3000` through
+    `adb reverse tcp:3000 tcp:3000`, or HTTPS;
+  - `production`: a future release build.
+- A backend mode never uses mock data. Until the API services exist
+  (3I.2C), it stops at start-up.
+- The API client, localized error mapping and a session manager that keeps
+  tokens in secure storage are ready and tested with a fake network.
+- Link codes now look like the backend's (`SAR-7K3M-P9Q2`).
+- Too many linking tries shows a calm "please wait" message.
+- Format, analysis, 570 tests and the debug APK pass.
 
 ### External testing APKs (27/11/2026)
 

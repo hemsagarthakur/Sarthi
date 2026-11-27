@@ -2699,5 +2699,33 @@
   "apiErrorUnknown": "Something went wrong. Please try again.",
   "@apiErrorUnknown": {
     "description": "Network error: any other failure."
+  },
+  "apiErrorSignInAgain": "Please sign in again.",
+  "@apiErrorSignInAgain": {
+    "description": "Network error: the session ended or was refused (401)."
+  },
+  "apiErrorNotAllowed": "You cannot do this with this account.",
+  "@apiErrorNotAllowed": {
+    "description": "Network error: the account may not do this (403)."
+  },
+  "apiErrorNotFound": "This is no longer available.",
+  "@apiErrorNotFound": {
+    "description": "Network error: the item no longer exists or cannot be seen (404)."
+  },
+  "apiErrorConflict": "This has already changed. Please check and try again.",
+  "@apiErrorConflict": {
+    "description": "Network error: already done, already pending or no longer pending (409)."
+  },
+  "apiErrorInvalidInput": "Please check what you entered and try again.",
+  "@apiErrorInvalidInput": {
+    "description": "Network error: the server refused the values (400/422)."
+  },
+  "apiErrorTooManyTries": "Too many tries. Please wait a while, then try again.",
+  "@apiErrorTooManyTries": {
+    "description": "Network error: rate limited (429). No countdown is shown."
+  },
+  "apiErrorServiceUnavailable": "Sarthi is not available right now. Please try again later.",
+  "@apiErrorServiceUnavailable": {
+    "description": "Network error: the service or database is unavailable (503)."
   }
 }

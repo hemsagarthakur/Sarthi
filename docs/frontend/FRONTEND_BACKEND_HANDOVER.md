@@ -1,15 +1,19 @@
 # Frontend-to-backend handover
 
-Prepared 27/11/2026 for the integration phases. It replaces the backend part of
+Prepared 27/11/2026 for the integration phases; **updated in 3I.2B** (backend
+re-inspected, endpoint classes, contract resolutions, API foundation, session
+design, integration modes). The decisions and backend changes required before
+integration are listed separately in
+[BACKEND_CONTRACT_DECISIONS.md](BACKEND_CONTRACT_DECISIONS.md). It replaces the backend part of
 [BACKEND_INTEGRATION_READINESS.md](BACKEND_INTEGRATION_READINESS.md), which was
 written against `b3b859b` and is **now out of date for profiles, preferences
 and linking**.
 
 | | Revision inspected (read-only) |
 |---|---|
-| Frontend | `feature/frontend` at `1600735` (Phase 3I.2A, FD44) |
-| Backend | `main` at **`a321be0`** "feat: implement profiles and caretaker account linking" |
-| Backend sources | `backend/AUTH_API.md`, `backend/PROFILE_LINKING_API.md`, `backend/src/app.js`, `backend/src/routes/*.js`, `database/migrations/001–016`, `database/DATA_DICTIONARY.md`, root `docs/DECISIONS.md` (D52–D55), `docs/DEVELOPMENT_PLAN.md` |
+| Frontend | `feature/frontend` after `3603cd1` (Phase 3I.2B, FD45 approved) |
+| Backend | `main` at **`a321be0`** "feat: implement profiles and caretaker account linking" — re-checked 27/11/2026 in 3I.2B: still the latest commit on every branch, working tree clean |
+| Backend sources | `backend/AUTH_API.md`, `backend/PROFILE_LINKING_API.md`, `backend/ARCHITECTURE.md`, `backend/README.md` (verification records), `backend/src/app.js`, `routes/*.js`, `middleware/auth.middleware.js`, `middleware/error.middleware.js`, `utils/api-response.js`, `utils/app-error.js`, `validators/*.js`, `services/password.service.js`, `backend/tests/`, `database/migrations/001–016`, `database/DATA_DICTIONARY.md`, root `README.md`, root `docs/DECISIONS.md` (D52–D55), `docs/DEVELOPMENT_PLAN.md` |
 
 No backend file was changed and no server was contacted. **Nothing here is an
 endpoint proposal.** Where no contract exists, the document lists only what the
@@ -17,25 +21,42 @@ frontend needs; the backend phase designs the API.
 
 ## 1. Endpoint status at `a321be0`
 
-**Implemented** (mounted in `app.js`, documented):
+**Verification evidence found:** `backend/tests/` holds only the foundation
+suites (`app`, `readiness`, configuration, database, response helpers): 73
+tests passed on 26/11/2026. There are **no automated tests for auth,
+profile or linking**; backend/README.md says that verification "was
+explicitly deferred", and the root README lists Phases 4 and 5 as
+"Implemented (automated verification and Flutter integration pending)".
+There are no backend models (`src/models/` is empty); data access goes
+through repositories.
 
-| Area | Endpoints | Backend status |
-|---|---|---|
-| Health | `GET /api/health`, `GET /api/ready` | Phase 1 |
-| Auth (Phase 4) | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/logout-all`; `GET /api/auth/me` | Implemented |
-| Profile (Phase 5) | `GET`/`PATCH /api/profile`; `GET`/`PATCH /api/profile/preferences` | **Implemented — automated verification and Flutter integration pending** |
-| Linking (Phase 5) | `POST /api/links/codes`; `POST /api/links/requests`; `GET /api/links/requests/pending`; `POST /api/links/requests/:id/approve` \| `/decline` \| `/cancel`; `GET /api/links`; `POST /api/links/:linkId/unlink` | Same as profile |
-
-**Planned only** (DEVELOPMENT_PLAN.md; no route, no contract):
-
-| Phase | Area |
+| Class | Endpoints |
 |---|---|
-| 6 | Places, place requests, routes (verified data) |
-| 7 | Journeys, steps, progress |
-| 8 | GPS, Socket.IO monitoring (the app has no GPS; `live_location` must stay unused) |
-| 9 | Help contact, alerts, safe fallbacks |
-| 10 | Offline (SQLite) |
-| Deferred (AUTH_API.md) | Password recovery, email/SMS delivery, contact verification |
+| **Implemented and verified** | `GET /api/health`, `GET /api/ready` (Jest/Supertest; physical-device check in 1F.2) |
+| **Implemented, not verified** (Phase 4) | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/logout-all`; `GET /api/auth/me` |
+| **Implemented, not verified** (Phase 5) | `GET`/`PATCH /api/profile`; `GET`/`PATCH /api/profile/preferences`; `POST /api/links/codes`; `POST /api/links/requests`; `GET /api/links/requests/pending`; `POST /api/links/requests/:requestId/approve` \| `/decline` \| `/cancel`; `GET /api/links`; `POST /api/links/:linkId/unlink` |
+| **Planned** (no route, no contract) | Places and routes (Phase 6); journeys, events, progress, history (7); Socket.IO monitoring (8; the app has no GPS, `live_location` stays unused); alerts (9); offline (10) |
+| **Blocked by unresolved requirements** | Password recovery and production registration (need a real verification and delivery channel; `verification_tokens` not migrated); place requests (`place_requests` not migrated); help alerts outside a journey (`alerts.journey_id` NOT NULL); contact numbers for calling (D52); a sharing default (no column); routes (no verified data); SMS and push delivery (no channel or approval) |
+
+**Contract facts confirmed in code:**
+- Every reply is `{ success, message, … }`; every error is
+  `{ success: false, message, code }`, where the code matches
+  `^[A-Z][A-Z0-9_]*$`.
+- Statuses: 400 malformed (including `INVALID_JSON` and `LINK_CODE_INVALID`),
+  401, 403, 404, 409, 413 `PAYLOAD_TOO_LARGE`, 422, 429 with `Retry-After`,
+  500 `INTERNAL_SERVER_ERROR`, 503; unknown paths return 404 `NOT_FOUND`.
+- Bearer tokens must match `^Bearer [A-Za-z0-9._-]+$`. Every protected call
+  rechecks the session row, so a revoked session gives 401
+  `ACCESS_TOKEN_INVALID`.
+- Login sends `identifier`: an E.164 number if it starts with `+`,
+  otherwise an email, trimmed and lower-cased.
+- The registration email is lower-cased with `toLocaleLowerCase('en-US')`;
+  the mobile number must already be canonical E.164 (libphonenumber).
+- New passwords need at least 15 Unicode code points, at most 72 UTF-8
+  bytes, and must not be on the blocklist (NFKC + lower-case SHA-256). Login
+  passwords only need 1–72 bytes.
+- Outside production the server listens only on `127.0.0.1`, `localhost`
+  or `::1`. A phone reaches it through ADB reverse.
 
 **Schema facts that still hold:** `place_requests` is not migrated;
 `alerts.journey_id` is NOT NULL; `user_preferences` has no sharing-default
@@ -51,8 +72,8 @@ column; `places` has no kind column.
   401 `ACCESS_TOKEN_INVALID` → one shared refresh, retry once, then sign in
   again. 403 `ROLE_FORBIDDEN` → the service's not-allowed result.
 - **Errors.** Map codes to the existing sealed results; show localized text
-  only. Transport failures go through `ApiClient.classifyError` →
-  `ApiErrorKind` → `apiErrorMessage` (3I.2A). Never show server messages,
+  only. All failures arrive as `ApiFailure` (kind, stable code, status,
+  `Retry-After`) → `apiErrorMessage` (3I.2B, §8). Never show server messages,
   URLs, ids or tokens. 429 shows a calm "try again later" with no countdown
   (no timed screens).
 - **Retries.** Safe reads only, plus writes that carry an idempotency key.
@@ -333,46 +354,144 @@ mismatches → errors → dependencies → tests.
 - **Needs:** paginated history endpoints; caretaker sees shared trips only.
 - **Tests:** `traveller_requests_trips_test`, `caretaker_monitoring_test`.
 
-## 4. Decisions needing coordination
+## 4. Mismatches and recommended resolutions (3I.2B)
 
-| # | Decision | Owner |
+**Who acts:** F = frontend, B = backend, S = shared or student decision. The
+items needing a decision are A1–A4, L1–L2 and P1–P3 in
+BACKEND_CONTRACT_DECISIONS.md.
+
+### Authentication
+
+| Mismatch | Resolution | Who |
 |---|---|---|
-| 1 | Password minimum: backend 15 vs app 8; accessibility for the primary users | Student + backend |
-| 2 | Mobile normalization: accepted local formats and conversion to E.164 `+977…` | Student + backend |
-| 3 | Session restore and refresh (FD29 sign-out on restart vs stored refresh token) | Frontend (contract exists) |
-| 4 | Nullable `alerts.journey_id` or a separate assistance table | Backend schema |
-| 5 | Sharing default: preference column or device-local | Backend + student |
-| 6 | T10 at linking vs per-journey consent only | Student + backend |
-| 7 | Contact numbers for linked accounts (D52 forbids them in link responses) | Student + backend |
-| 8 | Place kind vs `image_ref` | Backend (Phase 6) |
-| 9 | Route step and status mapping; verified route data provenance | Backend + data collection |
-| 10 | Device-wide vs per-user language and text size | Student |
-| 11 | 429 rate-limit result for linking in the app | Frontend |
-| 12 | Missing endpoints: password recovery, places, place requests (table), routes, journeys/events, consent, alerts, history, delivery | Backend phases 6–9 |
+| Password minimum: 8 in the app, 15 (≤ 72 bytes, blocklist) in the backend | Adopt the backend rule in the app, with passphrase guidance and the three error messages. Never lower it in the app alone. | S → F (A1) |
+| Email normalization | Same rule on both sides (trim, lower-case); `IdentifierNormalizer` matches the backend pattern. | F (done) |
+| International mobile format | Convert Nepali local mobiles to `+977…`; other countries need `+`. Registration sends `email` or `mobile`, never one shared field. | S → F (A2; normalizer done) |
+| Registration response | 201 returns tokens and `user`; start the session at once (no second sign-in). Never claim the contact is verified (`contactVerified: false`). | S → F (A3) |
+| Access and refresh token responses | `AuthTokens` parses the common token response strictly; `AuthSessionManager` handles rotation (§7). | F (done, not wired) |
+| Auth error codes | `AUTHENTICATION_FAILED` → rejected; `ACCOUNT_IDENTIFIER_EXISTS` → duplicate; `PASSWORD_*` and `VALIDATION_ERROR` → field messages; `LOGIN_RATE_LIMITED` → wait message; `REGISTRATION_VERIFICATION_REQUIRED` → registration unavailable; `ACCESS_TOKEN_INVALID` / `REFRESH_TOKEN_INVALID` → session ends. | F (3I.2C) |
+| Role identifiers | `traveller`/`caretaker` equal `UserRole.name`. Login has no role: if `user.role` differs from the chosen role, revoke that new session (`/logout`) and show the existing wrong-account message. | F (3I.2C) |
+
+### Account linking
+
+| Mismatch | Resolution | Who |
+|---|---|---|
+| `SAR-XXXX-XXXX` format | Mock now issues the backend format (Crockford Base32); entry ignores case, spaces, dashes and the `SAR` prefix; spoken letter by letter. | F (done) |
+| Expiry and single use | The server returns one `LINK_CODE_INVALID` for unknown, expired, used and revoked codes; the adapter maps all to `LinkCodeInvalid`. The traveller's own code shows "expired" from `expiresAt`. The raw code is kept in memory only. | F (3I.2C) |
+| Rate limits | New `LinkCodeRateLimited` and `LinkRequestRateLimited` results with a calm wait message (no countdown). | F (done) |
+| Pending requests and approval | `GET /api/links/requests/pending` for both roles; approve or decline by request id; the link id comes from the approve reply. Declined requests are not listed for caretakers. | F (3I.2C); S (L2) |
+| Link id for unlink | The adapter finds the link id for the other person through `GET /api/links` (all pages). | F (3I.2C) |
+| Linking does not grant sharing | Accept D54. Sharing is per journey: the FD40 default and the J02 switch become a `journey_progress` consent when a trip starts (backend Phase 7). | B (Phase 7) |
+| T10 consent screen | Keep T10 as the approval step and reword it so the caretaker sees a trip only when the traveller shares that trip. | S → F (L1) |
+
+### Profiles and preferences
+
+| Mismatch | Resolution | Who |
+|---|---|---|
+| Profile fields | `id`, `role`, `displayName`, `email`, `mobile` map to `SignedInAccount` (identifier = email or mobile). Only the display name could be edited; the app offers no editing yet (FD43). | F (3I.2C) |
+| Contact information and D52 | Calling needs the other side's number, which D52 keeps out of link replies. Recommended: a consented, link-checked contact endpoint. Until then the app says "no phone number" in backend mode. | S + B (P1) |
+| Device-wide vs account preferences | Keep device-wide; also save to the account when changed while signed in; apply account values only when the phone has none. | S → F (P2) |
+| Default journey sharing | Add `journeySharingDefault` to the preferences API, or keep it on the phone. | S + B (P3) |
+| SMS preference | `smsUpdatesEnabled` maps directly; the wording still says no SMS is sent. `audioGuidanceEnabled` has no app setting and is left unchanged. | F (3I.2C) |
+
+### Other services
+
+| Mismatch | Resolution | Who |
+|---|---|---|
+| Saved-place types | Add an explicit place kind (`home`, `centre`, `market`, `other`) to the places API; keep `image_ref` for artwork. | B (Phase 6) |
+| Place requests | Migrate `place_requests` and add send, incoming list and resolve. | B (Phase 6) |
+| Route and step types | `walk` → walk to stop or walk to destination, by position; `alight` → get off; `arrive` → arrival; `wait` → a waiting step; `less_walking` → less walking; the instruction follows the app language. Verified routes only. | B (Phase 6) + F |
+| Journey lifecycle | Events with idempotency keys; `delayed` → `delay_reported`; `waiting` stays in the app; read your own active journey to resume after a restart. | B (Phase 7) + F |
+| Alerts outside a journey | Allow `alerts.journey_id` NULL for `help_request` and `lost` only. | B (migration) |
+| Trip history and sharing | Travellers see their own trips; caretakers see only trips with consent; practice is never sent. | B (Phase 7) |
 
 ## 5. Recommended integration order
 
-1. **Auth and session** (3.1, 3.2) — contracts exist; resolve decisions 1–3
-   first.
-2. **Profile and preferences** (3.12) — contract exists; decision 10.
-3. **Linking** (3.4) — contract exists; after the backend Phase 5
-   verification gate; decisions 6, 7, 11. Contact (3.11) stays
-   `ContactNoNumber` until decision 7.
-4. **Places, then place requests** (3.5, 3.6) — after Phase 6 endpoints and
-   the `place_requests` migration.
-5. **Routes** (3.7) — only with verified data.
-6. **Journeys, consent and history** (3.8, 3.9, 3.14) — Phase 7.
-7. **Alerts** (3.10) — Phase 9, after decision 4.
-8. **Notifications and SMS** (3.13) — last; needs approvals.
+Decision ids refer to BACKEND_CONTRACT_DECISIONS.md. No step starts before
+the backend has verified that phase's endpoints.
 
-Each step: one API-backed service behind the existing interface, contract
-tests against a **local** backend (never production), the mock kept for widget
-tests, and an EN/NE string for every new error.
+1. **Auth and session** (3.1, 3.2): after the Phase 4 verification and
+   decisions A1–A4.
+2. **Profile and preferences** (3.12): Phase 5 verification; P2 and P3.
+3. **Linking** (3.4): Phase 5 verification; L1 and L2. Contact (3.11) stays
+   `ContactNoNumber` until P1.
+4. **Places, then place requests** (3.5, 3.6): Phase 6 endpoints and the
+   `place_requests` migration.
+5. **Routes** (3.7): verified data only.
+6. **Journeys, consent and history** (3.8, 3.9, 3.14): Phase 7.
+7. **Alerts** (3.10): Phase 9, after the nullable `journey_id` change.
+8. **Notifications and SMS** (3.13): last; needs approvals.
+
+Each step:
+- puts one API-backed service behind the existing interface;
+- adds contract tests against a **local** backend (never production);
+- keeps the mock for widget tests;
+- adds an EN/NE string for every new error.
 
 ## 6. Blockers
 
 - No physical-device run of any build (C-1).
 - Verified route data (H-1).
-- Decisions 1, 2, 4, 6 and 7 above.
-- Backend Phase 5 is not yet verified; Phases 6–9 not started.
-- Native Nepali review, human safety review, artwork approval (pending).
+- Backend verification of Phases 4 and 5. Phases 6–9 are not started.
+- Decisions A1–A4, L1, P1 and P3, and the nullable `alerts.journey_id`.
+- Native Nepali review, human safety review and artwork approval (pending).
+
+## 7. Session design (3I.2B, FD45)
+
+Implemented as tested foundation code. **Not wired into the app**: prototype
+mode keeps FD29, the in-memory session.
+
+| Concern | Design |
+|---|---|
+| Access token | In memory, and in secure storage inside the session record. Sent as `Authorization: Bearer`. Refreshed 30 s before `accessTokenExpiresIn` runs out, or once after a 401. |
+| Refresh token | Only in `SecureTokenStore` (flutter_secure_storage, Android Keystore). Never in SharedPreferences, logs or analytics. |
+| Storage shape | One JSON record under `auth_session` (access token and expiry, refresh token and expiry, user id, role), so both tokens are written and deleted together. A damaged record is deleted, not trusted. The 1C.7 `auth_access_token` key is deleted with it. |
+| Restart | `AuthSessionManager.restore()` drops a session whose 30-day refresh lifetime has ended. The caller then confirms with `GET /api/auth/me` before showing account data (decision A4). |
+| Expiry | The access token lasts 15 minutes, worked out from `accessTokenExpiresIn` and the phone clock. The absolute session end is `refreshTokenExpiresAt`. |
+| Rotation | Every refresh saves the new pair before it is used. A reply for a different user or role ends the session. |
+| Concurrent requests | One refresh at a time (single flight). Requests that fail with the old token retry with the new one without refreshing again, so a rotated token is never reused (reuse revokes the family). |
+| Loops | Each request retries once. A second 401 after a fresh refresh ends the session. The refresh call is never authenticated and never retried. |
+| Invalidation | 401 `REFRESH_TOKEN_INVALID` (expired, reused, logout elsewhere, disabled) ends the session: tokens are deleted and `onEnded(revoked)` is called. A network failure while refreshing keeps the session and fails only that request. |
+| Sign-out | Forget the tokens in memory at once, call `POST /api/auth/logout` with the session's own token (best effort), then delete local storage, even offline. |
+| Account data | On any session end the app must clear in-memory account state (`SessionState`, chosen traveller, journey) and return to Welcome. Per-account preferences stay keyed by account id (FD43) and are never shown to another account. |
+| Expired or revoked session on screen | The localized `apiErrorSignInAgain` message, then sign-in. No technical detail. |
+
+## 8. API foundation (3I.2B)
+
+- **`ApiClient`** (Dio):
+  - JSON request and reply, `Accept: application/json`;
+  - timeouts: 10 s to connect, 15 s to send or receive;
+  - only the `{ success: true }` envelope counts as data;
+  - authenticated calls go through the session manager;
+  - a `bearer` option sends a token without refresh (for logout);
+  - an injectable `HttpClientAdapter` so tests never use the network;
+  - no logging interceptor, and no option to turn off certificate checks.
+- **`ApiFailure`** — the only failure type:
+  - `ApiErrorKind`: timeout, noConnection, unauthorized, forbidden,
+    notFound, conflict, invalidInput, rateLimited, serviceUnavailable,
+    serviceFailed, cancelled, unknown;
+  - the stable backend `code`, only when it matches the backend pattern;
+  - the status and `Retry-After`;
+  - never the server message, a URL or a token.
+- **`apiErrorMessage`** — localized EN and NE fallback wording for every
+  kind. Services still map codes to their own sealed results.
+- **`AuthApi`** — `refresh`, `logout` and `tokensFrom`, written against the
+  contract and run only in tests.
+- **`IdentifierNormalizer`** — email and E.164, for the registration and
+  login adapters.
+
+## 9. Integration modes (3I.2B, FD45)
+
+| Mode | Set by | Data | Address rules |
+|---|---|---|---|
+| `prototype` (default) | `--dart-define=SARTHI_MODE=prototype` or nothing | Session-only mocks; `isLocalOnly` true; practice labelled | Any valid URL. Release builds need HTTPS. The tester APKs keep `https://api.sarthi.invalid`. |
+| `development` | `SARTHI_MODE=development` and `SARTHI_API_BASE_URL` | API services only | Never `.invalid`. HTTP only to `localhost` (debug, ADB reverse); otherwise HTTPS. |
+| `production` (future) | `SARTHI_MODE=production` | API services only | Release build, HTTPS, not localhost, not `.invalid`. |
+
+- **No silent fallback.** In `development` and `production`, a data service
+  without an API implementation stops the app at start-up with a
+  configuration error, instead of showing mock data. This is tested.
+- **No mock presented as real.** The mocks start empty. Links say they are
+  on this phone only. Practice is always labelled and never sent.
+- **Testing workflow unchanged.** The 3I.2A prototype APKs and the tester
+  guide still apply; the next tester build uses the same commands.

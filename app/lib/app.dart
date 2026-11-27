@@ -45,6 +45,7 @@ class SarthiApp extends StatefulWidget {
   const SarthiApp({
     super.key,
     this.appState,
+    this.config,
     this.authService,
     this.placesService,
     this.placeRequestService,
@@ -59,6 +60,9 @@ class SarthiApp extends StatefulWidget {
   });
 
   final AppState? appState;
+
+  /// Build configuration; tests pass one, the app reads `--dart-define`s.
+  final AppConfig? config;
 
   /// Defaults to the temporary [MockAuthService] until the backend
   /// authentication API exists (Phase 4).
@@ -97,24 +101,56 @@ class SarthiApp extends StatefulWidget {
 
 class _SarthiAppState extends State<SarthiApp> {
   late final AppState _appState = widget.appState ?? AppState();
-  late final AppConfig _config = AppConfig.fromEnvironment();
+  late final AppConfig _config = widget.config ?? AppConfig.fromEnvironment();
   late final ApiClient _apiClient = ApiClient(_config);
   late final SecureTokenStore _tokenStore = SecureTokenStore();
-  late final AuthService _authService = widget.authService ?? MockAuthService();
-  late final PlacesService _placesService =
-      widget.placesService ?? MockPlacesService(links: _links);
-  late final PlaceRequestService _placeRequestService =
-      widget.placeRequestService ?? MockPlaceRequestService(links: _links);
-  late final TripHistoryService _tripHistoryService =
-      widget.tripHistoryService ?? MockTripHistoryService(links: _links);
-  late final AccountLinkService _links =
-      widget.accountLinkService ?? MockAccountLinkService();
-  late final JourneyMonitorService _journeyMonitorService =
-      widget.journeyMonitorService ?? MockJourneyMonitorService(links: _links);
-  late final AlertService _alertService =
-      widget.alertService ?? MockAlertService(links: _links);
-  late final RouteService _routeService =
-      widget.routeService ?? MockRouteService();
+  late final AuthService _authService = _service(
+    widget.authService,
+    MockAuthService.new,
+  );
+  late final PlacesService _placesService = _service(
+    widget.placesService,
+    () => MockPlacesService(links: _links),
+  );
+  late final PlaceRequestService _placeRequestService = _service(
+    widget.placeRequestService,
+    () => MockPlaceRequestService(links: _links),
+  );
+  late final TripHistoryService _tripHistoryService = _service(
+    widget.tripHistoryService,
+    () => MockTripHistoryService(links: _links),
+  );
+  late final AccountLinkService _links = _service(
+    widget.accountLinkService,
+    MockAccountLinkService.new,
+  );
+  late final JourneyMonitorService _journeyMonitorService = _service(
+    widget.journeyMonitorService,
+    () => MockJourneyMonitorService(links: _links),
+  );
+  late final AlertService _alertService = _service(
+    widget.alertService,
+    () => MockAlertService(links: _links),
+  );
+  late final RouteService _routeService = _service(
+    widget.routeService,
+    MockRouteService.new,
+  );
+
+  /// The given service, or the session-only mock in prototype mode. A
+  /// backend-connected build never falls back to a mock (FD45): a missing
+  /// service stops the app at start-up instead of showing made-up data.
+  T _service<T extends Object>(T? given, T Function() mock) {
+    if (given != null) return given;
+    if (_config.mode.usesBackend) {
+      throw StateError(
+        'No API service for $T in ${_config.mode.name} mode. '
+        'Backend services are connected one at a time from 3I.2C.',
+      );
+    }
+    return mock();
+  }
+
   late final SessionState _session = SessionState();
   late final JourneyState _journey = JourneyState(
     _session,
@@ -139,6 +175,18 @@ class _SarthiAppState extends State<SarthiApp> {
   @override
   void initState() {
     super.initState();
+    // Resolve every data service now, so a backend-connected build with a
+    // missing service fails at start-up rather than on some later screen.
+    for (final _ in [
+      _authService,
+      _links,
+      _placesService,
+      _placeRequestService,
+      _tripHistoryService,
+      _journeyMonitorService,
+      _alertService,
+      _routeService,
+    ]) {}
     // Changing the language stops speech in the old language, and a new
     // journey step (or pause, delay, end) stops speech about the old one.
     _appState.addListener(_stopSpeech);

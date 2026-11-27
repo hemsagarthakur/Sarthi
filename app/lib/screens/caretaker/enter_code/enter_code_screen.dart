@@ -72,6 +72,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
           travellerName.isEmpty ? l10n.roleTravellerLabel : travellerName,
         ),
         LinkRequestNotAllowed() => l10n.linkNotAllowed,
+        LinkRequestRateLimited() => l10n.apiErrorTooManyTries,
         _ => l10n.changeFailed,
       };
     });
@@ -91,7 +92,7 @@ class _EnterCodeScreenState extends State<EnterCodeScreen> {
           LabelledTextField(
             key: const Key('link-code-field'),
             label: l10n.linkCodeFieldLabel,
-            hint: 'SAR-123456',
+            hint: 'SAR-ABCD-1234',
             controller: _code,
             errorText: _error,
             textInputAction: TextInputAction.send,

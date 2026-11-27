@@ -1894,4 +1894,29 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get apiErrorUnknown => 'केही गडबड भयो। फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorSignInAgain => 'कृपया फेरि साइन इन गर्नुहोस्।';
+
+  @override
+  String get apiErrorNotAllowed => 'यो खाताबाट यो काम गर्न मिल्दैन।';
+
+  @override
+  String get apiErrorNotFound => 'यो अब उपलब्ध छैन।';
+
+  @override
+  String get apiErrorConflict =>
+      'यो पहिले नै बदलिइसकेको छ। जाँच गरेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorInvalidInput =>
+      'तपाईंले लेखेको कुरा जाँच गरेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorTooManyTries =>
+      'धेरै पटक प्रयास भयो। केही समय पर्खेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get apiErrorServiceUnavailable =>
+      'सार्थी अहिले उपलब्ध छैन। पछि फेरि प्रयास गर्नुहोस्।';
 }

@@ -9,6 +9,7 @@ import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/screens/caretaker/dashboard/caretaker_dashboard_screen.dart';
 import 'package:sarthi/screens/caretaker/enter_code/enter_code_screen.dart';
+import 'package:sarthi/screens/caretaker/link_sent/link_sent_screen.dart';
 import 'package:sarthi/screens/traveller/link_code/link_code_screen.dart';
 import 'package:sarthi/screens/traveller/profile/traveller_profile_screen.dart';
 import 'package:sarthi/services/account_link_service.dart';
@@ -129,7 +130,10 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('link-caretaker')));
     expect(find.byType(LinkCodeScreen), findsOneWidget);
     final code = shownCode(tester);
-    expect(code, matches(RegExp(r'^SAR-\d{6}$')));
+    expect(
+      code,
+      matches(RegExp(r'^SAR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$')),
+    );
     expect(code, isNot('SAR-4827'));
     expect(find.textContaining('Works until $until.'), findsOneWidget);
     expect(find.byKey(const Key('link-local-only')), findsOneWidget);
@@ -386,7 +390,7 @@ void main() {
         await s.signIn(tester, caretaker);
         go(tester, AppRoutePaths.caretakerLink);
         await tester.pumpAndSettle();
-        await tester.enterText(field('link-code-field'), 'SAR-000000');
+        await tester.enterText(field('link-code-field'), 'SAR-0000-0000');
         FocusManager.instance.primaryFocus?.unfocus();
         await tester.pumpAndSettle();
         await tapVisible(tester, find.byKey(const Key('send-link-request')));
@@ -432,8 +436,61 @@ void main() {
       expect(find.text('हेरचाहकर्ता जोड्नुहोस्'), findsWidgets);
     });
   });
+
+  // Backend 429s (PROFILE_LINKING_API.md): a calm "wait" message, with no
+  // countdown and no code or request shown as made.
+  // Backend 429s (PROFILE_LINKING_API.md): a calm "wait" message, with no
+  // countdown and no code or request shown as made.
+  Future<void> signInLimited(
+    WidgetTester tester,
+    SignedInAccount account,
+  ) async {
+    final auth = FakeAuthService()..signInResult = SignInSuccess(account);
+    await pumpApp(
+      tester,
+      AppRoutePaths.auth(account.role, AuthStep.signIn),
+      authService: auth,
+      accountLinkService: _LimitedLinks(),
+    );
+    await tester.enterText(field('sign-in-identifier'), 'someone@example.com');
+    await tester.enterText(field('sign-in-password'), 'secret pass 123');
+    await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
+  }
+
+  testWidgets('too many code tries asks the caretaker to wait', (tester) async {
+    await signInLimited(tester, caretaker);
+    go(tester, AppRoutePaths.caretakerLink);
+    await tester.pumpAndSettle();
+    await tester.enterText(field('link-code-field'), 'SAR-7K3M-P9Q2');
+    await tapVisible(tester, find.byKey(const Key('send-link-request')));
+    expect(
+      find.text('Too many tries. Please wait a while, then try again.'),
+      findsOneWidget,
+    );
+    expect(find.byType(LinkSentScreen), findsNothing);
+  });
+
+  testWidgets('too many new codes asks the traveller to wait', (tester) async {
+    await signInLimited(tester, traveller);
+    go(tester, AppRoutePaths.travellerLink);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('link-code-limited')), findsOneWidget);
+    expect(find.byKey(const Key('link-code')), findsNothing);
+  });
 }
 
 /// Makes a fresh code for the traveller straight from the service.
 Future<String> newCode(Session s) async =>
     ((await s.links.createCode(traveller)) as LinkCodeCreated).code.code;
+
+class _LimitedLinks extends MockAccountLinkService {
+  @override
+  Future<LinkCodeResult> createCode(SignedInAccount traveller) async =>
+      const LinkCodeRateLimited();
+
+  @override
+  Future<LinkRequestResult> requestLink({
+    required SignedInAccount caretaker,
+    required String code,
+  }) async => const LinkRequestRateLimited();
+}

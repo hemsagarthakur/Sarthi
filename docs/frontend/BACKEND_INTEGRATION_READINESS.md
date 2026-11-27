@@ -4,6 +4,13 @@
 > [FRONTEND_BACKEND_HANDOVER.md](FRONTEND_BACKEND_HANDOVER.md)** (backend
 > `a321be0`, which adds profile, preferences and linking endpoints). This file
 > is kept as the 3I.1 record.
+>
+> **3I.2B update (27/11/2026):** the backend is still at `a321be0`; Phases 4
+> and 5 are implemented but **not verified** (no automated tests yet).
+> `ApiClient.describeError` and `classifyError` are replaced by `ApiFailure`
+> (handover §8). The session design (§2 below) is now built as tested
+> foundation code (handover §7). The decisions needed before integration are
+> in [BACKEND_CONTRACT_DECISIONS.md](BACKEND_CONTRACT_DECISIONS.md).
 
 Audit date 27/11/2026. Frontend: `feature/frontend` at `fd9c5ca`.
 

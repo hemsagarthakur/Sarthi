@@ -138,17 +138,17 @@ void main() {
     expect(client.dio.options.baseUrl, 'https://api.example.org');
     expect(client.dio.options.connectTimeout, const Duration(seconds: 10));
     expect(client.dio.options.receiveTimeout, const Duration(seconds: 15));
-    ApiErrorKind kindOf(DioExceptionType type) => ApiClient.classifyError(
+    ApiErrorKind kindOf(DioExceptionType type) => ApiFailure.fromDio(
       DioException(
         requestOptions: RequestOptions(path: '/'),
         type: type,
       ),
-    );
+    ).kind;
     expect(kindOf(DioExceptionType.connectionTimeout), ApiErrorKind.timeout);
     expect(kindOf(DioExceptionType.receiveTimeout), ApiErrorKind.timeout);
     expect(kindOf(DioExceptionType.connectionError), ApiErrorKind.noConnection);
-    expect(kindOf(DioExceptionType.badResponse), ApiErrorKind.serviceFailed);
     expect(kindOf(DioExceptionType.cancel), ApiErrorKind.cancelled);
+    expect(kindOf(DioExceptionType.badCertificate), ApiErrorKind.serviceFailed);
     expect(kindOf(DioExceptionType.unknown), ApiErrorKind.unknown);
   });
 

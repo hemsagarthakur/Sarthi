@@ -6,6 +6,7 @@ import '../helpers/pump_sarthi.dart';
 void main() {
   test('codes are spoken one character at a time', () {
     expect(CodeDisplay.spoken('SAR-482731'), 'S A R, 4 8 2 7 3 1');
+    expect(CodeDisplay.spoken('SAR-7K3M-P9Q2'), 'S A R, 7 K 3 M, P 9 Q 2');
   });
 
   testWidgets('screen readers hear the label, code and note', (tester) async {

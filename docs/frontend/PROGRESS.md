@@ -16,7 +16,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
 | 3H | Safety, settings and accessibility | Implementation complete (27/11/2026) — 3H.1 HELP and assistance; 3H.2 text-to-speech and calling; 3H.3 settings and preferences (FD43 approved). Outstanding: phone checks (help, settings, TalkBack, largest font, native speech and dialler) and backend dependencies (SMS and remote notification delivery, server-side preferences) |
-| 3I | Final frontend verification | In Progress — 3I.1 audit and 3I.2A UI refinement done (27/11/2026; FD44 approved). The planned frontend UI is implemented, subject to physical-device testing, TalkBack, artwork approval, native Nepali review, human safety validation and corrections found during backend integration (all pending) |
+| 3I | Final frontend verification | In Progress — 3I.1 audit and 3I.2A UI refinement done (27/11/2026; FD44 approved). The planned frontend UI is implemented, subject to physical-device testing, TalkBack, artwork approval, native Nepali review, human safety validation and corrections found during backend integration (all pending). 3I.2B contract alignment and integration foundation done (27/11/2026, FD45 approved; open contract conditions in BACKEND_CONTRACT_DECISIONS.md §0). No API connected; 3I.2C not started |
 
 ## Built screens
 
@@ -1701,3 +1701,85 @@ FD44 approved in full by the student (27/11/2026); committed as
     Call.
   - 429 needs a new app result.
 - **No integration started:** the app still uses only mocks.
+
+## 3I.2B record (27/11/2026) — frontend contract alignment and integration foundation
+
+**Checkpoint before this:** handover committed as `3603cd1`
+"docs: add frontend backend integration handover"; tree clean. FD45 and the
+contract recommendations approved by the student (27/11/2026); committed as
+"feat: prepare frontend API integration and secure session foundation".
+Open conditions (A1–A4, L1–L2, P1–P3) are recorded for explicit review in
+BACKEND_CONTRACT_DECISIONS.md §0; a copyable coordination summary for Codex is
+in §5. Still pending: physical-device testing, TalkBack, native Nepali
+review, artwork approval and human safety validation.
+
+**Backend (read-only):** `main` is still at `a321be0` (latest on every
+branch; tree clean).
+
+| Endpoints | Status |
+|---|---|
+| Health and readiness | Implemented and verified (73 foundation tests) |
+| Auth (6), profile and preferences (4), linking (8) | Implemented, **not verified**: no automated tests yet; deferred by the backend README |
+| Places, routes, journeys, alerts, history | Planned |
+| Recovery, production registration, place requests, alerts outside a journey, contact numbers, sharing default, routes data, SMS and push | Blocked by unresolved requirements |
+
+**Contract alignment:**
+- Every mismatch now has a recommended resolution and an owner (handover
+  §4).
+- The decisions and the backend tasks for Codex are in
+  [BACKEND_CONTRACT_DECISIONS.md](BACKEND_CONTRACT_DECISIONS.md): 9 student
+  decisions and 10 backend items.
+- No backend rule is overridden. The password rule (15 characters, ≤ 72
+  bytes) is recommended for adoption, pending decision A1. D52 stays in
+  force, and calling in backend mode is pending decision P1.
+
+**Frontend changes (FD45, approved 27/11/2026):**
+- **Integration modes.**
+  - `AppMode` prototype, development or production, set by `SARTHI_MODE`.
+    Prototype is the default and is unchanged for testers.
+  - Backend modes refuse `.invalid` addresses and HTTP to anything except
+    `localhost`.
+  - Production mode needs a release build and a public HTTPS host.
+  - `SarthiApp` never falls back to a mock in a backend mode: a missing
+    service stops start-up with a configuration error.
+- **API foundation.**
+  - `ApiFailure` with 12 kinds, the stable code and `Retry-After`; it
+    replaces `classifyError`.
+  - `ApiClient`: envelope check, JSON headers, timeouts, auth with one
+    retry, injectable transport, no logging, TLS checks unchanged.
+  - Localized wording for every kind (7 new keys in EN and NE).
+- **Session.**
+  - `AuthTokens` is a strict parser of the token response and never prints
+    a token.
+  - `SecureTokenStore` keeps one session record in secure storage.
+  - `AuthSessionManager`: restore, proactive refresh, a single-flight
+    refresh, no loops, invalidation, sign-out with revocation.
+  - `AuthApi` handles refresh and logout.
+  - None of this is wired into the app yet.
+- **Identifiers.** `IdentifierNormalizer` produces an email or E.164
+  (Nepali local mobile numbers become `+977`). It is not used by screens
+  yet.
+- **Linking (independent corrections).**
+  - The mock issues backend-format codes (`SAR-XXXX-XXXX`, Crockford
+    Base32); entry ignores case, spaces, dashes and the prefix.
+  - New `LinkCodeRateLimited` and `LinkRequestRateLimited` results with a
+    calm wait message on L03 and L04.
+  - The code hint is now `SAR-ABCD-1234`.
+
+**Tests:**
+- 570 of 570 pass (543 before, +27): `api_foundation_test` (25) and 2
+  linking rate-limit screen tests.
+- Updated expectations, for the new code format only: the code pattern in
+  `unit_account_link_test` and `linking_test`, the unknown-code samples, a
+  spoken-code case in `code_display_test`, and the classifier test in
+  `application_foundation_test`, which now uses `ApiFailure`.
+
+**Gate:**
+- Format clean (241 files); analysis clean; debug APK built.
+- No dependency change: pubspec and lockfile unchanged.
+- No secrets; changes only in `app/` and `docs/frontend/`.
+- All seven earlier APKs still match their checksums. No new APK was built
+  (the prototype behaviour for testers is unchanged).
+
+**Not done (by design):** no endpoint connected, no backend file changed,
+nothing started for 3I.2C.

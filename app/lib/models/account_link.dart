@@ -49,7 +49,9 @@ class LinkCode {
     required this.expiresAt,
   });
 
-  /// Shown as "SAR-123456"; entered with or without "SAR", spaces or dashes.
+  /// Shown as "SAR-7K3M-P9Q2" (the backend format, D53: eight Crockford
+  /// Base32 characters); entered with or without "SAR", spaces, dashes or
+  /// capitals.
   final String code;
   final String travellerId;
   final DateTime expiresAt;
@@ -59,7 +61,11 @@ class LinkCode {
 
   bool isExpired(DateTime now) => !now.isBefore(expiresAt);
 
-  /// "SAR-123456", "sar 123456" and "123456" all become "123456".
+  /// The characters a code is made of: Crockford Base32, which leaves out
+  /// I, L, O and U so codes are easy to read aloud and type.
+  static const alphabet = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
+
+  /// "SAR-7K3M-P9Q2", "sar 7k3m p9q2" and "7K3MP9Q2" all become "7K3MP9Q2".
   static String normalize(String input) {
     final compact = input.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
     return compact.startsWith('SAR') ? compact.substring(3) : compact;

@@ -35,6 +35,9 @@ class _LinkCodeScreenState extends State<LinkCodeScreen> {
   Future<_LinkState>? _state;
   var _making = false;
 
+  /// The last request for a new code was refused for too many tries.
+  var _limited = false;
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
@@ -49,6 +52,7 @@ class _LinkCodeScreenState extends State<LinkCodeScreen> {
     if (code == null && makeIfMissing) {
       final made = await links.createCode(account);
       if (made is LinkCodeCreated) code = made.code;
+      _limited = made is LinkCodeRateLimited;
     }
     final requests = await links.pendingForTraveller(account.id);
     return (code: code, requests: requests);
@@ -61,11 +65,12 @@ class _LinkCodeScreenState extends State<LinkCodeScreen> {
     setState(() {
       _making = true;
     });
-    await context.read<AccountLinkService>().createCode(account);
+    final made = await context.read<AccountLinkService>().createCode(account);
     if (!mounted) return;
     final state = _load()..ignore();
     setState(() {
       _making = false;
+      _limited = made is LinkCodeRateLimited;
       _state = state;
     });
   }
@@ -127,6 +132,13 @@ class _LinkCodeScreenState extends State<LinkCodeScreen> {
                     tripTime(locale, code.expiresAt),
                   ),
                 ),
+              if (_limited) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('link-code-limited'),
+                  message: l10n.apiErrorTooManyTries,
+                ),
+              ],
               const SizedBox(height: AppSpacing.medium),
               Text(l10n.linkCodeExplain, style: AppTypography.fieldValue),
               if (localOnly) ...[

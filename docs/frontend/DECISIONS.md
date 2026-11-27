@@ -656,3 +656,39 @@ Reason:
 - Stops speech from talking in the background.
 - Makes the app recognisable on the home screen.
 - Lets testers tell builds apart and update in place.
+
+### FD45 — Integration modes, API foundation and session design (3I.2B)
+Status: Approved by the student (27/11/2026), together with the contract
+recommendations listed in BACKEND_CONTRACT_DECISIONS.md §0. The additional
+conditions of A1–A4, L1–L2 and P1–P3 listed there remain open for explicit
+review.
+Decision:
+- **Modes.** `SARTHI_MODE` selects `prototype` (default; session-only
+  mocks; current tester builds), `development` (backend only; HTTP only to
+  `localhost` over ADB reverse, otherwise HTTPS; never `.invalid`) or
+  `production` (release build, public HTTPS host).
+  - A backend mode never falls back to mock data. A missing API service
+    stops start-up.
+- **Errors.** Every API failure becomes an `ApiFailure`: a category, the
+  backend's stable code, the status and `Retry-After`.
+  - Screens show localized wording only, never server text.
+  - 429 shows a calm wait message with no countdown.
+- **Session.**
+  - Tokens live only in secure storage, as one record.
+  - The access token is refreshed shortly before it expires, or once after
+    a 401. One refresh runs at a time and each request retries once.
+  - A refused refresh ends the session. A network failure keeps it.
+  - Sign-out revokes the session on the server (best effort) and always
+    clears the phone.
+  - Prototype mode keeps FD29 until decision A4.
+- **Contract alignment without backend changes.**
+  - Link codes use the backend format `SAR-XXXX-XXXX`.
+  - Linking has rate-limit results.
+  - Identifier normalization to email or E.164 is prepared for the
+    adapters.
+- The decisions that need the student or the backend are listed in
+  BACKEND_CONTRACT_DECISIONS.md and are not assumed.
+Reason: Prepares integration against the real token contract without
+connecting unverified endpoints. Keeps the external testing build unchanged.
+Makes it impossible for mock data to appear as real data in a
+backend-connected build.

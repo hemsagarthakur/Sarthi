@@ -3295,6 +3295,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Something went wrong. Please try again.'**
   String get apiErrorUnknown;
+
+  /// Network error: the session ended or was refused (401).
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in again.'**
+  String get apiErrorSignInAgain;
+
+  /// Network error: the account may not do this (403).
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot do this with this account.'**
+  String get apiErrorNotAllowed;
+
+  /// Network error: the item no longer exists or cannot be seen (404).
+  ///
+  /// In en, this message translates to:
+  /// **'This is no longer available.'**
+  String get apiErrorNotFound;
+
+  /// Network error: already done, already pending or no longer pending (409).
+  ///
+  /// In en, this message translates to:
+  /// **'This has already changed. Please check and try again.'**
+  String get apiErrorConflict;
+
+  /// Network error: the server refused the values (400/422).
+  ///
+  /// In en, this message translates to:
+  /// **'Please check what you entered and try again.'**
+  String get apiErrorInvalidInput;
+
+  /// Network error: rate limited (429). No countdown is shown.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Please wait a while, then try again.'**
+  String get apiErrorTooManyTries;
+
+  /// Network error: the service or database is unavailable (503).
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi is not available right now. Please try again later.'**
+  String get apiErrorServiceUnavailable;
 }
 
 class _AppLocalizationsDelegate

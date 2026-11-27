@@ -65,7 +65,10 @@ void main() {
     test('only travellers make codes; random, 10 minutes', () async {
       expect(await links.createCode(carer), isA<LinkCodeNotAllowed>());
       final first = await codeFor(asha);
-      expect(first.code, matches(RegExp(r'^SAR-\d{6}$')));
+      expect(
+        first.code,
+        matches(RegExp(r'^SAR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$')),
+      );
       expect(first.expiresAt, now.add(const Duration(minutes: 10)));
       final second = await codeFor(asha);
       expect(second.code, isNot(first.code));
@@ -79,11 +82,11 @@ void main() {
 
     test('codes are read without SAR, spaces, dashes or case', () async {
       final code = await codeFor(asha);
-      final digits = code.code.substring(4);
+      final digits = code.code.substring(4).replaceAll('-', '');
       expect(
         LinkCode.normalize(
-          'sar ${digits.substring(0, 3)} '
-          '${digits.substring(3)}',
+          'sar ${digits.substring(0, 4).toLowerCase()} '
+          '${digits.substring(4)}',
         ),
         digits,
       );
@@ -95,7 +98,7 @@ void main() {
 
     test('unknown, expired and used codes are refused', () async {
       expect(
-        await links.requestLink(caretaker: carer, code: 'SAR-000000'),
+        await links.requestLink(caretaker: carer, code: 'SAR-0000-0000'),
         isA<LinkCodeInvalid>(),
       );
       expect(

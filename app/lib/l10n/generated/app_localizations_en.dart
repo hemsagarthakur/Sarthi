@@ -1888,4 +1888,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get apiErrorUnknown => 'Something went wrong. Please try again.';
+
+  @override
+  String get apiErrorSignInAgain => 'Please sign in again.';
+
+  @override
+  String get apiErrorNotAllowed => 'You cannot do this with this account.';
+
+  @override
+  String get apiErrorNotFound => 'This is no longer available.';
+
+  @override
+  String get apiErrorConflict =>
+      'This has already changed. Please check and try again.';
+
+  @override
+  String get apiErrorInvalidInput =>
+      'Please check what you entered and try again.';
+
+  @override
+  String get apiErrorTooManyTries =>
+      'Too many tries. Please wait a while, then try again.';
+
+  @override
+  String get apiErrorServiceUnavailable =>
+      'Sarthi is not available right now. Please try again later.';
 }
