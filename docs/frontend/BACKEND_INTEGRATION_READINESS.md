@@ -1,5 +1,10 @@
 # Backend integration readiness (Phase 3I.1)
 
+> **Superseded for backend status by
+> [FRONTEND_BACKEND_HANDOVER.md](FRONTEND_BACKEND_HANDOVER.md)** (backend
+> `a321be0`, which adds profile, preferences and linking endpoints). This file
+> is kept as the 3I.1 record.
+
 Audit date 27/11/2026. Frontend: `feature/frontend` at `fd9c5ca`.
 
 **Backend sources** (read-only, from `main` at `b3b859b`):

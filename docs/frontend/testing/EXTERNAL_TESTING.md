@@ -6,8 +6,11 @@
 > service. Do not rely on it to travel or to get help in danger.
 
 **Current testing build: checkpoint 3I.2A, version 1.0.0 (build 2).** Built
-27/11/2026 from the `feature/frontend` working tree (base commit `e77e7e7`
-plus the 3I.2A changes, which are awaiting approval to commit). Commands:
+27/11/2026. **Source commit: `1600735`** ("feat: finalize frontend UI
+accessibility and branding", branch `feature/frontend`). The APKs were built
+from the working tree just before that commit; a rebuild from `1600735`
+produced byte-identical contents for every file in both APKs (only the
+signature block differs between builds). Commands:
 
 ```
 flutter build apk --release --target-platform=android-arm64 --dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid

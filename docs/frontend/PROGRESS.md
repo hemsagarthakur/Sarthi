@@ -1655,6 +1655,11 @@ FD44 approved in full by the student (27/11/2026); committed as
 - Only the four approved artwork images and the logo are bundled.
 - The previous APKs are unchanged (checksums match).
 - Built from the working tree (base `e77e7e7`).
+- **Source commit `1600735`** (verified after the commit): a rebuild from
+  the committed tree gave byte-identical contents for all 329 (ARM64) and
+  333 (universal) files. Only the signature and archive metadata differ, as
+  they do on every build. No new build was needed; the distributed files
+  are unchanged.
 - **Not launched (no device).**
 
 **Outstanding:**
@@ -1663,3 +1668,36 @@ FD44 approved in full by the student (27/11/2026); committed as
 - Native Nepali review; human safety review of the help wording.
 - Artwork approvals (temporary Material icons stay until licensing is
   confirmed, FD44).
+
+## 3I.2B record (27/11/2026) — UI finalization, build reproducibility and backend handover
+
+- **Commit:** 3I.2A committed as `1600735` "feat: finalize frontend UI
+  accessibility and branding" (FD44 approved in full). Tree clean after the
+  commit.
+- **UI status:** the planned frontend UI is implemented. Still pending:
+  physical-device testing, TalkBack, artwork approval, native Nepali review,
+  human safety validation and corrections found during integration.
+- **Build 2 reproducibility:**
+  - Build 2 was rebuilt from `1600735`. Every packaged file is identical to
+    the distributed APKs; only the signature differs.
+  - The source commit is recorded next to the checksums (`SOURCE.txt` and
+    the tester guide).
+  - No new build was needed. All seven earlier APKs still match their
+    checksums.
+- **Handover:** [FRONTEND_BACKEND_HANDOVER.md](FRONTEND_BACKEND_HANDOVER.md)
+  is based on backend `main` at `a321be0`, read-only.
+  - The backend now implements profile, preferences and linking (Phase 5).
+    These are not yet verified by the backend's own gate.
+  - 14 services are documented, with 12 coordination decisions and an
+    integration order.
+  - BACKEND_INTEGRATION_READINESS.md is marked as superseded for backend
+    status.
+- **New findings at `a321be0`:**
+  - Link codes are `SAR-XXXX-XXXX`.
+  - Invalid, expired and used codes return one error.
+  - Unlinking uses the link id.
+  - Linking never grants sharing; this conflicts with T10 at linking.
+  - Linked-account responses carry no contact numbers (D52); this blocks
+    Call.
+  - 429 needs a new app result.
+- **No integration started:** the app still uses only mocks.
