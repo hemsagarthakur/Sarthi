@@ -8,6 +8,7 @@ reference, not evidence that a feature works.
 
 | Phase | Scope | Completion evidence |
 |---|---|---|
+| 1 — Project initialization | Complete documentation, Git, Flutter, Express, MySQL and local native integration foundations through 1A–1F. | Every sub-phase gate is recorded and verified; deferred Android checks pass; Phase 1 limitations and next phase are explicit. |
 | 1A — Documentation and project structure | Keep the Flutter scaffold; reserve backend and database directories; align docs and ignore rules. | Structure and links inspected; historical decisions retained; no later-phase initialization. |
 | 1B — Git initialisation | Initialize the repository, review ignore behavior and stage a clean baseline. | Git status shows only intended source/docs, with generated and credential files excluded; baseline commit recorded. |
 | 1C — Flutter initialisation | Complete sub-phases 1C.1–1C.8 in order. | Each sub-phase is verified; final analysis, tests and Android build pass. |
@@ -40,7 +41,7 @@ reference, not evidence that a feature works.
 | 1F — Integration and verification | Complete checkpoints 1F.1–1F.3 without expanding into Phase 2. | Preflight, native full-stack checks and final regressions all pass; Phase 1 evidence is documented. |
 | 1F.1 — Context recovery, integration preflight and connectivity preparation | Recover repository state; inspect Flutter, Express and MySQL boundaries; regress backend/database; verify the toolchain; prepare the Android plan. | Read-only architecture findings, 73 tests, live database verification, controlled HTTP checks and tool versions are recorded; native gaps and approvals are explicit. |
 | 1F.2 — Full-stack integration and native Android verification | Use local Express, ADB reverse and a physical Android device to verify success, failure/recovery and deferred native checks. | Approved device-side connectivity evidence and every deferred Android checklist item pass without exposing secrets or disturbing unrelated processes. |
-| 1F.3 — Final regression testing, documentation and Phase 1 completion | Rerun final Flutter/backend/database checks and reconcile completion records. | All gates pass, working trees and credentials remain safe, and Phase 1 is marked Completed only from verified evidence. |
+| 1F.3 — Final documentation and Phase 1 completion | Review the committed final regressions from 1F.2 and reconcile Phase 1 records without repeating verified work. | Every acceptance gate maps to recorded evidence; limitations and next phase are explicit; Phase 1 is marked Completed. |
 | 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
 | 3 — Flutter UI foundation | Build shared accessible components and app flows from the design system. | Screens match documented IDs; semantics, contrast, scaling and widget tests reviewed. |
 | 4 — Authentication and registration | Implement traveller/caretaker sign-up and sign-in using JWT and bcrypt. | Auth tests cover success, failure, token handling and role authorization. |
@@ -364,8 +365,8 @@ English and Nepali restoration after restart, large system text, path/named
 forward navigation, on-screen and Android system Back, and walkthrough
 stability. Stop only verification-owned processes and record model, Android
 version, date and outcomes without a full device serial or private data.
-Phase 1F.3 performs the final regressions and documentation gate. Overall
-Phase 1 remains In Progress and Phase 2 remains Pending.
+Phase 1F.3 performs the final regressions and documentation gate. At the close
+of 1F.1, overall Phase 1 remained In Progress and Phase 2 remained Pending.
 
 Phase 1F.2 is completed. The approved ownership exception added only the
 debug-only `app/tool/api_connectivity_probe.dart` on `main`; no other Flutter
@@ -392,5 +393,30 @@ Final checkpoint regression passed clean Flutter analysis, all 26 Flutter
 tests, all 73 backend tests, the live read-only database verifier and the
 unchanged eight-package dependency listing. Debug startup required waiting for
 the activity's fully drawn event before visual capture, but no crash or
-instability occurred. Phase 1F.2 is Completed. Phase 1F.3 remains Pending,
-overall Phase 1 remains In Progress, and Phase 2 has not started.
+instability occurred. At the close of 1F.2, that checkpoint was Completed,
+1F.3 remained Pending, overall Phase 1 remained In Progress, and Phase 2 had
+not started.
+
+Phase 1F.3 and Phase 1 are completed on 27/11/2026. This documentation-only
+checkpoint followed the student's instruction not to repeat the final tests,
+builds, database verification or Android walkthrough already committed in
+1F.2. The evidence review mapped each acceptance boundary to its completed
+record: 1A documentation/structure, 1B Git baseline, 1C Flutter foundation and
+physical native checks, 1D Express foundation, 1E restricted MySQL foundation,
+1F.1 integration preflight, and 1F.2 real-device full-stack verification with
+failure/recovery and final regressions. No criterion remained unverified.
+
+The Phase 1 implemented stack is Flutter/Dart with Provider, GoRouter, Dio,
+SharedPreferences, secure storage and English/Nepali localization; Node.js and
+Express with dotenv, CORS and Helmet; MySQL through the mysql2 promise API and
+the restricted loopback account; and Flutter/Jest/Supertest plus physical
+Android verification. The local integration path is Android debug app → ADB
+reverse → loopback Express → restricted MySQL. It is not deployment evidence.
+
+Known limits are deliberate phase boundaries: no application schema,
+migrations, seed data, authentication or domain APIs; no production hosting or
+release signing; no iOS verification; planned GPS/maps/offline/audio/live
+features remain unimplemented; and Phase 3 UI work remains unmerged in its
+separate worktree. Existing toolchain warnings remain recorded. Phase 2 —
+database and backend foundation — is the next sequential phase and will define
+core schema migrations and API contracts. No Phase 2 work began here.

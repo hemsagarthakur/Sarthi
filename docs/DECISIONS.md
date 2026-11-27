@@ -458,4 +458,23 @@ Reason: Controlled, reversible changes demonstrate real Android failure and
 accessibility behavior while preserving student services and data.
 Effect on users: Health/readiness failure and recovery, secure storage,
 preferences, large text, semantics and navigation now have physical-device
-evidence. Phase 1 still requires the separate 1F.3 closure gate.
+evidence. At the close of 1F.2, Phase 1 still required the separate 1F.3
+closure gate later recorded in D34.
+
+### D34 — Close Phase 1 from committed evidence without duplicate verification
+Date: 27/11/2026
+Decision: Treat 1F.3 as a documentation-only completion review. Use the final
+Flutter, backend, live database and physical Android evidence committed in
+1F.2 instead of repeating those checks. Mark Phase 1C native verification,
+Phase 1F and overall Phase 1 Completed because every acceptance boundary maps
+to recorded evidence. Set Phase 2 as the next sequential phase on `main`.
+Options considered: Repeating all final commands and the device walkthrough,
+or leaving Phase 1 open despite complete committed evidence.
+Reason: The student explicitly prohibited duplicate verification, and the
+1F.2 record already contains clean final regressions, device restoration and
+all deferred native results. Repetition would add no missing acceptance
+evidence.
+Effect on users: Phase 1 now has an auditable completion boundary. The verified
+stack remains a local foundation, not a claim that application schema,
+authentication, domain APIs, deployment, release signing, iOS or later target
+features are complete.

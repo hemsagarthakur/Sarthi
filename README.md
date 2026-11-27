@@ -32,8 +32,18 @@ user feedback must be verified; prototype data is illustrative.
 | Accessibility and communication | Flutter TTS; Audioplayers; Flutter Local Notifications; English and Nepali localization |
 | Delivery | Render + MySQL-compatible hosting; Android APK |
 
-The stack is a plan, not a list of installed dependencies. Package selection,
-hosting and operational details are covered by later phases.
+The table above is the final project target, not a claim that every planned
+technology is installed. Phase 1 verified this implemented baseline:
+
+| Area | Phase 1 verified technology |
+|---|---|
+| Mobile foundation | Flutter 3.47.0; Dart 3.13.0; Provider 6.1.5+1; GoRouter 18.1.4; Dio 5.11.1; SharedPreferences 2.5.6; Flutter Secure Storage 11.2.0; Flutter localization and intl 0.20.3 |
+| Local API | Node.js 24.13.0; npm 11.6.2; Express 5.3.0; dotenv 18.0.10; cors 2.8.6; Helmet 8.3.0 |
+| Database boundary | MySQL Community Server 9.5.0; mysql2 3.24.6 promise API; restricted `sarthi_app@127.0.0.1` account |
+| Verification | Flutter test; Jest 29.7.0; Supertest 7.3.2; physical Android 14 device through ADB reverse |
+
+JWT, bcrypt, Socket.IO, maps/GPS, SQLite, TTS, audio, notifications, hosting
+and signed release delivery remain assigned to later phases.
 
 ## Project structure
 
@@ -56,9 +66,10 @@ because variants reuse layouts.
 
 ## Current development status
 
-Phases 1A, 1B, 1C, 1D and 1E are complete. Phase 1F is in progress:
-the 1F.1 preflight and 1F.2 native full-stack verification checkpoints are
-complete, while final regression/documentation closure remains for 1F.3.
+Phase 1 project initialization is Completed across 1A–1F. Phase 1F.3 closed
+the evidence and documentation gate on 27/11/2026 without repeating the final
+regressions already recorded in 1F.2. Phase 2 is the next sequential phase on
+`main`; Phase 3 frontend work continues independently on its unmerged branch.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
 handles the navigation check and unknown paths; Provider now supplies stable
@@ -75,6 +86,7 @@ The detailed phase scope and verification gates are in
 
 | Phase | Description | Status |
 |---|---|---|
+| 1 | Project initialization | Completed |
 | 1A | Documentation and project structure | Completed |
 | 1B | Git initialisation | Completed |
 | 1C | Flutter initialisation | Completed (deferred device checks passed in 1F.2) |
@@ -104,11 +116,11 @@ The detailed phase scope and verification gates are in
 | 1E.4 | Database configuration and connection pool | Completed |
 | 1E.5 | Database connectivity and health verification | Completed |
 | 1E.6 | Database testing and final verification | Completed |
-| 1F | Integration and verification | In Progress |
+| 1F | Integration and verification | Completed |
 | 1F.1 | Context recovery, integration preflight and connectivity preparation | Completed |
 | 1F.2 | Full-stack integration and native Android verification | Completed |
-| 1F.3 | Final regression testing, documentation and Phase 1 completion | Pending |
-| 2 | Database and backend foundation | Pending |
+| 1F.3 | Final documentation and Phase 1 completion | Completed |
+| 2 | Database and backend foundation | Next |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Pending |
 | 5 | Profiles and account linking | Pending |
@@ -532,10 +544,37 @@ identity, MySQL 9.5.0, encoding/collation, exact DML grants, zero-table
 inspection, pool reuse and shutdown. The eight reviewed direct packages
 remain unchanged. Cleanup removed ADB reverse, released ports 3000 and 65534,
 and stopped every verification-owned backend process. Phase 1F.2 is Completed;
-overall Phase 1 stays In Progress until 1F.3 performs its separate final
-closure. Phase 2 was not started.
+at the close of 1F.2, overall Phase 1 remained In Progress until 1F.3 performed
+its separate final closure. Phase 2 was not started.
 
-### Current verification gate
+### Phase 1F.3 and Phase 1 completion checkpoint (27/11/2026)
+
+Phase 1F.3 reviewed the committed Phase 1 records and used the existing final
+evidence from 1F.2 as instructed; no test, build, database command or Android
+walkthrough was repeated. The review confirmed that every Phase 1 gate is
+satisfied: documentation/structure (1A), Git baseline (1B), Flutter foundation
+and native Android verification (1C), Express foundation (1D), restricted
+MySQL foundation (1E), and preflight plus physical full-stack integration
+(1F.1–1F.2). Working-tree ownership, ignored credentials and database state
+also remained protected.
+
+The verified local integration is Android debug app → ADB reverse → loopback
+Express → restricted MySQL, with separate exact liveness/readiness contracts
+and controlled failure/recovery evidence. It is a development configuration,
+not a deployed or release-signed production system. The connectivity probe is
+debug-only and the normal app remains on the temporary Phase 1 foundation UI
+on `main`.
+
+Known limits at Phase 1 completion: the database has no application tables,
+migrations or seed data; the API has no authentication or application routes;
+the target-stack features assigned to later phases are not implemented; iOS
+was not verified; Phase 3 Flutter UI work is unmerged; and existing toolchain
+warnings remain documented. Default launcher/release signing and deployment
+remain for Phase 12. Phase 2 — database and backend foundation — is next and
+will define the first application schema, migrations and API contracts. Phase
+1 is Completed; no Phase 2 implementation was started in this checkpoint.
+
+### Phase 1 completion gate
 
 - **1F.2 native checkpoint (26/11/2026):** Physical Android connectivity,
   controlled failure/recovery, secure storage, both-language restoration,
@@ -551,8 +590,9 @@ closure. Phase 2 was not started.
   3.22.1 directory remains incomplete but was not needed. Earlier Android SDK
   XML warnings did not recur in this verification. Xcode/CocoaPods warnings
   concern iOS rather than the Android baseline.
-- **Remaining gate:** Phase 1F.3 must perform the separate final regression and
-  documentation closure before overall Phase 1 can be marked Completed.
+- **1F.3 evidence review (27/11/2026):** All Phase 1 records and acceptance
+  criteria reconcile with committed verification evidence. Phase 1 and 1F are
+  Completed; Phase 2 is next.
 - **1C.3 build note:** Two interrupted build attempts tried to prepare CMake
   3.22.1 and Android Platform 34. Platform 34 completed installation before the
   process stopped; CMake remains incomplete. The final build succeeded without
