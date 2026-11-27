@@ -13,9 +13,77 @@ columns, keys, constraints and indexes. Phase 2.1 is **Completed**. These files
 remain the design authority for the Phase 2.2 migrations.
 
 Phase 2.2 is **Completed**. The local `sarthi` database contains the 13 approved
-essential application tables and `_schema_migrations`; every application table
-is empty. No deferred table, seed data, authentication record or application
-API was created.
+essential application tables and `_schema_migrations`.
+
+Phase 2.3 is **Completed**. The local database additionally contains 47
+fictional development records across the eight foundation tables used by the
+documented demonstration workflows. No deferred table, authentication feature,
+application API, journey, consent, alert or GPS sample was created.
+
+## Development demonstration seeds
+
+The organized fixture and its scope notes are in `seeds/`. From `backend/`, run:
+
+```bash
+npm run seed
+npm run seed:verify
+```
+
+The seed runner uses only the restricted runtime account from ignored
+`backend/.env`; it never loads `database/.env.admin`. It is hard-disabled when
+`NODE_ENV` is not `development`, checks the exact migration ledger and applies
+the fixture in one DML transaction. Matching records are counted as existing.
+It performs no upsert, update, delete or reset; a conflicting stable key stops
+the run and rolls it back so existing user data is not overwritten.
+
+The fixture uses reserved `.example` identities and creates four preferences,
+three approved account relationships, six familiar places, four inactive draft
+routes and 20 bilingual steps. Every route says it is fictional demonstration
+data and not verified live transport information. Coordinates are null. No raw
+link code, known password, journey, sharing-consent, alert or GPS record is in
+the fixture.
+
+For an independent read-only review, authenticate interactively as
+`sarthi_app` without putting its password on the command line and run:
+
+```sql
+SELECT 'users' AS record_type, COUNT(*) AS fixture_count
+FROM users WHERE email LIKE '%@sarthi-demo.example'
+UNION ALL
+SELECT 'preferences', COUNT(*)
+FROM user_preferences p JOIN users u ON u.id = p.user_id
+WHERE u.email LIKE '%@sarthi-demo.example'
+UNION ALL
+SELECT 'links', COUNT(*)
+FROM traveller_caretaker_links l
+JOIN users t ON t.id = l.traveller_id
+JOIN users c ON c.id = l.caretaker_id
+WHERE t.email LIKE '%@sarthi-demo.example'
+  AND c.email LIKE '%@sarthi-demo.example'
+UNION ALL
+SELECT 'places', COUNT(*)
+FROM places p JOIN users u ON u.id = p.traveller_id
+WHERE u.email LIKE '%@sarthi-demo.example'
+UNION ALL
+SELECT 'routes', COUNT(*)
+FROM routes r JOIN users u ON u.id = r.traveller_id
+WHERE u.email LIKE '%@sarthi-demo.example'
+UNION ALL
+SELECT 'route_steps', COUNT(*)
+FROM route_steps s
+JOIN routes r ON r.id = s.route_id
+JOIN users u ON u.id = r.traveller_id
+WHERE u.email LIKE '%@sarthi-demo.example';
+
+SELECT verification_status, active, COUNT(*) AS fixture_routes
+FROM routes r JOIN users u ON u.id = r.traveller_id
+WHERE u.email LIKE '%@sarthi-demo.example'
+GROUP BY verification_status, active;
+```
+
+Expected counts are 4 users, 4 preferences, 3 links, 6 places, 4 routes and 20
+route steps; all four routes must report `draft` and `active = 0`. Link codes
+and requests are verified by `npm run seed:verify` without displaying hashes.
 
 ## Versioned migrations
 
@@ -42,6 +110,12 @@ checks all migration/file/live-schema checksums, confirms the application
 tables contain no rows and rechecks the runtime account's exact DML-only
 privileges. The completed run reported 137 columns, 70 indexes, 30 foreign
 keys and 30 check constraints.
+
+The no-row condition is historical Phase 2.2 acceptance evidence. Once the
+approved Phase 2.3 fixture is present, use `npm run migrate:status` for a
+read-only migration/schema-drift check and `npm run seed:verify` for fixture
+verification. `migrate:verify` deliberately still rejects non-empty tables and
+is therefore not a post-seed command.
 
 MySQL DDL performs implicit commits. The 13-file sequence is not atomic and the
 project intentionally has no automatic down migration. If a file fails, stop:

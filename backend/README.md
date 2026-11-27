@@ -4,8 +4,9 @@ This directory contains the local Node.js and Express.js REST foundation for
 Sarthi's traveller and caregiver application. Phase 1D provides a runnable
 localhost server and automated tests; Phase 1E adds restricted MySQL
 connectivity and separate readiness reporting. Phase 2.2 adds the approved
-application tables and a separate administrative migration command.
-Authentication, seed data and application APIs are not implemented.
+application tables and a separate administrative migration command. Phase 2.3
+adds development-only demonstration seeds and a reusable data-access boundary.
+Authentication and application APIs are not implemented.
 
 ## Requirements and conventions
 
@@ -31,7 +32,10 @@ Authentication, seed data and application APIs are not implemented.
 | `src/models/` | Domain and data models |
 | `src/validators/` | Input validation |
 | `src/utils/` | Small shared helpers |
+| `src/database/` | Parameterized queries, connection lifecycle, transactions and safe database errors |
+| `src/repositories/` | Documented boundary for future feature-specific persistence |
 | `scripts/migrate-database.js` | Isolated status/apply/verify runner for versioned SQL migrations |
+| `scripts/seed-database.js` | Development-only apply/verify runner using the restricted runtime pool |
 | `tests/unit/` | Isolated module tests |
 | `tests/integration/` | API integration tests |
 
@@ -143,6 +147,10 @@ ordered files in `database/migrations/`. Re-running it skips all recorded
 versions. `migrate:verify` requires all 13 versions, verifies file and live
 schema checksums, inspects structural counts, confirms every application table
 is empty and checks that `sarthi_app@127.0.0.1` still has only DML privileges.
+That empty-data assertion captured the Phase 2.2 pre-seed baseline. After Phase
+2.3, use `migrate:status` for migration/schema drift and `seed:verify` for the
+expected development data; `migrate:verify` is expected to reject the now
+non-empty application tables.
 
 MySQL DDL causes implicit commits, so the complete migration set is not an
 atomic transaction and there is no automatic down/rollback command. Each file
@@ -150,6 +158,45 @@ creates one table to reduce the failure boundary. If a migration fails, do not
 rerun or manually drop objects: preserve the reported state, run `npm run
 migrate:status`, inspect the table/ledger mismatch and prepare a separately
 reviewed forward recovery migration.
+
+## Development seed data
+
+Run the Phase 2.3 fixture from `backend/` after the approved migrations:
+
+```bash
+npm run seed
+npm run seed:verify
+```
+
+Both commands load only ignored `backend/.env` and therefore must authenticate
+as `sarthi_app` against `sarthi`. They refuse non-development environments and
+require the exact 13-file migration ledger. `seed` inserts the fixture in one
+transaction; `seed:verify` performs the same stable-key and field checks without
+inserting. A normal rerun reports 47 existing and zero inserted records.
+
+The fixture is stored at `database/seeds/001_demo_workflows.json`. Its four
+users use reserved `.example` addresses, and its unknown plaintext password
+hashes are not usable shared credentials. Its four routes are inactive drafts
+whose provenance explicitly says they are fictional and not verified live
+transport information. No journey, consent, alert or GPS location data is
+seeded. The runner never updates, deletes or resets existing data; a matching
+stable key with different fields fails and rolls the transaction back.
+
+## Database access boundary
+
+`src/database/index.js` exports `executeQuery`, `withDatabaseConnection`,
+`withTransaction` and `DatabaseAccessError`. Query values must be passed as an
+array to mysql2's `execute` API, never interpolated into SQL. Connections
+acquired through the existing singleton pool are always released.
+`withTransaction` starts one transaction, commits only after the callback
+returns and attempts rollback on every failure. Driver details are translated
+to stable, non-sensitive database errors; caller validation and domain errors
+remain distinguishable.
+
+Future repositories belong in `src/repositories/` and may contain static SQL
+and row mapping only. HTTP behavior, authorization and business workflows stay
+outside repositories. Phase 2.3 intentionally creates no feature repository,
+authentication handler or application endpoint.
 
 ## API response and error convention
 

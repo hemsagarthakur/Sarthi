@@ -472,3 +472,25 @@ stops with the actual table/ledger state on failure. No deferred table, seed,
 authentication, application API, dependency, automated test suite, Flutter file
 or frontend worktree changed. Phase 2.2 is Completed; Phase 2.3 remains Pending
 and was not started.
+
+Phase 2.3 completed on 27/11/2026. A versioned JSON fixture now defines four
+fictional reserved-domain users, English/Nepali accessibility preferences,
+three traveller-approved many-to-many caretaker links, six fictional places,
+four inactive draft routes and 20 bilingual steps. The 47 inserted rows carry
+no coordinates, raw link code, known password, journey, consent, alert or GPS
+sample. Route provenance explicitly denies verified-live status.
+
+The standalone seed runner uses the restricted `sarthi_app` runtime pool,
+requires `NODE_ENV=development`, checks all 13 migration ledger entries and
+wraps DML in one transaction. Stable-key matches are retained; a different
+record stops and rolls back without update/delete behavior. Initial application
+inserted 47 rows, a second application reported zero inserted/47 existing, and
+read-only seed verification passed.
+
+The shared database layer exposes mysql2 `execute` parameter binding,
+guaranteed pool-connection release, commit/rollback transaction handling and
+sanitized driver failures. A documented repository boundary reserves static
+feature persistence for later checkpoints without adding business logic. No
+dependency, schema/migration, authentication, API, automated test suite,
+Flutter file or frontend worktree changed. Phase 2.3 is Completed; Phase 2.4
+remains Pending and was not started.

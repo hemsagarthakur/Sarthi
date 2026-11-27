@@ -11,6 +11,8 @@
     "migrate": "node scripts/migrate-database.js apply",
     "migrate:status": "node scripts/migrate-database.js status",
     "migrate:verify": "node scripts/migrate-database.js verify",
+    "seed": "node scripts/seed-database.js apply",
+    "seed:verify": "node scripts/seed-database.js verify",
     "test": "jest",
     "test:db": "node scripts/verify-database.js",
     "test:watch": "jest --watch",

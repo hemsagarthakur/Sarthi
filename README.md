@@ -50,8 +50,8 @@ and signed release delivery remain assigned to later phases.
 ```text
 sarthi/
 ├── app/                 # Existing Flutter Android/iOS scaffold
-├── backend/             # Initialized Node.js package and modular folders
-├── database/            # Approved schema, versioned MySQL migrations and guidance
+├── backend/             # Express foundation and reusable MySQL data-access boundary
+├── database/            # Approved schema, migrations and development-only demo seeds
 ├── docs/                # Assignment, design, decisions and development plan
 ├── AGENTS.md            # Project rules for AI-assisted work
 ├── CLAUDE.md            # Claude entry point and phase update rule
@@ -69,10 +69,12 @@ because variants reuse layouts.
 Phase 1 project initialization is Completed across 1A–1F. Phase 1F.3 closed
 the evidence and documentation gate on 27/11/2026 without repeating the final
 regressions already recorded in 1F.2. Phase 2 has started on `main` with the
-approved Phase 2.1 schema design and completed Phase 2.2 migration
-implementation. The local `sarthi` database now contains the 13 approved
-essential tables plus its migration ledger; no seed record, authentication or
-application API has been created. Phase 3
+approved Phase 2.1 schema design, Phase 2.2 migrations and Phase 2.3 seed/data
+access work. The local `sarthi` database contains the 13 approved essential
+tables, its migration ledger and 47 clearly namespaced fictional demonstration
+records. The four demonstration routes are inactive drafts and are not verified
+live transport information. No authentication or application API has been
+created. Phase 3
 frontend work continues independently on its unmerged branch.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
@@ -82,9 +84,10 @@ temporary views, and a temporary control switches the saved language. Tests
 and the debug build pass. The deferred physical Android checks passed on the
 Realme RMX3471 in 1F.2.
 The local Express process exposes separate liveness and database-readiness
-checks. Its reusable pool connects to the initialized local MySQL database only
-as the restricted runtime account. Express never loads migration credentials.
-No merged Figma screen, seed data or travel API feature is claimed.
+checks. Its reusable pool and data-access helpers connect to local MySQL only as
+the restricted runtime account. Express never loads migration credentials.
+No merged Figma screen, live route data, authentication or travel API feature
+is claimed.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -127,7 +130,7 @@ The detailed phase scope and verification gates are in
 | 2 | Database and backend foundation | In Progress |
 | 2.1 | Database schema design and planning | Completed |
 | 2.2 | Migration infrastructure and schema implementation | Completed |
-| 2.3 | Seed data and database access layer | Pending |
+| 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Pending |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Pending |
@@ -674,6 +677,35 @@ rollback.
 Phase 2.2 is **Completed**. No dependency, seed, authentication, application
 API, automated test suite or Flutter file changed. Phase 2.3 remains Pending
 and was not started.
+
+### Phase 2.3 seed data and database access layer (27/11/2026)
+
+Phase 2.3 added the versioned development fixture in
+[`database/seeds/`](database/seeds/) and a restricted-runtime runner at
+[`backend/scripts/seed-database.js`](backend/scripts/seed-database.js).
+`npm run seed` is development-only, requires the complete 13-version migration
+ledger and exact `sarthi`/`sarthi_app` runtime configuration, and performs all
+inserts in one transaction. It never loads administrative credentials. A rerun
+does not update or duplicate records: matching stable-key records are retained,
+while different existing data causes the transaction to stop and roll back.
+
+The applied fixture contains four fictional `.example` users and four
+preference rows, three consumed link codes, three traveller-approved requests,
+three active many-to-many account links, six places, four routes and 20
+bilingual ordered steps: 47 records total. All routes are inactive `draft`
+records with an explicit fictional-data provenance note. Password hashes have
+no distributed plaintext credential. The fixture contains no journey, event,
+sharing-consent, alert, alert-recipient or raw GPS record.
+
+Reusable helpers under [`backend/src/database/`](backend/src/database/) now
+provide parameterized execution, guaranteed connection release, transaction
+commit/rollback and sanitized driver errors. The empty feature repository
+boundary is documented under [`backend/src/repositories/`](backend/src/repositories/);
+no feature business logic, authentication or API was implemented. Initial seed,
+idempotent rerun and read-only `npm run seed:verify` checks passed. Per the
+checkpoint restriction, no automated test suite was run and no dependency,
+schema, migration, Flutter file or frontend worktree changed. Phase 2.3 is
+**Completed**; Phase 2.4 remains Pending and was not started.
 
 ## Basic development instructions
 

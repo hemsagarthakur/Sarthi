@@ -603,3 +603,34 @@ Reason: Schema privileges must stay outside the runtime process, and MySQL DDL
 cannot honestly guarantee rollback of a partially applied multi-table set.
 Effect on users: Runtime compromise remains limited to DML privileges, while
 migration failures have a truthful, inspectable recovery boundary.
+
+### D43 — Seed only namespaced, non-operational development workflows
+Date: 27/11/2026
+Decision: Store one versioned Phase 2.3 fixture using reserved `.example`
+identities, unknown plaintext password hashes, fictional places and inactive
+draft routes with explicit non-live provenance. Include approved account links
+and preferences, but no journey, consent, alert, coordinate or GPS record.
+Require `development`, the exact migration ledger and the restricted
+`sarthi_app` account. Insert in one transaction; retain exact matches and fail
+on different stable-key data without update/delete behavior.
+Options considered: SQL inserts with replace/upsert, a database reset script,
+verified/active sample routes, known demo passwords, or production seeding.
+Reason: Repeatable local workflows are useful, but demonstration data must not
+overwrite user records, become login credentials or be mistaken for validated
+Nepal transport or consent evidence.
+Effect on users: Local development gets deterministic examples while live route
+and sensitive-location claims remain impossible from the fixture.
+
+### D44 — Centralize a thin mysql2 access layer before feature repositories
+Date: 27/11/2026
+Decision: Reuse the existing singleton runtime pool through helpers for
+connection acquisition/release, parameterized `execute`, transaction
+commit/rollback and sanitized driver errors. Reserve `src/repositories/` for
+future static SQL and row mapping, keeping authorization, HTTP and workflows
+outside it. Do not add feature repositories in Phase 2.3.
+Options considered: Direct pool calls throughout features, an ORM/new
+dependency, or prematurely implementing user/link/route business repositories.
+Reason: One small boundary makes safe query and transaction behavior reusable
+without selecting an ORM or implementing Phase 4–7 behavior early.
+Effect on users: Future database work has a consistent safety boundary, but no
+new API or application feature is implied by this checkpoint.
