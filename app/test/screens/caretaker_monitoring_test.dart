@@ -568,6 +568,7 @@ void main() {
       go(tester, AppRoutePaths.caretakerProfile);
       await tester.pumpAndSettle();
       await tapVisible(tester, find.byKey(const Key('sign-out')));
+      await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
       w.auth.signInResult = account('t-asha', UserRole.traveller);
       go(tester, AppRoutePaths.travellerSignIn);
       await tester.pumpAndSettle();

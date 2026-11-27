@@ -44,7 +44,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
 | 3G — Routes and journey navigation | Implementation complete — device milestone 4 and verified route data outstanding |
-| 3H — Safety, settings and accessibility | In Progress — 3H.1 HELP and assistance built |
+| 3H — Safety, settings and accessibility | Implementation complete — phone checks (help, settings, TalkBack, largest font, speech and calling) and backend SMS/notification delivery outstanding |
 | 3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -165,6 +165,13 @@ Packages added: flutter_tts 4.2.5 and url_launcher 6.3.3. Format, analysis,
 432 tests and the debug APK build pass (tests use fakes for speech and the
 dialler).
 
+3H.3 (27/11/2026): Settings for travellers (language, text size, journey
+sharing, trusted caretakers) and caretakers (language, text size, SMS
+updates, linked travellers), with a "Sign out?" confirmation for both. Large
+text adds to the phone's own text size and never reduces it. A traveller can
+choose whether new trips are shared; the SMS choice is saved but no SMS is
+sent yet. Format, analysis, 465 tests and the debug APK build pass.
+
 ### External testing APKs (27/11/2026)
 
 Build from `app/` (the define is required: release builds refuse a non-HTTPS
@@ -201,6 +208,24 @@ Automated tests do not prove these work on a phone. On the phone:
    app.
 9. With an account registered by email: Call says there is no phone number.
 10. During a practice trip, Call never opens the phone app.
+
+### Settings check on Android (3H.3; not yet done)
+
+1. As a traveller: Settings → Language → नेपाली; the header shows EN and the
+   app is in Nepali; restart the app — still Nepali; switch back with the
+   header pill — Settings shows English selected.
+2. Settings → Text size → Large: text grows; set the phone's font to the
+   largest size — Sarthi's text is never smaller than the phone's; scroll
+   each settings screen and check nothing is cut off.
+3. Settings → Journey sharing → Do not share my trips; open a route (J02) —
+   it says sharing will be off; change it from J02; start a trip and check
+   the caretaker sees updates only when sharing is on.
+4. Sign out → Stay signed in (still signed in); Sign out → Sign out (sign-in
+   screen; language and text size unchanged). Start a trip and sign out —
+   "End this trip?" appears instead.
+5. As a caretaker: Settings → SMS updates → on: it says no SMS is sent yet;
+   no SMS arrives.
+6. Repeat 1–5 with TalkBack on: options are read as selected / not selected.
 
 ### Journey walkthrough on Android (device milestone 4)
 
@@ -317,8 +342,10 @@ to keep rapid choices in order. If saving fails, the chosen language remains
 active for this session and a localized message invites a retry; on the next
 launch, the last saved language is restored. Missing or invalid saved values
 default to English. The temporary foundation controls display both choices,
-the selected choice and its screen-reader selected state. Large-text controls
-remain for a later phase.
+the selected choice and its screen-reader selected state. Since 3H.3 the
+Settings screens choose language and text size for both roles (device-wide,
+kept after sign-out); the journey sharing default and SMS preference are
+saved per account id in the same store.
 
 ## Localization
 

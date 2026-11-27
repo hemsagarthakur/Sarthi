@@ -348,6 +348,7 @@ void main() {
     go(tester, AppRoutePaths.travellerProfile);
     await tester.pumpAndSettle();
     await tap(tester, 'sign-out');
+    await tap(tester, 'confirm-sign-out');
 
     // The caretaker sees the last report, the alert and the history.
     await signIn(tester, w, carer);

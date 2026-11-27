@@ -38,6 +38,7 @@ import 'services/url_launcher_call_service.dart';
 import 'services/trip_history_service.dart';
 import 'services/secure_token_store.dart';
 import 'theme/app_theme.dart';
+import 'theme/larger_text_scaler.dart';
 
 class SarthiApp extends StatefulWidget {
   /// When supplied, [appState] is owned and disposed by the root widget.
@@ -117,6 +118,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final SessionState _session = SessionState();
   late final JourneyState _journey = JourneyState(
     _session,
+    sharingDefault: _appState.journeySharingDefault,
     reporter: JourneyReporter(
       journeys: _journeyMonitorService,
       alerts: _alertService,
@@ -190,6 +192,18 @@ class _SarthiAppState extends State<SarthiApp> {
         builder: (context, appState, child) => MaterialApp.router(
           theme: AppTheme.light,
           routerConfig: _router,
+          // Large text adds to the phone's own text size; it never reduces
+          // it (3H.3).
+          builder: (context, child) {
+            if (!appState.largeTextEnabled) return child!;
+            final media = MediaQuery.of(context);
+            return MediaQuery(
+              data: media.copyWith(
+                textScaler: LargerTextScaler(media.textScaler),
+              ),
+              child: child!,
+            );
+          },
           locale: Locale(appState.languageCode),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

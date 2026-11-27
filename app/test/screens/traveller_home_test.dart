@@ -187,9 +187,7 @@ void main() {
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
   });
 
-  testWidgets('Recent trips opens Y01; Settings says it is not ready', (
-    tester,
-  ) async {
+  testWidgets('Recent trips opens Y01; Settings opens E01', (tester) async {
     await openHome(tester);
     await tapVisible(tester, find.byKey(const Key('recent-trips')));
     // No journeys exist until 3G, so the default history is empty.
@@ -199,10 +197,7 @@ void main() {
     );
     await tapVisible(tester, find.byKey(const Key('trips-back')));
     await tapVisible(tester, find.byKey(const Key('settings')));
-    expect(
-      find.text('Settings will be added in a later version.'),
-      findsOneWidget,
-    );
+    expect(find.text('Your settings'), findsOneWidget);
     await systemBack(tester);
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
   });
@@ -212,12 +207,14 @@ void main() {
     expect(find.byKey(const Key('sign-out')), findsNothing);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const Key('sign-out')));
+    await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
     expect(find.byType(SignInScreen), findsOneWidget);
     for (final location in [
       AppRoutePaths.home(UserRole.traveller),
       AppRoutePaths.travellerNewPlace,
       AppRoutePaths.travellerDestination('t1-home'),
-      AppRoutePaths.travellerNotReady(TravellerFeature.settings),
+      AppRoutePaths.settings(UserRole.traveller),
+      AppRoutePaths.travellerSharingSettings,
     ]) {
       go(tester, location);
       await tester.pumpAndSettle();
@@ -232,11 +229,11 @@ void main() {
     expect(path(tester), AppRoutePaths.home(UserRole.caretaker));
   });
 
-  testWidgets('an unknown not-ready link returns home', (tester) async {
+  testWidgets('the old not-ready link is gone', (tester) async {
     await openHome(tester);
-    go(tester, '/traveller/not-ready/teleport');
+    go(tester, '/traveller/not-ready/settings');
     await tester.pumpAndSettle();
-    expect(find.byType(TravellerHomeScreen), findsOneWidget);
+    expect(find.byType(TravellerHomeScreen), findsNothing);
   });
 
   testWidgets('Nepali labels come from the Nepali strings', (tester) async {

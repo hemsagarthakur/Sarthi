@@ -467,12 +467,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askCaretakerPlaceAction => 'Ask your caretaker to add a place';
 
   @override
-  String get notReadyTitle => 'Not ready yet';
-
-  @override
-  String get settingsNotReady => 'Settings will be added in a later version.';
-
-  @override
   String placeRequestTitle(String name) {
     return 'Ask $name for a place';
   }
@@ -1724,4 +1718,125 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get practiceCallDone =>
       'Practice: in a real trip, your phone app would open now.';
+
+  @override
+  String get settingsTitle => 'Your settings';
+
+  @override
+  String get caretakerSettingsTitle => 'Caretaker settings';
+
+  @override
+  String get languageAction => 'Language';
+
+  @override
+  String get textSizeAction => 'Text size';
+
+  @override
+  String get trustedCaretakersAction => 'Trusted caretakers';
+
+  @override
+  String get smsUpdatesAction => 'SMS updates';
+
+  @override
+  String get chooseLanguageTitle => 'Choose your language';
+
+  @override
+  String get languageOptionEnglish => 'English';
+
+  @override
+  String get languageOptionNepali => 'नेपाली';
+
+  @override
+  String get languageSavedNote =>
+      'Sarthi will open in this language next time. The EN / नेपाली button at the top changes it too.';
+
+  @override
+  String get textSizeTitle => 'Text size';
+
+  @override
+  String get textStandardOption => 'Standard text';
+
+  @override
+  String get textLargeOption => 'Large text';
+
+  @override
+  String get largeTextOnStatus => 'Large text is on.';
+
+  @override
+  String get standardTextStatus => 'Standard text is on.';
+
+  @override
+  String get textSizePhoneNote =>
+      'Your phone\'s own text size is always used. Large text makes it bigger again.';
+
+  @override
+  String get settingSaveFailed =>
+      'This setting could not be saved. Please try again.';
+
+  @override
+  String get sharingDefaultExplain =>
+      'Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.';
+
+  @override
+  String get sharingDefaultOn =>
+      'New trips will be shared with your linked caretakers. You can turn sharing off during a trip.';
+
+  @override
+  String get sharingDefaultOff =>
+      'New trips will not be shared. Your caretakers will not get trip updates.';
+
+  @override
+  String get shareTripsAction => 'Share my trips';
+
+  @override
+  String get dontShareTripsAction => 'Do not share my trips';
+
+  @override
+  String get sharingBeforeStartOff =>
+      'Journey sharing will be off for this trip. You can change this in Settings.';
+
+  @override
+  String get sharingSettingsAction => 'Sharing settings';
+
+  @override
+  String get trustedCaretakersTitle => 'Your caretakers';
+
+  @override
+  String get smsExplain =>
+      'Choose whether you want journey messages by SMS. Sending SMS is not available in this version, so no SMS is sent yet. Alerts in Sarthi always stay on.';
+
+  @override
+  String get smsOnStatus =>
+      'Preference saved: SMS updates on. No SMS can be sent yet; you will see alerts in Sarthi.';
+
+  @override
+  String get smsOffStatus => 'SMS updates off. Alerts in Sarthi remain on.';
+
+  @override
+  String get turnSmsOnAction => 'Turn SMS updates on';
+
+  @override
+  String get turnSmsOffAction => 'Turn SMS updates off';
+
+  @override
+  String get signOutTitle => 'Sign out?';
+
+  @override
+  String get signOutMessage =>
+      'You can sign in again later. Your language and text size stay the same.';
+
+  @override
+  String get staySignedInAction => 'Stay signed in';
+
+  @override
+  String get sharingDetailOn => 'On: new trips are shared';
+
+  @override
+  String get sharingDetailOff => 'Off: new trips are not shared';
+
+  @override
+  String get smsDetailOn => 'Saved as on. No SMS is sent yet.';
+
+  @override
+  String get smsDetailOff => 'Off';
 }

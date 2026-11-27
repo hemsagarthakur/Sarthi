@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/travel_route.dart';
 import '../../../models/linked_caretaker.dart';
+import '../../../providers/app_state.dart';
 import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../services/caretaker_link_service.dart';
@@ -223,8 +224,26 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
 
 /// Journey sharing as it will be when the trip starts (FD40): on for linked
 /// caretakers, or nothing shared when none is linked.
-class _SharingBeforeStart extends StatelessWidget {
+/// What the traveller's caretakers will see on this trip, from the saved
+/// sharing setting (3H.3): on, off, or nothing because no one is linked.
+/// It can be changed here before starting; nothing is turned on silently.
+class _SharingBeforeStart extends StatefulWidget {
   const _SharingBeforeStart();
+
+  @override
+  State<_SharingBeforeStart> createState() => _SharingBeforeStartState();
+}
+
+class _SharingBeforeStartState extends State<_SharingBeforeStart> {
+  Future<List<LinkedCaretaker>>? _links;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _links ??= context.read<CaretakerLinkService>().linkedCaretakers(
+      context.read<SessionState>().account?.id ?? '',
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -232,18 +251,41 @@ class _SharingBeforeStart extends StatelessWidget {
     final travellerId = context.select<SessionState, String>(
       (s) => s.account?.id ?? '',
     );
+    final sharing = context.watch<AppState>().journeySharingDefault(
+      travellerId,
+    );
     return FutureBuilder<List<LinkedCaretaker>>(
-      future: context.read<CaretakerLinkService>().linkedCaretakers(
-        travellerId,
-      ),
+      future: _links,
       builder: (context, snapshot) {
         if (snapshot.connectionState != ConnectionState.done) {
           return const SizedBox.shrink();
         }
         final linked = snapshot.data?.isNotEmpty ?? false;
-        return InlineNotice(
-          key: const Key('sharing-before-start'),
-          message: linked ? l10n.sharingBeforeStartOn : l10n.sharingNoCaretaker,
+        if (!linked) {
+          return InlineNotice(
+            key: const Key('sharing-before-start'),
+            message: l10n.sharingNoCaretaker,
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            InlineNotice(
+              key: const Key('sharing-before-start'),
+              message: sharing
+                  ? l10n.sharingBeforeStartOn
+                  : l10n.sharingBeforeStartOff,
+            ),
+            const SizedBox(height: AppSpacing.medium),
+            SarthiButton(
+              key: const Key('sharing-before-start-settings'),
+              label: l10n.sharingSettingsAction,
+              icon: Icons.visibility_outlined,
+              variant: SarthiButtonVariant.secondary,
+              onPressed: () =>
+                  context.push(AppRoutePaths.travellerSharingSettings),
+            ),
+          ],
         );
       },
     );

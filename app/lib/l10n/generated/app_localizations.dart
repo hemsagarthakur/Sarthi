@@ -944,18 +944,6 @@ abstract class AppLocalizations {
   /// **'Ask your caretaker to add a place'**
   String get askCaretakerPlaceAction;
 
-  /// Title for features planned for a later version.
-  ///
-  /// In en, this message translates to:
-  /// **'Not ready yet'**
-  String get notReadyTitle;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings will be added in a later version.'**
-  String get settingsNotReady;
-
   /// Title of N02 with the linked caretaker's name.
   ///
   /// In en, this message translates to:
@@ -3001,6 +2989,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Practice: in a real trip, your phone app would open now.'**
   String get practiceCallDone;
+
+  /// E01 title (Figma 1:1605).
+  ///
+  /// In en, this message translates to:
+  /// **'Your settings'**
+  String get settingsTitle;
+
+  /// C19 title (Figma 1:2661; "Caregiver" there).
+  ///
+  /// In en, this message translates to:
+  /// **'Caretaker settings'**
+  String get caretakerSettingsTitle;
+
+  /// Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get languageAction;
+
+  /// Settings row.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSizeAction;
+
+  /// Settings row (E03).
+  ///
+  /// In en, this message translates to:
+  /// **'Trusted caretakers'**
+  String get trustedCaretakersAction;
+
+  /// Caretaker settings row (C20).
+  ///
+  /// In en, this message translates to:
+  /// **'SMS updates'**
+  String get smsUpdatesAction;
+
+  /// E08 title (Figma 1:1869).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get chooseLanguageTitle;
+
+  /// Language choice, always in its own language.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageOptionEnglish;
+
+  /// Language choice, always in its own language.
+  ///
+  /// In en, this message translates to:
+  /// **'नेपाली'**
+  String get languageOptionNepali;
+
+  /// E08 note.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi will open in this language next time. The EN / नेपाली button at the top changes it too.'**
+  String get languageSavedNote;
+
+  /// E02 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get textSizeTitle;
+
+  /// Text-size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard text'**
+  String get textStandardOption;
+
+  /// Text-size choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Large text'**
+  String get textLargeOption;
+
+  /// E02 status (Figma 1:1644).
+  ///
+  /// In en, this message translates to:
+  /// **'Large text is on.'**
+  String get largeTextOnStatus;
+
+  /// E02 status.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard text is on.'**
+  String get standardTextStatus;
+
+  /// E02 note.
+  ///
+  /// In en, this message translates to:
+  /// **'Your phone\'s own text size is always used. Large text makes it bigger again.'**
+  String get textSizePhoneNote;
+
+  /// A preference could not be saved.
+  ///
+  /// In en, this message translates to:
+  /// **'This setting could not be saved. Please try again.'**
+  String get settingSaveFailed;
+
+  /// Sharing setting explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.'**
+  String get sharingDefaultExplain;
+
+  /// Sharing setting on.
+  ///
+  /// In en, this message translates to:
+  /// **'New trips will be shared with your linked caretakers. You can turn sharing off during a trip.'**
+  String get sharingDefaultOn;
+
+  /// Sharing setting off.
+  ///
+  /// In en, this message translates to:
+  /// **'New trips will not be shared. Your caretakers will not get trip updates.'**
+  String get sharingDefaultOff;
+
+  /// Turns the sharing setting on.
+  ///
+  /// In en, this message translates to:
+  /// **'Share my trips'**
+  String get shareTripsAction;
+
+  /// Turns the sharing setting off.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not share my trips'**
+  String get dontShareTripsAction;
+
+  /// J02 when the setting is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey sharing will be off for this trip. You can change this in Settings.'**
+  String get sharingBeforeStartOff;
+
+  /// J02: opens the sharing setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing settings'**
+  String get sharingSettingsAction;
+
+  /// E03 title (Figma 1:1680).
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretakers'**
+  String get trustedCaretakersTitle;
+
+  /// C20 explanation (Figma 1:2698).
+  ///
+  /// In en, this message translates to:
+  /// **'Choose whether you want journey messages by SMS. Sending SMS is not available in this version, so no SMS is sent yet. Alerts in Sarthi always stay on.'**
+  String get smsExplain;
+
+  /// C21 status (Figma 1:2737).
+  ///
+  /// In en, this message translates to:
+  /// **'Preference saved: SMS updates on. No SMS can be sent yet; you will see alerts in Sarthi.'**
+  String get smsOnStatus;
+
+  /// C22 status (Figma 1:2773).
+  ///
+  /// In en, this message translates to:
+  /// **'SMS updates off. Alerts in Sarthi remain on.'**
+  String get smsOffStatus;
+
+  /// C20 action.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn SMS updates on'**
+  String get turnSmsOnAction;
+
+  /// C20 action.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn SMS updates off'**
+  String get turnSmsOffAction;
+
+  /// E07 title (Figma 1:1832).
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out?'**
+  String get signOutTitle;
+
+  /// E07 message.
+  ///
+  /// In en, this message translates to:
+  /// **'You can sign in again later. Your language and text size stay the same.'**
+  String get signOutMessage;
+
+  /// E07 safe choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay signed in'**
+  String get staySignedInAction;
+
+  /// Short line under a Settings menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'On: new trips are shared'**
+  String get sharingDetailOn;
+
+  /// Short line under a Settings menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Off: new trips are not shared'**
+  String get sharingDetailOff;
+
+  /// Short line under a Settings menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved as on. No SMS is sent yet.'**
+  String get smsDetailOn;
+
+  /// Short line under a Settings menu row.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get smsDetailOff;
 }
 
 class _AppLocalizationsDelegate

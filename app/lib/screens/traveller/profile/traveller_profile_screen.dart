@@ -6,7 +6,6 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/account_link.dart';
 import '../../../models/linked_caretaker.dart';
 import '../../../models/user_role.dart';
-import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/account_link_service.dart';
@@ -19,6 +18,7 @@ import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
+import '../../common/sign_out/sign_out_screen.dart';
 
 /// L01 "My profile" (Figma `76:2636`) for the signed-in traveller: name,
 /// role and the email or masked mobile they signed in with (never a
@@ -200,29 +200,16 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
           label: l10n.settingsAction,
           icon: Icons.settings_outlined,
           variant: SarthiButtonVariant.secondary,
-          onPressed: () => context.push(
-            AppRoutePaths.travellerNotReady(TravellerFeature.settings),
-          ),
+          onPressed: () =>
+              context.push(AppRoutePaths.settings(UserRole.traveller)),
         ),
-        // Moved here from D01; a confirmation (Figma 1:1832) comes with
-        // Settings in 3H.
+        // E07 confirmation; during a trip, the end-trip one (3G.3).
         SarthiButton(
           key: const Key('sign-out'),
           label: l10n.signOutAction,
           icon: Icons.logout,
           variant: SarthiButtonVariant.secondary,
-          onPressed: () {
-            // During a trip, signing out asks first and ends it (3G.3).
-            if (context.read<JourneyState>().inProgress) {
-              context.push(
-                AppRoutePaths.travellerJourneyEnd,
-                extra: EndTripNext.signOut,
-              );
-              return;
-            }
-            context.read<SessionState>().signOut();
-            context.go(AppRoutePaths.travellerSignIn);
-          },
+          onPressed: () => SignOutScreen.open(context, UserRole.traveller),
         ),
         SarthiButton(
           key: const Key('profile-home'),

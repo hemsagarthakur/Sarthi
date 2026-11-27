@@ -27,9 +27,6 @@ class CaretakerToolsScreen extends StatelessWidget {
       (session) => session.selectedTraveller?.name ?? '',
     );
 
-    void notReady(CaretakerFeature feature) =>
-        context.push(AppRoutePaths.caretakerNotReady(feature));
-
     final rows = [
       MenuRow(
         key: const Key('tool-call'),
@@ -53,7 +50,7 @@ class CaretakerToolsScreen extends StatelessWidget {
         key: const Key('tool-settings'),
         icon: Icons.settings_outlined,
         label: l10n.settingsAction,
-        onTap: () => notReady(CaretakerFeature.settings),
+        onTap: () => context.push(AppRoutePaths.settings(UserRole.caretaker)),
       ),
     ];
 

@@ -51,7 +51,14 @@ import '../screens/common/unlink_confirm/unlink_confirm_screen.dart';
 import '../screens/common/unlinked/unlinked_screen.dart';
 import '../screens/common/foundation_screen.dart';
 import '../screens/common/navigation_verification_screen.dart';
-import '../screens/common/not_ready/not_ready_screen.dart';
+import '../screens/caretaker/settings/caretaker_settings_screen.dart';
+import '../screens/caretaker/sms_settings/sms_settings_screen.dart';
+import '../screens/common/settings_language/settings_language_screen.dart';
+import '../screens/common/sign_out/sign_out_screen.dart';
+import '../screens/common/text_size/text_size_screen.dart';
+import '../screens/traveller/settings/traveller_settings_screen.dart';
+import '../screens/traveller/sharing_settings/sharing_settings_screen.dart';
+import '../screens/traveller/trusted_caretakers/trusted_caretakers_screen.dart';
 import '../screens/common/page_not_found/page_not_found_screen.dart';
 import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
@@ -267,16 +274,42 @@ abstract final class AppRouter {
           ),
         ),
       ],
+      // Settings (3H.3): the menus differ by role; language, text size and
+      // the sign-out confirmation are shared.
       GoRoute(
-        path: '/traveller/not-ready/:feature',
-        redirect: (context, state) =>
-            _feature(state, TravellerFeature.values) == null
-            ? AppRoutePaths.home(UserRole.traveller)
-            : null,
-        builder: (context, state) => NotReadyScreen.traveller(
-          feature: _feature(state, TravellerFeature.values)!,
-        ),
+        path: AppRoutePaths.settings(UserRole.traveller),
+        builder: (context, state) => const TravellerSettingsScreen(),
       ),
+      GoRoute(
+        path: AppRoutePaths.travellerSharingSettings,
+        builder: (context, state) => const SharingSettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerCaretakers,
+        builder: (context, state) => const TrustedCaretakersScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.settings(UserRole.caretaker),
+        builder: (context, state) => const CaretakerSettingsScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerSms,
+        builder: (context, state) => const SmsSettingsScreen(),
+      ),
+      for (final role in UserRole.values) ...[
+        GoRoute(
+          path: AppRoutePaths.settingsLanguage(role),
+          builder: (context, state) => SettingsLanguageScreen(role: role),
+        ),
+        GoRoute(
+          path: AppRoutePaths.settingsTextSize(role),
+          builder: (context, state) => TextSizeScreen(role: role),
+        ),
+        GoRoute(
+          path: AppRoutePaths.signOut(role),
+          builder: (context, state) => SignOutScreen(role: role),
+        ),
+      ],
       GoRoute(
         path: AppRoutePaths.home(UserRole.caretaker),
         builder: (context, state) => const CaretakerDashboardScreen(),
@@ -432,16 +465,6 @@ abstract final class AppRouter {
             state.extra is LinkRequestSent ? null : AppRoutePaths.caretakerLink,
         builder: (context, state) =>
             LinkSentScreen(result: state.extra! as LinkRequestSent),
-      ),
-      GoRoute(
-        path: '/caretaker/not-ready/:feature',
-        redirect: (context, state) =>
-            _feature(state, CaretakerFeature.values) == null
-            ? AppRoutePaths.home(UserRole.caretaker)
-            : null,
-        builder: (context, state) => NotReadyScreen.caretaker(
-          feature: _feature(state, CaretakerFeature.values)!,
-        ),
       ),
       // Debug-only tools: the component gallery (FD19) and the Phase 1C
       // verification views. None is registered in release builds.

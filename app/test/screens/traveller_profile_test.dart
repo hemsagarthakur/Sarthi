@@ -203,7 +203,7 @@ void main() {
     expect(links.calls, 2);
   });
 
-  testWidgets('profile actions: link opens L03, settings not ready', (
+  testWidgets('profile actions: link opens L03, settings opens E01', (
     tester,
   ) async {
     await signInAs(tester);
@@ -216,11 +216,8 @@ void main() {
     await systemBack(tester);
 
     await tapVisible(tester, find.byKey(const Key('profile-settings')));
-    expect(
-      find.text('Settings will be added in a later version.'),
-      findsOneWidget,
-    );
-    await tapVisible(tester, find.byKey(const Key('not-ready-back')));
+    expect(find.text('Your settings'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('settings-back')));
 
     await tapVisible(tester, find.byKey(const Key('profile-home')));
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
@@ -234,6 +231,7 @@ void main() {
     await signInAs(tester);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const Key('sign-out')));
+    await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
     expect(find.byType(SignInScreen), findsOneWidget);
     go(tester, AppRoutePaths.travellerProfile);
     await tester.pumpAndSettle();
@@ -292,6 +290,7 @@ void main() {
     await systemBack(tester);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const Key('sign-out')));
+    await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
     expect(find.byType(SignInScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

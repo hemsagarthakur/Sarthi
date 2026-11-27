@@ -178,6 +178,7 @@ void main() {
     go(tester, AppRoutePaths.travellerProfile);
     await tester.pumpAndSettle();
     await tap(tester, 'sign-out');
+    await tap(tester, 'confirm-sign-out');
     await signIn(tester, w, carer);
     expect(helpButton(tester).onPressed, isNull);
   });
@@ -357,6 +358,7 @@ void main() {
     go(tester, AppRoutePaths.travellerProfile);
     await tester.pumpAndSettle();
     await tap(tester, 'sign-out');
+    await tap(tester, 'confirm-sign-out');
 
     await signIn(tester, w, carer);
     expect(find.text('There is a new alert.'), findsOneWidget);

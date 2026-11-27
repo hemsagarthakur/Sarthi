@@ -620,14 +620,6 @@
   "@askCaretakerPlaceAction": {
     "description": "Action on N01."
   },
-  "notReadyTitle": "Not ready yet",
-  "@notReadyTitle": {
-    "description": "Title for features planned for a later version."
-  },
-  "settingsNotReady": "Settings will be added in a later version.",
-  "@settingsNotReady": {
-    "description": "Not-ready message."
-  },
   "placeRequestTitle": "Ask {name} for a place",
   "@placeRequestTitle": {
     "description": "Title of N02 with the linked caretaker's name.",
@@ -2503,5 +2495,153 @@
   "practiceCallDone": "Practice: in a real trip, your phone app would open now.",
   "@practiceCallDone": {
     "description": "After the practice call button."
+  },
+  "settingsTitle": "Your settings",
+  "@settingsTitle": {
+    "description": "E01 title (Figma 1:1605)."
+  },
+  "caretakerSettingsTitle": "Caretaker settings",
+  "@caretakerSettingsTitle": {
+    "description": "C19 title (Figma 1:2661; \"Caregiver\" there)."
+  },
+  "languageAction": "Language",
+  "@languageAction": {
+    "description": "Settings row."
+  },
+  "textSizeAction": "Text size",
+  "@textSizeAction": {
+    "description": "Settings row."
+  },
+  "trustedCaretakersAction": "Trusted caretakers",
+  "@trustedCaretakersAction": {
+    "description": "Settings row (E03)."
+  },
+  "smsUpdatesAction": "SMS updates",
+  "@smsUpdatesAction": {
+    "description": "Caretaker settings row (C20)."
+  },
+  "chooseLanguageTitle": "Choose your language",
+  "@chooseLanguageTitle": {
+    "description": "E08 title (Figma 1:1869)."
+  },
+  "languageOptionEnglish": "English",
+  "@languageOptionEnglish": {
+    "description": "Language choice, always in its own language."
+  },
+  "languageOptionNepali": "नेपाली",
+  "@languageOptionNepali": {
+    "description": "Language choice, always in its own language."
+  },
+  "languageSavedNote": "Sarthi will open in this language next time. The EN / नेपाली button at the top changes it too.",
+  "@languageSavedNote": {
+    "description": "E08 note."
+  },
+  "textSizeTitle": "Text size",
+  "@textSizeTitle": {
+    "description": "E02 title."
+  },
+  "textStandardOption": "Standard text",
+  "@textStandardOption": {
+    "description": "Text-size choice."
+  },
+  "textLargeOption": "Large text",
+  "@textLargeOption": {
+    "description": "Text-size choice."
+  },
+  "largeTextOnStatus": "Large text is on.",
+  "@largeTextOnStatus": {
+    "description": "E02 status (Figma 1:1644)."
+  },
+  "standardTextStatus": "Standard text is on.",
+  "@standardTextStatus": {
+    "description": "E02 status."
+  },
+  "textSizePhoneNote": "Your phone's own text size is always used. Large text makes it bigger again.",
+  "@textSizePhoneNote": {
+    "description": "E02 note."
+  },
+  "settingSaveFailed": "This setting could not be saved. Please try again.",
+  "@settingSaveFailed": {
+    "description": "A preference could not be saved."
+  },
+  "sharingDefaultExplain": "Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.",
+  "@sharingDefaultExplain": {
+    "description": "Sharing setting explanation."
+  },
+  "sharingDefaultOn": "New trips will be shared with your linked caretakers. You can turn sharing off during a trip.",
+  "@sharingDefaultOn": {
+    "description": "Sharing setting on."
+  },
+  "sharingDefaultOff": "New trips will not be shared. Your caretakers will not get trip updates.",
+  "@sharingDefaultOff": {
+    "description": "Sharing setting off."
+  },
+  "shareTripsAction": "Share my trips",
+  "@shareTripsAction": {
+    "description": "Turns the sharing setting on."
+  },
+  "dontShareTripsAction": "Do not share my trips",
+  "@dontShareTripsAction": {
+    "description": "Turns the sharing setting off."
+  },
+  "sharingBeforeStartOff": "Journey sharing will be off for this trip. You can change this in Settings.",
+  "@sharingBeforeStartOff": {
+    "description": "J02 when the setting is off."
+  },
+  "sharingSettingsAction": "Sharing settings",
+  "@sharingSettingsAction": {
+    "description": "J02: opens the sharing setting."
+  },
+  "trustedCaretakersTitle": "Your caretakers",
+  "@trustedCaretakersTitle": {
+    "description": "E03 title (Figma 1:1680)."
+  },
+  "smsExplain": "Choose whether you want journey messages by SMS. Sending SMS is not available in this version, so no SMS is sent yet. Alerts in Sarthi always stay on.",
+  "@smsExplain": {
+    "description": "C20 explanation (Figma 1:2698)."
+  },
+  "smsOnStatus": "Preference saved: SMS updates on. No SMS can be sent yet; you will see alerts in Sarthi.",
+  "@smsOnStatus": {
+    "description": "C21 status (Figma 1:2737)."
+  },
+  "smsOffStatus": "SMS updates off. Alerts in Sarthi remain on.",
+  "@smsOffStatus": {
+    "description": "C22 status (Figma 1:2773)."
+  },
+  "turnSmsOnAction": "Turn SMS updates on",
+  "@turnSmsOnAction": {
+    "description": "C20 action."
+  },
+  "turnSmsOffAction": "Turn SMS updates off",
+  "@turnSmsOffAction": {
+    "description": "C20 action."
+  },
+  "signOutTitle": "Sign out?",
+  "@signOutTitle": {
+    "description": "E07 title (Figma 1:1832)."
+  },
+  "signOutMessage": "You can sign in again later. Your language and text size stay the same.",
+  "@signOutMessage": {
+    "description": "E07 message."
+  },
+  "staySignedInAction": "Stay signed in",
+  "@staySignedInAction": {
+    "description": "E07 safe choice."
+  },
+  "sharingDetailOn": "On: new trips are shared",
+  "@sharingDetailOn": {
+    "description": "Short line under a Settings menu row."
+  },
+  "sharingDetailOff": "Off: new trips are not shared",
+  "@sharingDetailOff": {
+    "description": "Short line under a Settings menu row."
+  },
+  "smsDetailOn": "Saved as on. No SMS is sent yet.",
+  "@smsDetailOn": {
+    "description": "Short line under a Settings menu row."
+  },
+  "smsDetailOff": "Off",
+  "@smsDetailOff": {
+    "description": "Short line under a Settings menu row."
   }
 }

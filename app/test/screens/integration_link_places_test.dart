@@ -62,6 +62,7 @@ Future<void> signIn(WidgetTester tester, UserRole role, String email) async {
 Future<void> signOut(WidgetTester tester, UserRole role) async {
   await open(tester, AppRoutePaths.profile(role));
   await tap(tester, 'sign-out');
+  await tap(tester, 'confirm-sign-out');
 }
 
 void main() {

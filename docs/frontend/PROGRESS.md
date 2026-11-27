@@ -15,7 +15,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
-| 3H | Safety, settings and accessibility | In Progress — 3H.1 HELP and assistance (27/11/2026); 3H.2 text-to-speech and phone calling (27/11/2026); 3H.3 onwards not started |
+| 3H | Safety, settings and accessibility | Implementation complete (27/11/2026) — 3H.1 HELP and assistance; 3H.2 text-to-speech and calling; 3H.3 settings and preferences (FD43 approved). Outstanding: phone checks (help, settings, TalkBack, largest font, native speech and dialler) and backend dependencies (SMS and remote notification delivery, server-side preferences) |
 | 3I | Final frontend verification | Pending |
 
 ## Built screens
@@ -82,6 +82,14 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | — | no frame | `traveller/call_choice/` — choose a caretaker when several are linked | 3H.2 |
 | E09 | `1:1920` | not a screen: Listen speaks directly (FD42) | 3H.2 |
 | E04–E06 | `1:1720`, `1:1760`, `1:1796` | `screens/traveller/journey_sharing/` (on/off status line; FD40) | 3G.3 |
+| E01 | `1:1605` | `screens/traveller/settings/` — Language, Text size, Journey sharing, Trusted caretakers, Sign out | 3H.3 |
+| E02 | `1:1644` | `screens/common/text_size/` — Standard / Large text, both roles | 3H.3 |
+| E03 | `1:1680` | `screens/traveller/trusted_caretakers/` — real links, Call, Sharing settings | 3H.3 |
+| E07 | `1:1832` | `screens/common/sign_out/` — "Sign out?" for both roles (B02 during a trip) | 3H.3 |
+| E08 | `1:1869` | `screens/common/settings_language/` — English / नेपाली, both roles | 3H.3 |
+| — | from E04–E06 | `traveller/sharing_settings/` — default sharing for new trips (FD43) | 3H.3 |
+| C19 | `1:2661` | `screens/caretaker/settings/` — Language, Text size, SMS updates, Linked travellers, Sign out | 3H.3 |
+| C20–C22 | `1:2698`, `1:2737`, `1:2773` | `screens/caretaker/sms_settings/` — one screen; stored preference only, nothing sent (FD43) | 3H.3 |
 | L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
 | — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
@@ -1379,3 +1387,100 @@ and checksums, APKs kept outside Git, and no further size work for now.
 **Files (not committed; in `app/build/sarthi-testing/`):** four APKs,
 `SHA256SUMS.txt`, `README-TESTERS.md` (copy of
 `docs/frontend/testing/EXTERNAL_TESTING.md`).
+
+## 3H.3 record (27/11/2026) — settings, accessibility and communication preferences
+
+**Checkpoint before this:** packaging documents committed as `09d3242`.
+
+**Figma inspected (read-only):** E01 "settings · Your settings" `1:1605`,
+E02 "text-size · Large text is on" `1:1644`, E03 "contact · Your caregiver"
+`1:1680`, E04–E06 sharing `1:1720`, `1:1760`, `1:1796`, E07 "logout · Sign
+out?" `1:1832`, E08 "language · Choose your language" `1:1869`, C19
+"c-settings · Caregiver settings" `1:2661`, C20 "c-sms · SMS updates"
+`1:2698`, C21 "c-sms-on" `1:2737`, C22 "c-sms-off" `1:2773`.
+
+**Settings for both roles:** D01 Settings, L01 Settings, L02 Settings and
+C07 Settings open E01 (traveller) or C19 (caretaker); the "not ready"
+screen and its routes were removed. Each menu row shows its current value.
+Traveller: Language, Text size, Journey sharing, Trusted caretakers (E03:
+real links only, Call using the sign-up number, Sharing settings), Sign out,
+Back; HELP stays visible. Caretaker: Language, Text size, SMS updates,
+Linked travellers (L02), Sign out, Back. No phone number or account editing.
+
+**Language and text size:** E08 uses the same `AppState` language as the
+header pill, so both stay in sync; the choice is saved and speech stops on a
+change (existing listener). E02 offers Standard and Large; Large wraps the
+phone's own text scaling in `LargerTextScaler` (+20%, capped at 2× of the
+base size, never below the phone's setting). Selection is shown by the gold
+button, a tick and the screen-reader "selected" state. Both settings are
+device-wide.
+
+**Persistence:** one SharedPreferences store through `PreferencesService`;
+language and text size keep their existing keys; the sharing default
+(`journey_sharing_default.<accountId>`) and SMS preference
+(`sms_updates.<accountId>`) are keyed by account id, so one account's choice
+never applies to another. Failed saves keep the old value and show "This
+setting could not be saved". No new store and no new packages.
+
+**Sharing and consent:** the traveller's default for new trips (on, as
+approved in FD40) can be turned off in Settings; the screen explains that
+linking makes someone a caretaker while this setting decides whether they
+see trips, what is shared, that location is not shared, and that practice is
+never shared. J02 shows on/off (or "no caretaker is linked") and a Sharing
+settings button, so it can be changed before starting. A trip started with
+the default off shares nothing until the traveller turns sharing on during
+the trip; the in-trip switch is unchanged and does not change the default.
+
+**Notifications and SMS:** C20–C22 are one screen storing the caretaker's
+choice only; the wording says no SMS is sent yet and that alerts in Sarthi
+stay on. No notification, Firebase or SMS package and no permission were
+added. Remote delivery needs the backend.
+
+**Sign-out:** every Sign out (E01, C19, L01, L02) opens E07 "Sign out?" with
+Stay signed in first; confirming stops speech, clears the session and opens
+sign-in. A traveller with a trip in progress gets the existing end-trip
+confirmation (B02) instead. Language and text size are kept; per-account
+settings stay with their account.
+
+**Tests:** 33 new (465 total): scaler (never reduces, cap), persistence
+across restarts, account isolation, failed saves, invalid stored values;
+screens: entry points, E08 sync with the header pill and speech stop,
+selected semantics, E02 scaling and saving at 1× and 2×, sharing default
+(explanation, J02 off and change before start, trip unshared until turned
+on, in-trip switch, practice, per-traveller default), E03 links and empty
+state, C19/SMS wording and per-account storage, travellers blocked from
+caretaker settings, sign-out cancel and confirm for both roles (speech stop,
+device settings kept), sign-out during a trip, every new screen at 320 dp
+and 2× with Large text in English and Nepali. Existing tests updated for the
+removed "not ready" screen and the new confirmation.
+
+**Gate:** format clean, analysis clean, 465/465 tests passed, debug APK
+built (`flutter clean` not run; the testing APKs in
+`app/build/sarthi-testing/` are untouched); `pubspec.yaml` and
+`pubspec.lock` unchanged; changes limited to `app/` and `docs/frontend/`.
+
+**Phone checks (not yet done):** see app/README.md "Settings check on
+Android".
+
+**Backend dependencies:** SMS sending and push/remote notifications;
+storing sharing and SMS preferences on the server so they follow the
+account across phones; server-side enforcement of the sharing choice.
+
+## 3H acceptance review (27/11/2026)
+
+- HELP reachable from every traveller screen — met (3H.1; settings screens
+  included).
+- Safe action offered first — met (Stay signed in, Keep travelling, Back).
+- No false "call made" or "alert delivered" message — met (3H.1/3H.2; SMS
+  wording says nothing is sent).
+- Confirmation for sign-out and end trip — met (E07 for both roles; B02
+  during a trip).
+- Large text works without clipping — met in automated tests at 320 dp and
+  2× in both languages; not yet checked on a phone.
+- Automated tests: help navigation, settings persistence (mocked),
+  large-text scaling and accessibility guideline checks — met.
+- Manual verification: phone check of help and settings, TalkBack
+  walkthrough, largest system font — **not yet done**.
+
+Implementation is complete; 3H's manual device checks and the backend
+dependencies above remain open and are tracked separately.

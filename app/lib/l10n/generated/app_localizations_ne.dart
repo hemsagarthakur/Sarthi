@@ -468,12 +468,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get askCaretakerPlaceAction => 'हेरचाहकर्तालाई ठाउँ थप्न भन्नुहोस्';
 
   @override
-  String get notReadyTitle => 'अझै तयार छैन';
-
-  @override
-  String get settingsNotReady => 'सेटिङ पछिको संस्करणमा थपिनेछ।';
-
-  @override
   String placeRequestTitle(String name) {
     return '$nameलाई ठाउँ माग्नुहोस्';
   }
@@ -1729,4 +1723,126 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get practiceCallDone =>
       'अभ्यास: वास्तविक यात्रामा अहिले फोन एप खुल्थ्यो।';
+
+  @override
+  String get settingsTitle => 'तपाईंका सेटिङ';
+
+  @override
+  String get caretakerSettingsTitle => 'हेरचाहकर्ता सेटिङ';
+
+  @override
+  String get languageAction => 'भाषा';
+
+  @override
+  String get textSizeAction => 'अक्षरको आकार';
+
+  @override
+  String get trustedCaretakersAction => 'भरपर्दा हेरचाहकर्ता';
+
+  @override
+  String get smsUpdatesAction => 'SMS अपडेट';
+
+  @override
+  String get chooseLanguageTitle => 'आफ्नो भाषा छान्नुहोस्';
+
+  @override
+  String get languageOptionEnglish => 'English';
+
+  @override
+  String get languageOptionNepali => 'नेपाली';
+
+  @override
+  String get languageSavedNote =>
+      'अर्को पटक सार्थी यही भाषामा खुल्नेछ। माथिको EN / नेपाली बटनले पनि यो बदल्छ।';
+
+  @override
+  String get textSizeTitle => 'अक्षरको आकार';
+
+  @override
+  String get textStandardOption => 'सामान्य अक्षर';
+
+  @override
+  String get textLargeOption => 'ठूलो अक्षर';
+
+  @override
+  String get largeTextOnStatus => 'ठूलो अक्षर खुला छ।';
+
+  @override
+  String get standardTextStatus => 'सामान्य अक्षर खुला छ।';
+
+  @override
+  String get textSizePhoneNote =>
+      'तपाईंको फोनको आफ्नै अक्षर आकार सधैँ प्रयोग हुन्छ। ठूलो अक्षरले यसलाई अझ ठूलो बनाउँछ।';
+
+  @override
+  String get settingSaveFailed =>
+      'यो सेटिङ सेभ हुन सकेन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get sharingDefaultExplain =>
+      'जोड्नाले कसैलाई तपाईंको हेरचाहकर्ता बनाउँछ। यो सेटिङले उहाँले तपाईंका यात्रा देख्ने कि नदेख्ने तय गर्छ। खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न। अभ्यास यात्रा कहिल्यै साझा हुँदैन।';
+
+  @override
+  String get sharingDefaultOn =>
+      'नयाँ यात्रा जोडिएका हेरचाहकर्तासँग साझा हुनेछन्। यात्राका बेला साझेदारी बन्द गर्न सक्नुहुन्छ।';
+
+  @override
+  String get sharingDefaultOff =>
+      'नयाँ यात्रा साझा हुने छैनन्। हेरचाहकर्ताले यात्राका जानकारी पाउनुहुने छैन।';
+
+  @override
+  String get shareTripsAction => 'मेरा यात्रा साझा गर्नुहोस्';
+
+  @override
+  String get dontShareTripsAction => 'मेरा यात्रा साझा नगर्नुहोस्';
+
+  @override
+  String get sharingBeforeStartOff =>
+      'यो यात्राका लागि यात्रा साझेदारी बन्द हुनेछ। सेटिङमा यो बदल्न सक्नुहुन्छ।';
+
+  @override
+  String get sharingSettingsAction => 'साझेदारी सेटिङ';
+
+  @override
+  String get trustedCaretakersTitle => 'तपाईंका हेरचाहकर्ता';
+
+  @override
+  String get smsExplain =>
+      'SMS मार्फत यात्राका सन्देश चाहनुहुन्छ कि छान्नुहोस्। यो संस्करणमा SMS पठाउने सुविधा छैन, त्यसैले अहिले कुनै SMS पठाइँदैन। सार्थीभित्रका सूचना सधैँ खुला रहन्छन्।';
+
+  @override
+  String get smsOnStatus =>
+      'प्राथमिकता सेभ भयो: SMS अपडेट खुला। अहिले SMS पठाउन सकिँदैन; सूचना सार्थीमा देख्नुहुनेछ।';
+
+  @override
+  String get smsOffStatus =>
+      'SMS अपडेट बन्द। सार्थीभित्रका सूचना खुला रहन्छन्।';
+
+  @override
+  String get turnSmsOnAction => 'SMS अपडेट खोल्नुहोस्';
+
+  @override
+  String get turnSmsOffAction => 'SMS अपडेट बन्द गर्नुहोस्';
+
+  @override
+  String get signOutTitle => 'साइन आउट गर्ने?';
+
+  @override
+  String get signOutMessage =>
+      'तपाईं पछि फेरि साइन इन गर्न सक्नुहुन्छ। तपाईंको भाषा र अक्षर आकार उस्तै रहन्छन्।';
+
+  @override
+  String get staySignedInAction => 'साइन इन नै रहनुहोस्';
+
+  @override
+  String get sharingDetailOn => 'खुला: नयाँ यात्रा साझा हुन्छन्';
+
+  @override
+  String get sharingDetailOff => 'बन्द: नयाँ यात्रा साझा हुँदैनन्';
+
+  @override
+  String get smsDetailOn => 'खुला भनी सेभ भयो। अहिले SMS पठाइँदैन।';
+
+  @override
+  String get smsDetailOff => 'बन्द';
 }

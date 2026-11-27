@@ -93,6 +93,7 @@ class Session {
     );
     await tester.pumpAndSettle();
     await tapVisible(tester, find.byKey(const Key('sign-out')));
+    await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
   }
 }
 

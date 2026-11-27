@@ -212,7 +212,7 @@ void main() {
   });
 
   group('C07 tools', () {
-    testWidgets('menu rows for the chosen traveller are not ready yet', (
+    testWidgets('menu rows for the chosen traveller open their screens', (
       tester,
     ) async {
       await signInAs(tester);
@@ -224,7 +224,7 @@ void main() {
 
       for (final (key, message) in [
         ('tool-call', 'has no phone number in Sarthi'),
-        ('tool-settings', 'Settings will be added'),
+        ('tool-settings', 'Caretaker settings'),
       ]) {
         await tapVisible(tester, find.byKey(Key(key)));
         expect(find.textContaining(message), findsOneWidget, reason: key);
@@ -297,7 +297,7 @@ void main() {
       expect(travellers.calls, greaterThanOrEqualTo(3));
     });
 
-    testWidgets('actions: link opens L04, settings not ready, back, sign out', (
+    testWidgets('actions: link opens L04, settings C19, back, sign out', (
       tester,
     ) async {
       await signInAs(tester);
@@ -307,10 +307,7 @@ void main() {
       expect(find.byType(EnterCodeScreen), findsOneWidget);
       await systemBack(tester);
       await tapVisible(tester, find.byKey(const Key('profile-settings')));
-      expect(
-        find.text('Settings will be added in a later version.'),
-        findsOneWidget,
-      );
+      expect(find.text('Caretaker settings'), findsOneWidget);
       await systemBack(tester);
 
       await tapVisible(tester, find.byKey(const Key('profile-back')));
@@ -318,6 +315,7 @@ void main() {
 
       await tapVisible(tester, find.byKey(const Key('open-profile')));
       await tapVisible(tester, find.byKey(const Key('sign-out')));
+      await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
       expect(find.byType(SignInScreen), findsOneWidget);
       go(tester, AppRoutePaths.caretakerProfile);
       await tester.pumpAndSettle();
@@ -344,6 +342,7 @@ void main() {
       await tapVisible(tester, find.byKey(const ValueKey('traveller-t-bina')));
       await tapVisible(tester, find.byKey(const Key('open-profile')));
       await tapVisible(tester, find.byKey(const Key('sign-out')));
+      await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
 
       auth.signInResult = caretaker('c3');
       await signIn(tester, 'care@example.com');
@@ -368,7 +367,9 @@ void main() {
         AppRoutePaths.home(UserRole.caretaker),
         AppRoutePaths.caretakerProfile,
         AppRoutePaths.caretakerTools,
-        AppRoutePaths.caretakerNotReady(CaretakerFeature.settings),
+        AppRoutePaths.settings(UserRole.caretaker),
+        AppRoutePaths.caretakerSms,
+        AppRoutePaths.signOut(UserRole.caretaker),
         AppRoutePaths.caretakerCall,
         AppRoutePaths.caretakerJourney,
         AppRoutePaths.caretakerAlerts,
@@ -391,11 +392,11 @@ void main() {
       expect(path(tester), AppRoutePaths.caretakerSignIn);
     });
 
-    testWidgets('an unknown not-ready feature goes home', (tester) async {
+    testWidgets('the old not-ready link is gone', (tester) async {
       await signInAs(tester);
-      go(tester, '/caretaker/not-ready/teleport');
+      go(tester, '/caretaker/not-ready/settings');
       await tester.pumpAndSettle();
-      expect(path(tester), AppRoutePaths.home(UserRole.caretaker));
+      expect(find.text('Caretaker settings'), findsNothing);
     });
   });
 
@@ -493,6 +494,7 @@ void main() {
     expect(find.text('Bina’s journey'), findsOneWidget);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const Key('sign-out')));
+    await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
     expect(find.byType(SignInScreen), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

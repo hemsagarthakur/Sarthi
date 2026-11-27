@@ -19,6 +19,7 @@ import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
+import '../../common/sign_out/sign_out_screen.dart';
 
 /// L02 "My profile" for the signed-in caretaker (Figma `76:2655`): name,
 /// role and email or masked mobile (never a password), then the linked
@@ -216,20 +217,15 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
           label: l10n.settingsAction,
           icon: Icons.settings_outlined,
           variant: SarthiButtonVariant.secondary,
-          onPressed: () => context.push(
-            AppRoutePaths.caretakerNotReady(CaretakerFeature.settings),
-          ),
+          onPressed: () =>
+              context.push(AppRoutePaths.settings(UserRole.caretaker)),
         ),
-        // Sign-out confirmation (Figma 1:1832) comes with Settings in 3H.
         SarthiButton(
           key: const Key('sign-out'),
           label: l10n.signOutAction,
           icon: Icons.logout,
           variant: SarthiButtonVariant.secondary,
-          onPressed: () {
-            context.read<SessionState>().signOut();
-            context.go(AppRoutePaths.caretakerSignIn);
-          },
+          onPressed: () => SignOutScreen.open(context, UserRole.caretaker),
         ),
         SarthiButton(
           key: const Key('profile-back'),

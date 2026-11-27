@@ -44,8 +44,12 @@ enum JourneyPhase {
 /// is on, and one trip record when the journey ends or arrives. Practice
 /// journeys report nothing.
 class JourneyState extends ChangeNotifier {
-  JourneyState(this._session, {this.reporter, DateTime Function()? clock})
-    : _clock = clock ?? DateTime.now {
+  JourneyState(
+    this._session, {
+    this.reporter,
+    DateTime Function()? clock,
+    this.sharingDefault,
+  }) : _clock = clock ?? DateTime.now {
     _session.authChanges.addListener(_onAccountChange);
   }
 
@@ -54,6 +58,9 @@ class JourneyState extends ChangeNotifier {
   /// Where real journey events go; none in some tests.
   final JourneyReporter? reporter;
   final DateTime Function() _clock;
+
+  /// The traveller's saved choice for new journeys (3H.3); on when unset.
+  final bool Function(String travellerId)? sharingDefault;
 
   JourneyPlan? _plan;
   String? _travellerId;
@@ -71,9 +78,10 @@ class JourneyState extends ChangeNotifier {
   int get step => _step;
   JourneyPhase get phase => _phase;
 
-  /// Whether this journey's updates are shared with linked caretakers. On by
-  /// default (the traveller agreed when linking, T10); the traveller can
-  /// turn it off for this journey without ending it or unlinking.
+  /// Whether this journey's updates are shared with linked caretakers. It
+  /// starts as the traveller's Settings choice (on unless turned off, FD40,
+  /// FD43); the traveller can turn it off for this journey without ending
+  /// it or unlinking.
   bool get sharing => _sharing;
 
   bool get arrived => _phase == JourneyPhase.arrived;
@@ -148,8 +156,9 @@ class JourneyState extends ChangeNotifier {
     _journeyId = 'journey-${_startedAt!.microsecondsSinceEpoch}-${_count++}';
     _step = 0;
     _phase = JourneyPhase.active;
-    _sharing = true;
-    _sharingWasOff = false;
+    // Start as the traveller chose in Settings; never turned on against it.
+    _sharing = sharingDefault?.call(account.id) ?? true;
+    _sharingWasOff = !_sharing;
     _recorded = false;
     _arrivalShared = false;
     _publish(JourneyStatus.active);

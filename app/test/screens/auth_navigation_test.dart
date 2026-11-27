@@ -170,6 +170,7 @@ void main() {
       // Both roles sign out from their profile (FD32).
       await tapVisible(tester, find.byKey(const Key('open-profile')));
       await tapVisible(tester, find.byKey(const Key('sign-out')));
+      await tapVisible(tester, find.byKey(const Key('confirm-sign-out')));
       expect(path(tester), AppRoutePaths.auth(role, AuthStep.signIn));
 
       go(tester, AppRoutePaths.home(role));

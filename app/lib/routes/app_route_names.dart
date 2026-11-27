@@ -32,16 +32,6 @@ abstract interface class FeatureSegment {
   String get segment;
 }
 
-/// Traveller features that are planned for a later phase.
-enum TravellerFeature implements FeatureSegment {
-  settings('settings');
-
-  const TravellerFeature(this.segment);
-
-  @override
-  final String segment;
-}
-
 /// Situations the traveller can ask for help with (3H.1).
 enum AssistKind implements FeatureSegment {
   lost('lost'),
@@ -50,16 +40,6 @@ enum AssistKind implements FeatureSegment {
   needHelp('need-help');
 
   const AssistKind(this.segment);
-
-  @override
-  final String segment;
-}
-
-/// Caretaker features that are planned for a later checkpoint.
-enum CaretakerFeature implements FeatureSegment {
-  settings('settings');
-
-  const CaretakerFeature(this.segment);
 
   @override
   final String segment;
@@ -147,9 +127,6 @@ abstract final class AppRoutePaths {
       '/traveller/call/${Uri.encodeComponent(caretakerId)}';
   static const caretakerCall = '/caretaker/call';
 
-  static String travellerNotReady(TravellerFeature feature) =>
-      '/traveller/not-ready/${feature.segment}';
-
   /// L02 caretaker profile and C07 caretaker tools.
   static const caretakerProfile = '/caretaker/profile';
   static const caretakerTools = '/caretaker/tools';
@@ -213,8 +190,17 @@ abstract final class AppRoutePaths {
   static String profile(UserRole role) =>
       role == UserRole.traveller ? travellerProfile : caretakerProfile;
 
-  static String caretakerNotReady(CaretakerFeature feature) =>
-      '/caretaker/not-ready/${feature.segment}';
+  /// Settings (3H.3): E01 / C19, E08 language, E02 text size, E07 sign out;
+  /// traveller journey sharing (E04) and caretakers (E03); caretaker SMS
+  /// (C20–C22).
+  static String settings(UserRole role) => '/${role.name}/settings';
+  static String settingsLanguage(UserRole role) => '${settings(role)}/language';
+  static String settingsTextSize(UserRole role) =>
+      '${settings(role)}/text-size';
+  static String signOut(UserRole role) => '/${role.name}/sign-out';
+  static const travellerSharingSettings = '/traveller/settings/sharing';
+  static const travellerCaretakers = '/traveller/settings/caretakers';
+  static const caretakerSms = '/caretaker/settings/sms';
 
   /// Debug builds only (FD19).
   static const componentGallery = '/debug/components';

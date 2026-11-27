@@ -592,3 +592,28 @@ Decision:
 Reason: Uses the phone's own speech and dialler with no paid or cloud
 services, keeps the person in control of every call, and never claims an
 outcome the app cannot see.
+
+### FD43 — Settings, accessibility and communication preferences (3H.3)
+Status: Approved by the student in full (27/11/2026); phone-number editing
+deferred until the backend services exist
+Decision:
+- E01 (traveller) and C19 (caretaker) settings replace the "not ready"
+  screen; language (E08), text size (E02) and the sign-out confirmation
+  (E07) are shared by both roles. No phone number or account editing.
+- Language and text size are device-wide and kept after sign-out. Large
+  text adds 20% to the phone's own text size, never reduces it, and adds
+  nothing beyond 2×.
+- The journey sharing default and the SMS preference are per account,
+  stored on the phone under the account id; they do not reach the server
+  yet.
+- Journey sharing default stays on (FD40); the traveller can turn it off in
+  Settings or from J02 before starting. Linking and sharing are explained as
+  separate; practice is never shared; the in-trip switch is unchanged.
+- C20–C22 become one SMS screen that stores the preference only and says no
+  SMS is sent yet; in-app alerts always stay on. No notification, Firebase
+  or SMS package and no new permission.
+- Every Sign out asks "Sign out?" with Stay signed in first; during a trip
+  the existing end-trip confirmation is used instead. Sign-out stops speech.
+Reason: Gives each role simple, honest settings that respect the phone's
+accessibility settings and the traveller's control over sharing, without
+claiming delivery the prototype cannot perform.

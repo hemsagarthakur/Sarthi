@@ -18,6 +18,7 @@ import '../../../widgets/picture_card_grid.dart';
 import '../../../widgets/profile_button.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
+import '../../../models/user_role.dart';
 
 /// D01 "Where are you going?" (Figma `1:627`): the signed-in traveller's
 /// saved places as picture cards, plus New place. Recent trips opens Y01;
@@ -139,9 +140,8 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
           label: l10n.settingsAction,
           icon: Icons.settings_outlined,
           variant: SarthiButtonVariant.secondary,
-          onPressed: () => context.push(
-            AppRoutePaths.travellerNotReady(TravellerFeature.settings),
-          ),
+          onPressed: () =>
+              context.push(AppRoutePaths.settings(UserRole.traveller)),
         ),
       ],
     );
