@@ -150,19 +150,14 @@ void main() {
     expect(places.calls, 2);
   });
 
-  testWidgets('choosing a place confirms it; routes are not ready yet', (
+  testWidgets('choosing a place opens J01; no route is ready by default', (
     tester,
   ) async {
     await openHome(tester);
     await tapVisible(tester, find.byKey(const ValueKey('place-t1-centre')));
     expect(find.text('Going to Work / Centre'), findsOneWidget);
-    expect(
-      find.text(
-        'Route choices are not ready yet. They will be added in a later '
-        'version.',
-      ),
-      findsOneWidget,
-    );
+    // The default route mock has no verified routes (3G.1).
+    expect(find.byKey(const Key('no-routes')), findsOneWidget);
     await systemBack(tester);
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
 

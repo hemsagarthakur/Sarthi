@@ -9,6 +9,7 @@ import 'package:sarthi/services/account_link_service.dart';
 import 'package:sarthi/services/journey_monitor_service.dart';
 import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
+import 'package:sarthi/services/route_service.dart';
 import 'package:sarthi/services/trip_history_service.dart';
 import 'package:sarthi/services/preferences_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -29,6 +30,7 @@ Future<AppState> pumpApp(
   AccountLinkService? accountLinkService,
   JourneyMonitorService? journeyMonitorService,
   AlertService? alertService,
+  RouteService? routeService,
 }) async {
   SharedPreferences.setMockInitialValues({
     PreferenceKeys.languageCode: language,
@@ -53,6 +55,7 @@ Future<AppState> pumpApp(
         accountLinkService: accountLinkService,
         journeyMonitorService: journeyMonitorService,
         alertService: alertService,
+        routeService: routeService,
         initialLocation: location,
       ),
     ),

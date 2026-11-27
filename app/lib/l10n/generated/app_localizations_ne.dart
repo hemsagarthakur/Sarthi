@@ -452,10 +452,6 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get routesNotReady =>
-      'बाटो छनोट अझै तयार छैन। यो पछिको संस्करणमा थपिनेछ।';
-
-  @override
   String get placeNotFoundTitle => 'ठाउँ भेटिएन';
 
   @override
@@ -1231,4 +1227,99 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get accountNoLongerLinked => 'यो खाता अब जोडिएको छैन।';
+
+  @override
+  String get chooseRouteTitle => 'आफ्नो बाटो छान्नुहोस्';
+
+  @override
+  String get routeKindEasiest => 'सबैभन्दा सजिलो';
+
+  @override
+  String get routeKindFastest => 'सबैभन्दा छिटो';
+
+  @override
+  String get routeKindLessWalking => 'कम हिँडाइ';
+
+  @override
+  String routeKindWithTime(String kind, String time) {
+    return '$kind · $time';
+  }
+
+  @override
+  String routeMinutes(String minutes) {
+    return '$minutes मिनेट';
+  }
+
+  @override
+  String get routeOneBus => '१ बस';
+
+  @override
+  String routeBuses(String count) {
+    return '$count बस';
+  }
+
+  @override
+  String get routeNoBus => 'बस छैन';
+
+  @override
+  String get routeChangeOnce => 'एक पटक बस फेर्ने';
+
+  @override
+  String routeChanges(String count) {
+    return '$count पटक बस फेर्ने';
+  }
+
+  @override
+  String routeWalk(String minutes) {
+    return '$minutes मिनेट हिँडाइ';
+  }
+
+  @override
+  String routeSteps(String count) {
+    return '$count चरण';
+  }
+
+  @override
+  String get routeIncomplete => 'अझै पूरा छैन';
+
+  @override
+  String noRoutes(String place) {
+    return '$placeका लागि अहिलेसम्म कुनै बाटो तयार छैन। आफ्नो हेरचाहकर्तासँग सहयोग माग्नुहोस्।';
+  }
+
+  @override
+  String routeOverviewTitle(String place) {
+    return '$placeसम्मको तपाईंको यात्रा';
+  }
+
+  @override
+  String routeStepLine(String number, String step) {
+    return '$number. $step';
+  }
+
+  @override
+  String get startTripAction => 'यात्रा सुरु गर्नुहोस्';
+
+  @override
+  String get changeRouteAction => 'बाटो फेर्नुहोस्';
+
+  @override
+  String get routeIncompleteNotice =>
+      'यो बाटो पूरा छैन, त्यसैले सुरु गर्न मिल्दैन। अर्को बाटो छान्नुहोस् वा हेरचाहकर्तालाई सोध्नुहोस्।';
+
+  @override
+  String get routeNotFound => 'यो बाटो अब उपलब्ध छैन।';
+
+  @override
+  String get practiceRouteNotice => 'अभ्यास बाटो: यी वास्तविक निर्देशन होइनन्।';
+
+  @override
+  String get journeyStartTitle => 'सुरु गर्न तयार';
+
+  @override
+  String get journeyGuidanceNotReady =>
+      'चरण-चरणको मार्गदर्शन पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get routeOneStep => '१ चरण';
 }

@@ -1,0 +1,182 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../../l10n/generated/app_localizations.dart';
+import '../../../models/travel_route.dart';
+import '../../../routes/app_route_names.dart';
+import '../../../theme/app_spacing.dart';
+import '../../../theme/app_typography.dart';
+import '../../../utils/place_labels.dart';
+import '../../../utils/route_format.dart';
+import '../../../widgets/inline_notice.dart';
+import '../../../widgets/sarthi_button.dart';
+import '../../../widgets/sarthi_screen_layout.dart';
+import '../../../widgets/status_message_layout.dart';
+import '../route_choice/route_choice_screen.dart';
+
+/// J02 "Your trip to `place`" (Figma `1:839`; R01 `1:3679` and R05
+/// `1:3810` use the same content): the route's figures and numbered steps,
+/// then Start trip and Change route. A route that is not complete cannot be
+/// started and says why (conflict C5).
+class RouteOverviewScreen extends StatefulWidget {
+  const RouteOverviewScreen({
+    super.key,
+    required this.placeId,
+    required this.routeId,
+  });
+
+  final String placeId;
+  final String routeId;
+
+  @override
+  State<RouteOverviewScreen> createState() => _RouteOverviewScreenState();
+}
+
+class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
+  Future<PlaceRoutes?>? _data;
+
+  @override
+  void didUpdateWidget(covariant RouteOverviewScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.placeId != widget.placeId ||
+        oldWidget.routeId != widget.routeId) {
+      _data = loadPlaceRoutes(context, widget.placeId)..ignore();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _data ??= loadPlaceRoutes(context, widget.placeId);
+  }
+
+  void _retry() {
+    final data = loadPlaceRoutes(context, widget.placeId)..ignore();
+    setState(() {
+      _data = data;
+    });
+  }
+
+  void _changeRoute() => context.canPop()
+      ? context.pop()
+      : context.go(AppRoutePaths.travellerDestination(widget.placeId));
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final locale = Localizations.localeOf(context).toString();
+    final change = SarthiButton(
+      key: const Key('change-route'),
+      label: l10n.changeRouteAction,
+      icon: Icons.alt_route,
+      variant: SarthiButtonVariant.secondary,
+      onPressed: _changeRoute,
+    );
+
+    return FutureBuilder<PlaceRoutes?>(
+      future: _data,
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return SarthiScreenLayout(
+            title: l10n.chooseRouteTitle,
+            content: Semantics(
+              liveRegion: true,
+              child: Text(l10n.loadingMessage, style: AppTypography.body),
+            ),
+            actions: [change],
+          );
+        }
+        if (snapshot.hasError) {
+          return StatusMessageLayout(
+            title: l10n.chooseRouteTitle,
+            message: l10n.loadFailed,
+            actions: [
+              SarthiButton(
+                key: const Key('route-retry'),
+                label: l10n.tryAgainAction,
+                icon: Icons.replay,
+                onPressed: _retry,
+              ),
+              change,
+            ],
+          );
+        }
+        final data = snapshot.data;
+        TravelRoute? route;
+        for (final candidate in data?.routes ?? const <TravelRoute>[]) {
+          if (candidate.id == widget.routeId) route = candidate;
+        }
+        if (data == null || route == null) {
+          return StatusMessageLayout(
+            key: const Key('route-missing'),
+            title: l10n.chooseRouteTitle,
+            message: data == null ? l10n.placeNotFound : l10n.routeNotFound,
+            actions: [change],
+          );
+        }
+        final chosen = route;
+        final place = data.place;
+        return SarthiScreenLayout(
+          title: l10n.routeOverviewTitle(placeLabel(l10n, place)),
+          content: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                routeButtonLabel(l10n, locale, chosen),
+                style: AppTypography.personName,
+              ),
+              const SizedBox(height: AppSpacing.small),
+              Text(
+                routeSummary(l10n, locale, chosen),
+                key: const Key('route-summary'),
+                style: AppTypography.body,
+              ),
+              if (chosen.isPractice) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('practice-route'),
+                  message: l10n.practiceRouteNotice,
+                ),
+              ],
+              const SizedBox(height: AppSpacing.section),
+              for (final (index, step) in chosen.steps.indexed)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.small),
+                  child: Text(
+                    l10n.routeStepLine(
+                      routeNumber(locale, index + 1),
+                      step.instruction,
+                    ),
+                    key: ValueKey('route-step-$index'),
+                    style: AppTypography.body,
+                  ),
+                ),
+              if (!chosen.isComplete) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('route-incomplete'),
+                  message: l10n.routeIncompleteNotice,
+                ),
+              ],
+            ],
+          ),
+          actions: [
+            SarthiButton(
+              key: const Key('start-trip'),
+              label: l10n.startTripAction,
+              icon: Icons.play_arrow,
+              // Only a complete route can be started.
+              onPressed: chosen.isComplete
+                  ? () => context.push(
+                      AppRoutePaths.travellerJourneyStart,
+                      extra: JourneyPlan(place: place, route: chosen),
+                    )
+                  : null,
+            ),
+            change,
+          ],
+        );
+      },
+    );
+  }
+}

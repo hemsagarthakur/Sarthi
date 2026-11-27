@@ -74,9 +74,16 @@ abstract final class AppRoutePaths {
   /// chosen traveller, or the list to choose from).
   static String home(UserRole role) => '/${role.name}/home';
 
-  /// After choosing a saved place; J01 route choice replaces it in 3G.
+  /// J01 route choice for one of the traveller's saved places (3G.1).
   static String travellerDestination(String placeId) =>
       '/traveller/places/${Uri.encodeComponent(placeId)}';
+
+  /// J02 overview of one route to that place.
+  static String travellerRoute(String placeId, String routeId) =>
+      '${travellerDestination(placeId)}/routes/${Uri.encodeComponent(routeId)}';
+
+  /// Where a journey starts (3G.2 builds the step screens from here).
+  static const travellerJourneyStart = '/traveller/journey/start';
 
   /// N01 "Choose a new place".
   static const travellerNewPlace = '/traveller/new-place';

@@ -443,3 +443,32 @@ Decision:
 Reason: Gives each person control over their own links with a clear,
 reversible-by-relinking confirmation, stops access immediately, and avoids
 stale screens showing data after a link ends.
+
+### FD38 — Route selection and journey preparation (3G.1)
+Status: Approved by the student (27/11/2026), including the three route
+kinds, the shared J02 overview, completeness validation, blocking incomplete
+routes, the empty real-route service until verified data exists, and a
+separate, clearly labelled practice mode for demonstrations and testing
+(built in 3G.2)
+Decision:
+- No route data ships: the default route mock is empty because the Figma
+  routes are illustrations and no verified Nepal route data exists. On a
+  phone, every place says "No route is ready yet". **Open choice:** add a
+  clearly labelled practice route (generic wording, no real stops, marked
+  "Practice route: these are not real directions") so 3G.2 can be tried on
+  the phone, or keep it empty until real data is approved.
+- Three route kinds as in Figma (Easiest, Fastest, Less walking). The first
+  route is shown in blue (Figma's route button); figures (time, buses,
+  changes, walk minutes) appear only when the data supplies them; the step
+  count comes from the steps.
+- J02 is used for every route; R01/R05's picture-and-summary overview is
+  not a separate screen.
+- A route must board and leave each bus and end with the walk to the
+  destination. Incomplete routes (like Figma's R routes, conflict C5) say
+  "Not complete yet" and cannot be started.
+- Start trip opens a journey entry point that accepts only a complete route;
+  it is replaced by J03 in 3G.2.
+- Figma's "Sample route and time." line is replaced by the practice label,
+  used only for practice data.
+Reason: Never presents illustrative or partial directions as real, keeps
+choices simple, and gives 3G.2 a safe, validated starting point.

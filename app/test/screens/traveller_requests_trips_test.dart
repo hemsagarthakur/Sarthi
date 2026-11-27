@@ -308,7 +308,7 @@ void main() {
       expect(find.byType(TripHistoryScreen), findsOneWidget);
     });
 
-    testWidgets('Repeat opens the destination of the last trip', (
+    testWidgets('Repeat opens route choice for the last destination', (
       tester,
     ) async {
       await signInAs(
@@ -320,7 +320,7 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('repeat-trip')));
       // The sample places mock gives t1 a "t1-centre" place.
       expect(find.text('Going to Work / Centre'), findsOneWidget);
-      expect(find.textContaining('not ready yet'), findsOneWidget);
+      expect(find.byKey(const Key('no-routes')), findsOneWidget);
     });
 
     testWidgets('no Repeat once the destination is no longer saved', (

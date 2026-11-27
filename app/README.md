@@ -43,7 +43,8 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
-| 3G–3I | Pending |
+| 3G — Routes and journey navigation | In Progress — 3G.1 built; journey steps in 3G.2 |
+| 3H–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -128,6 +129,12 @@ page, where either side can unlink after a confirmation; access stops at
 once and each account keeps its own data. An automated test runs the whole
 flow (register both, link, place request, add/edit/remove a place, unlink).
 Format, analysis, 334 tests and the debug APK build pass.
+
+3G.1 (27/11/2026): tapping a saved place (or Repeat trip) opens "Choose
+your route". There is no verified route data yet, so on a phone it says no
+route is ready; with route data it lists Easiest/Fastest/Less walking, the
+overview lists the steps, and only a complete route can be started. Format,
+analysis, 352 tests and the debug APK build pass.
 
 ### Linking walkthrough on Android (3F phone check)
 

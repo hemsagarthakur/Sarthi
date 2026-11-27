@@ -14,7 +14,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
-| 3G | Routes and journey navigation | Pending |
+| 3G | Routes and journey navigation | In Progress — 3G.1 route choice, overview and journey entry built (27/11/2026); 3G.2 onwards not started |
 | 3H | Safety, settings and accessibility | Pending |
 | 3I | Final frontend verification | Pending |
 
@@ -37,7 +37,6 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 
 | D01 | `1:627` | `screens/traveller/home/` (replaces the traveller placeholder) | 3D.1 |
 | N01 | `1:686` | `screens/traveller/new_place/` | 3D.1 |
-| — | no frame | `traveller/destination/` — chosen place until J01 (3G) | 3D.1 |
 | — | no frame | `common/not_ready/` — honest "not ready yet" (Settings, Link a caretaker) | 3D.1 |
 | N02 | `1:725` | `screens/traveller/place_request/` (with no-caretaker and pending states) | 3D.2 |
 | N03 | `1:763` | `screens/traveller/place_request_sent/` | 3D.2 |
@@ -68,6 +67,9 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | L06 | `76:2708` | `screens/traveller/link_approve/` | 3F.1 |
 | T10 | `1:589` | `screens/traveller/share_consent/` (what is shared, before approval) | 3F.1 |
 | L07 | `76:2720` | `screens/traveller/link_result/` (also "Request declined"; C05 `1:2105` covered by "Not approved" on L02) | 3F.1 |
+| J01 | `1:799` | `screens/traveller/route_choice/` (replaces the 3D.1 destination screen) | 3G.1 |
+| J02 | `1:839` | `screens/traveller/route_overview/` (also R01 `1:3679`, R05 `1:3810`) | 3G.1 |
+| — | no frame | `traveller/journey_start/` — journey entry point until J03 (3G.2) | 3G.1 |
 | L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
 | — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
@@ -923,3 +925,66 @@ new 3F strings; temporary person artwork (FD20).
 so links work across phones and survive restarts; server-side link checks
 for places, requests, trips, journeys and alerts; closing or reassigning
 open requests when links end.
+
+## 3G.1 record (27/11/2026) — route selection, route overview and journey preparation
+
+**Checkpoint before this:** 3F.2 committed as `7f77d79`; FD37 approved; 3F
+remains "Implementation complete" with the linking phone check and backend
+linking API outstanding.
+
+**Figma inspected (read-only), names and ids verified:** J01 "routes ·
+Choose your route" `1:799`, J02 "overview · Your trip to the Centre" `1:839`,
+R01 "fast-overview · Faster route" `1:3679`, R02–R04 `1:3719`, `1:3770`,
+`1:3941`, R05 "short-overview · Less walking" `1:3810`, R06–R07 `1:3850`,
+`1:3901`, and J03 "walk · Walk to the bus stop" `1:873` for 3G.2.
+
+**Route data:** `docs/design/figma.md` says the prototype routes (Kalanki,
+Ratnapark, Tripureshwor, 35/28/40 min) are illustrative and that transport
+data must be verified first. No approved route data exists, so the default
+`MockRouteService` is empty; tests use generic fixtures in
+`test/fixtures/route_fixtures.dart` (no real stops, roads or times).
+
+**Screens:**
+- J01 (replaces the 3D.1 destination screen): "Choose your route", "Going
+  to <place>", one button per route ("Easiest · 35 min"; first in blue as in
+  Figma) with the figures the data supplies underneath ("1 bus · 5 min walk ·
+  4 steps") and "Not complete yet" when it cannot start. No route → "No route
+  is ready for <place> yet. Ask your caretaker for help." Loading,
+  failure/retry and not-your-place states. Saved places (D01) and Repeat
+  trip (Y01) open it.
+- J02 for every route kind (J02, R01 and R05 show the same content): route
+  label and figures, numbered steps, Start trip and Change route. An
+  incomplete route shows why and Start trip is disabled.
+- Journey entry point: Start trip opens "Ready to start" with a complete
+  `JourneyPlan` only (the route refuses anything else); it says step-by-step
+  guidance comes later and is replaced by J03 in 3G.2.
+- Practice data, if any, is labelled "Practice route: these are not real
+  directions."
+
+**Models and services:** `TravelRoute` (kind, ordered `JourneyStep`s,
+optional duration/buses/changes/walk minutes, practice flag) with
+completeness rules (`RouteIssue`: no steps, empty instruction, bus boarded
+without getting off or the reverse, does not reach the destination);
+`JourneyPlan` (place + complete route); `RouteService.routesTo(travellerId,
+placeId)` with `MockRouteService`.
+
+**Conflict C5 (alternative routes):** Figma's R routes have no step labels
+and stop before getting off/walking to the destination. Such data is
+flagged "Not complete yet" and cannot start; no missing steps are invented.
+
+**Tests:** 18 new (352 total): completeness rules, summaries in both
+languages with Nepali digits, mock scoping; J01 (figures only when
+supplied, no Figma sample names, practice label, no routes, retry, another
+traveller's place/routes), J02 (steps, start, change route, incomplete
+cannot start, journey entry guard, unknown route), Repeat trip, caretaker
+blocked, 320 dp/2× in both languages, Nepali. Two 3D tests now expect J01's
+empty state instead of "routes not ready".
+
+**Gate:** format clean (189 files), analysis clean, 352/352 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; account linking unchanged.
+
+**Outstanding (not passed):** phone check of J01/J02 (needs route data to
+show routes); Nepali review of the new strings; verified route data and its
+source. **Backend/data dependencies:** a routes API or approved route data
+set; real-time and GPS data later.

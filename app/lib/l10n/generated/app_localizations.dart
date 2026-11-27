@@ -914,12 +914,6 @@ abstract class AppLocalizations {
   /// **'Going to {place}'**
   String goingToTitle(String place);
 
-  /// Shown until route choice (J01) is built.
-  ///
-  /// In en, this message translates to:
-  /// **'Route choices are not ready yet. They will be added in a later version.'**
-  String get routesNotReady;
-
   /// Title when a destination is not one of the traveller's places.
   ///
   /// In en, this message translates to:
@@ -2173,6 +2167,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This account is no longer linked.'**
   String get accountNoLongerLinked;
+
+  /// J01 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your route'**
+  String get chooseRouteTitle;
+
+  /// Route kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Easiest'**
+  String get routeKindEasiest;
+
+  /// Route kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Fastest'**
+  String get routeKindFastest;
+
+  /// Route kind.
+  ///
+  /// In en, this message translates to:
+  /// **'Less walking'**
+  String get routeKindLessWalking;
+
+  /// Route button label with duration.
+  ///
+  /// In en, this message translates to:
+  /// **'{kind} · {time}'**
+  String routeKindWithTime(String kind, String time);
+
+  /// Route duration.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min'**
+  String routeMinutes(String minutes);
+
+  /// Route summary.
+  ///
+  /// In en, this message translates to:
+  /// **'1 bus'**
+  String get routeOneBus;
+
+  /// Route summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} buses'**
+  String routeBuses(String count);
+
+  /// Route summary for a walking route.
+  ///
+  /// In en, this message translates to:
+  /// **'No bus'**
+  String get routeNoBus;
+
+  /// Route summary.
+  ///
+  /// In en, this message translates to:
+  /// **'change once'**
+  String get routeChangeOnce;
+
+  /// Route summary.
+  ///
+  /// In en, this message translates to:
+  /// **'change {count} times'**
+  String routeChanges(String count);
+
+  /// Route summary.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min walk'**
+  String routeWalk(String minutes);
+
+  /// Route summary: number of steps.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} steps'**
+  String routeSteps(String count);
+
+  /// Route that cannot be started.
+  ///
+  /// In en, this message translates to:
+  /// **'Not complete yet'**
+  String get routeIncomplete;
+
+  /// J01: no usable route.
+  ///
+  /// In en, this message translates to:
+  /// **'No route is ready for {place} yet. Ask your caretaker for help.'**
+  String noRoutes(String place);
+
+  /// J02 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip to {place}'**
+  String routeOverviewTitle(String place);
+
+  /// J02 numbered step.
+  ///
+  /// In en, this message translates to:
+  /// **'{number}. {step}'**
+  String routeStepLine(String number, String step);
+
+  /// J02 primary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Start trip'**
+  String get startTripAction;
+
+  /// J02: back to J01.
+  ///
+  /// In en, this message translates to:
+  /// **'Change route'**
+  String get changeRouteAction;
+
+  /// J02: incomplete route.
+  ///
+  /// In en, this message translates to:
+  /// **'This route is not complete, so it cannot be started. Choose another route or ask your caretaker.'**
+  String get routeIncompleteNotice;
+
+  /// J02: route gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This route is no longer available.'**
+  String get routeNotFound;
+
+  /// Shown for practice route data.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice route: these are not real directions.'**
+  String get practiceRouteNotice;
+
+  /// Journey entry point (3G.2).
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to start'**
+  String get journeyStartTitle;
+
+  /// Journey entry point until 3G.2.
+  ///
+  /// In en, this message translates to:
+  /// **'Step-by-step guidance will be added in a later version.'**
+  String get journeyGuidanceNotReady;
+
+  /// Route summary: a single step.
+  ///
+  /// In en, this message translates to:
+  /// **'1 step'**
+  String get routeOneStep;
 }
 
 class _AppLocalizationsDelegate

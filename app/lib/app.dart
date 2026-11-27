@@ -9,6 +9,7 @@ import 'mock/mock_auth_service.dart';
 import 'mock/mock_account_link_service.dart';
 import 'mock/mock_journey_monitor_service.dart';
 import 'mock/mock_place_request_service.dart';
+import 'mock/mock_route_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
 import 'providers/app_state.dart';
@@ -24,6 +25,7 @@ import 'services/journey_monitor_service.dart';
 import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
+import 'services/route_service.dart';
 import 'services/trip_history_service.dart';
 import 'services/secure_token_store.dart';
 import 'theme/app_theme.dart';
@@ -40,6 +42,7 @@ class SarthiApp extends StatefulWidget {
     this.accountLinkService,
     this.journeyMonitorService,
     this.alertService,
+    this.routeService,
     this.initialLocation = AppRoutePaths.root,
   });
 
@@ -66,6 +69,9 @@ class SarthiApp extends StatefulWidget {
   final JourneyMonitorService? journeyMonitorService;
   final AlertService? alertService;
 
+  /// Default mock: no routes until verified route data exists (3G).
+  final RouteService? routeService;
+
   /// First route; tests use it to open a screen directly.
   final String initialLocation;
 
@@ -91,6 +97,8 @@ class _SarthiAppState extends State<SarthiApp> {
       widget.journeyMonitorService ?? MockJourneyMonitorService(links: _links);
   late final AlertService _alertService =
       widget.alertService ?? MockAlertService(links: _links);
+  late final RouteService _routeService =
+      widget.routeService ?? MockRouteService();
   late final SessionState _session = SessionState();
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
@@ -124,6 +132,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<LinkedTravellerService>.value(value: _links),
         Provider<JourneyMonitorService>.value(value: _journeyMonitorService),
         Provider<AlertService>.value(value: _alertService),
+        Provider<RouteService>.value(value: _routeService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
       ],
       child: Consumer<AppState>(

@@ -451,10 +451,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get routesNotReady =>
-      'Route choices are not ready yet. They will be added in a later version.';
-
-  @override
   String get placeNotFoundTitle => 'Place not found';
 
   @override
@@ -1230,4 +1226,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get accountNoLongerLinked => 'This account is no longer linked.';
+
+  @override
+  String get chooseRouteTitle => 'Choose your route';
+
+  @override
+  String get routeKindEasiest => 'Easiest';
+
+  @override
+  String get routeKindFastest => 'Fastest';
+
+  @override
+  String get routeKindLessWalking => 'Less walking';
+
+  @override
+  String routeKindWithTime(String kind, String time) {
+    return '$kind · $time';
+  }
+
+  @override
+  String routeMinutes(String minutes) {
+    return '$minutes min';
+  }
+
+  @override
+  String get routeOneBus => '1 bus';
+
+  @override
+  String routeBuses(String count) {
+    return '$count buses';
+  }
+
+  @override
+  String get routeNoBus => 'No bus';
+
+  @override
+  String get routeChangeOnce => 'change once';
+
+  @override
+  String routeChanges(String count) {
+    return 'change $count times';
+  }
+
+  @override
+  String routeWalk(String minutes) {
+    return '$minutes min walk';
+  }
+
+  @override
+  String routeSteps(String count) {
+    return '$count steps';
+  }
+
+  @override
+  String get routeIncomplete => 'Not complete yet';
+
+  @override
+  String noRoutes(String place) {
+    return 'No route is ready for $place yet. Ask your caretaker for help.';
+  }
+
+  @override
+  String routeOverviewTitle(String place) {
+    return 'Your trip to $place';
+  }
+
+  @override
+  String routeStepLine(String number, String step) {
+    return '$number. $step';
+  }
+
+  @override
+  String get startTripAction => 'Start trip';
+
+  @override
+  String get changeRouteAction => 'Change route';
+
+  @override
+  String get routeIncompleteNotice =>
+      'This route is not complete, so it cannot be started. Choose another route or ask your caretaker.';
+
+  @override
+  String get routeNotFound => 'This route is no longer available.';
+
+  @override
+  String get practiceRouteNotice =>
+      'Practice route: these are not real directions.';
+
+  @override
+  String get journeyStartTitle => 'Ready to start';
+
+  @override
+  String get journeyGuidanceNotReady =>
+      'Step-by-step guidance will be added in a later version.';
+
+  @override
+  String get routeOneStep => '1 step';
 }

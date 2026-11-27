@@ -600,10 +600,6 @@
       }
     }
   },
-  "routesNotReady": "Route choices are not ready yet. They will be added in a later version.",
-  "@routesNotReady": {
-    "description": "Shown until route choice (J01) is built."
-  },
   "placeNotFoundTitle": "Place not found",
   "@placeNotFoundTitle": {
     "description": "Title when a destination is not one of the traveller's places."
@@ -1804,5 +1800,156 @@
   "accountNoLongerLinked": "This account is no longer linked.",
   "@accountNoLongerLinked": {
     "description": "L08/unlink when the link is gone."
+  },
+  "chooseRouteTitle": "Choose your route",
+  "@chooseRouteTitle": {
+    "description": "J01 title."
+  },
+  "routeKindEasiest": "Easiest",
+  "@routeKindEasiest": {
+    "description": "Route kind."
+  },
+  "routeKindFastest": "Fastest",
+  "@routeKindFastest": {
+    "description": "Route kind."
+  },
+  "routeKindLessWalking": "Less walking",
+  "@routeKindLessWalking": {
+    "description": "Route kind."
+  },
+  "routeKindWithTime": "{kind} · {time}",
+  "@routeKindWithTime": {
+    "description": "Route button label with duration.",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "routeMinutes": "{minutes} min",
+  "@routeMinutes": {
+    "description": "Route duration.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "routeOneBus": "1 bus",
+  "@routeOneBus": {
+    "description": "Route summary."
+  },
+  "routeBuses": "{count} buses",
+  "@routeBuses": {
+    "description": "Route summary.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "routeNoBus": "No bus",
+  "@routeNoBus": {
+    "description": "Route summary for a walking route."
+  },
+  "routeChangeOnce": "change once",
+  "@routeChangeOnce": {
+    "description": "Route summary."
+  },
+  "routeChanges": "change {count} times",
+  "@routeChanges": {
+    "description": "Route summary.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "routeWalk": "{minutes} min walk",
+  "@routeWalk": {
+    "description": "Route summary.",
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "routeSteps": "{count} steps",
+  "@routeSteps": {
+    "description": "Route summary: number of steps.",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "routeIncomplete": "Not complete yet",
+  "@routeIncomplete": {
+    "description": "Route that cannot be started."
+  },
+  "noRoutes": "No route is ready for {place} yet. Ask your caretaker for help.",
+  "@noRoutes": {
+    "description": "J01: no usable route.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routeOverviewTitle": "Your trip to {place}",
+  "@routeOverviewTitle": {
+    "description": "J02 title.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "routeStepLine": "{number}. {step}",
+  "@routeStepLine": {
+    "description": "J02 numbered step.",
+    "placeholders": {
+      "number": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "startTripAction": "Start trip",
+  "@startTripAction": {
+    "description": "J02 primary action."
+  },
+  "changeRouteAction": "Change route",
+  "@changeRouteAction": {
+    "description": "J02: back to J01."
+  },
+  "routeIncompleteNotice": "This route is not complete, so it cannot be started. Choose another route or ask your caretaker.",
+  "@routeIncompleteNotice": {
+    "description": "J02: incomplete route."
+  },
+  "routeNotFound": "This route is no longer available.",
+  "@routeNotFound": {
+    "description": "J02: route gone."
+  },
+  "practiceRouteNotice": "Practice route: these are not real directions.",
+  "@practiceRouteNotice": {
+    "description": "Shown for practice route data."
+  },
+  "journeyStartTitle": "Ready to start",
+  "@journeyStartTitle": {
+    "description": "Journey entry point (3G.2)."
+  },
+  "journeyGuidanceNotReady": "Step-by-step guidance will be added in a later version.",
+  "@journeyGuidanceNotReady": {
+    "description": "Journey entry point until 3G.2."
+  },
+  "routeOneStep": "1 step",
+  "@routeOneStep": {
+    "description": "Route summary: a single step."
   }
 }
