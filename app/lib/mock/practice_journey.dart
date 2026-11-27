@@ -11,6 +11,7 @@ const practicePlaceId = 'practice';
 
 JourneyPlan practiceJourney(AppLocalizations l10n) => JourneyPlan(
   place: const SavedPlace(id: practicePlaceId, kind: PlaceKind.other),
+  destinationName: l10n.practicePlace,
   route: TravelRoute(
     id: 'practice-route',
     placeId: practicePlaceId,

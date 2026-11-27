@@ -14,6 +14,7 @@ import '../../../services/linked_traveller_service.dart';
 import '../../../services/traveller_selection.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/journey_labels.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/journey_update_line.dart';
@@ -347,11 +348,12 @@ class _JourneyStatusState extends State<_JourneyStatus> {
                   )
                 else ...[
                   Text(
-                    l10n.onJourneyTo(journey.toName),
+                    journeyHeadline(l10n, journey, name),
                     key: const Key('journey-to'),
                     style: AppTypography.personName,
                   ),
-                  if (journey.currentStep < journey.steps.length) ...[
+                  if (!journey.status.isFinal &&
+                      journey.currentStep < journey.steps.length) ...[
                     const SizedBox(height: AppSpacing.small),
                     Text(
                       l10n.currentStepLine(journey.steps[journey.currentStep]),

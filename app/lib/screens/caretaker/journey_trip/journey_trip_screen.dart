@@ -10,6 +10,7 @@ import '../../../routes/app_route_names.dart';
 import '../../../services/trip_history_service.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/caretaker_navigation.dart';
+import '../../../utils/journey_labels.dart';
 import '../../../utils/trip_format.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/sarthi_screen_layout.dart';
@@ -142,7 +143,7 @@ class _JourneyTripScreenState extends State<JourneyTripScreen> {
         return StatusMessageLayout(
           title: arrived ? l10n.tripCompletedTitle : l10n.tripEndedTitle,
           artwork: arrived ? AppArtwork.done : null,
-          message: '${l10n.tripRoute(trip.fromName, trip.toName)}\n$times',
+          message: '${journeyRoute(l10n, trip.fromName, trip.toName)}\n$times',
           actions: [back],
         );
       },

@@ -24,6 +24,8 @@ class PracticeIntroScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // One trip at a time, practice or real.
+    final busy = context.watch<JourneyState>().inProgress;
     return SarthiScreenLayout(
       title: l10n.practiceAction,
       content: Column(
@@ -39,19 +41,34 @@ class PracticeIntroScreen extends StatelessWidget {
           Text(l10n.practiceIntro, style: AppTypography.body),
           const SizedBox(height: AppSpacing.medium),
           Text(l10n.practiceNoRecord, style: AppTypography.body),
+          if (busy) ...[
+            const SizedBox(height: AppSpacing.medium),
+            InlineNotice(
+              key: const Key('trip-in-progress'),
+              message: l10n.tripInProgressNotice,
+            ),
+          ],
         ],
       ),
       actions: [
-        SarthiButton(
-          key: const Key('start-practice'),
-          label: l10n.startPracticeAction,
-          icon: Icons.play_arrow,
-          onPressed: () {
-            if (context.read<JourneyState>().start(practiceJourney(l10n))) {
-              context.push(AppRoutePaths.travellerJourney);
-            }
-          },
-        ),
+        if (busy)
+          SarthiButton(
+            key: const Key('go-to-my-trip'),
+            label: l10n.goToMyTripAction,
+            icon: Icons.directions_walk,
+            onPressed: () => context.push(AppRoutePaths.travellerJourney),
+          )
+        else
+          SarthiButton(
+            key: const Key('start-practice'),
+            label: l10n.startPracticeAction,
+            icon: Icons.play_arrow,
+            onPressed: () {
+              if (context.read<JourneyState>().start(practiceJourney(l10n))) {
+                context.push(AppRoutePaths.travellerJourney);
+              }
+            },
+          ),
         SarthiButton(
           key: const Key('practice-back'),
           label: l10n.backAction,

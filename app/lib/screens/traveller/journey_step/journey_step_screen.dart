@@ -9,9 +9,10 @@ import '../../../models/user_role.dart';
 import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/caretaker_link_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
-import '../../../utils/place_labels.dart';
+import '../../../utils/route_format.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -19,34 +20,28 @@ import '../../../widgets/sarthi_screen_layout.dart';
 import '../../../widgets/status_message_layout.dart';
 import '../../../widgets/step_indicator.dart';
 
-/// The journey in progress: one step at a time in the J03–J06 layout
-/// (Figma `1:873`, `1:924`, `1:964`, `1:1004`; R04 `1:3941` for changing
-/// buses), then J07 arrival (`1:1077`). Heading and picture follow the step
-/// kind; "STEP n OF m" and the route's instruction sit under the picture;
-/// the one button confirms the step. Nothing moves on by itself, and arrival
-/// is what the traveller confirmed, not a location check. Practice journeys
-/// say so on every screen.
+/// The journey on this phone, drawn from its phase (FD39, FD40):
+/// - active: one step in the J03–J06 layout (Figma `1:873`, `1:924`,
+///   `1:964`, `1:1004`; R04 `1:3941`) with its confirm button, Pause trip,
+///   and Bus is late while boarding or changing buses;
+/// - paused: "Take a break" (`1:1459`), from the same step;
+/// - delayed / waiting: "The bus is late" (`1:1151`) and "Wait at the bus
+///   stop" (`1:1190`);
+/// - arrived: J07 (`1:1077`); ended: "Trip ended".
+/// Nothing moves on by itself; arrival is what the traveller confirmed.
+/// Leaving an unfinished trip always asks first ("End this trip?").
 class JourneyStepScreen extends StatelessWidget {
   const JourneyStepScreen({super.key});
 
-  void _leave(BuildContext context, JourneyState journey) {
-    final practice = journey.plan?.isPractice ?? false;
-    journey.end();
-    if (context.canPop()) {
-      context.pop();
-    } else {
-      context.go(
-        practice
-            ? AppRoutePaths.travellerPractice
-            : AppRoutePaths.home(UserRole.traveller),
-      );
-    }
-  }
-
   void _finish(BuildContext context, JourneyState journey) {
-    journey.end();
+    journey.finish();
     context.go(AppRoutePaths.home(UserRole.traveller));
   }
+
+  void _confirmEnd(
+    BuildContext context, [
+    EndTripNext next = EndTripNext.ended,
+  ]) => context.push(AppRoutePaths.travellerJourneyEnd, extra: next);
 
   @override
   Widget build(BuildContext context) {
@@ -69,45 +64,146 @@ class JourneyStepScreen extends StatelessWidget {
       );
     }
 
-    final place = plan.isPractice
-        ? l10n.practicePlace
-        : placeLabel(l10n, plan.place);
     final banner = plan.isPractice
         ? InlineNotice(
             key: const Key('practice-banner'),
             message: l10n.practiceBanner,
           )
         : null;
+    final shared = !plan.isPractice && journey.sharing;
+    final place = plan.destinationName;
+
+    final Widget page = switch (journey.phase) {
+      JourneyPhase.active => _Step(
+        plan: plan,
+        index: journey.step,
+        place: place,
+        banner: banner,
+        // The step shown is passed along, so a second tap on the same step
+        // is ignored (no double progression).
+        onDone: journey.advance,
+        onPause: journey.pause,
+        onBusLate: journey.reportDelay,
+      ),
+      JourneyPhase.paused => _Message(
+        key: const Key('journey-paused'),
+        title: l10n.pausedTitle,
+        artwork: AppArtwork.traveller,
+        message: l10n.pausedMessage(
+          routeNumber(
+            Localizations.localeOf(context).toString(),
+            journey.step + 1,
+          ),
+        ),
+        banner: banner,
+        actions: [
+          SarthiButton(
+            key: const Key('continue-trip'),
+            label: l10n.continueTripAction,
+            icon: Icons.play_arrow,
+            onPressed: journey.resume,
+          ),
+          SarthiButton(
+            key: const Key('journey-sharing'),
+            label: l10n.journeySharingAction,
+            icon: Icons.share_outlined,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: () =>
+                context.push(AppRoutePaths.travellerJourneySharing),
+          ),
+          SarthiButton(
+            key: const Key('end-trip'),
+            label: l10n.endTripAction,
+            icon: Icons.stop_circle_outlined,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: () => _confirmEnd(context),
+          ),
+        ],
+      ),
+      JourneyPhase.delayed => _Message(
+        key: const Key('journey-delayed'),
+        title: l10n.busLateTitle,
+        artwork: AppArtwork.bus,
+        message: shared
+            ? '${l10n.busLateMessage}\n${l10n.busLateShared}'
+            : l10n.busLateMessage,
+        banner: banner,
+        actions: [
+          SarthiButton(
+            key: const Key('keep-waiting'),
+            label: l10n.keepWaitingAction,
+            icon: Icons.hourglass_empty,
+            onPressed: journey.keepWaiting,
+          ),
+          SarthiButton(
+            key: const Key('choose-another-route'),
+            label: l10n.chooseAnotherRouteAction,
+            icon: Icons.alt_route,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: () => _confirmEnd(context, EndTripNext.chooseRoute),
+          ),
+        ],
+      ),
+      JourneyPhase.waiting => _Message(
+        key: const Key('journey-waiting'),
+        title: l10n.waitingTitle,
+        artwork: AppArtwork.bus,
+        message: l10n.waitingMessage,
+        banner: banner,
+        actions: [
+          SarthiButton(
+            key: const Key('bus-is-here'),
+            label: l10n.busIsHereAction,
+            icon: Icons.directions_bus,
+            onPressed: journey.busArrived,
+          ),
+          SarthiButton(
+            key: const Key('waiting-pause'),
+            label: l10n.pauseTripAction,
+            icon: Icons.pause,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: journey.pause,
+          ),
+        ],
+      ),
+      JourneyPhase.arrived => _Arrival(
+        place: place,
+        banner: banner,
+        // Sharing on and the service confirmed the arrival update.
+        shared: shared && journey.arrivalShared,
+        onFinish: () => _finish(context, journey),
+      ),
+      JourneyPhase.ended => _Message(
+        key: const Key('journey-ended'),
+        title: l10n.tripEndedTitle,
+        artwork: AppArtwork.traveller,
+        message: plan.isPractice
+            ? l10n.practiceEndedMessage
+            : l10n.tripEndedMessage,
+        banner: banner,
+        actions: [
+          SarthiButton(
+            key: const Key('ended-home'),
+            label: l10n.backHomeAction,
+            icon: Icons.home_outlined,
+            onPressed: () => _finish(context, journey),
+          ),
+        ],
+      ),
+    };
 
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) return;
-        // Back goes to the previous step; from the first step it leaves
-        // the journey (pause and cancel come in 3G.3).
-        if (journey.arrived) {
+        if (journey.phase.isOver) {
           _finish(context, journey);
         } else if (!journey.back()) {
-          _leave(context, journey);
+          // From the first step, a break or a delay, leaving asks first.
+          _confirmEnd(context);
         }
       },
-      child: journey.arrived
-          ? _Arrival(
-              place: place,
-              banner: banner,
-              onFinish: () {
-                _finish(context, journey);
-              },
-            )
-          : _Step(
-              plan: plan,
-              index: journey.step,
-              place: place,
-              banner: banner,
-              // The step shown is passed along, so a second tap on the same
-              // step is ignored (no double progression).
-              onDone: (index) => journey.advance(index),
-            ),
+      child: page,
     );
   }
 }
@@ -119,13 +215,17 @@ class _Step extends StatelessWidget {
     required this.place,
     required this.banner,
     required this.onDone,
+    required this.onPause,
+    required this.onBusLate,
   });
 
   final JourneyPlan plan;
   final int index;
   final String place;
   final Widget? banner;
-  final void Function(int index) onDone;
+  final bool Function(int index) onDone;
+  final bool Function() onPause;
+  final bool Function() onBusLate;
 
   @override
   Widget build(BuildContext context) {
@@ -160,6 +260,8 @@ class _Step extends StatelessWidget {
         plan.place.kind.artwork,
       ),
     };
+    final waitingForBus =
+        step.kind == StepKind.board || step.kind == StepKind.transfer;
 
     return SarthiScreenLayout(
       // A new key per step so screen readers start at the new step.
@@ -193,20 +295,64 @@ class _Step extends StatelessWidget {
           icon: Icons.check,
           onPressed: () => onDone(index),
         ),
+        // Figma J04: "Bus is late" while waiting to board (or change).
+        if (waitingForBus)
+          SarthiButton(
+            key: const Key('bus-late'),
+            label: l10n.busLateAction,
+            icon: Icons.schedule,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: onBusLate,
+          ),
+        SarthiButton(
+          key: const Key('pause-trip'),
+          label: l10n.pauseTripAction,
+          icon: Icons.pause,
+          variant: SarthiButtonVariant.secondary,
+          onPressed: onPause,
+        ),
       ],
     );
   }
+}
+
+class _Message extends StatelessWidget {
+  const _Message({
+    super.key,
+    required this.title,
+    required this.artwork,
+    required this.message,
+    required this.banner,
+    required this.actions,
+  });
+
+  final String title;
+  final AppArtwork artwork;
+  final String message;
+  final Widget? banner;
+  final List<Widget> actions;
+
+  @override
+  Widget build(BuildContext context) => StatusMessageLayout(
+    title: title,
+    artwork: artwork,
+    message: message,
+    footer: banner,
+    actions: actions,
+  );
 }
 
 class _Arrival extends StatelessWidget {
   const _Arrival({
     required this.place,
     required this.banner,
+    required this.shared,
     required this.onFinish,
   });
 
   final String place;
   final Widget? banner;
+  final bool shared;
   final VoidCallback onFinish;
 
   @override
@@ -215,23 +361,36 @@ class _Arrival extends StatelessWidget {
     final name = context.select<SessionState, String>(
       (s) => s.account?.name.trim() ?? '',
     );
-    return StatusMessageLayout(
-      key: const Key('journey-arrived'),
-      title: l10n.arrivedTitle,
-      artwork: AppArtwork.done,
-      message: name.isEmpty
-          ? l10n.arrivedMessageNoName(place)
-          : l10n.arrivedMessage(name, place),
-      footer: banner,
-      actions: [
-        // Figma's "Tell Mum" needs caretaker updates (3G.3).
-        SarthiButton(
-          key: const Key('finish-trip'),
-          label: l10n.finishTripAction,
-          icon: Icons.home_outlined,
-          onPressed: onFinish,
-        ),
-      ],
+    final travellerId = context.select<SessionState, String>(
+      (s) => s.account?.id ?? '',
+    );
+    final message = name.isEmpty
+        ? l10n.arrivedMessageNoName(place)
+        : l10n.arrivedMessage(name, place);
+    return FutureBuilder(
+      // Mention caretakers only when sharing is on, the update was confirmed
+      // and a caretaker is actually linked (checked again here).
+      future: shared
+          ? context.read<CaretakerLinkService>().linkedCaretakers(travellerId)
+          : null,
+      builder: (context, snapshot) {
+        final seen = shared && (snapshot.data?.isNotEmpty ?? false);
+        return StatusMessageLayout(
+          key: const Key('journey-arrived'),
+          title: l10n.arrivedTitle,
+          artwork: AppArtwork.done,
+          message: seen ? '$message\n${l10n.arrivedShared}' : message,
+          footer: banner,
+          actions: [
+            SarthiButton(
+              key: const Key('finish-trip'),
+              label: l10n.finishTripAction,
+              icon: Icons.home_outlined,
+              onPressed: onFinish,
+            ),
+          ],
+        );
+      },
     );
   }
 }

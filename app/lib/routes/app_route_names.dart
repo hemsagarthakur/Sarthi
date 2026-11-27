@@ -86,6 +86,10 @@ abstract final class AppRoutePaths {
   static const travellerJourney = '/traveller/journey';
   static const travellerPractice = '/traveller/practice';
 
+  /// "End this trip?" (extra: `EndTripNext`) and journey sharing (3G.3).
+  static const travellerJourneyEnd = '/traveller/journey/end';
+  static const travellerJourneySharing = '/traveller/journey/sharing';
+
   /// N01 "Choose a new place".
   static const travellerNewPlace = '/traveller/new-place';
 

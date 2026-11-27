@@ -866,7 +866,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String notOnJourney(String name) {
-    return '$name is not on a journey right now.';
+    return '$name is not sharing a journey right now.';
   }
 
   @override
@@ -932,7 +932,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String alertLateTitle(String name) {
-    return '$name’s trip is running late';
+    return '$name said the bus is late';
   }
 
   @override
@@ -1411,4 +1411,152 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get practiceStepWalkToPlace => 'Walk to the practice place.';
+
+  @override
+  String get pauseTripAction => 'Pause trip';
+
+  @override
+  String get busLateAction => 'Bus is late';
+
+  @override
+  String get pausedTitle => 'Take a break';
+
+  @override
+  String pausedMessage(String step) {
+    return 'Continue when you are ready. You will start again at step $step.';
+  }
+
+  @override
+  String get continueTripAction => 'Continue trip';
+
+  @override
+  String get journeySharingAction => 'Journey sharing';
+
+  @override
+  String get endTripAction => 'End trip';
+
+  @override
+  String get endTripTitle => 'End this trip?';
+
+  @override
+  String get endTripMessageShared =>
+      'Your caretaker will see in Sarthi that you ended the trip. Journey updates will stop.';
+
+  @override
+  String get endTripMessage => 'Your trip will stop here.';
+
+  @override
+  String get endTripSignOutMessage => 'You are on a trip. Signing out ends it.';
+
+  @override
+  String get keepTravellingAction => 'Keep travelling';
+
+  @override
+  String get yesEndTripAction => 'Yes, end trip';
+
+  @override
+  String get endAndSignOutAction => 'End trip and sign out';
+
+  @override
+  String get tripEndedMessage =>
+      'You ended this trip. It is saved in your recent trips.';
+
+  @override
+  String get practiceEndedMessage =>
+      'You ended this practice trip. It was not saved.';
+
+  @override
+  String get busLateTitle => 'The bus is late';
+
+  @override
+  String get busLateMessage =>
+      'Stay at the bus stop. You can wait or choose another route.';
+
+  @override
+  String get busLateShared => 'Your caretaker can see this in Sarthi.';
+
+  @override
+  String get keepWaitingAction => 'Keep waiting';
+
+  @override
+  String get chooseAnotherRouteAction => 'Choose another route';
+
+  @override
+  String get waitingTitle => 'Wait at the bus stop';
+
+  @override
+  String get waitingMessage => 'Take your time. Tap when your bus arrives.';
+
+  @override
+  String get busIsHereAction => 'The bus is here';
+
+  @override
+  String get sharingTitle => 'Share your journey';
+
+  @override
+  String get sharingExplain =>
+      'While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.';
+
+  @override
+  String get sharingOnStatus =>
+      'Sharing is on. Your caretakers can see your journey steps.';
+
+  @override
+  String get sharingOffStatus =>
+      'Sharing is off. Your caretakers will not get updates about this trip.';
+
+  @override
+  String get turnSharingOnAction => 'Turn sharing on';
+
+  @override
+  String get turnSharingOffAction => 'Turn sharing off';
+
+  @override
+  String get sharingNoCaretaker =>
+      'No caretaker is linked, so nothing is shared.';
+
+  @override
+  String get sharingPractice => 'Practice trips are never shared.';
+
+  @override
+  String get backToTripAction => 'Back to my trip';
+
+  @override
+  String get arrivedShared =>
+      'Your caretaker can see in Sarthi that you arrived.';
+
+  @override
+  String get tripInProgressNotice => 'You already have a trip in progress.';
+
+  @override
+  String get goToMyTripAction => 'Go to my trip';
+
+  @override
+  String journeyPausedStatus(String name) {
+    return '$name paused the journey';
+  }
+
+  @override
+  String journeyDelayedStatus(String name) {
+    return '$name said the bus is late';
+  }
+
+  @override
+  String journeyEndedStatus(String name) {
+    return '$name ended the journey early';
+  }
+
+  @override
+  String journeyArrivedStatus(String name, String place) {
+    return '$name said they arrived at $place';
+  }
+
+  @override
+  String journeyConfirmedNote(String name) {
+    return 'Steps are marked when $name taps them. Sarthi does not track location.';
+  }
+
+  @override
+  String get sharingBeforeStartOn =>
+      'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.';
 }

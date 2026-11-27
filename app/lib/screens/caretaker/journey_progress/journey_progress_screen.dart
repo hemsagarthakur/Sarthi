@@ -12,6 +12,7 @@ import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/caretaker_navigation.dart';
+import '../../../utils/journey_labels.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/journey_update_line.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -122,7 +123,7 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
             back,
           ];
         } else if (snapshot.data case final journey?) {
-          content = _Progress(journey: journey);
+          content = _Progress(journey: journey, name: name);
           actions = [call, checkAgain, back];
         } else {
           content = Text(
@@ -143,28 +144,45 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
 }
 
 class _Progress extends StatelessWidget {
-  const _Progress({required this.journey});
+  const _Progress({required this.journey, required this.name});
 
   final JourneySnapshot journey;
+  final String name;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
+    // After arrival every step is complete.
+    final current = journey.status == JourneyStatus.arrived
+        ? journey.steps.length
+        : journey.currentStep;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(
-          l10n.tripRoute(journey.fromName, journey.toName),
-          key: const Key('journey-route'),
+          journeyHeadline(l10n, journey, name),
+          key: const Key('journey-headline'),
           style: AppTypography.personName,
         ),
         const SizedBox(height: AppSpacing.small),
+        Text(
+          journeyRoute(l10n, journey.fromName, journey.toName),
+          key: const Key('journey-route'),
+          style: AppTypography.body,
+        ),
+        const SizedBox(height: AppSpacing.small),
         JourneyUpdateLine(journey: journey),
+        const SizedBox(height: AppSpacing.small),
+        Text(
+          l10n.journeyConfirmedNote(name),
+          key: const Key('journey-confirmed-note'),
+          style: AppTypography.fieldValue,
+        ),
         const SizedBox(height: AppSpacing.section),
         for (var i = 0; i < journey.steps.length; i++)
           _StepRow(
             key: ValueKey('journey-step-$i'),
-            state: stepState(i, journey.currentStep),
+            state: stepState(i, current),
             text: journey.steps[i],
           ),
       ],

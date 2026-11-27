@@ -54,6 +54,9 @@ import '../screens/common/not_ready/not_ready_screen.dart';
 import '../screens/common/page_not_found/page_not_found_screen.dart';
 import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
+import '../providers/journey_state.dart';
+import '../screens/traveller/journey_end/journey_end_screen.dart';
+import '../screens/traveller/journey_sharing/journey_sharing_screen.dart';
 import '../screens/traveller/journey_step/journey_step_screen.dart';
 import '../screens/traveller/practice_intro/practice_intro_screen.dart';
 import '../screens/traveller/route_choice/route_choice_screen.dart';
@@ -113,6 +116,18 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutePaths.travellerJourney,
         builder: (context, state) => const JourneyStepScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerJourneyEnd,
+        builder: (context, state) => JourneyEndScreen(
+          next: state.extra is EndTripNext
+              ? state.extra! as EndTripNext
+              : EndTripNext.ended,
+        ),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerJourneySharing,
+        builder: (context, state) => const JourneySharingScreen(),
       ),
       GoRoute(
         path: AppRoutePaths.travellerPractice,

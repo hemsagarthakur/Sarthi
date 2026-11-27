@@ -11,6 +11,7 @@ import '../../../services/places_service.dart';
 import '../../../services/trip_history_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/journey_labels.dart';
 import '../../../utils/trip_format.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
@@ -123,7 +124,7 @@ class _TripHistoryScreenState extends State<TripHistoryScreen> {
               for (final trip in trips) ...[
                 LinkedPersonRow(
                   key: ValueKey('trip-${trip.id}'),
-                  name: l10n.tripRoute(trip.fromName, trip.toName),
+                  name: journeyRoute(l10n, trip.fromName, trip.toName),
                   status: l10n.tripSummary(
                     tripDay(l10n, locale, trip.startedAt, now),
                     tripOutcome(l10n, trip.outcome),

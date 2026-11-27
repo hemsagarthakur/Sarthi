@@ -6,6 +6,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/account_link.dart';
 import '../../../models/linked_caretaker.dart';
 import '../../../models/user_role.dart';
+import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/account_link_service.dart';
@@ -211,6 +212,14 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
           icon: Icons.logout,
           variant: SarthiButtonVariant.secondary,
           onPressed: () {
+            // During a trip, signing out asks first and ends it (3G.3).
+            if (context.read<JourneyState>().inProgress) {
+              context.push(
+                AppRoutePaths.travellerJourneyEnd,
+                extra: EndTripNext.signOut,
+              );
+              return;
+            }
             context.read<SessionState>().signOut();
             context.go(AppRoutePaths.travellerSignIn);
           },

@@ -4,7 +4,10 @@ import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/travel_route.dart';
+import '../../../models/linked_caretaker.dart';
 import '../../../providers/journey_state.dart';
+import '../../../providers/session_state.dart';
+import '../../../services/caretaker_link_service.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -153,6 +156,17 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
                     style: AppTypography.body,
                   ),
                 ),
+              if (!context.watch<JourneyState>().inProgress) ...[
+                const SizedBox(height: AppSpacing.medium),
+                const _SharingBeforeStart(),
+              ],
+              if (context.watch<JourneyState>().inProgress) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('trip-in-progress'),
+                  message: l10n.tripInProgressNotice,
+                ),
+              ],
               if (!chosen.isComplete) ...[
                 const SizedBox(height: AppSpacing.medium),
                 InlineNotice(
@@ -163,24 +177,65 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
             ],
           ),
           actions: [
-            SarthiButton(
-              key: const Key('start-trip'),
-              label: l10n.startTripAction,
-              icon: Icons.play_arrow,
-              // Only a complete route can be started.
-              onPressed: chosen.isComplete
-                  ? () {
-                      final started = context.read<JourneyState>().start(
-                        JourneyPlan(place: place, route: chosen),
-                      );
-                      if (started) {
-                        context.push(AppRoutePaths.travellerJourney);
+            if (context.watch<JourneyState>().inProgress)
+              SarthiButton(
+                key: const Key('go-to-my-trip'),
+                label: l10n.goToMyTripAction,
+                icon: Icons.directions_walk,
+                onPressed: () => context.push(AppRoutePaths.travellerJourney),
+              )
+            else
+              SarthiButton(
+                key: const Key('start-trip'),
+                label: l10n.startTripAction,
+                icon: Icons.play_arrow,
+                // Only a complete route can be started.
+                onPressed: chosen.isComplete
+                    ? () {
+                        final started = context.read<JourneyState>().start(
+                          JourneyPlan(
+                            place: place,
+                            route: chosen,
+                            destinationName: placeLabel(l10n, place),
+                          ),
+                        );
+                        if (started) {
+                          context.push(AppRoutePaths.travellerJourney);
+                        }
                       }
-                    }
-                  : null,
-            ),
+                    : null,
+              ),
             change,
           ],
+        );
+      },
+    );
+  }
+}
+
+/// Journey sharing as it will be when the trip starts (FD40): on for linked
+/// caretakers, or nothing shared when none is linked.
+class _SharingBeforeStart extends StatelessWidget {
+  const _SharingBeforeStart();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final travellerId = context.select<SessionState, String>(
+      (s) => s.account?.id ?? '',
+    );
+    return FutureBuilder<List<LinkedCaretaker>>(
+      future: context.read<CaretakerLinkService>().linkedCaretakers(
+        travellerId,
+      ),
+      builder: (context, snapshot) {
+        if (snapshot.connectionState != ConnectionState.done) {
+          return const SizedBox.shrink();
+        }
+        final linked = snapshot.data?.isNotEmpty ?? false;
+        return InlineNotice(
+          key: const Key('sharing-before-start'),
+          message: linked ? l10n.sharingBeforeStartOn : l10n.sharingNoCaretaker,
         );
       },
     );

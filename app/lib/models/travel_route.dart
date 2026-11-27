@@ -112,10 +112,18 @@ class TravelRoute {
 /// What the journey screens start from: the destination and the chosen
 /// route. Only a complete route can be started (`JourneyState.start`).
 class JourneyPlan {
-  const JourneyPlan({required this.place, required this.route});
+  const JourneyPlan({
+    required this.place,
+    required this.route,
+    required this.destinationName,
+  });
 
   final SavedPlace place;
   final TravelRoute route;
+
+  /// The place's name as the traveller saw it when starting, kept in the
+  /// journey updates and trip record.
+  final String destinationName;
 
   /// Practice journeys are made up; they are never saved as trips or sent
   /// to a caretaker (FD39).

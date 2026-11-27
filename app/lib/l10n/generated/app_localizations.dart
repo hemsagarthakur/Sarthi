@@ -1607,7 +1607,7 @@ abstract class AppLocalizations {
   /// C06/C08: no active journey.
   ///
   /// In en, this message translates to:
-  /// **'{name} is not on a journey right now.'**
+  /// **'{name} is not sharing a journey right now.'**
   String notOnJourney(String name);
 
   /// C06: active journey.
@@ -1703,7 +1703,7 @@ abstract class AppLocalizations {
   /// C09 title for a late alert.
   ///
   /// In en, this message translates to:
-  /// **'{name}’s trip is running late'**
+  /// **'{name} said the bus is late'**
   String alertLateTitle(String name);
 
   /// Alert not yet seen.
@@ -2473,6 +2473,258 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Walk to the practice place.'**
   String get practiceStepWalkToPlace;
+
+  /// Step screen: take a break.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause trip'**
+  String get pauseTripAction;
+
+  /// Boarding step: report a late bus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus is late'**
+  String get busLateAction;
+
+  /// Pause screen title (Figma 1:1459).
+  ///
+  /// In en, this message translates to:
+  /// **'Take a break'**
+  String get pausedTitle;
+
+  /// Pause screen message.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue when you are ready. You will start again at step {step}.'**
+  String pausedMessage(String step);
+
+  /// Resume from pause.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue trip'**
+  String get continueTripAction;
+
+  /// Opens sharing controls.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey sharing'**
+  String get journeySharingAction;
+
+  /// Starts ending the trip.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip'**
+  String get endTripAction;
+
+  /// End confirmation (Figma 1:1496).
+  ///
+  /// In en, this message translates to:
+  /// **'End this trip?'**
+  String get endTripTitle;
+
+  /// End confirmation when sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker will see in Sarthi that you ended the trip. Journey updates will stop.'**
+  String get endTripMessageShared;
+
+  /// End confirmation without sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your trip will stop here.'**
+  String get endTripMessage;
+
+  /// Sign-out during a trip.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on a trip. Signing out ends it.'**
+  String get endTripSignOutMessage;
+
+  /// End confirmation: safe choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep travelling'**
+  String get keepTravellingAction;
+
+  /// End confirmation: confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, end trip'**
+  String get yesEndTripAction;
+
+  /// Sign-out during a trip: confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'End trip and sign out'**
+  String get endAndSignOutAction;
+
+  /// After ending a real trip.
+  ///
+  /// In en, this message translates to:
+  /// **'You ended this trip. It is saved in your recent trips.'**
+  String get tripEndedMessage;
+
+  /// After ending a practice trip.
+  ///
+  /// In en, this message translates to:
+  /// **'You ended this practice trip. It was not saved.'**
+  String get practiceEndedMessage;
+
+  /// Delay screen (Figma 1:1151).
+  ///
+  /// In en, this message translates to:
+  /// **'The bus is late'**
+  String get busLateTitle;
+
+  /// Delay screen message.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay at the bus stop. You can wait or choose another route.'**
+  String get busLateMessage;
+
+  /// Delay screen when sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker can see this in Sarthi.'**
+  String get busLateShared;
+
+  /// Delay screen: wait.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep waiting'**
+  String get keepWaitingAction;
+
+  /// Delay screen: end and choose a route.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another route'**
+  String get chooseAnotherRouteAction;
+
+  /// Waiting screen (Figma 1:1190).
+  ///
+  /// In en, this message translates to:
+  /// **'Wait at the bus stop'**
+  String get waitingTitle;
+
+  /// Waiting screen message.
+  ///
+  /// In en, this message translates to:
+  /// **'Take your time. Tap when your bus arrives.'**
+  String get waitingMessage;
+
+  /// Waiting screen: back to the step.
+  ///
+  /// In en, this message translates to:
+  /// **'The bus is here'**
+  String get busIsHereAction;
+
+  /// Sharing screen (Figma 1:1720).
+  ///
+  /// In en, this message translates to:
+  /// **'Share your journey'**
+  String get sharingTitle;
+
+  /// Sharing screen explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.'**
+  String get sharingExplain;
+
+  /// Sharing on (Figma 1:1760).
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is on. Your caretakers can see your journey steps.'**
+  String get sharingOnStatus;
+
+  /// Sharing off (Figma 1:1796).
+  ///
+  /// In en, this message translates to:
+  /// **'Sharing is off. Your caretakers will not get updates about this trip.'**
+  String get sharingOffStatus;
+
+  /// Sharing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sharing on'**
+  String get turnSharingOnAction;
+
+  /// Sharing screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn sharing off'**
+  String get turnSharingOffAction;
+
+  /// Sharing screen without a caretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'No caretaker is linked, so nothing is shared.'**
+  String get sharingNoCaretaker;
+
+  /// Sharing screen in practice mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice trips are never shared.'**
+  String get sharingPractice;
+
+  /// Returns to the journey.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my trip'**
+  String get backToTripAction;
+
+  /// Arrival when sharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker can see in Sarthi that you arrived.'**
+  String get arrivedShared;
+
+  /// Another trip cannot start.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a trip in progress.'**
+  String get tripInProgressNotice;
+
+  /// Opens the trip in progress.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to my trip'**
+  String get goToMyTripAction;
+
+  /// C06/C08 status.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} paused the journey'**
+  String journeyPausedStatus(String name);
+
+  /// C06/C08 status.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said the bus is late'**
+  String journeyDelayedStatus(String name);
+
+  /// C06/C08 status.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} ended the journey early'**
+  String journeyEndedStatus(String name);
+
+  /// C06/C08 status.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said they arrived at {place}'**
+  String journeyArrivedStatus(String name, String place);
+
+  /// C08: progress is traveller-confirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps are marked when {name} taps them. Sarthi does not track location.'**
+  String journeyConfirmedNote(String name);
+
+  /// J02: sharing status before starting (FD40).
+  ///
+  /// In en, this message translates to:
+  /// **'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.'**
+  String get sharingBeforeStartOn;
 }
 
 class _AppLocalizationsDelegate

@@ -54,4 +54,13 @@ abstract interface class AlertService {
     required String caretakerId,
     required String alertId,
   });
+
+  /// An alert the traveller raised (for example "Bus is late"). It is kept
+  /// for linked caretakers to read in Sarthi; nothing is sent outside the
+  /// app until notifications exist (3H).
+  Future<CaretakerAlert> raise({
+    required String travellerId,
+    required AlertKind kind,
+    String? lastStep,
+  });
 }

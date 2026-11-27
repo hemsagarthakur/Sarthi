@@ -5,8 +5,9 @@ import 'link_check.dart';
 
 /// TEMPORARY in-memory journey snapshots, per traveller id (FD8).
 ///
-/// Empty by default: no journey runs until 3G produces them, and no
-/// position or progress is invented. Tests pass [journeys] as fixtures.
+/// Empty by default. The traveller's journey screens publish to it while
+/// sharing is on (3G.3); no position or progress is invented. Tests pass
+/// [journeys] as fixtures.
 class MockJourneyMonitorService implements JourneyMonitorService {
   MockJourneyMonitorService({
     Map<String, JourneySnapshot> journeys = const {},
@@ -27,4 +28,12 @@ class MockJourneyMonitorService implements JourneyMonitorService {
     }
     return _journeys[travellerId];
   }
+
+  @override
+  Future<void> publish(String travellerId, JourneySnapshot snapshot) async =>
+      _journeys[travellerId] = snapshot;
+
+  @override
+  Future<void> withdraw(String travellerId) async =>
+      _journeys.remove(travellerId);
 }

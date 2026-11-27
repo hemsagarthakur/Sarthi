@@ -7,7 +7,6 @@ import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/screens/traveller/home/traveller_home_screen.dart';
-import 'package:sarthi/screens/traveller/route_overview/route_overview_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
 
 import '../fixtures/route_fixtures.dart';
@@ -139,8 +138,10 @@ void main() {
     await expectAccessibleGuidelines(tester);
     await tapVisible(tester, find.byKey(const Key('finish-trip')));
     expect(find.byType(TravellerHomeScreen), findsOneWidget);
-    // Recording trips comes with 3G.3; nothing is invented here.
-    expect(await trips.recentTrips('t1'), isEmpty);
+    // One trip record for this journey, as the traveller confirmed it.
+    final recorded = await trips.recentTrips('t1');
+    expect(recorded, hasLength(1));
+    expect(recorded.single.toName, 'Work / Centre');
     go(tester, AppRoutePaths.travellerJourney);
     await tester.pumpAndSettle();
     expect(find.byKey(const Key('no-trip')), findsOneWidget);
@@ -166,7 +167,7 @@ void main() {
     expect(find.text('STEP 1 OF 4'), findsOneWidget);
   });
 
-  testWidgets('Back goes to the previous step, then leaves the journey', (
+  testWidgets('Back goes to the previous step; leaving asks first', (
     tester,
   ) async {
     await signIn(tester);
@@ -175,11 +176,16 @@ void main() {
     expect(find.text('STEP 2 OF 4'), findsOneWidget);
     await systemBack(tester);
     expect(find.text('STEP 1 OF 4'), findsOneWidget);
+    // Leaving from the first step asks first (3G.3).
     await systemBack(tester);
-    expect(find.byType(RouteOverviewScreen), findsOneWidget);
-    go(tester, AppRoutePaths.travellerJourney);
-    await tester.pumpAndSettle();
-    expect(find.byKey(const Key('no-trip')), findsOneWidget);
+    expect(find.text('End this trip?'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('keep-travelling')));
+    expect(find.text('STEP 1 OF 4'), findsOneWidget);
+    await systemBack(tester);
+    await tapVisible(tester, find.byKey(const Key('confirm-end-trip')));
+    expect(find.text('Trip ended'), findsOneWidget);
+    await tapVisible(tester, find.byKey(const Key('ended-home')));
+    expect(find.byType(TravellerHomeScreen), findsOneWidget);
   });
 
   testWidgets('Back on arrival finishes the trip', (tester) async {
@@ -198,6 +204,12 @@ void main() {
     go(tester, AppRoutePaths.travellerProfile);
     await tester.pumpAndSettle();
     await tapVisible(tester, find.byKey(const Key('sign-out')));
+    // Signing out during a trip asks first.
+    expect(
+      find.text('You are on a trip. Signing out ends it.'),
+      findsOneWidget,
+    );
+    await tapVisible(tester, find.byKey(const Key('confirm-end-trip')));
     await signIn(tester);
     go(tester, AppRoutePaths.travellerJourney);
     await tester.pumpAndSettle();
@@ -246,14 +258,20 @@ void main() {
       expect(await trips.recentTrips('t1'), isEmpty);
     });
 
-    testWidgets('Back from the first practice step returns to practice', (
+    testWidgets('ending a practice trip asks first and saves nothing', (
       tester,
     ) async {
       await signIn(tester);
       await tapVisible(tester, find.byKey(const Key('practice')));
       await tapVisible(tester, find.byKey(const Key('start-practice')));
       await systemBack(tester);
-      expect(find.byKey(const Key('start-practice')), findsOneWidget);
+      expect(find.text('End this trip?'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const Key('confirm-end-trip')));
+      expect(
+        find.text('You ended this practice trip. It was not saved.'),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('practice-banner')), findsOneWidget);
     });
   });
 

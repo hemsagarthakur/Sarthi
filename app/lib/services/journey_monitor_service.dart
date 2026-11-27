@@ -10,13 +10,20 @@ class JourneyUnavailableException implements Exception {
   const JourneyUnavailableException();
 }
 
-/// The current journey of a linked traveller, for C06 and C08. Journeys are
-/// produced by the journey screens (3G); this interface only reads them and
-/// checks the link on every call. No endpoints are assumed here.
+/// The latest shared journey of a linked traveller (C06, C08). The
+/// traveller's journey screens publish it while sharing is on and withdraw
+/// it when sharing is turned off; caretakers read it with the link checked
+/// on every call. No endpoints are assumed here.
 abstract interface class JourneyMonitorService {
-  /// Null when the traveller is not on a journey.
+  /// Null when the traveller is not sharing a journey.
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
   });
+
+  /// The traveller's latest journey state (replaces the previous one).
+  Future<void> publish(String travellerId, JourneySnapshot snapshot);
+
+  /// Removes the traveller's journey, so caretakers see nothing of it.
+  Future<void> withdraw(String travellerId);
 }

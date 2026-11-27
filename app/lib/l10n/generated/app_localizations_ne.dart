@@ -866,7 +866,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String notOnJourney(String name) {
-    return '$name अहिले यात्रामा हुनुहुन्न।';
+    return '$nameले अहिले कुनै यात्रा साझा गरिरहनुभएको छैन।';
   }
 
   @override
@@ -932,7 +932,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String alertLateTitle(String name) {
-    return '$nameको यात्रा ढिलो भइरहेको छ';
+    return '$nameले बस ढिलो भएको बताउनुभयो';
   }
 
   @override
@@ -1412,4 +1412,154 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get practiceStepWalkToPlace => 'अभ्यास ठाउँसम्म हिँड्नुहोस्।';
+
+  @override
+  String get pauseTripAction => 'केही बेर रोक्नुहोस्';
+
+  @override
+  String get busLateAction => 'बस ढिलो छ';
+
+  @override
+  String get pausedTitle => 'केही बेर आराम गर्नुहोस्';
+
+  @override
+  String pausedMessage(String step) {
+    return 'तयार हुँदा अगाडि बढ्नुहोस्। तपाईं चरण $step बाट फेरि सुरु गर्नुहुनेछ।';
+  }
+
+  @override
+  String get continueTripAction => 'यात्रा जारी राख्नुहोस्';
+
+  @override
+  String get journeySharingAction => 'यात्रा साझेदारी';
+
+  @override
+  String get endTripAction => 'यात्रा अन्त्य गर्नुहोस्';
+
+  @override
+  String get endTripTitle => 'यो यात्रा अन्त्य गर्ने?';
+
+  @override
+  String get endTripMessageShared =>
+      'तपाईंले यात्रा अन्त्य गर्नुभएको हेरचाहकर्ताले सार्थीमा देख्नुहुनेछ। यात्राका जानकारी रोकिनेछन्।';
+
+  @override
+  String get endTripMessage => 'तपाईंको यात्रा यहीँ रोकिनेछ।';
+
+  @override
+  String get endTripSignOutMessage =>
+      'तपाईं यात्रामा हुनुहुन्छ। साइन आउट गर्दा यात्रा अन्त्य हुन्छ।';
+
+  @override
+  String get keepTravellingAction => 'यात्रा गरिरहनुहोस्';
+
+  @override
+  String get yesEndTripAction => 'हो, यात्रा अन्त्य गर्नुहोस्';
+
+  @override
+  String get endAndSignOutAction => 'यात्रा अन्त्य गरी साइन आउट गर्नुहोस्';
+
+  @override
+  String get tripEndedMessage =>
+      'तपाईंले यो यात्रा अन्त्य गर्नुभयो। यो हालका यात्राहरूमा सेभ भएको छ।';
+
+  @override
+  String get practiceEndedMessage =>
+      'तपाईंले यो अभ्यास यात्रा अन्त्य गर्नुभयो। यो सेभ भएन।';
+
+  @override
+  String get busLateTitle => 'बस ढिलो छ';
+
+  @override
+  String get busLateMessage =>
+      'बस स्टपमै बस्नुहोस्। तपाईं पर्खन वा अर्को बाटो छान्न सक्नुहुन्छ।';
+
+  @override
+  String get busLateShared =>
+      'तपाईंको हेरचाहकर्ताले यो सार्थीमा देख्न सक्नुहुन्छ।';
+
+  @override
+  String get keepWaitingAction => 'पर्खिरहनुहोस्';
+
+  @override
+  String get chooseAnotherRouteAction => 'अर्को बाटो छान्नुहोस्';
+
+  @override
+  String get waitingTitle => 'बस स्टपमा पर्खनुहोस्';
+
+  @override
+  String get waitingMessage => 'समय लिनुहोस्। बस आएपछि थिच्नुहोस्।';
+
+  @override
+  String get busIsHereAction => 'बस आयो';
+
+  @override
+  String get sharingTitle => 'आफ्नो यात्रा साझा गर्नुहोस्';
+
+  @override
+  String get sharingExplain =>
+      'साझेदारी खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न।';
+
+  @override
+  String get sharingOnStatus =>
+      'साझेदारी खुला छ। हेरचाहकर्ताले तपाईंका यात्राका चरण देख्न सक्नुहुन्छ।';
+
+  @override
+  String get sharingOffStatus =>
+      'साझेदारी बन्द छ। हेरचाहकर्ताले यो यात्राबारे जानकारी पाउनुहुन्न।';
+
+  @override
+  String get turnSharingOnAction => 'साझेदारी खोल्नुहोस्';
+
+  @override
+  String get turnSharingOffAction => 'साझेदारी बन्द गर्नुहोस्';
+
+  @override
+  String get sharingNoCaretaker =>
+      'कुनै हेरचाहकर्ता जोडिएको छैन, त्यसैले केही साझा हुँदैन।';
+
+  @override
+  String get sharingPractice => 'अभ्यास यात्रा कहिल्यै साझा हुँदैन।';
+
+  @override
+  String get backToTripAction => 'मेरो यात्रामा फर्कनुहोस्';
+
+  @override
+  String get arrivedShared =>
+      'तपाईं पुगेको हेरचाहकर्ताले सार्थीमा देख्न सक्नुहुन्छ।';
+
+  @override
+  String get tripInProgressNotice => 'तपाईंको एउटा यात्रा पहिले नै चलिरहेको छ।';
+
+  @override
+  String get goToMyTripAction => 'मेरो यात्रामा जानुहोस्';
+
+  @override
+  String journeyPausedStatus(String name) {
+    return '$nameले यात्रा रोक्नुभयो';
+  }
+
+  @override
+  String journeyDelayedStatus(String name) {
+    return '$nameले बस ढिलो भएको बताउनुभयो';
+  }
+
+  @override
+  String journeyEndedStatus(String name) {
+    return '$nameले यात्रा बीचमै अन्त्य गर्नुभयो';
+  }
+
+  @override
+  String journeyArrivedStatus(String name, String place) {
+    return '$nameले $placeमा पुगेको बताउनुभयो';
+  }
+
+  @override
+  String journeyConfirmedNote(String name) {
+    return '$nameले थिचेपछि चरणहरू चिन्ह लगाइन्छ। सार्थीले स्थान ट्र्याक गर्दैन।';
+  }
+
+  @override
+  String get sharingBeforeStartOn =>
+      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले सार्थीमा तपाईंका यात्राका चरण देख्नुहुनेछ। यात्राका बेला तपाईं यसलाई बन्द गर्न सक्नुहुन्छ।';
 }

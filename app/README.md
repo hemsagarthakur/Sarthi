@@ -43,7 +43,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
-| 3G — Routes and journey navigation | In Progress — 3G.1 and 3G.2 built; journey events in 3G.3 |
+| 3G — Routes and journey navigation | Implementation complete — device milestone 4 and verified route data outstanding |
 | 3H–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -142,6 +142,21 @@ Nothing moves on by itself. "Practice a trip" on the home screen runs a
 made-up journey labelled "Practice mode — not real directions" on every
 screen; it is not saved or shared. Format, analysis, 368 tests and the
 debug APK build pass.
+
+3G.3 (27/11/2026): a trip can be paused and continued at the same step,
+the traveller can say the bus is late, end the trip (after confirming) or
+arrive, and can turn journey sharing off. Linked caretakers see the
+confirmed step and these reports on C06/C08 with the time, a late-bus
+alert, and the trip in history. Practice trips report nothing. Format,
+analysis, 390 tests and the debug APK build pass.
+
+### Journey walkthrough on Android (device milestone 4)
+
+Pending. Use Practice a trip (no verified routes exist yet), in English and
+Nepali with the largest font: confirm each step, go back a step, pause and
+continue, open Journey sharing, end the trip (Keep travelling first), and
+try signing out during a trip. With a linked caretaker and route data, also
+check C06/C08, the late-bus alert and both trip histories.
 
 ### Linking walkthrough on Android (3F phone check)
 

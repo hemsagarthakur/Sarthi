@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../../constants/app_artwork.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/saved_place.dart';
+import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/places_service.dart';
@@ -111,6 +112,14 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
         ],
       ),
       actions: [
+        // Back to the trip in progress, first (3G.3).
+        if (context.watch<JourneyState>().inProgress)
+          SarthiButton(
+            key: const Key('go-to-my-trip'),
+            label: l10n.goToMyTripAction,
+            icon: Icons.directions_walk,
+            onPressed: () => context.push(AppRoutePaths.travellerJourney),
+          ),
         SarthiButton(
           key: const Key('recent-trips'),
           label: l10n.recentTripsAction,

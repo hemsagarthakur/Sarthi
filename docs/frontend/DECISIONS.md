@@ -502,3 +502,37 @@ Decision:
 Reason: Keeps one instruction per screen with explicit control, never
 implies GPS confirmation, and lets the flow be practised safely without
 real or fabricated directions.
+
+### FD40 — Journey lifecycle, sharing and caretaker integration (3G.3)
+Status: Approved by the student (27/11/2026), with two refinements made
+before the 3G.3 commit: J02 shows the sharing status before a trip starts,
+and the arrival line about caretakers appears only when sharing is on, a
+caretaker is linked and the journey service confirmed the arrival update
+Decision:
+- Journey sharing is on by default for linked caretakers (they were
+  approved with T10) and can be turned off and on for the current journey
+  from the pause screen. Off withdraws the current journey at once and
+  stops delay alerts; it never ends the journey or unlinks. A trip with
+  sharing off for any part is kept only in the traveller's history.
+- E05/E06 ("Sharing is on/off") are a status line on the E04 screen, not
+  separate screens; E04 is reached from the pause screen during a trip
+  rather than from Settings (3H).
+- "Bus is late" appears while boarding or changing buses (Figma J04) and
+  raises one `runningLate` alert per report when sharing; nothing is
+  generated from schedules. P01 offers Keep waiting and Choose another
+  route; its "Call Mum" waits for 3H.
+- J08 "Mum has been told" and "Tell Mum" are replaced by a line on J07,
+  "Your caretaker can see in Sarthi that you arrived", only when sharing
+  and a caretaker is linked: nothing is delivered outside the app yet.
+- Caretaker wording follows the traveller's reports ("said they arrived",
+  "said the bus is late"); C08 states that steps are marked by taps and
+  location is not tracked. The no-journey text becomes "is not sharing a
+  journey right now", so turning sharing off reveals nothing.
+- Back during a journey goes back a step; from the first step, a break or a
+  delay, and before signing out, it asks "End this trip?". Only one
+  unfinished journey at a time.
+- Each real journey creates one trip record (arrived or ended early);
+  trips without a known start show only the destination.
+Reason: Keeps control and consent with the traveller, gives caretakers
+accurate, timestamped, traveller-confirmed information, and never claims
+tracking or delivery that does not exist.

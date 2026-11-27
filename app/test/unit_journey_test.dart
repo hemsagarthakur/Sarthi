@@ -40,19 +40,37 @@ void main() {
 
     test('only a complete route with a traveller can start', () {
       expect(
-        journey.start(JourneyPlan(place: place, route: incompleteFastest('p'))),
+        journey.start(
+          JourneyPlan(
+            place: place,
+            route: incompleteFastest('p'),
+            destinationName: 'Centre',
+          ),
+        ),
         isFalse,
       );
       expect(journey.isActive, isFalse);
       session.signOut();
       expect(
-        journey.start(JourneyPlan(place: place, route: easiest('p'))),
+        journey.start(
+          JourneyPlan(
+            place: place,
+            route: easiest('p'),
+            destinationName: 'Centre',
+          ),
+        ),
         isFalse,
       );
     });
 
     test('moves on only from the step shown, once per tap', () {
-      journey.start(JourneyPlan(place: place, route: easiest('p')));
+      journey.start(
+        JourneyPlan(
+          place: place,
+          route: easiest('p'),
+          destinationName: 'Centre',
+        ),
+      );
       expect(journey.advance(0), isTrue);
       // A second tap on step 0 (a double tap) is ignored.
       expect(journey.advance(0), isFalse);
@@ -68,7 +86,13 @@ void main() {
     });
 
     test('signing out ends the journey', () {
-      journey.start(JourneyPlan(place: place, route: easiest('p')));
+      journey.start(
+        JourneyPlan(
+          place: place,
+          route: easiest('p'),
+          destinationName: 'Centre',
+        ),
+      );
       session.signOut();
       expect(journey.isActive, isFalse);
     });

@@ -184,7 +184,7 @@ Future<World> start(
 }
 
 /// Journey service whose answer the test can change between reads.
-class _ScriptedJourneys implements JourneyMonitorService {
+class _ScriptedJourneys extends Fake implements JourneyMonitorService {
   _ScriptedJourneys(this.next);
 
   FutureOr<JourneySnapshot?> Function() next;
@@ -272,7 +272,10 @@ void main() {
           links: w.links,
         ),
       );
-      expect(find.text('Asha is not on a journey right now.'), findsOneWidget);
+      expect(
+        find.text('Asha is not sharing a journey right now.'),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('new-alert')), findsNothing);
     });
 
@@ -605,7 +608,10 @@ void main() {
     ) async {
       await start(tester, id: 'c2', world: World(journey: true, alerts: true));
       await tapVisible(tester, find.byKey(const ValueKey('traveller-t-bina')));
-      expect(find.text('Bina is not on a journey right now.'), findsOneWidget);
+      expect(
+        find.text('Bina is not sharing a journey right now.'),
+        findsOneWidget,
+      );
       expect(find.byKey(const Key('new-alert')), findsNothing);
       await tapVisible(tester, find.byKey(const Key('change-traveller')));
       await tapVisible(tester, find.byKey(const ValueKey('traveller-t-asha')));

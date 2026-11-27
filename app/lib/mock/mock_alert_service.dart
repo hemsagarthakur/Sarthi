@@ -5,9 +5,10 @@ import 'link_check.dart';
 
 /// TEMPORARY in-memory alerts, per traveller id (FD8).
 ///
-/// Empty by default: alerts are raised by HELP (3H) and late alerts (3G),
-/// and none is invented. Tests pass [alerts] as fixtures. Acknowledging is
-/// kept in memory for this session; nothing is sent to the traveller.
+/// Empty by default: alerts come only from the traveller (Bus is late in
+/// 3G.3, HELP in 3H), and none is invented. Tests pass [alerts] as
+/// fixtures. Everything stays in memory for this session; nothing is sent
+/// outside the app.
 class MockAlertService implements AlertService {
   MockAlertService({
     Map<String, List<CaretakerAlert>> alerts = const {},
@@ -56,5 +57,24 @@ class MockAlertService implements AlertService {
       return AlertAcknowledged(seen);
     }
     return const AlertNotFound();
+  }
+
+  int _nextId = 1;
+
+  @override
+  Future<CaretakerAlert> raise({
+    required String travellerId,
+    required AlertKind kind,
+    String? lastStep,
+  }) async {
+    final alert = CaretakerAlert(
+      id: 'alert-${_nextId++}',
+      travellerId: travellerId,
+      kind: kind,
+      raisedAt: _clock(),
+      lastStep: lastStep,
+    );
+    _alerts.putIfAbsent(travellerId, () => []).add(alert);
+    return alert;
   }
 }

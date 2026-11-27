@@ -14,7 +14,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
-| 3G | Routes and journey navigation | In Progress — 3G.1 route choice and overview (27/11/2026); 3G.2 step-by-step guidance and practice mode (27/11/2026); 3G.3 not started |
+| 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
 | 3H | Safety, settings and accessibility | Pending |
 | 3I | Final frontend verification | Pending |
 
@@ -72,6 +72,10 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | J03–J06 | `1:873`, `1:924`, `1:964`, `1:1004` | `screens/traveller/journey_step/` — one step screen for every step kind (also R02–R04, R06–R07) | 3G.2 |
 | J07 | `1:1077` | `screens/traveller/journey_step/` (arrival view) | 3G.2 |
 | — | no frame | `traveller/practice_intro/` — practice mode entry (FD39) | 3G.2 |
+| B01 | `1:1459` | `screens/traveller/journey_step/` (paused view "Take a break") | 3G.3 |
+| B02 | `1:1496` | `screens/traveller/journey_end/` ("End this trip?", also before sign-out) | 3G.3 |
+| P01, P02 | `1:1151`, `1:1190` | `screens/traveller/journey_step/` (delayed and waiting views) | 3G.3 |
+| E04–E06 | `1:1720`, `1:1760`, `1:1796` | `screens/traveller/journey_sharing/` (on/off status line; FD40) | 3G.3 |
 | L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
 | — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
@@ -1051,3 +1055,111 @@ debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
 **Outstanding (not passed):** integrated journey phone check (deferred to
 the journey-testing milestone); Nepali review of the new strings;
 temporary walk artwork (FD20). Real routes still need verified data.
+
+## 3G.3 record (27/11/2026) — journey lifecycle, sharing and caretaker integration
+
+**Checkpoint before this:** 3G.2 committed as `c234c99`; FD39 approved, with
+going back a step allowed if progress stays consistent and leaving or
+ending a journey requiring confirmation.
+
+**Figma inspected (read-only), names and ids verified:** "pause · Take a
+break" `1:1459`, "cancel · End this trip?" `1:1496`, "delay · The bus is
+late" `1:1151`, "waiting · Wait at the bus stop" `1:1190`, "arrived" `1:1077`,
+"arrival-sent · Mum has been told" `1:1115`, "sharing · Share your journey"
+`1:1720`, "share-on · Sharing is on" `1:1760`, "share-off · Sharing is off"
+`1:1796`; also "lost" `1:1230`, "help" `1:1269`, "help-sent" `1:1421` for 3H.
+
+**Lifecycle (`JourneyState`):** started → active ⇄ paused; active → delayed
+("Bus is late", boarding or changing only) → waiting → active at the same
+step; active → arrived; any unfinished phase → ended after "End this
+trip?". Only one unfinished journey at a time (J02 and practice show "You
+already have a trip in progress" and "Go to my trip"; D01 shows "Go to my
+trip"). Back goes back a step and republishes it; from the first step, a
+break or a delay it asks "End this trip?". Signing out during a trip asks
+first ("End trip and sign out"). Pausing keeps the step; nothing advances
+by itself. Opening the journey screen with no trip says so.
+
+**Sharing:** on by default for linked caretakers (consent given when
+linking, T10); "Journey sharing" on the pause screen explains what is
+seen (the confirmed step and when the traveller pauses, says the bus is
+late, ends or arrives — never where they are) with one toggle. Off
+withdraws the current journey from caretakers at once, stops delay
+alerts, and does not end the journey or unlink. With no caretaker linked
+it says nothing is shared; practice trips are never shared. A trip with
+sharing off for any part is kept only in the traveller's history.
+
+**Caretaker integration (existing services, no new store):** a
+`JourneyReporter` publishes `JourneySnapshot`s (now with a status: active,
+paused, delayed, ended, arrived) to `JourneyMonitorService`, raises a
+`runningLate` alert through `AlertService` when the traveller says the bus
+is late, and records the trip through `TripHistoryService`. C06/C08 show
+"On the way to …", "<name> paused the journey", "<name> said the bus is
+late", "<name> ended the journey early", "<name> said they arrived at …",
+with the update time; the 10-minute "may be out of date" warning applies to
+unfinished journeys only. C08 says "Steps are marked when <name> taps them.
+Sarthi does not track location." Reads stay link-checked, so an unlinked
+caretaker gets nothing further. The no-journey text is now "<name> is not
+sharing a journey right now." Figma's "Mum has been told" (J08) and "Tell
+Mum" are replaced by "Your caretaker can see in Sarthi that you arrived",
+shown only when sharing and a caretaker is linked; nothing is sent outside
+the app.
+
+**Trip history:** each real journey creates at most one record (arrived or
+ended early) with its start and end times and destination name; Y01/Y02
+and C17/C18 show it (caretakers see shared trips only); unlinking keeps the
+traveller's own trips. Trips now show just the destination when the start
+is unknown.
+
+**Practice:** pause, resume, sharing (explains it is never shared) and end
+all work with the practice label on every screen; practice publishes,
+alerts and records nothing.
+
+**Deferred to 3H:** "I missed my stop", "I cannot find it", "Need help" and
+calls (Figma `1:1230`, `1:1269`, `1:1421`); HELP and Listen stay in the
+header.
+
+**Tests:** 22 new (390 total): lifecycle unit tests against the real mocks
+(sharing to every linked caretaker, one journey at a time, pause, delay and
+one alert, sharing off/on, ending and arrival recorded once with times,
+unlinking mid-journey, practice reports nothing, sign-out); screen tests
+(pause/resume, delay/waiting, choose another route, sharing toggle, no
+caretaker, one trip at a time, arrival and early end visible on C06, C08,
+alerts and C17, caretaker wording and stale rules, practice, 320 dp/2× both
+languages, Nepali). Earlier journey, route and monitoring tests updated for
+the confirmations, trip recording and new wording.
+
+**Gate:** format clean (200 files), analysis clean, 390/390 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; account linking and authentication unchanged.
+
+**3G acceptance review (plan criteria):**
+- One instruction per screen; step label; Listen and HELP on each step (the
+  buttons work in 3H); no timers; the traveller taps to continue. ✓
+- Nepali from `app_ne.arb`, not separate screens (NP03–NP06 use the same
+  step screen). ✓
+- Missing route steps (C5) resolved by data, not invented screens:
+  incomplete routes cannot start. ✓
+- One data-driven step screen for J03–J06, O, R and NP; J07 arrival; P01–P02
+  late bus; B01–B02 pause and end. ✓ (J08 replaced; FD40.)
+- Route data behind a route service with no live claims: the real-route
+  service stays empty until verified data exists (FD38); practice mode
+  replaces sample files (FD39). ✓
+- Automated tests: data-driven steps, progress and Back, pause/end
+  confirmation, both locales, 2× text. ✓
+- **Device milestone 4** (walk through journeys on the phone): pending, as
+  agreed; it needs practice mode or verified route data.
+
+**Outstanding (not passed):** device milestone 4; Nepali review of the new
+3G strings; temporary walk/person artwork; verified route data.
+
+**Backend dependencies:** journey events, alerts and trips APIs with
+server-side link checks and sharing consent; push notifications (3H) for
+"your caretaker can see" to become an actual notification.
+
+**3G.3 refinements before commit (27/11/2026, FD40 approval):** J02 now
+shows "Journey sharing will be on…" (or "No caretaker is linked, so nothing
+is shared.") before Start trip. The J07 line "Your caretaker can see in
+Sarthi that you arrived" appears only when sharing is on, a caretaker is
+linked and the journey service confirmed the arrival update
+(`JourneyState.arrivalShared`; `JourneyReporter` now reports success). 3
+tests added (393 total); format, analysis, all tests and the debug APK pass.

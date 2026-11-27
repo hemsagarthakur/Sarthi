@@ -1228,7 +1228,7 @@
   "@requestDenied": {
     "description": "Closing refused because the link was removed."
   },
-  "notOnJourney": "{name} is not on a journey right now.",
+  "notOnJourney": "{name} is not sharing a journey right now.",
   "@notOnJourney": {
     "description": "C06/C08: no active journey.",
     "placeholders": {
@@ -1340,7 +1340,7 @@
       }
     }
   },
-  "alertLateTitle": "{name}’s trip is running late",
+  "alertLateTitle": "{name} said the bus is late",
   "@alertLateTitle": {
     "description": "C09 title for a late alert.",
     "placeholders": {
@@ -2078,5 +2078,206 @@
   "practiceStepWalkToPlace": "Walk to the practice place.",
   "@practiceStepWalkToPlace": {
     "description": "Practice step."
+  },
+  "pauseTripAction": "Pause trip",
+  "@pauseTripAction": {
+    "description": "Step screen: take a break."
+  },
+  "busLateAction": "Bus is late",
+  "@busLateAction": {
+    "description": "Boarding step: report a late bus."
+  },
+  "pausedTitle": "Take a break",
+  "@pausedTitle": {
+    "description": "Pause screen title (Figma 1:1459)."
+  },
+  "pausedMessage": "Continue when you are ready. You will start again at step {step}.",
+  "@pausedMessage": {
+    "description": "Pause screen message.",
+    "placeholders": {
+      "step": {
+        "type": "String"
+      }
+    }
+  },
+  "continueTripAction": "Continue trip",
+  "@continueTripAction": {
+    "description": "Resume from pause."
+  },
+  "journeySharingAction": "Journey sharing",
+  "@journeySharingAction": {
+    "description": "Opens sharing controls."
+  },
+  "endTripAction": "End trip",
+  "@endTripAction": {
+    "description": "Starts ending the trip."
+  },
+  "endTripTitle": "End this trip?",
+  "@endTripTitle": {
+    "description": "End confirmation (Figma 1:1496)."
+  },
+  "endTripMessageShared": "Your caretaker will see in Sarthi that you ended the trip. Journey updates will stop.",
+  "@endTripMessageShared": {
+    "description": "End confirmation when sharing."
+  },
+  "endTripMessage": "Your trip will stop here.",
+  "@endTripMessage": {
+    "description": "End confirmation without sharing."
+  },
+  "endTripSignOutMessage": "You are on a trip. Signing out ends it.",
+  "@endTripSignOutMessage": {
+    "description": "Sign-out during a trip."
+  },
+  "keepTravellingAction": "Keep travelling",
+  "@keepTravellingAction": {
+    "description": "End confirmation: safe choice."
+  },
+  "yesEndTripAction": "Yes, end trip",
+  "@yesEndTripAction": {
+    "description": "End confirmation: confirm."
+  },
+  "endAndSignOutAction": "End trip and sign out",
+  "@endAndSignOutAction": {
+    "description": "Sign-out during a trip: confirm."
+  },
+  "tripEndedMessage": "You ended this trip. It is saved in your recent trips.",
+  "@tripEndedMessage": {
+    "description": "After ending a real trip."
+  },
+  "practiceEndedMessage": "You ended this practice trip. It was not saved.",
+  "@practiceEndedMessage": {
+    "description": "After ending a practice trip."
+  },
+  "busLateTitle": "The bus is late",
+  "@busLateTitle": {
+    "description": "Delay screen (Figma 1:1151)."
+  },
+  "busLateMessage": "Stay at the bus stop. You can wait or choose another route.",
+  "@busLateMessage": {
+    "description": "Delay screen message."
+  },
+  "busLateShared": "Your caretaker can see this in Sarthi.",
+  "@busLateShared": {
+    "description": "Delay screen when sharing."
+  },
+  "keepWaitingAction": "Keep waiting",
+  "@keepWaitingAction": {
+    "description": "Delay screen: wait."
+  },
+  "chooseAnotherRouteAction": "Choose another route",
+  "@chooseAnotherRouteAction": {
+    "description": "Delay screen: end and choose a route."
+  },
+  "waitingTitle": "Wait at the bus stop",
+  "@waitingTitle": {
+    "description": "Waiting screen (Figma 1:1190)."
+  },
+  "waitingMessage": "Take your time. Tap when your bus arrives.",
+  "@waitingMessage": {
+    "description": "Waiting screen message."
+  },
+  "busIsHereAction": "The bus is here",
+  "@busIsHereAction": {
+    "description": "Waiting screen: back to the step."
+  },
+  "sharingTitle": "Share your journey",
+  "@sharingTitle": {
+    "description": "Sharing screen (Figma 1:1720)."
+  },
+  "sharingExplain": "While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.",
+  "@sharingExplain": {
+    "description": "Sharing screen explanation."
+  },
+  "sharingOnStatus": "Sharing is on. Your caretakers can see your journey steps.",
+  "@sharingOnStatus": {
+    "description": "Sharing on (Figma 1:1760)."
+  },
+  "sharingOffStatus": "Sharing is off. Your caretakers will not get updates about this trip.",
+  "@sharingOffStatus": {
+    "description": "Sharing off (Figma 1:1796)."
+  },
+  "turnSharingOnAction": "Turn sharing on",
+  "@turnSharingOnAction": {
+    "description": "Sharing screen."
+  },
+  "turnSharingOffAction": "Turn sharing off",
+  "@turnSharingOffAction": {
+    "description": "Sharing screen."
+  },
+  "sharingNoCaretaker": "No caretaker is linked, so nothing is shared.",
+  "@sharingNoCaretaker": {
+    "description": "Sharing screen without a caretaker."
+  },
+  "sharingPractice": "Practice trips are never shared.",
+  "@sharingPractice": {
+    "description": "Sharing screen in practice mode."
+  },
+  "backToTripAction": "Back to my trip",
+  "@backToTripAction": {
+    "description": "Returns to the journey."
+  },
+  "arrivedShared": "Your caretaker can see in Sarthi that you arrived.",
+  "@arrivedShared": {
+    "description": "Arrival when sharing."
+  },
+  "tripInProgressNotice": "You already have a trip in progress.",
+  "@tripInProgressNotice": {
+    "description": "Another trip cannot start."
+  },
+  "goToMyTripAction": "Go to my trip",
+  "@goToMyTripAction": {
+    "description": "Opens the trip in progress."
+  },
+  "journeyPausedStatus": "{name} paused the journey",
+  "@journeyPausedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyDelayedStatus": "{name} said the bus is late",
+  "@journeyDelayedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyEndedStatus": "{name} ended the journey early",
+  "@journeyEndedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyArrivedStatus": "{name} said they arrived at {place}",
+  "@journeyArrivedStatus": {
+    "description": "C06/C08 status.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "journeyConfirmedNote": "Steps are marked when {name} taps them. Sarthi does not track location.",
+  "@journeyConfirmedNote": {
+    "description": "C08: progress is traveller-confirmed.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.",
+  "@sharingBeforeStartOn": {
+    "description": "J02: sharing status before starting (FD40)."
   }
 }

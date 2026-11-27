@@ -1,7 +1,25 @@
+/// Where a shared journey stands, as the traveller reported it.
+enum JourneyStatus {
+  active,
+  paused,
+
+  /// The traveller said the bus is late.
+  delayed,
+
+  /// The traveller ended the journey before arriving.
+  ended,
+
+  /// The traveller confirmed the last step.
+  arrived;
+
+  bool get isFinal => this == ended || this == arrived;
+}
+
 /// The latest known state of a traveller's journey, as reported by the
 /// journey screens (3G) and the backend. It is a snapshot, not a live feed:
 /// [updatedAt] says when it was true, and screens must not present an old
-/// snapshot as current.
+/// snapshot as current. Steps are marked when the traveller taps them; the
+/// app does not track location.
 class JourneySnapshot {
   const JourneySnapshot({
     required this.id,
@@ -10,6 +28,7 @@ class JourneySnapshot {
     required this.steps,
     required this.currentStep,
     required this.updatedAt,
+    this.status = JourneyStatus.active,
   });
 
   final String id;
@@ -22,11 +41,15 @@ class JourneySnapshot {
   /// Index into [steps] of the step the traveller is on.
   final int currentStep;
   final DateTime updatedAt;
+  final JourneyStatus status;
 
   /// After this long without an update, the snapshot may be out of date.
   static const staleAfter = Duration(minutes: 10);
 
-  bool isStale(DateTime now) => now.difference(updatedAt) > staleAfter;
+  /// Only an unfinished journey can go out of date; an ended or arrived one
+  /// is final.
+  bool isStale(DateTime now) =>
+      !status.isFinal && now.difference(updatedAt) > staleAfter;
 }
 
 /// Where one step stands, shown in words and with an icon, never by colour

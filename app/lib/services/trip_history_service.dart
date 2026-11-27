@@ -12,14 +12,19 @@ class TripsAccessDeniedException implements Exception {
 }
 
 /// Finished trips of one traveller, newest first. Trips are recorded by the
-/// journey screens (3G) and the backend; this interface only reads them.
+/// journey screens (3G.3) and the backend.
 /// Travellers read their own trips; caretakers read a linked traveller's
 /// trips from the same records, with the link checked on every call.
 abstract interface class TripHistoryService {
   Future<List<TripRecord>> recentTrips(String travellerId);
 
+  /// Shared trips only (see `TripRecord.shared`).
   Future<List<TripRecord>> tripsForCaretaker({
     required String caretakerId,
     required String travellerId,
   });
+
+  /// Saves a finished journey once: false when a trip with this id already
+  /// exists, so one journey never makes two records.
+  Future<bool> record(String travellerId, TripRecord trip);
 }

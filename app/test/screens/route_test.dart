@@ -198,8 +198,13 @@ void main() {
       await tapVisible(tester, find.byKey(const Key('start-trip')));
       expect(find.text('Walk to the bus stop'), findsOneWidget);
       expect(find.text('STEP 1 OF 4'), findsOneWidget);
-      // Back from the first step leaves the journey for J02.
+      // Leaving from the first step asks first, then shows Trip ended.
       await systemBack(tester);
+      await tapVisible(tester, find.byKey(const Key('confirm-end-trip')));
+      expect(find.text('Trip ended'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const Key('ended-home')));
+      go(tester, AppRoutePaths.travellerRoute('t1-centre', 'easy'));
+      await tester.pumpAndSettle();
       await tapVisible(tester, find.byKey(const Key('change-route')));
       expect(find.byType(RouteChoiceScreen), findsOneWidget);
     });

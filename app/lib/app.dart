@@ -23,6 +23,7 @@ import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
 import 'services/caretaker_link_service.dart';
 import 'services/journey_monitor_service.dart';
+import 'services/journey_reporter.dart';
 import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
@@ -101,7 +102,14 @@ class _SarthiAppState extends State<SarthiApp> {
   late final RouteService _routeService =
       widget.routeService ?? MockRouteService();
   late final SessionState _session = SessionState();
-  late final JourneyState _journey = JourneyState(_session);
+  late final JourneyState _journey = JourneyState(
+    _session,
+    reporter: JourneyReporter(
+      journeys: _journeyMonitorService,
+      alerts: _alertService,
+      trips: _tripHistoryService,
+    ),
+  );
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
     initialLocation: widget.initialLocation,

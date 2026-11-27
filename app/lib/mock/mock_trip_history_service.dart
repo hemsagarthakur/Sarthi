@@ -5,9 +5,10 @@ import 'link_check.dart';
 
 /// TEMPORARY in-memory trip history, kept per traveller id (FD8).
 ///
-/// Empty by default: no journeys exist until 3G, and finished trips are
-/// never invented. Tests pass [trips] to exercise the screens. Travellers
-/// and caretakers read the same records; caretaker reads need [links].
+/// Empty by default: only finished real journeys are recorded (3G.3), and
+/// trips are never invented. Tests pass [trips] as fixtures. Travellers and
+/// caretakers read the same records; caretaker reads need [links] and see
+/// shared trips only.
 class MockTripHistoryService implements TripHistoryService {
   MockTripHistoryService({
     Map<String, List<TripRecord>> trips = const {},
@@ -35,6 +36,16 @@ class MockTripHistoryService implements TripHistoryService {
     if (!await isLinked(links, caretakerId, travellerId)) {
       throw const TripsAccessDeniedException();
     }
-    return recentTrips(travellerId);
+    return List.unmodifiable(
+      (await recentTrips(travellerId)).where((t) => t.shared),
+    );
+  }
+
+  @override
+  Future<bool> record(String travellerId, TripRecord trip) async {
+    final trips = _trips.putIfAbsent(travellerId, () => []);
+    if (trips.any((t) => t.id == trip.id)) return false;
+    trips.add(trip);
+    return true;
   }
 }
