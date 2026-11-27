@@ -590,4 +590,36 @@ The contracts and independent verification commands are recorded in
 `backend/PROFILE_LINKING_API.md`. No schema migration, dependency, automated
 test suite, Flutter file or frontend worktree change belongs to this checkpoint.
 Phase 5 is **Implemented — automated verification and Flutter integration
-pending**, not Completed. Phase 6 was not started.
+pending**, not Completed.
+
+Phase 6 backend implementation was authorized and completed on 27/11/2026,
+but the phase remains open against its verification gate. Travellers can
+create, list, search, update and softly remove their own destinations; an
+actively linked caretaker may perform the same operation only for the explicit
+traveller scope. Mutation transactions lock and recheck the exact relationship.
+Removal retires or deactivates affected route discovery but preserves the
+destination, route version and ordered steps required by existing journeys.
+
+Migration 017 adds the single approved `place_requests` table. A request targets
+one `traveller_caretaker_link_id`; only that caretaker may list or fulfil it.
+Fulfilment rechecks the active link, creates the destination and transitions the
+request exactly once in one transaction. A traveller may cancel a pending
+request. Unlinking cancels every unresolved request for that relationship in
+the unlink transaction, while history remains and a later relink cannot
+reactivate it.
+
+The route endpoints are read-only. They require explicit origin, destination
+and authorized traveller scope, and return only active `verified` versions
+whose endpoints remain active. Draft, inactive and retired versions remain
+concealed, including all four fictional Phase 2.3 seed routes. Nullable stored
+estimates and ordered bilingual steps are returned without synthesis. When no
+verified route exists the list succeeds with an empty result; no live schedule,
+availability or transport claim is fabricated.
+
+The contract and independent verification sequence are recorded in
+`backend/DESTINATION_ROUTE_API.md`. The isolated migration runner applied 017,
+bringing the local ledger to 17 entries. Only non-test syntax/module-load and
+essential migration checks were performed. No external API, dependency,
+automated suite, Flutter file or frontend worktree changed. Phase 6 is
+**Implemented — automated verification and Flutter integration pending**, not
+Completed. Phase 7 was not started.

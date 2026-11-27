@@ -595,9 +595,9 @@ timestamps. Rotation retains the old hash as revoked; reuse revokes the whole
 family. At most five unrevoked, unexpired families may exist per user, enforced
 transactionally by the service.
 
-## Optional future tables (continued)
+## Phase 6 destination extension
 
-### `place_requests` (future, Phase 6)
+### `place_requests` (implemented, Phase 6)
 
 **Purpose:** Records a traveller asking linked caretakers to add a familiar
 place, matching screens N01–N03 without treating an alert as place data.
@@ -606,23 +606,35 @@ place, matching screens N01–N03 without treating an alert as place data.
 |---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | Not null | Primary key. |
 | `traveller_id` | `BIGINT UNSIGNED` | Not null | FK to requesting traveller. |
+| `traveller_caretaker_link_id` | `BIGINT UNSIGNED` | Not null | Composite FK identifying the one targeted caretaker relationship. |
 | `requested_by_user_id` | `BIGINT UNSIGNED` | Not null | FK; must equal traveller. |
 | `request_text` | `VARCHAR(255)` | Not null | Short plain-language place request. |
 | `status` | `ENUM('pending','fulfilled','cancelled')` | `'pending'` | Request lifecycle. |
 | `fulfilled_by_user_id` | `BIGINT UNSIGNED` | Null | FK to authorized caretaker. |
 | `fulfilled_place_id` | `BIGINT UNSIGNED` | Null | FK to created `places.id`. |
-| `created_at` | `DATETIME(6)` | Not null | Request time. |
+| `created_at` | `DATETIME(6)` | Not null, no default | UTC request time supplied by the service. |
 | `fulfilled_at` | `DATETIME(6)` | Null | Fulfilment time. |
-| `updated_at` | `DATETIME(6)` | Not null | Latest state change. |
+| `cancelled_at` | `DATETIME(6)` | Null | Traveller cancellation or link-unlink time. |
+| `cancellation_reason` | `ENUM('traveller_cancelled','link_unlinked')` | Null | Required only for cancelled requests. |
+| `updated_at` | `DATETIME(6)` | Not null, no default | Latest UTC state change supplied by the service. |
 
-**Relationships and cardinality:** One traveller may submit many requests; one
-fulfilled request points to at most one place.
+**Relationships and cardinality:** One traveller may submit many requests; each
+targets one approved relationship and one fulfilled request points to exactly
+one created place.
 
 **Constraints and indexes:** Primary/FKs; `CHECK (requested_by_user_id =
-traveller_id)`; composite FK `(fulfilled_place_id, traveller_id) -> places (id,
-traveller_id)` when fulfilled; state/timestamp consistency; and
-`idx_place_requests_traveller_status (traveller_id, status, created_at)`. The
-service must confirm the fulfiller has an active approved link at fulfilment.
+traveller_id)`; composite FK `(traveller_caretaker_link_id, traveller_id) ->
+traveller_caretaker_links (id, traveller_id)`; composite FK
+`(fulfilled_place_id, traveller_id) -> places (id, traveller_id)` when
+fulfilled; non-empty request text; and a full pending/fulfilled/cancelled
+state/timestamp/actor check. Indexes scope history by traveller/status and
+target link/status, with actor and fulfilled-place indexes. The service locks
+and rechecks the exact active link during creation/fulfilment. Unlink closes
+pending rows with `link_unlinked`; traveller cancellation uses
+`traveller_cancelled`. Neither path deletes history, and re-linking never
+reactivates a cancelled row.
+
+## Optional future tables (continued)
 
 ### `journey_locations` (future, Phase 8; ephemeral)
 

@@ -1,11 +1,11 @@
 # Backend architecture and API conventions
 
-Status: **Phase 2 foundation finalized; Phase 4 authentication and Phase 5
-profiles/linking implemented**
+Status: **Phase 2 foundation finalized; Phase 4 authentication, Phase 5
+profiles/linking and Phase 6 destinations/routes implemented**
 
-This document defines the required boundary for future Sarthi backend features.
-It describes how new code must fit the existing Express, mysql2 and MySQL
-foundation; it does not claim that authentication or any feature API exists.
+This document defines the required boundary for Sarthi backend features. It
+describes how code fits the existing Express, mysql2 and MySQL foundation; the
+implemented contracts are documented separately in the feature API files.
 
 ## Layering
 
@@ -152,6 +152,11 @@ small, immutable administrative list and must be documented with that feature.
   analytics and backups.
 - Prototype and Phase 2.3 seed routes remain inactive drafts until real route
   provenance has been verified through a separately approved workflow.
+- Destination removal is soft. It may retire or deactivate route discovery but
+  must retain route versions and ordered steps referenced by existing journeys.
+- A place request targets exactly one relationship. Only that active linked
+  caretaker may view or fulfil it; unlinking cancels pending requests without
+  deleting history or allowing a later relink to reactivate them.
 
 ## Phase 4 policy boundary
 
@@ -180,7 +185,9 @@ Phase 4 implements the authentication-specific validator, repository, service,
 controllers, middleware and endpoints. Phase 5 applies the same layers to
 self-profile/preferences and transactional account linking, including
 role/participant scoping, row locks, bounded keyset lists and atomic unlink
-consent revocation. Place, route, journey and all later feature endpoints remain
-unimplemented. Automated verification and Flutter integration are pending for
-both implemented phases and must not be reported as passed from implementation
-alone.
+consent revocation. Phase 6 applies them to scoped destination CRUD, targeted
+place requests and read-only approved-route discovery; its queries never expose
+draft, inactive or retired versions or fabricate transport data. Journey
+execution and all later feature endpoints remain unimplemented. Automated
+verification and Flutter integration are pending for Phases 4–6 and must not
+be reported as passed from implementation alone.

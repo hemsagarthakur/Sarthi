@@ -11,13 +11,16 @@ verification and Flutter integration remain pending.
 Phase 5 adds authenticated self-profile/preferences and traveller–caretaker
 linking APIs. Its automated verification and Flutter integration also remain
 pending.
+Phase 6 adds authenticated destination management, targeted place requests
+and read-only discovery of approved active route versions. Its automated
+verification and Flutter integration remain pending.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
 controllers, services, repositories, responses, errors, ownership, pagination,
 transactions, privacy and Phase 4 authentication prerequisites. It documents
-the conventions followed by the implemented authentication feature. Travel
-domain endpoints remain future work.
+the conventions followed by the implemented authentication, linking and
+destination/route features. Journey execution remains future work.
 
 ## Requirements and conventions
 
@@ -162,10 +165,10 @@ npm run migrate:verify
 `migrate:status` is read-only and stops on unknown tables, unknown/duplicate
 migration records, checksum changes, missing tracked tables, untracked partial
 tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
-the `_schema_migrations` ledger when the database is empty, and applies the 16
+the `_schema_migrations` ledger when the database is empty, and applies the 17
 ordered files in `database/migrations/`. Re-running it skips all recorded
 versions. The runner now supports ordered `ALTER TABLE` migrations and more
-than one migration per target table. `migrate:verify` requires all 16 versions,
+than one migration per target table. `migrate:verify` requires all 17 versions,
 verifies file and current live-schema checksums, inspects structural counts and
 checks that `sarthi_app@127.0.0.1` still has only DML privileges. Existing
 application data is permitted; use `seed:verify` separately for the expected
@@ -191,7 +194,7 @@ npm run seed:verify
 
 Both commands load only ignored `backend/.env` and therefore must authenticate
 as `sarthi_app` against `sarthi`. They refuse non-development environments and
-require the exact 16-file migration ledger. `seed` inserts the fixture in one
+require the exact 17-file migration ledger. `seed` inserts the fixture in one
 transaction; `seed:verify` performs the same stable-key and field checks without
 inserting. A normal rerun reports 47 existing and zero inserted records.
 
@@ -347,6 +350,64 @@ rate-limit `Retry-After`, minimal counterpart fields and `no-store` responses.
 These commands create or update local development records and were not run in
 this implementation checkpoint.
 
+## Destinations and transport routes API
+
+Phase 6 implements authenticated endpoints under `/api/destinations`,
+`/api/destination-requests` and `/api/routes`. The complete request/response,
+role, pagination and error contract is in
+[DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md).
+
+Travellers manage only their own active saved destinations. A caretaker must
+name a traveller and hold that exact active relationship; mutation transactions
+lock and recheck the relationship. Removal is soft: it retires or deactivates
+discoverable route versions while preserving destination, route and ordered
+step rows needed by existing journey history.
+
+A traveller may send a place request to one specific active relationship.
+Only that caretaker can list or fulfil it. Fulfilment rechecks the relationship,
+creates the destination and transitions the request once in a single
+transaction. Unlinking cancels unresolved requests for that relationship while
+retaining their history; relinking never reopens them.
+
+Route endpoints are intentionally read-only. They return only active,
+`verified` versions whose origin and destination are active and whose explicit
+traveller scope is authorized. Draft, inactive and retired versions are never
+returned. The existing fictional seed routes remain inactive drafts, so a
+local route-options request normally returns a valid empty list. The server
+does not synthesize travel times, schedules, availability, coordinates or
+transport claims.
+
+Independent verification can be performed with disposable Phase 4 accounts
+and a Phase 5 active link. Keep tokens and identifiers in private local files:
+
+```bash
+npm run migrate:status
+npm start
+
+curl -i -X POST http://127.0.0.1:3000/api/destinations \
+  -H 'Authorization: Bearer <traveller-access-token>' \
+  -H 'Content-Type: application/json' --data @/path/to/private-destination.json
+curl -i 'http://127.0.0.1:3000/api/destinations/search?q=library&limit=20' \
+  -H 'Authorization: Bearer <traveller-access-token>'
+curl -i -X POST http://127.0.0.1:3000/api/destination-requests \
+  -H 'Authorization: Bearer <traveller-access-token>' \
+  -H 'Content-Type: application/json' --data @/path/to/private-place-request.json
+curl -i -X POST \
+  http://127.0.0.1:3000/api/destination-requests/<request-id>/fulfill \
+  -H 'Authorization: Bearer <targeted-caretaker-access-token>' \
+  -H 'Content-Type: application/json' --data @/path/to/private-destination.json
+curl -i \
+  'http://127.0.0.1:3000/api/routes?originPlaceId=<id>&destinationPlaceId=<id>' \
+  -H 'Authorization: Bearer <traveller-access-token>'
+```
+
+Also verify that another caretaker cannot see or fulfil the request, a
+cancelled request cannot be fulfilled, unlinking cancels pending requests,
+relinking does not reactivate them, destination removal hides affected routes
+without deleting their steps, and the route list is empty rather than
+fabricated when no verified version exists. These commands mutate local
+development data and were not run in this implementation checkpoint.
+
 ## API response and error convention
 
 Successful responses use `{ "success": true, "message": "..." }` plus only
@@ -356,8 +417,9 @@ and exact JSON contract. Errors use
 Foundation errors include 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
 `PAYLOAD_TOO_LARGE`, and 500 `INTERNAL_SERVER_ERROR`. Authentication-specific
 statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md); profile and
-linking codes are defined in
-[PROFILE_LINKING_API.md](PROFILE_LINKING_API.md). Handlers can
+linking codes are defined in [PROFILE_LINKING_API.md](PROFILE_LINKING_API.md);
+destination and route codes are defined in
+[DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md). Handlers can
 throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
 arguments normalize to a generic 500. Unexpected exceptions never send their
 message or stack to the client. The server logs only a generic marker for

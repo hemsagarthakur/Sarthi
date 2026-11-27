@@ -819,3 +819,73 @@ Reason: Local controls meet prototype development needs without overstating
 deployment protection or unperformed acceptance evidence.
 Effect on users: Basic local abuse is bounded, while project records clearly
 identify the work required before public use and Phase 5 completion.
+
+### D56 — Scope destination management through ownership or an active link
+Date: 27/11/2026
+Decision: Let travellers manage only their own saved destinations and require
+caretakers to provide the traveller ID and hold the exact active relationship.
+Recheck and lock that link within every caretaker mutation. Accept only a name
+and optional address in Phase 6; defer coordinates and images. Search only the
+authorized active destination set with bounded keyset pagination.
+Options considered: Global place search, trusting a traveller ID, accepting
+unverified coordinates or implementing maps prematurely.
+Reason: The approved workflow is a private familiar-place list, not a public
+geocoder, and caretaker access is relationship-derived rather than ID-derived.
+Effect on users: Travellers and their chosen caretakers can manage familiar
+places without exposing another traveller's records or implying map accuracy.
+
+### D57 — Target each place request to one retained relationship
+Date: 27/11/2026
+Decision: Add the approved `place_requests` table with
+`traveller_caretaker_link_id`. Only the targeted caretaker may see or fulfil a
+request, and the active relationship is locked and rechecked during fulfilment.
+Create the destination and terminal fulfilled state in one transaction. Cancel
+pending requests on traveller action or unlink, retain their history and never
+reactivate them after relinking.
+Options considered: Broadcasting to all caretakers, deleting requests on
+unlink, reusing a request after relink or creating a destination before the
+state transition is protected.
+Reason: A targeted request makes responsibility and authorization explicit;
+terminal historical states prevent duplicate or stale fulfilment.
+Effect on users: Only the selected trusted caretaker can act, and ending the
+relationship immediately ends unresolved work without erasing the record.
+
+### D58 — Soft-remove destinations and preserve journey navigation inputs
+Date: 27/11/2026
+Decision: Mark a removed destination inactive. In the same transaction,
+deactivate draft route versions and retire verified versions that reference it,
+but never delete destination, route or ordered-step rows required by an existing
+journey. Hide removed destinations and affected versions from future discovery.
+Options considered: Hard deletion, cascading route deletion or continuing to
+offer a route whose endpoint is no longer active.
+Reason: Current discovery must respect removal while journey history must remain
+internally coherent and auditable.
+Effect on users: Removed places stop appearing for new planning without making
+past or in-progress journey instructions disappear.
+
+### D59 — Keep Phase 6 route access read-only and provenance-gated
+Date: 27/11/2026
+Decision: Expose only active `verified` route versions with active endpoints,
+an explicit authorized traveller scope and ordered bilingual steps. Return the
+stored nullable estimates and existing `easiest`, `fastest` or `less_walking`
+type without synthesis. Return a successful empty list when none qualify.
+Defer publishing, verification and external routing/transport integration.
+Options considered: Showing seeded drafts, treating inactive data as a
+fallback, inventing estimates or adding an unapproved publication endpoint.
+Reason: The prototype fixture is explicitly fictional and the project requires
+transport information to be verified before presentation as live data.
+Effect on users: The API never disguises demonstration routes as trustworthy;
+clients can present an honest unavailable state.
+
+### D60 — Record Phase 6 as implemented until verification completes
+Date: 27/11/2026
+Decision: Apply only migration 017 and perform non-test syntax/module-load and
+essential migration checks. Record Phase 6 as Implemented, not Completed, until
+automated authorization/concurrency tests and Flutter integration satisfy its
+acceptance gate.
+Options considered: Running prohibited automated suites or marking code-only
+implementation as complete.
+Reason: The checkpoint explicitly separates implementation from later
+verification and frontend integration.
+Effect on users: Project records distinguish available backend code from
+verified end-to-end destination and route behavior.

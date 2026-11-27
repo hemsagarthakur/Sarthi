@@ -75,11 +75,13 @@ development seeds and data access, and Phase 2.4 finalized the architecture
 contract. Phase 4 backend implementation now provides registration, login,
 refresh rotation, logout, all-session logout and authenticated-user APIs. The
 Phase 5 backend now provides authenticated self-profile/preferences and
-traveller–caretaker linking APIs. Both phases remain pending automated
-verification and Flutter integration and are therefore not marked Completed.
-The
+traveller–caretaker linking APIs. Phase 6 now provides scoped saved-destination
+management, targeted caretaker place requests and read-only verified-route
+discovery. Phases 4–6 remain pending automated verification and Flutter
+integration and are therefore not marked Completed. The
 local `sarthi` database contains the 13 approved essential tables, the new
-authentication refresh-session table, its 16-entry migration ledger and 47
+authentication refresh-session and targeted place-request tables, its 17-entry
+migration ledger and 47
 clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
 Phase 3
@@ -94,8 +96,9 @@ Realme RMX3471 in 1F.2.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
-No merged Figma screen, live route data, place/route/journey/GPS API or realtime
-feature is claimed. Future backend features must follow
+No merged Figma screen, live route data, journey/GPS API or realtime feature is
+claimed. Phase 6 never exposes the draft demonstration routes or fabricates
+transport information. Future backend features must follow
 [`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md).
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
@@ -144,7 +147,7 @@ The detailed phase scope and verification gates are in
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Implemented (automated verification and Flutter integration pending) |
 | 5 | Profiles and account linking | Implemented (automated verification and Flutter integration pending) |
-| 6 | Destinations and route management | Pending |
+| 6 | Destinations and route management | Implemented (automated verification and Flutter integration pending) |
 | 7 | Step-by-step journey navigation | Pending |
 | 8 | GPS and real-time caretaker monitoring | Pending |
 | 9 | Safety and emergency assistance | Pending |
@@ -820,7 +823,39 @@ limits are in-memory for local development only; persistent distributed limits
 and trusted proxy handling are production prerequisites. No dependency or
 schema migration was added, no automated suite ran and no Flutter file changed.
 Phase 5 is **Implemented**, not Completed, until verification and frontend
-integration pass. Phase 6 was not started.
+integration pass.
+
+### Phase 6 destinations and route management backend (27/11/2026)
+
+Phase 6 implements authenticated saved-destination create/list/search/update/
+remove operations for travellers and their actively linked caretakers. Every
+caretaker operation is scoped to the specified traveller and relationship;
+mutations lock and recheck the link. Removal is soft and retires or deactivates
+affected route discovery without deleting the route or ordered bilingual steps
+needed by historical journeys.
+
+The approved migration 017 adds targeted place requests. A traveller chooses
+one `traveller_caretaker_link_id`; only that caretaker may list or fulfil the
+request. Fulfilment rechecks the active relationship, creates the destination
+and makes the request terminal in one transaction. Traveller cancellation and
+automatic unlink cancellation preserve history, and relinking cannot reopen a
+cancelled request.
+
+Route endpoints are read-only and return only active, approved/verified route
+versions between explicitly supplied active destinations in the authorized
+traveller scope. Route types use the existing `easiest`, `fastest` and
+`less_walking` values. Stored nullable estimates and ordered English/Nepali
+steps are returned as-is; drafts, inactive/retired versions, schedules,
+availability and invented transport data are never exposed. No available
+verified route is a successful empty result.
+
+The complete Flutter-facing contract and independent verification commands are
+in [`backend/DESTINATION_ROUTE_API.md`](backend/DESTINATION_ROUTE_API.md).
+Migration 017 was applied through the isolated administrative runner, leaving
+17 ledger entries and the restricted runtime privileges unchanged. No external
+service, dependency, automated suite or Flutter file was added or run. Phase 6
+is **Implemented**, not Completed, until automated verification and frontend
+integration pass. Phase 7 was not started.
 
 ## Basic development instructions
 

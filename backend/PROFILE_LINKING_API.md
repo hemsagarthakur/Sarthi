@@ -281,18 +281,21 @@ Success: HTTP 200.
     "id": "12",
     "status": "unlinked",
     "revokedConsentCount": 2,
+    "cancelledPlaceRequestCount": 1,
     "linkingGrantsJourneySharing": false,
     "linkingGrantsLocationSharing": false
   }
 }
 ```
 
-The relationship and every active `journey_progress` or `live_location`
-consent for it are revoked atomically. Consent rows record `link_unlinked` and
-the unlinking user. Requests, relationship history and consent intervals are
-retained. No raw GPS table exists in Phase 5. Re-linking later does not restore
-consent. A non-participant receives HTTP 404 `LINK_NOT_FOUND`; an already
-inactive relationship returns HTTP 409 `LINK_NOT_ACTIVE`.
+The relationship, every active `journey_progress` or `live_location` consent,
+and every pending targeted place request are revoked/cancelled atomically.
+Consent rows record `link_unlinked`; place requests record the same lifecycle
+reason and remain as history. Link requests, relationship history and consent
+intervals are retained. No raw GPS table exists in Phase 5. Re-linking later
+does not restore consent or cancelled place requests. A non-participant receives
+HTTP 404 `LINK_NOT_FOUND`; an already inactive relationship returns HTTP 409
+`LINK_NOT_ACTIVE`.
 
 ## Production limitations
 

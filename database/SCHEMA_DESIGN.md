@@ -63,7 +63,6 @@ These are documented but excluded from the Phase 2.2 essential migration:
 | Table | Earliest phase | Reason for deferral |
 |---|---|---|
 | `verification_tokens` | Future production registration/recovery | Email/mobile verification and password recovery remain deferred until a real delivery channel is selected. |
-| `place_requests` | Phase 6 | The traveller request flow is required, but place-management behavior and notification delivery are implemented later. |
 | `journey_locations` | Phase 8 | GPS, Android permissions and real-time delivery are later-phase features; the table must remain ephemeral when introduced. |
 
 No general audit log, push-token table, SMS-delivery table, map-tile cache or
@@ -106,17 +105,43 @@ erDiagram
     USERS ||--o{ VERIFICATION_TOKENS : may_receive
     USERS ||--o{ AUTH_REFRESH_SESSIONS : may_hold
     USERS ||--o{ PLACE_REQUESTS : may_submit
+    TRAVELLER_CARETAKER_LINKS ||--o{ PLACE_REQUESTS : targets
     PLACES ||--o{ PLACE_REQUESTS : may_fulfil
     JOURNEYS ||--o{ JOURNEY_LOCATIONS : temporarily_contains
 ```
 
 Future entities are shown so their relationship to the approved core is
-visible. `AUTH_REFRESH_SESSIONS` is now implemented by Phase 4; the other
-future entities remain absent.
+visible. `AUTH_REFRESH_SESSIONS` is implemented by Phase 4 and
+`PLACE_REQUESTS` by Phase 6; verification tokens and journey locations remain
+absent.
 
 Every optional table has foreign keys only to essential parents. No essential
 table has a foreign key to an optional table, so deferral does not make the
 13-table essential migration structurally incomplete.
+
+## Phase 6 destinations and route-management evolution
+
+Phase 6 adds the approved `place_requests` table through migration 017. Each
+request targets exactly one retained `traveller_caretaker_links` row, not every
+caretaker linked to the traveller. Only the traveller creates/cancels it and
+only the link's caretaker may view/fulfil it while that relationship is active.
+Fulfilment rechecks and locks the link and request, creates the destination and
+closes the request in one transaction. Unlinking cancels pending requests with
+reason `link_unlinked`; re-linking never changes those historical rows.
+
+Destination APIs accept name and optional address only. Coordinates and managed
+images remain deferred until their provenance/storage workflows exist.
+Travellers manage only their records; caretaker reads/writes lock or query the
+exact active relationship. Removal is a soft state change. It retires verified
+routes and deactivates draft routes that reference the place without deleting
+route rows or ordered steps, so an existing journey retains its historical
+navigation input.
+
+Phase 6 route APIs are read-only. They expose only active `verified` versions
+whose origin and destination remain active, with provenance, nullable estimates
+and ordered bilingual instructions. Draft demonstration routes are never
+returned. If no verified easiest/fastest/less-walking option exists, the API
+returns an empty result and never synthesizes transport data.
 
 ## Phase 4 authentication evolution
 

@@ -29,10 +29,10 @@ const EXPECTED_MIGRATIONS = [
   ['014', '014_separate_user_activation.sql', 'users', 'alter'],
   ['015', '015_create_auth_refresh_sessions.sql', 'auth_refresh_sessions', 'create'],
   ['016', '016_require_refresh_session_created_at.sql', 'auth_refresh_sessions', 'alter'],
+  ['017', '017_create_place_requests.sql', 'place_requests', 'create'],
 ];
 const DEFERRED_TABLES = new Set([
   'verification_tokens',
-  'place_requests',
   'journey_locations',
 ]);
 

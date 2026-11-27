@@ -353,8 +353,20 @@ async function revokeLinkConsents(linkId, userId, connection) {
   );
 }
 
+async function cancelPendingPlaceRequestsForLink(linkId, connection) {
+  return query(
+    `UPDATE place_requests
+        SET status = 'cancelled', cancelled_at = UTC_TIMESTAMP(6),
+            cancellation_reason = 'link_unlinked', updated_at = UTC_TIMESTAMP(6)
+      WHERE traveller_caretaker_link_id = ? AND status = 'pending'`,
+    [linkId],
+    connection,
+  );
+}
+
 module.exports = {
   approveRequest,
+  cancelPendingPlaceRequestsForLink,
   cancelRequest,
   consumeLinkCode,
   createLink,

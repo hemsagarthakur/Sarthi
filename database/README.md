@@ -45,6 +45,15 @@ revocation. Existing request, relationship and consent rows are retained.
 Phase 5 is **Implemented**, with automated verification and Flutter integration
 pending.
 
+Phase 6 adds migration 017 for targeted `place_requests`. Each request belongs
+to one traveller and one exact traveller–caretaker relationship; fulfilment
+creates one saved destination, while traveller cancellation or unlinking keeps
+the historical row in a terminal state. The local database now has 15
+application tables and 17 migration-ledger records. Destination removal is
+soft, and route/step rows remain available to historical journeys. The
+destination/route backend is **Implemented**, with automated verification and
+Flutter integration pending.
+
 ## Development demonstration seeds
 
 The organized fixture and its scope notes are in `seeds/`. From `backend/`, run:
@@ -113,7 +122,8 @@ and requests are verified by `npm run seed:verify` without displaying hashes.
 ## Versioned migrations
 
 The `migrations/` directory contains the 13 original forward-only table
-migrations followed by the three approved Phase 4 authentication migrations.
+migrations, three approved Phase 4 authentication migrations and the approved
+Phase 6 targeted-place-request migration.
 From `backend/`, use:
 
 ```bash
@@ -131,12 +141,12 @@ untracked partial DDL. `migrate` uses an advisory lock and records version,
 filename, target table, file checksum, live `SHOW CREATE TABLE` checksum and
 execution time. A recorded version is skipped on every later run.
 
-`migrate:verify` requires all 16 recorded versions, checks migration-file and
+`migrate:verify` requires all 17 recorded versions, checks migration-file and
 current live-schema checksums and rechecks the runtime account's exact DML-only
 privileges. It permits existing rows; fixture consistency remains the separate
 responsibility of `npm run seed:verify`.
 
-MySQL DDL performs implicit commits. The 16-file sequence is not atomic and the
+MySQL DDL performs implicit commits. The 17-file sequence is not atomic and the
 project intentionally has no automatic down migration. If a file fails, stop:
 do not claim rollback. Record the runner's actual table and version output and
 inspect the state before a reviewed forward recovery. The first migration 014
@@ -180,8 +190,9 @@ SHOW GRANTS FOR 'sarthi_app'@'127.0.0.1';
 ```
 
 Expected inventory: `_schema_migrations`, the 13 Phase 2 names in
-[DATA_DICTIONARY.md](DATA_DICTIONARY.md), and `auth_refresh_sessions`, with 16
-ordered ledger rows. No contact-verification/recovery table is expected.
+[DATA_DICTIONARY.md](DATA_DICTIONARY.md), `auth_refresh_sessions` and
+`place_requests`, with 17 ordered ledger rows. No contact-verification/recovery
+table is expected.
 `SHOW GRANTS` may include global `USAGE`, which grants no
 capability; the only `sarthi.*` privileges must be `SELECT`, `INSERT`, `UPDATE`
 and `DELETE`, without grant option.

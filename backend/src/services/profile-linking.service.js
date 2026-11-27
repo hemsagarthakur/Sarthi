@@ -398,10 +398,15 @@ async function unlink(linkId, userId) {
       userId,
       connection,
     );
+    const placeRequests = await repository.cancelPendingPlaceRequestsForLink(
+      linkId,
+      connection,
+    );
     return {
       id: String(linkId),
       status: 'unlinked',
       revokedConsentCount: consents.affectedRows,
+      cancelledPlaceRequestCount: placeRequests.affectedRows,
       linkingGrantsJourneySharing: false,
       linkingGrantsLocationSharing: false,
     };
