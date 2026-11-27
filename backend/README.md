@@ -3,8 +3,9 @@
 This directory contains the local Node.js and Express.js REST foundation for
 Sarthi's traveller and caregiver application. Phase 1D provides a runnable
 localhost server and automated tests; Phase 1E adds restricted MySQL
-connectivity and separate readiness reporting. Authentication, application
-tables and application APIs are not implemented.
+connectivity and separate readiness reporting. Phase 2.2 adds the approved
+application tables and a separate administrative migration command.
+Authentication, seed data and application APIs are not implemented.
 
 ## Requirements and conventions
 
@@ -30,6 +31,7 @@ tables and application APIs are not implemented.
 | `src/models/` | Domain and data models |
 | `src/validators/` | Input validation |
 | `src/utils/` | Small shared helpers |
+| `scripts/migrate-database.js` | Isolated status/apply/verify runner for versioned SQL migrations |
 | `tests/unit/` | Isolated module tests |
 | `tests/integration/` | API integration tests |
 
@@ -118,6 +120,36 @@ Connection, query or timeout failure returns HTTP 503 and
 `{"success":false,"message":"Database unavailable","code":"DATABASE_UNAVAILABLE"}`.
 Responses never include host, password, connection strings, driver details or
 stack traces. A readiness failure does not change the liveness response.
+
+## Database migrations
+
+Run migration commands from `backend/`. They use the existing mysql2 and
+dotenv dependencies, but they do not import Express configuration or the
+runtime pool. The runner parses only the ignored `database/.env.admin`, ignores
+similarly named process variables and always targets the existing `sarthi`
+database. Express continues to load only the restricted `backend/.env`.
+
+```bash
+npm run migrate:status
+npm run migrate
+npm run migrate:verify
+```
+
+`migrate:status` is read-only and stops on unknown tables, unknown/duplicate
+migration records, checksum changes, missing tracked tables, untracked partial
+tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
+the `_schema_migrations` ledger when the database is empty, and applies the 13
+ordered files in `database/migrations/`. Re-running it skips all recorded
+versions. `migrate:verify` requires all 13 versions, verifies file and live
+schema checksums, inspects structural counts, confirms every application table
+is empty and checks that `sarthi_app@127.0.0.1` still has only DML privileges.
+
+MySQL DDL causes implicit commits, so the complete migration set is not an
+atomic transaction and there is no automatic down/rollback command. Each file
+creates one table to reduce the failure boundary. If a migration fails, do not
+rerun or manually drop objects: preserve the reported state, run `npm run
+migrate:status`, inspect the table/ledger mismatch and prepare a separately
+reviewed forward recovery migration.
 
 ## API response and error convention
 
@@ -225,6 +257,6 @@ check: it uses the ignored local runtime configuration and must authenticate as
 encoding, exact restricted grants, schema table count, connection release and
 reuse, and pool shutdown. It prints only safe PASS/FAIL results and exits
 non-zero on failure. A non-zero table count is reported rather than rejected
-because Phase 2 will add application tables.
+so the command remains useful after Phase 2.2 added application tables.
 
 Do not place credentials in commands or commit the local environment file.

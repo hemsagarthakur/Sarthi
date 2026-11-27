@@ -51,7 +51,7 @@ and signed release delivery remain assigned to later phases.
 sarthi/
 ├── app/                 # Existing Flutter Android/iOS scaffold
 ├── backend/             # Initialized Node.js package and modular folders
-├── database/            # Reserved for MySQL migrations and seeds
+├── database/            # Approved schema, versioned MySQL migrations and guidance
 ├── docs/                # Assignment, design, decisions and development plan
 ├── AGENTS.md            # Project rules for AI-assisted work
 ├── CLAUDE.md            # Claude entry point and phase update rule
@@ -69,8 +69,10 @@ because variants reuse layouts.
 Phase 1 project initialization is Completed across 1A–1F. Phase 1F.3 closed
 the evidence and documentation gate on 27/11/2026 without repeating the final
 regressions already recorded in 1F.2. Phase 2 has started on `main` with the
-documentation-only 2.1 schema design, which is now approved and Completed. No
-table, migration, seed record or application API has been created. Phase 3
+approved Phase 2.1 schema design and completed Phase 2.2 migration
+implementation. The local `sarthi` database now contains the 13 approved
+essential tables plus its migration ledger; no seed record, authentication or
+application API has been created. Phase 3
 frontend work continues independently on its unmerged branch.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
@@ -81,8 +83,8 @@ and the debug build pass. The deferred physical Android checks passed on the
 Realme RMX3471 in 1F.2.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool connects to the initialized local MySQL database only
-as the restricted runtime account. No application tables, merged Figma screen
-or travel feature is claimed.
+as the restricted runtime account. Express never loads migration credentials.
+No merged Figma screen, seed data or travel API feature is claimed.
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -124,7 +126,7 @@ The detailed phase scope and verification gates are in
 | 1F.3 | Final documentation and Phase 1 completion | Completed |
 | 2 | Database and backend foundation | In Progress |
 | 2.1 | Database schema design and planning | Completed |
-| 2.2 | Migration infrastructure and schema implementation | Pending |
+| 2.2 | Migration infrastructure and schema implementation | Completed |
 | 2.3 | Seed data and database access layer | Pending |
 | 2.4 | Backend foundation finalization | Pending |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
@@ -636,7 +638,42 @@ cross-owner foreign keys, account-link/request uniqueness, one-active-journey
 enforcement and append-only consent intervals. Optional later tables depend on
 the essential core; no essential table depends on an optional table. No SQL was
 executed and no automated test was run in 2.1, as required. Phase 2.1 is
-**Completed**. Phase 2.2 remains Pending and requires a separate instruction.
+**Completed**.
+
+### Phase 2.2 migration infrastructure and schema implementation (27/11/2026)
+
+Phase 2.2 added 13 ordered, forward-only SQL migrations under
+[`database/migrations/`](database/migrations/) and an isolated migration runner
+at [`backend/scripts/migrate-database.js`](backend/scripts/migrate-database.js).
+The runner parses only the ignored `database/.env.admin`, hard-codes the target
+database as `sarthi`, uses the existing mysql2 dependency, acquires an advisory
+lock and records file plus live-schema checksums in `_schema_migrations`.
+Express and its runtime pool continue to load only `backend/.env`.
+
+Credential-safe preflight confirmed the expected empty `sarthi` schema using
+`utf8mb4_0900_ai_ci`. The migrations then created exactly the approved tables:
+`users`, `user_preferences`, `link_codes`, `link_requests`,
+`traveller_caretaker_links`, `places`, `routes`, `route_steps`, `journeys`,
+`journey_events`, `journey_sharing_consents`, `alerts` and
+`alert_recipients`. No deferred table or data row was created.
+
+`npm run migrate:verify` confirmed 13 migration records and essential tables,
+matching migration/live-schema checksums, 137 columns, 70 indexes, 30 foreign
+keys, 30 check constraints, zero seed/application rows and the unchanged
+restricted runtime grants (`SELECT`, `INSERT`, `UPDATE`, `DELETE`; no grant
+option). A second `npm run migrate` performed no DDL, proving duplicate
+execution prevention.
+
+MySQL DDL uses implicit commits. Migrations are intentionally one table per
+file, but the full set is not an atomic transaction and has no automatic down
+operation. On any future failure, stop immediately, run `npm run
+migrate:status`, inspect the reported tables/ledger, and resolve the actual
+partial state through a separately reviewed migration—never claim an automatic
+rollback.
+
+Phase 2.2 is **Completed**. No dependency, seed, authentication, application
+API, automated test suite or Flutter file changed. Phase 2.3 remains Pending
+and was not started.
 
 ## Basic development instructions
 

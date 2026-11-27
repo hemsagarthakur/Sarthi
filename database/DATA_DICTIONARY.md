@@ -11,8 +11,10 @@ This dictionary defines every table proposed by
 ## Conventions
 
 - Primary keys use `BIGINT UNSIGNED AUTO_INCREMENT` unless stated otherwise.
-- Timestamps use `DATETIME(6)` in UTC. `created_at` and `updated_at` are set by
-  the database access layer or migration defaults agreed in Phase 2.2.
+- Timestamps use `DATETIME(6)` in UTC. Phase 2.2 gives `created_at` a
+  `CURRENT_TIMESTAMP(6)` default and gives `updated_at` that default plus
+  `ON UPDATE CURRENT_TIMESTAMP(6)`; explicit domain timestamps remain caller
+  supplied unless their table says otherwise.
 - Boolean values use `BOOLEAN` (MySQL `TINYINT(1)`) with explicit defaults.
 - Money is not in the current requirements and has no proposed field.
 - Coordinates for saved places/route landmarks are retained reference data;
@@ -159,6 +161,8 @@ relationship exists for the pair in `traveller_caretaker_links`.
   for the traveller inbox.
 - Index `idx_link_requests_caretaker_status (caretaker_id, status, requested_at)`
   for caretaker request status.
+- Index `idx_link_requests_decision_by (decision_by_traveller_id)` supports its
+  nullable foreign key.
 - The service validates `traveller` and `caretaker` roles and permits only the
   traveller to decide. Request creation also rejects a pair whose relationship
   is already active; this is a cross-table transaction rule rather than a
@@ -201,6 +205,9 @@ to many caretakers. It authorizes relationship-scoped operations, but not GPS.
   inactive requires both populated.
 - Index `idx_links_caretaker_active (caretaker_id, active, traveller_id)` and
   `idx_links_traveller_active (traveller_id, active, caretaker_id)`.
+- Index `idx_links_request_pair (latest_approved_request_id, traveller_id,
+  caretaker_id)` supports the composite approval FK; `idx_links_unlinked_by
+  (unlinked_by_user_id)` supports the nullable actor FK.
 - The approval transaction verifies that the request is approved, its users
   match this pair and their roles are correct.
 - Unlink is an update, not a delete; the service permits only either party and
@@ -236,6 +243,8 @@ be the origin or destination for many routes.
 - Coordinate check: latitude/longitude are either both null or both present;
   latitude is `-90..90`, longitude is `-180..180`.
 - Index `idx_places_traveller_active (traveller_id, active, name)`.
+- Indexes `idx_places_created_by (created_by_user_id)` and
+  `idx_places_updated_by (updated_by_user_id)` support editor FKs.
 - The service verifies creator/editor ownership or an active approved link;
   foreign keys alone cannot grant caretaker permission.
 
@@ -282,8 +291,12 @@ one origin, one destination, one or more steps and many possible journeys.
   positive estimate when present.
 - Verification check: `verified_at` is non-null for `verified`; `draft` cannot
   be used to start a journey.
+- Retired routes must have `active = FALSE`.
 - Index `idx_routes_lookup (traveller_id, origin_place_id,
   destination_place_id, active, verification_status)`.
+- Composite FK indexes `idx_routes_origin_owner (origin_place_id,
+  traveller_id)` and `idx_routes_destination_owner (destination_place_id,
+  traveller_id)`, plus `idx_routes_created_by (created_by_user_id)`.
 - Once referenced by a journey, instructions are not edited in place; retire
   and create the next version.
 
@@ -381,6 +394,8 @@ may act in many events.
 - Primary key and FKs to journey, actor and route step.
 - `UNIQUE (idempotency_key)` prevents duplicate retry events.
 - Index `idx_journey_events_timeline (journey_id, occurred_at, id)`.
+- Indexes `idx_journey_events_actor (actor_user_id)` and
+  `idx_journey_events_route_step (route_step_id)` support nullable FKs.
 - The service verifies actor ownership/authorization, event ordering and that a
   referenced step belongs to the journey's route.
 - Rows are append-only; corrections use a later valid event, not an update.
@@ -426,6 +441,10 @@ revocation creates a new interval row, preserving the prior minimal audit.
   `NULL`) but at most one active grant for each scope.
 - Index `idx_consents_link_active (traveller_caretaker_link_id,
   permission_type, active_consent_guard)` for authorization lookups.
+- Composite FK indexes `idx_consents_journey_traveller (journey_id,
+  traveller_id)` and `idx_consents_link_traveller
+  (traveller_caretaker_link_id, traveller_id)`, plus actor indexes
+  `idx_consents_granted_by` and `idx_consents_revoked_by`.
 - The service verifies the link is active and the journey is active/paused
   before granting. Live-location access is rechecked on every read/subscription.
 - For `traveller_revoked`, the revoker must be `traveller_id`. For
@@ -463,6 +482,9 @@ zero or more caretaker recipient rows.
 - `UNIQUE (id, created_by_traveller_id)` supports recipient ownership FKs.
 - State check: resolved/cancelled requires `resolved_at`; open has it null.
 - Index `idx_alerts_journey_status (journey_id, status, created_at)`.
+- Index `idx_alerts_journey_owner (journey_id, created_by_traveller_id)`
+  supports the ownership FK and `idx_alerts_route_step (route_step_id)` supports
+  the nullable step FK.
 - The service verifies traveller ownership and route-step membership; it does
   not infer successful delivery or phone contact from alert creation.
 
@@ -497,6 +519,9 @@ alerts and the approved links selected as recipients.
 - `acknowledged_at` may be set only by the caretaker on the referenced link.
 - Index `idx_alert_recipients_link_ack (traveller_caretaker_link_id,
   acknowledged_at, alert_id)`.
+- Composite FK indexes `idx_alert_recipients_alert_owner (alert_id,
+  traveller_id)` and `idx_alert_recipients_link_owner
+  (traveller_caretaker_link_id, traveller_id)`.
 - Recipient rows are retained as non-location history after unlink, but an
   inactive link grants the former caretaker no further read or update access.
 

@@ -10,7 +10,83 @@ Phase 2.1 now has an approved documentation-only schema design. See
 [SCHEMA_DESIGN.md](SCHEMA_DESIGN.md) for scope, relationships, authorization
 and deletion policy, and [DATA_DICTIONARY.md](DATA_DICTIONARY.md) for approved
 columns, keys, constraints and indexes. Phase 2.1 is **Completed**. These files
-are not migrations and have not changed the database.
+remain the design authority for the Phase 2.2 migrations.
+
+Phase 2.2 is **Completed**. The local `sarthi` database contains the 13 approved
+essential application tables and `_schema_migrations`; every application table
+is empty. No deferred table, seed data, authentication record or application
+API was created.
+
+## Versioned migrations
+
+The `migrations/` directory contains one forward-only SQL file for each
+essential table in approved foreign-key order. From `backend/`, use:
+
+```bash
+npm run migrate:status
+npm run migrate
+npm run migrate:verify
+```
+
+The runner at `backend/scripts/migrate-database.js` parses credentials only
+from the ignored `database/.env.admin`; it never loads the file into Express or
+copies values into process environment. The target database name is fixed as
+`sarthi`. `migrate:status` performs a read-only preflight and rejects unknown
+tables/records, missing tables, file checksum changes, live schema drift and
+untracked partial DDL. `migrate` uses an advisory lock and records version,
+filename, target table, file checksum, live `SHOW CREATE TABLE` checksum and
+execution time. A recorded version is skipped on every later run.
+
+`migrate:verify` requires exactly the 13 essential tables plus the ledger,
+checks all migration/file/live-schema checksums, confirms the application
+tables contain no rows and rechecks the runtime account's exact DML-only
+privileges. The completed run reported 137 columns, 70 indexes, 30 foreign
+keys and 30 check constraints.
+
+MySQL DDL performs implicit commits. The 13-file sequence is not atomic and the
+project intentionally has no automatic down migration. If a file fails, stop:
+do not drop tables or edit the ledger. Record the runner's actual table and
+version output, run the read-only status command and prepare a separately
+reviewed forward recovery migration.
+
+### Independent student verification
+
+The npm status/verify commands above print no credential. For a second,
+interactive read-only check, authenticate without placing the password on the
+command line:
+
+```bash
+mysql -h 127.0.0.1 -P 3306 -u root -p sarthi
+```
+
+Then run:
+
+```sql
+SELECT TABLE_NAME
+FROM INFORMATION_SCHEMA.TABLES
+WHERE TABLE_SCHEMA = 'sarthi'
+ORDER BY TABLE_NAME;
+
+SELECT version, name, table_name, applied_at
+FROM sarthi._schema_migrations
+ORDER BY version;
+
+SELECT CONSTRAINT_TYPE, COUNT(*) AS constraint_count
+FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS
+WHERE CONSTRAINT_SCHEMA = 'sarthi'
+  AND TABLE_NAME <> '_schema_migrations'
+GROUP BY CONSTRAINT_TYPE
+ORDER BY CONSTRAINT_TYPE;
+
+SHOW CREATE TABLE sarthi.journey_sharing_consents;
+SHOW GRANTS FOR 'sarthi_app'@'127.0.0.1';
+```
+
+Expected inventory: `_schema_migrations` plus the 13 names in
+[DATA_DICTIONARY.md](DATA_DICTIONARY.md), 13 ordered ledger rows, and no
+deferred tables. `SHOW GRANTS` may include global `USAGE`, which grants no
+capability; the only `sarthi.*` privileges must be `SELECT`, `INSERT`, `UPDATE`
+and `DELETE`, without grant option.
 
 The student manually verified MySQL 9.5.0 at `127.0.0.1:3306`, the configured
 character set and collation, the exact account host, its four schema-level
@@ -138,14 +214,15 @@ The student reported the expected non-secret results. Phase 1E.3 installed
 mysql2 3.24.6 and verified its CommonJS and promise interfaces without making
 a database connection. Phase 1E.4 added validated runtime configuration and a
 lazy reusable pool without connecting. Live connectivity and readiness
-followed in Phase 1E.5; migrations remain a future checkpoint.
+followed in Phase 1E.5; migrations were still a future checkpoint at that time.
 
 Phase 1E.5 subsequently used the rotated `sarthi_app` credential from ignored
 `backend/.env` for read-only verification. The mysql2 pool authenticated to
 MySQL 9.5.0, selected `sarthi`, returned `1`, reported the intended account,
 found no tables, reused sequential access and closed cleanly. The API now has a
 separate bounded database readiness check; liveness remains independent.
-Schema migrations, tables and application data remain unimplemented.
+That empty-schema result is historical Phase 1 evidence; Phase 2.2 has now
+created the approved schema without inserting application data.
 
 ## Repeatable runtime verification
 

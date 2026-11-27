@@ -44,7 +44,7 @@ reference, not evidence that a feature works.
 | 1F.3 — Final documentation and Phase 1 completion | Review the committed final regressions from 1F.2 and reconcile Phase 1 records without repeating verified work. | Every acceptance gate maps to recorded evidence; limitations and next phase are explicit; Phase 1 is marked Completed. |
 | 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
 | 2.1 — Database schema design and planning | Reconcile requirements; propose essential and future tables, relationships, authorization boundaries, indexes, deletion policy, Mermaid ER diagram and data dictionary. | Student accepts the documentation-only proposal and its privacy rules; no SQL, tables, seeds, APIs or tests are created/run. |
-| 2.2 — Migration infrastructure and schema implementation | Select a migration mechanism and implement the approved essential schema through an authorized migration workflow. | Forward and rollback verification matches the approved dictionary; the runtime account remains DML-only. |
+| 2.2 — Migration infrastructure and schema implementation | Select a migration mechanism and implement the approved essential schema through an authorized migration workflow. | Forward-only status/apply/verification matches the approved dictionary, reports partial DDL honestly and leaves the runtime account DML-only. |
 | 2.3 — Seed data and database access layer | Add clearly labelled non-production seed data and parameterized repositories/services for approved tables. | Deterministic seed and database checks pass; prototype routes are not represented as verified production data. |
 | 2.4 — Backend foundation finalization | Finalize validation, transactions, authorization boundaries and API contracts for the database foundation. | Backend/database tests cover validation, errors and access control without implementing later feature phases prematurely. |
 | 3 — Flutter UI foundation | Build shared accessible components and app flows from the design system. | Screens match documented IDs; semantics, contrast, scaling and widget tests reviewed. |
@@ -446,4 +446,29 @@ review strengthened composite ownership foreign keys, pending-request and
 active-journey uniqueness, append-only consent intervals, revocation/deletion
 behavior and the one-way dependency from future tables to the essential core.
 No SQL, schema object, seed, API, Flutter file or test changed or ran. Phase 2.1
-is Completed; Phase 2.2 has not started and requires separate authorization.
+is Completed. At that checkpoint, Phase 2.2 had not started and required
+separate authorization.
+
+Phase 2.2 completed on 27/11/2026. It uses 13 ordered, one-table SQL files and
+an isolated mysql2 runner with `migrate:status`, `migrate` and
+`migrate:verify` npm scripts. The runner reads only the ignored
+`database/.env.admin`, fixes the target to `sarthi`, acquires an advisory lock
+and writes `_schema_migrations` records only after each table DDL succeeds.
+Express and the runtime pool never load administrative credentials.
+
+Preflight confirmed the expected `sarthi` database, character set/collation and
+zero-table starting state. Application created the ledger and the 13 approved
+essential tables in foreign-key order. Reapplying skipped all versions.
+Verification passed 13 file/ledger/live-schema checksums, 137 columns, 70
+indexes, 30 foreign keys, 30 check constraints, zero seed/application rows and
+the unchanged DML-only runtime grants. The one observed verifier mismatch was
+MySQL 9.5 reporting non-grantable global `USAGE`; the verifier now accepts only
+that no-capability row (or no global rows) and still rejects every real global
+privilege.
+
+MySQL DDL implicit commits are explicit in the runner and documentation. The
+13-file sequence is not described as atomic, provides no automatic rollback and
+stops with the actual table/ledger state on failure. No deferred table, seed,
+authentication, application API, dependency, automated test suite, Flutter file
+or frontend worktree changed. Phase 2.2 is Completed; Phase 2.3 remains Pending
+and was not started.

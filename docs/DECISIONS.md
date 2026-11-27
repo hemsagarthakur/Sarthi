@@ -559,3 +559,47 @@ boundaries without committing to unselected SMS/push providers or later-phase
 authentication/GPS implementation details.
 Effect on users: Later features have clear data ownership and history while the
 first migration avoids unnecessary personal data and infrastructure.
+
+### D40 — Use ordered, forward-only SQL migrations through mysql2
+Date: 27/11/2026
+Decision: Implement one versioned SQL file per approved essential table and run
+the files in fixed foreign-key order through the existing mysql2 dependency.
+Expose `migrate:status`, `migrate` and `migrate:verify` npm scripts; do not add a
+migration package or create deferred tables.
+Options considered: Installing an ORM/migration framework, one 13-table SQL
+file, or creating tables from application startup.
+Reason: One-table files keep the mechanism auditable and the failure boundary
+small while avoiding a new dependency. Application startup must never gain
+schema-changing responsibility.
+Effect on users: The approved schema can be reproduced deliberately without
+changing Express startup or adding feature data/APIs.
+
+### D41 — Track file and live-schema checksums and stop on drift
+Date: 27/11/2026
+Decision: Record version, filename, table, SQL checksum, normalized live `SHOW
+CREATE TABLE` checksum, execution time and timestamp in `_schema_migrations`.
+Status/apply/verify commands reject unknown records/tables, edited applied
+files, missing or untracked tables and live schema drift. Use a MySQL advisory
+lock and insert a ledger row only after that table's DDL succeeds.
+Options considered: Tracking only filenames, blindly using `CREATE TABLE IF NOT
+EXISTS`, or continuing after a mismatch.
+Reason: Silent skipping can hide partial or externally changed schemas. File and
+live checksums make duplicate prevention and drift detection independently
+visible.
+Effect on users: A normal rerun performs no DDL; inconsistent database state
+stops before later tables are applied.
+
+### D42 — Keep migration credentials isolated and DDL recovery forward-only
+Date: 27/11/2026
+Decision: Parse only ignored `database/.env.admin` inside the standalone
+migration runner and hard-code the target database as `sarthi`. Never import the
+runner or admin file from Express. Treat MySQL DDL as implicitly committed: do
+not provide or claim an atomic multi-table rollback. On failure, report actual
+tables/ledger and require a separately reviewed forward recovery migration.
+Options considered: Loading admin credentials through backend runtime config,
+passing passwords on the command line, or attempting a transaction/down script
+for the full schema.
+Reason: Schema privileges must stay outside the runtime process, and MySQL DDL
+cannot honestly guarantee rollback of a partially applied multi-table set.
+Effect on users: Runtime compromise remains limited to DML privileges, while
+migration failures have a truthful, inspectable recovery boundary.
