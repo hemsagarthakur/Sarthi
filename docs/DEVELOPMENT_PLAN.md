@@ -42,11 +42,11 @@ reference, not evidence that a feature works.
 | 1F.1 — Context recovery, integration preflight and connectivity preparation | Recover repository state; inspect Flutter, Express and MySQL boundaries; regress backend/database; verify the toolchain; prepare the Android plan. | Read-only architecture findings, 73 tests, live database verification, controlled HTTP checks and tool versions are recorded; native gaps and approvals are explicit. |
 | 1F.2 — Full-stack integration and native Android verification | Use local Express, ADB reverse and a physical Android device to verify success, failure/recovery and deferred native checks. | Approved device-side connectivity evidence and every deferred Android checklist item pass without exposing secrets or disturbing unrelated processes. |
 | 1F.3 — Final documentation and Phase 1 completion | Review the committed final regressions from 1F.2 and reconcile Phase 1 records without repeating verified work. | Every acceptance gate maps to recorded evidence; limitations and next phase are explicit; Phase 1 is marked Completed. |
-| 2 — Database and backend foundation | Define core accounts, places, routes, trips, alerts and API contracts. | Migrations and API tests cover validation, errors and access control. |
+| 2 — Database and backend foundation | Define core accounts, places, routes, journeys, alerts and the backend/API architecture contract. | Approved schema, migrations, restricted access, deterministic seeds and shared data helpers are verified; validation, ownership, privacy and API conventions are documented for mandatory feature-phase implementation/tests. |
 | 2.1 — Database schema design and planning | Reconcile requirements; propose essential and future tables, relationships, authorization boundaries, indexes, deletion policy, Mermaid ER diagram and data dictionary. | Student accepts the documentation-only proposal and its privacy rules; no SQL, tables, seeds, APIs or tests are created/run. |
 | 2.2 — Migration infrastructure and schema implementation | Select a migration mechanism and implement the approved essential schema through an authorized migration workflow. | Forward-only status/apply/verification matches the approved dictionary, reports partial DDL honestly and leaves the runtime account DML-only. |
-| 2.3 — Seed data and database access layer | Add clearly labelled non-production seed data and parameterized repositories/services for approved tables. | Deterministic seed and database checks pass; prototype routes are not represented as verified production data. |
-| 2.4 — Backend foundation finalization | Finalize validation, transactions, authorization boundaries and API contracts for the database foundation. | Backend/database tests cover validation, errors and access control without implementing later feature phases prematurely. |
+| 2.3 — Seed data and database access layer | Add clearly labelled non-production seed data and the shared parameterized database/repository boundary. | Deterministic seed and database checks pass; prototype routes are not represented as verified production data. |
+| 2.4 — Backend foundation finalization | Reconcile the implemented foundation and document validation, transactions, authorization, pagination, privacy, API contracts and Phase 4 prerequisites. | Existing verification records satisfy the foundation scope; no feature API/auth behavior is claimed, and its access-control tests remain required in the implementing phase. |
 | 3 — Flutter UI foundation | Build shared accessible components and app flows from the design system. | Screens match documented IDs; semantics, contrast, scaling and widget tests reviewed. |
 | 4 — Authentication and registration | Implement traveller/caretaker sign-up and sign-in using JWT and bcrypt. | Auth tests cover success, failure, token handling and role authorization. |
 | 5 — Profiles and account linking | Implement profiles and consent-based linking. | Traveller approval and revocation are enforced and tested. |
@@ -494,3 +494,31 @@ feature persistence for later checkpoints without adding business logic. No
 dependency, schema/migration, authentication, API, automated test suite,
 Flutter file or frontend worktree changed. Phase 2.3 is Completed; Phase 2.4
 remains Pending and was not started.
+
+Phase 2.4 and overall Phase 2 completed on 27/11/2026 through a
+documentation-only architecture review. The approved design, migration
+files/ledger evidence,
+seed behavior, restricted runtime pool, database helpers, generic Express
+responses/errors and privacy rules were reconciled with no inconsistency. The
+resulting `backend/ARCHITECTURE.md` defines the one-way route/validation/
+controller/service/repository/database flow, request shape rules, safe API
+errors, parameterized queries, service-owned transactions, bounded keyset
+pagination, deny-by-default ownership checks and data-minimizing logs/responses.
+
+The original Phase 2 completion wording was narrowed to the actual foundation
+boundary. Phase 1 already verified generic response/error/readiness behavior;
+2.2 verified schema/checksums/grants; and 2.3 verified seed application,
+idempotency and the live transaction/query path. Feature validation and
+access-control tests cannot truthfully exist before their Phase 4+ endpoints, so they
+remain mandatory acceptance evidence for each implementing phase rather than a
+claim of Phase 2.4.
+
+Phase 4 prerequisites are now explicit: decide email/mobile identity scope and
+canonicalization; choose a real verification/reset channel; approve accessible
+password, bcrypt, throttling and JWT policies; decide refresh sessions; migrate
+hashed verification/session storage when required; define immutable auth
+context and disabled-account handling; and add isolated authentication, token,
+rate-limit and role-denial tests. None was implemented. No automated test or
+database verification was rerun, and no dependency, source, schema, record,
+Flutter file or frontend worktree changed. Phase 2 is Completed; Phase 4 still
+requires separate authorization.

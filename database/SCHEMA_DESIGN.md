@@ -17,8 +17,8 @@ created. The detailed column definitions are in
 |---|---|---|
 | 2.1 — Database schema design and planning | Agree entities, relationships, privacy boundaries, constraints, indexes, deletion behavior and essential/future scope. | Student accepts this proposal; no SQL is executed. |
 | 2.2 — Migration infrastructure and schema implementation | Select a migration mechanism, create reviewed migrations for the approved essential schema and verify forward/rollback behavior through an authorized migration account. | Schema matches the approved dictionary and the runtime account remains DML-only. |
-| 2.3 — Seed data and database access layer | Add clearly labelled non-production seed data and parameterized repositories/services for the essential tables. | Deterministic seeds and database tests pass without treating prototype routes as verified live data. |
-| 2.4 — Backend foundation finalization | Finalize validation, transactions, authorization boundaries, API contracts and backend regression evidence for the database foundation. | Backend/database tests cover validation, errors and access control; later feature APIs remain in their assigned phases. |
+| 2.3 — Seed data and database access layer | Add clearly labelled non-production seed data and the shared parameterized data-access/repository boundary. | Deterministic seed application, idempotent rerun and database checks pass without treating prototype routes as verified live data. |
+| 2.4 — Backend foundation finalization | Reconcile the implemented foundation and document validation, transaction, authorization, pagination, privacy and API conventions. | Existing verified evidence satisfies the foundation scope; feature API/auth behavior and its access-control tests remain mandatory in the phase that implements them. |
 
 ## Design basis
 

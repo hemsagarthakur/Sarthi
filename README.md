@@ -68,9 +68,10 @@ because variants reuse layouts.
 
 Phase 1 project initialization is Completed across 1A–1F. Phase 1F.3 closed
 the evidence and documentation gate on 27/11/2026 without repeating the final
-regressions already recorded in 1F.2. Phase 2 has started on `main` with the
-approved Phase 2.1 schema design, Phase 2.2 migrations and Phase 2.3 seed/data
-access work. The local `sarthi` database contains the 13 approved essential
+regressions already recorded in 1F.2. Phase 2 is Completed on `main`: Phase 2.1
+approved the schema, Phase 2.2 implemented migrations, Phase 2.3 established
+development seeds and data access, and Phase 2.4 finalized the architecture
+contract. The local `sarthi` database contains the 13 approved essential
 tables, its migration ledger and 47 clearly namespaced fictional demonstration
 records. The four demonstration routes are inactive drafts and are not verified
 live transport information. No authentication or application API has been
@@ -87,7 +88,8 @@ The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
 No merged Figma screen, live route data, authentication or travel API feature
-is claimed.
+is claimed. Future backend features must follow
+[`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md).
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
 
@@ -127,11 +129,11 @@ The detailed phase scope and verification gates are in
 | 1F.1 | Context recovery, integration preflight and connectivity preparation | Completed |
 | 1F.2 | Full-stack integration and native Android verification | Completed |
 | 1F.3 | Final documentation and Phase 1 completion | Completed |
-| 2 | Database and backend foundation | In Progress |
+| 2 | Database and backend foundation | Completed |
 | 2.1 | Database schema design and planning | Completed |
 | 2.2 | Migration infrastructure and schema implementation | Completed |
 | 2.3 | Seed data and database access layer | Completed |
-| 2.4 | Backend foundation finalization | Pending |
+| 2.4 | Backend foundation finalization | Completed |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Pending |
 | 5 | Profiles and account linking | Pending |
@@ -706,6 +708,34 @@ idempotent rerun and read-only `npm run seed:verify` checks passed. Per the
 checkpoint restriction, no automated test suite was run and no dependency,
 schema, migration, Flutter file or frontend worktree changed. Phase 2.3 is
 **Completed**; Phase 2.4 remains Pending and was not started.
+
+### Phase 2.4 backend foundation finalization (27/11/2026)
+
+Phase 2.4 reviewed the approved schema, all 13 migrations, seed boundary,
+restricted runtime account, shared database helpers and existing Express
+request/error flow as one architecture. No inconsistency remained. The final
+contract in [`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md) fixes the
+one-way route → validator/auth middleware → controller → service → repository
+→ database dependency flow and defines input validation, safe responses,
+parameterized queries, transaction ownership, keyset pagination, scoped
+ownership checks and privacy enforcement for later features.
+
+The closure review also identified the prerequisites for Phase 4: choose the
+supported login identifier and real verification/reset delivery channel;
+approve password, bcrypt, rate-limit and JWT policies; decide refresh-session
+behavior; migrate hashed verification/session storage when selected; and add
+authentication, disabled-account and role-denial tests with the feature. The
+Phase 2.3 demonstration hashes are not login credentials.
+
+Phase 2 acceptance is limited to the verified foundation: approved schema and
+privacy rules, applied/checksummed migrations, restricted DML account,
+repeatable fictional seeds, reusable parameterized access/transaction helpers,
+and documented API/authorization conventions. Feature validators,
+repositories, authentication, application endpoints and their access-control
+tests remain mandatory in their implementation phases. No prior check was
+repeated in 2.4, and no source, dependency, schema, database state, Flutter file
+or frontend worktree changed. Phase 2 and 2.4 are **Completed**; Phase 4 was not
+started.
 
 ## Basic development instructions
 

@@ -634,3 +634,41 @@ Reason: One small boundary makes safe query and transaction behavior reusable
 without selecting an ORM or implementing Phase 4–7 behavior early.
 Effect on users: Future database work has a consistent safety boundary, but no
 new API or application feature is implied by this checkpoint.
+
+### D45 — Use explicit feature layers and service-owned authorization
+Date: 27/11/2026
+Decision: Require the dependency flow route → validation/authentication
+middleware → controller → service → repository → shared database helpers.
+Controllers translate HTTP only; services own workflows, authorization and
+transactions; repositories contain scoped parameterized SQL and row mapping.
+Use bounded keyset pagination, server-owned auth context, owner-scoped queries
+and transaction-time rechecks for links, consent and mutable state. Do not add
+generic base classes before a real feature needs a module.
+Options considered: Controllers calling MySQL directly, repositories deciding
+authorization, offset-only pagination, or adding a framework/ORM abstraction in
+Phase 2.4.
+Reason: Explicit narrow boundaries fit the implemented Express/mysql2 base and
+prevent request fields or record IDs from becoming authority without adding
+premature code or dependencies.
+Effect on users: Later APIs must apply consistent ownership and privacy checks;
+this decision itself adds no endpoint or application behavior.
+
+### D46 — Close Phase 2 at the verified foundation boundary
+Date: 27/11/2026
+Decision: Treat the schema/migrations, restricted database access, deterministic
+seed, shared query/transaction helpers, existing generic response/error evidence
+and finalized architecture contract as Phase 2 acceptance. Require feature
+validation, authentication and access-control tests in the Phase 4+ checkpoint
+that implements each endpoint; do not claim those unimplemented tests in 2.4.
+Before Phase 4, select the identifier/verification channel, password and bcrypt
+policy, rate limits, JWT keys/lifetime, refresh-session approach and hashed
+verification/reset-token storage.
+Options considered: Keeping Phase 2 open until authentication APIs exist,
+implementing those APIs early, or claiming access-control tests without feature
+behavior.
+Reason: The user explicitly limited 2.4 to architecture finalization and
+prohibited new auth/APIs and repeated tests. Feature authorization cannot be
+tested truthfully before the feature exists, while all intended Phase 2
+foundation evidence is already committed.
+Effect on users: Phase 2 closes without overstating product capability. Phase 4
+remains a separately authorized security checkpoint with explicit prerequisites.

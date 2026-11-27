@@ -8,6 +8,12 @@ application tables and a separate administrative migration command. Phase 2.3
 adds development-only demonstration seeds and a reusable data-access boundary.
 Authentication and application APIs are not implemented.
 
+Phase 2.4 finalized the required feature layering and API conventions in
+[ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
+controllers, services, repositories, responses, errors, ownership, pagination,
+transactions, privacy and Phase 4 authentication prerequisites. It documents
+future requirements without adding a feature endpoint or auth behavior.
+
 ## Requirements and conventions
 
 - Verified locally: Node.js v24.13.0 and npm 11.6.2 on macOS ARM64.
@@ -38,6 +44,11 @@ Authentication and application APIs are not implemented.
 | `scripts/seed-database.js` | Development-only apply/verify runner using the restricted runtime pool |
 | `tests/unit/` | Isolated module tests |
 | `tests/integration/` | API integration tests |
+
+New backend features must follow [ARCHITECTURE.md](ARCHITECTURE.md). In short,
+routes compose middleware, validators own request shape, controllers translate
+HTTP, services enforce workflows/authorization and own transactions, and
+repositories contain only scoped parameterized persistence.
 
 Intentionally empty directories contain `.gitkeep` files so Git can track
 the structure.

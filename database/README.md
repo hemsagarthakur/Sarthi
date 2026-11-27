@@ -20,6 +20,14 @@ fictional development records across the eight foundation tables used by the
 documented demonstration workflows. No deferred table, authentication feature,
 application API, journey, consent, alert or GPS sample was created.
 
+Phase 2.4 and overall Phase 2 are **Completed**. The implemented schema,
+migration ledger, seed runner and database helpers were reviewed together with
+the authorization/deletion rules and found consistent. The feature-layer
+contract is documented in
+[`backend/ARCHITECTURE.md`](../backend/ARCHITECTURE.md). Feature repositories,
+authentication, application APIs and their access-control tests remain assigned
+to Phase 4 and later phases; no database object or record changed in 2.4.
+
 ## Development demonstration seeds
 
 The organized fixture and its scope notes are in `seeds/`. From `backend/`, run:
