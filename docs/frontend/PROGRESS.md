@@ -16,7 +16,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
 | 3H | Safety, settings and accessibility | Implementation complete (27/11/2026) — 3H.1 HELP and assistance; 3H.2 text-to-speech and calling; 3H.3 settings and preferences (FD43 approved). Outstanding: phone checks (help, settings, TalkBack, largest font, native speech and dialler) and backend dependencies (SMS and remote notification delivery, server-side preferences) |
-| 3I | Final frontend verification | Pending |
+| 3I | Final frontend verification | In Progress — 3I.1 audit and integration readiness (27/11/2026); 3I.2 not started |
 
 ## Built screens
 
@@ -37,7 +37,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 
 | D01 | `1:627` | `screens/traveller/home/` (replaces the traveller placeholder) | 3D.1 |
 | N01 | `1:686` | `screens/traveller/new_place/` | 3D.1 |
-| — | no frame | `common/not_ready/` — honest "not ready yet" (Settings, Link a caretaker) | 3D.1 |
+| — | no frame | `common/not_ready/` — honest "not ready yet" (removed in 3H.3 when Settings was built) | 3D.1–3H.3 |
 | N02 | `1:725` | `screens/traveller/place_request/` (with no-caretaker and pending states) | 3D.2 |
 | N03 | `1:763` | `screens/traveller/place_request_sent/` | 3D.2 |
 | Y01 | `1:1533` | `screens/traveller/trip_history/` | 3D.2 |
@@ -46,7 +46,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | C06 | `1:2140` | `screens/caretaker/dashboard/` (replaces the caretaker placeholder; chooser, empty, loading, failure states; FD33) | 3E.1 |
 | C07 | `1:2184` | `screens/caretaker/tools/` (menu rows; "Caretaker tools") | 3E.1 |
 | L02 | `76:2655` | `screens/caretaker/profile/` (standard header; FD33; rows open L08 since 3F.2) | 3E.1 |
-| — | `77:2691` (L08) | folded into C06: a chosen traveller with no journey (FD33) | 3E.1 |
+| — | `77:2691` (L08) | 3E.1: folded into C06 (FD33); superseded by the L08 screen below (3F.2) | 3E.1 |
 | C12 | `1:2367` | `screens/caretaker/saved_places/` (C16 `1:2552` is the same list after a save) | 3E.2 |
 | C13 | `1:2406` | `screens/caretaker/add_place/` (real form, no sample fill; FD34) | 3E.2 |
 | C14 | `1:2443` | `screens/caretaker/check_place/` | 3E.2 |
@@ -1484,3 +1484,57 @@ account across phones; server-side enforcement of the sharing choice.
 
 Implementation is complete; 3H's manual device checks and the backend
 dependencies above remain open and are tracked separately.
+
+## 3I.1 record (27/11/2026) — frontend audit and integration readiness
+
+**Checkpoint before this:** 3H.3 committed as `fd9c5ca` (FD43 approved);
+working tree clean.
+
+**Deliverables:**
+- [FRONTEND_AUDIT.md](FRONTEND_AUDIT.md): status; Figma, navigation,
+  functional and accessibility findings; prioritized issues; 3I.2 sequence.
+- [FIGMA_COVERAGE_MATRIX.md](FIGMA_COVERAGE_MATRIX.md): all 117 frames and
+  components.
+- [BACKEND_INTEGRATION_READINESS.md](BACKEND_INTEGRATION_READINESS.md): 14
+  services.
+- [FINAL_TESTING_CHECKLIST.md](FINAL_TESTING_CHECKLIST.md): test audit and
+  manual phone checklist.
+
+**Figma (read-only, page metadata):** 117 frames. 65 are implemented, 16
+consolidated, 25 data-driven (O, R; need verified routes), 7 localized (NP)
+and 4 omitted by decision (T02, H04, H05, E09). No frame lacks a screen. The
+missing action is T03 "Ask caretaker for help" (moved to 3H by FD28, not
+delivered).
+
+**Backend (read-only, `main` at `b3b859b`):** only `/api/auth` and health
+endpoints exist. Contract gaps found:
+- password minimum 8 vs 15;
+- E.164 mobile numbers;
+- refresh tokens;
+- `alerts.journey_id` NOT NULL vs HELP outside a journey;
+- no sharing-default column;
+- place kind and step type mapping;
+- `place_requests` not migrated.
+
+**Issues:** 1 Critical (no physical-device run), 6 High, 10 Medium (M-10
+outdated PROGRESS rows fixed here), 5 Low.
+
+**Testing APK:**
+- File: `app/build/sarthi-testing/checkpoint-3h3-fd9c5ca/sarthi-prototype-1.0.0-build1-3h3-fd9c5ca-arm64-v8a.apk`,
+  19,618,337 bytes.
+- SHA-256 `13fd467521b0c6c7b8fb5063fdb52113d318f1b8884fd6fa3c275b21d1a0db99`.
+- Release, ARM64 only, HTTPS placeholder define (confirmed in `libapp.so`;
+  no localhost default).
+- Same debug certificate as before (SHA-256 `2038b4e4…`); version 1.0.0
+  (1) unchanged.
+- Permissions INTERNET only (plus AndroidX's internal receiver permission).
+- Previous testing APKs unchanged (checksums compared).
+- Tester guide updated and copied into the folder.
+- **Not launched (no device).**
+
+**Gate:** format clean (230 files), analysis clean, 465/465 tests, debug APK
+built; no package, code or lockfile change; changes only in
+`docs/frontend/`.
+
+**Next:** 3I.2 is not started. The recommended sequence is in
+FRONTEND_AUDIT.md §9.

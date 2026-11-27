@@ -45,7 +45,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
 | 3G — Routes and journey navigation | Implementation complete — device milestone 4 and verified route data outstanding |
 | 3H — Safety, settings and accessibility | Implementation complete — phone checks (help, settings, TalkBack, largest font, speech and calling) and backend SMS/notification delivery outstanding |
-| 3I | Pending |
+| 3I — Final frontend verification | In Progress — 3I.1 audit and integration readiness done; 3I.2 not started |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -171,6 +171,17 @@ updates, linked travellers), with a "Sign out?" confirmation for both. Large
 text adds to the phone's own text size and never reduces it. A traveller can
 choose whether new trips are shared; the SMS choice is saved but no SMS is
 sent yet. Format, analysis, 465 tests and the debug APK build pass.
+
+3I.1 (27/11/2026): Audit only, with no app changes. Documents in
+`docs/frontend/`:
+- FRONTEND_AUDIT.md
+- FIGMA_COVERAGE_MATRIX.md
+- BACKEND_INTEGRATION_READINESS.md
+- FINAL_TESTING_CHECKLIST.md
+
+New ARM64 testing APK in
+`build/sarthi-testing/checkpoint-3h3-fd9c5ca/`. No build has run on a phone
+yet.
 
 ### External testing APKs (27/11/2026)
 

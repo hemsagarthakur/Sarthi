@@ -5,23 +5,54 @@
 > **not** a travel guide for real streets or buses and **not** an emergency
 > service. Do not rely on it to travel or to get help in danger.
 
-Version 1.0.0 (build 1), built 27/11/2026 from commit `73622cb` with
-`--dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid` (a reserved
-address that never resolves; the prototype makes no network calls).
+**Current testing build: checkpoint 3H.3.** Built 27/11/2026 from commit
+`fd9c5ca` with:
+
+```
+flutter build apk --release --target-platform=android-arm64 --dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid
+```
+
+The address is reserved and never resolves; the prototype makes no network
+calls.
+
+Both this build and the previous one report **version 1.0.0 (build 1)** in
+Android settings; the version was not changed. Tell them apart by file name
+and SHA-256.
 Signed with the developer's debug key — for testing only, not for a store.
 The app appears on the phone as "sarthi". Needs Android 7.0 (API 24) or
 later.
 
 ## Which file to install
 
+**Recommended:** `checkpoint-3h3-fd9c5ca/sarthi-prototype-1.0.0-build1-3h3-fd9c5ca-arm64-v8a.apk`
+- For almost all current 64-bit phones.
+- Size: 19,618,337 bytes (19.62 MB).
+- SHA-256: `13fd467521b0c6c7b8fb5063fdb52113d318f1b8884fd6fa3c275b21d1a0db99`
+  (also in `SHA256SUMS.txt` in that folder).
+- Signed with the same debug certificate as the previous build, so it
+  installs over it.
+
+**Changes since the previous testing build** (`73622cb`, 3H.2 packaging):
+- Settings for travellers (language, text size, journey sharing, trusted
+  caretakers) and caretakers (language, text size, SMS updates, linked
+  travellers).
+- Large text option.
+- Journey sharing default, which can be changed before a trip.
+- The SMS preference is stored, but no SMS is sent.
+- "Sign out?" confirmation for both roles.
+- The "Not ready yet" Settings screen is removed.
+
+**Previous build (`73622cb`), kept unchanged for comparison** (no other
+architectures were rebuilt for 3H.3):
+
 | File | For | Size |
 |---|---|---|
-| `sarthi-prototype-1.0.0-build1-arm64-v8a.apk` | **Recommended** — almost all current phones (64-bit) | 19,578,894 bytes (19.58 MB) |
+| `sarthi-prototype-1.0.0-build1-arm64-v8a.apk` | 64-bit phones | 19,578,894 bytes (19.58 MB) |
 | `sarthi-prototype-1.0.0-build1-universal.apk` | Any phone, if unsure | 54,191,535 bytes (54.19 MB) |
 | `sarthi-prototype-1.0.0-build1-armeabi-v7a.apk` | Older 32-bit phones | 17,118,584 bytes (17.12 MB) |
 | `sarthi-prototype-1.0.0-build1-x86_64.apk` | Emulators / Intel devices | 21,013,469 bytes (21.01 MB) |
 
-SHA-256 checksums are in `SHA256SUMS.txt` next to the files.
+Checksums for the previous build are in `SHA256SUMS.txt` next to those files.
 
 ## Install (Android 7.0 or later)
 
@@ -59,6 +90,13 @@ number of a phone you own if you want to test Call.
 13. As the caretaker: **Call** — the phone app opens with the number; you
     decide whether to press call.
 14. Profile → the linked person → **Unlink** → confirm.
+15. **Settings** (both roles): change the language there and with the
+    EN / नेपाली button — both agree; turn **Large text** on; as the traveller,
+    turn **Journey sharing** off and open a route — it says sharing will be
+    off; as the caretaker, turn **SMS updates** on — it says no SMS is sent.
+16. **Sign out** → "Sign out?" → try **Stay signed in**, then **Sign out**.
+
+The full phone checklist is in `docs/frontend/FINAL_TESTING_CHECKLIST.md`.
 
 ## Feedback template
 
@@ -67,7 +105,7 @@ Tester (initials only):
 Phone model and Android version:
 APK file installed:
 Language used: English / Nepali / both
-Text size: normal / large / largest
+Text size: phone normal / phone largest; Sarthi Large text on / off
 
 Checklist steps completed (numbers):
 Step that did not work, what you expected, what happened:
@@ -91,8 +129,9 @@ Screenshot attached: yes / no
 - Call opens the phone's dialler; Sarthi cannot tell if a call is answered.
   Accounts registered with an email have no number to call.
 - Listen depends on the phone's text-to-speech voices; Nepali may be missing.
-- Settings, sign-out confirmation and some caretaker settings are not
-  finished ("Not ready yet").
+- The SMS updates choice is only saved; no SMS or push notification is sent.
+- "Ask caretaker for help" after a failed sign-in is not available yet.
+- The launcher shows the Flutter icon and the name "sarthi".
 - Some pictures are temporary icons; Nepali wording awaits native review.
 - Signed with a debug key: updates must come from the same developer
   machine; not suitable for Google Play.
