@@ -199,6 +199,32 @@ where state changes span multiple rows.
    in the same transaction as the state change. Socket authorization must be
    rechecked server-side; a previously joined room is not continuing authority.
 
+## Phase 5 profile and linking implementation
+
+Phase 5 implements the approved `users`, `user_preferences`, `link_codes`,
+`link_requests`, `traveller_caretaker_links` and
+`journey_sharing_consents` boundaries without a schema migration. Only
+`display_name` is mutable through the profile API; contact identifiers remain
+authentication fields until real verification exists. Preference updates are
+limited to the four documented preference columns.
+
+Link codes use the accessible display form `SAR-XXXX-XXXX` with eight random
+Crockford Base32 characters. Input is case-insensitive and ignores optional
+hyphens/whitespace. The server stores only an HMAC-SHA-256 digest under a
+separate ignored secret, expires codes after ten minutes and rate-limits local
+generation/submission. A replacement revokes earlier unused codes, never a
+pending request. Request creation inserts the pending row before marking the
+code consumed inside one transaction, so any failure consumes nothing.
+
+Pending requests persist until the traveller approves/declines or the
+requesting caretaker cancels. Approval and relationship creation/reactivation
+are row-locked and transactional. Reactivation requires a fresh approval and
+does not change historical revoked consents. Either participant can unlink;
+the same transaction deactivates the relationship and closes every active
+progress/location consent with reason `link_unlinked`. No request,
+relationship or consent history is deleted, and no account link independently
+grants journey or location sharing.
+
 ## GPS consent and deletion policy
 
 `journey_sharing_consents` is part of the essential core even though GPS sample

@@ -755,3 +755,67 @@ Reason: The approved task explicitly deferred automated verification and
 Flutter work, while the development plan requires test evidence for completion.
 Effect on users: Project records show what exists without overstating verified
 end-to-end functionality; Phase 5 remains unstarted.
+
+### D52 — Keep profile mutation narrower than authentication identity
+Date: 27/11/2026
+Decision: Let authenticated users read their safe profile and update only
+`display_name`. Keep email, mobile, role, account status, activation and
+verification immutable in Phase 5. Expose linked users only through ID, display
+name, role and relationship metadata. Update the four existing preference
+fields independently with exact locale/boolean validation.
+Options considered: Allowing unverified contact changes, exposing linked
+contact identifiers or combining profile/preferences into unrestricted writes.
+Reason: Contact changes require the genuine verification workflow deliberately
+deferred from Phase 4, and a relationship should disclose only what its current
+screen needs.
+Effect on users: Names and accessibility/language choices can change safely
+without weakening login identity or disclosing private contact data.
+
+### D53 — Use accessible 40-bit link codes with keyed storage
+Date: 27/11/2026
+Decision: Replace the illustrative four-digit Figma value with
+`SAR-XXXX-XXXX`, where eight cryptographically random Crockford Base32
+characters provide 40 bits. Accept either case and optional hyphens/whitespace.
+Store only HMAC-SHA-256 under a separate ignored 256-bit secret. Expire after
+ten minutes, allow one current unused code per traveller, and consume only
+after the request insert succeeds in the same transaction. A replacement does
+not affect existing pending requests.
+Options considered: Reusing `SAR-4827`, storing SHA-256 without a server secret,
+persisting raw codes or consuming before request creation.
+Reason: Short unkeyed values are cheaply enumerable after database disclosure;
+the approved format remains typeable/readable while providing materially more
+entropy and rollback-safe single use.
+Effect on users: Codes tolerate accessible entry formatting and cannot grant
+access by themselves; a failed request leaves the valid code usable.
+
+### D54 — Preserve the complete linking and consent lifecycle
+Date: 27/11/2026
+Decision: Keep a consumed-code request pending until traveller approval/
+decline or caretaker cancellation. Reject active/pending duplicates with
+transactional locks and uniqueness. Reactivate a retained inactive link only
+after a new request and fresh traveller approval. Either participant may
+unlink; atomically deactivate the relationship and revoke all active progress/
+location consent with `link_unlinked`, never restoring old consent on re-link.
+Retain request, link and consent history.
+Options considered: Expiring requests with codes, recreating/deleting link
+rows, restoring consent on re-link or unlinking without consent cleanup.
+Reason: The model separates discovery, approval, relationship and per-journey
+sharing. Preserved audit history and fresh consent prevent an old decision from
+silently granting new access.
+Effect on users: Both parties can end access immediately, while every future
+relationship and sharing grant requires a new explicit decision.
+
+### D55 — Keep Phase 5 throttling local and status evidence explicit
+Date: 27/11/2026
+Decision: Limit local generation to five per traveller/hour and submissions to
+five invalid-code failures per caretaker plus 20 total attempts per IP/15
+minutes. Use in-memory counters only for the approved single-instance local
+environment; require shared durable counters, trusted-proxy configuration and
+monitoring before production. Record Phase 5 as Implemented until automated
+verification and Flutter integration pass.
+Options considered: No throttling, claiming process maps are distributed or
+marking implementation alone Completed.
+Reason: Local controls meet prototype development needs without overstating
+deployment protection or unperformed acceptance evidence.
+Effect on users: Basic local abuse is bounded, while project records clearly
+identify the work required before public use and Phase 5 completion.

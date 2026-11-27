@@ -96,7 +96,7 @@ traveller so a caretaker can initiate a connection request.
 |---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | Not null | Primary key, auto increment. |
 | `traveller_id` | `BIGINT UNSIGNED` | Not null | Foreign key to the traveller's `users.id`. |
-| `code_hash` | `BINARY(32)` | Not null | Unique SHA-256 or equivalent fixed-length digest; raw code is never stored. |
+| `code_hash` | `BINARY(32)` | Not null | Unique HMAC-SHA-256 digest under a separate ignored server secret; raw code is never stored. |
 | `expires_at` | `DATETIME(6)` | Not null | Code becomes unusable at this time. |
 | `consumed_at` | `DATETIME(6)` | Null | Set atomically when a request is created. |
 | `revoked_at` | `DATETIME(6)` | Null | Set when the traveller invalidates an unused code. |
@@ -116,6 +116,10 @@ code creates zero or one `link_requests` row.
   `idx_link_codes_expiry (expires_at)` for lookup and cleanup.
 - The service verifies that `traveller_id` has role `traveller`, rate-limits
   generation/attempts and consumes the code inside the request transaction.
+- Phase 5 generates `SAR-XXXX-XXXX` with eight Crockford Base32 characters
+  (40 random bits), accepts case-insensitive input with optional hyphens/spaces,
+  and expires it after 10 minutes. Generating a replacement revokes other
+  unused codes but does not affect a request whose code was already consumed.
 
 ### `link_requests`
 
@@ -167,6 +171,9 @@ relationship exists for the pair in `traveller_caretaker_links`.
   traveller to decide. Request creation also rejects a pair whose relationship
   is already active; this is a cross-table transaction rule rather than a
   single-table check.
+- A valid code is consumed only after the pending request insert succeeds in
+  the same transaction. A pending request does not expire with its consumed
+  code; it remains until traveller approval/decline or caretaker cancellation.
 
 ### `traveller_caretaker_links`
 
@@ -212,6 +219,9 @@ to many caretakers. It authorizes relationship-scoped operations, but not GPS.
   match this pair and their roles are correct.
 - Unlink is an update, not a delete; the service permits only either party and
   immediately revokes affected consent/subscriptions.
+- Re-linking an inactive pair updates this retained row only after a new code,
+  caretaker request and fresh traveller approval. It never reactivates any
+  historical `journey_sharing_consents` interval.
 
 ### `places`
 

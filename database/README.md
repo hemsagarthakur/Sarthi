@@ -37,6 +37,14 @@ verification and password recovery tables remain deferred until a real
 email/SMS delivery workflow is approved. Automated authentication verification
 and Flutter integration are pending, so Phase 4 is not marked Completed.
 
+Phase 5 profile and account-linking APIs reuse the approved Phase 2 tables and
+require no schema migration. They implement display-name/preferences updates,
+HMAC-only ten-minute link codes, caretaker requests, traveller decisions,
+many-to-many relationship listing/reactivation and atomic unlink/consent
+revocation. Existing request, relationship and consent rows are retained.
+Phase 5 is **Implemented**, with automated verification and Flutter integration
+pending.
+
 ## Development demonstration seeds
 
 The organized fixture and its scope notes are in `seeds/`. From `backend/`, run:

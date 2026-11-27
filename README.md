@@ -74,12 +74,15 @@ approved the schema, Phase 2.2 implemented migrations, Phase 2.3 established
 development seeds and data access, and Phase 2.4 finalized the architecture
 contract. Phase 4 backend implementation now provides registration, login,
 refresh rotation, logout, all-session logout and authenticated-user APIs. The
+Phase 5 backend now provides authenticated self-profile/preferences and
+traveller–caretaker linking APIs. Both phases remain pending automated
+verification and Flutter integration and are therefore not marked Completed.
+The
 local `sarthi` database contains the 13 approved essential tables, the new
 authentication refresh-session table, its 16-entry migration ledger and 47
 clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
-Phase 4 automated verification and Flutter integration remain pending, so
-Phase 4 is not marked Completed. Phase 3
+Phase 3
 frontend work continues independently on its unmerged branch.
 The Flutter app starts
 at a temporary themed Sarthi foundation screen with the original logo. GoRouter
@@ -91,8 +94,8 @@ Realme RMX3471 in 1F.2.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
-No merged Figma screen, live route data or travel-domain API feature is
-claimed. Future backend features must follow
+No merged Figma screen, live route data, place/route/journey/GPS API or realtime
+feature is claimed. Future backend features must follow
 [`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md).
 The detailed phase scope and verification gates are in
 [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md).
@@ -140,7 +143,7 @@ The detailed phase scope and verification gates are in
 | 2.4 | Backend foundation finalization | Completed |
 | 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
 | 4 | Authentication and registration | Implemented (automated verification and Flutter integration pending) |
-| 5 | Profiles and account linking | Pending |
+| 5 | Profiles and account linking | Implemented (automated verification and Flutter integration pending) |
 | 6 | Destinations and route management | Pending |
 | 7 | Step-by-step journey navigation | Pending |
 | 8 | GPS and real-time caretaker monitoring | Pending |
@@ -782,6 +785,42 @@ performed, as requested. Automated authentication tests and Flutter integration
 were not run or implemented. Consequently the Phase 4 backend is
 **Implemented**, but Phase 4 remains open until its acceptance tests and client
 integration pass. Phase 5 was not started.
+
+### Phase 5 profiles and account linking backend (27/11/2026)
+
+Phase 5 implements authenticated self-profile and preference APIs plus the
+approved many-to-many traveller–caretaker workflow. Only `displayName` is
+mutable on a profile; authentication identifiers and roles remain unchanged.
+English/Nepali, large-text, audio-guidance and SMS preference fields use the
+existing `user_preferences` row.
+
+Travellers can generate one current `SAR-XXXX-XXXX` code with eight random
+Crockford Base32 characters and a ten-minute lifetime. Lowercase/uppercase
+input and optional hyphens or spaces normalize to the same code. The database
+stores only HMAC-SHA-256 digests under a separate ignored 256-bit secret.
+Generation revokes earlier unused codes without affecting already-created
+pending requests.
+
+Caretakers can submit a code and cancel their own pending request. Travellers
+alone can approve or decline. Request creation and code consumption are atomic;
+approval and relationship creation/reactivation are also atomic and row-locked.
+An unlinked pair needs a new code, request and traveller approval, and previously
+revoked sharing consent is never restored. Pending requests and active links
+use bounded keyset pagination and reveal only minimal counterpart data.
+
+Either participant can unlink. The relationship and every active progress or
+location consent are revoked in the same transaction while request,
+relationship and consent history remains. Linking itself grants neither
+journey-progress nor GPS access. No live GPS storage or subscriptions were
+introduced.
+
+The complete Flutter-facing contract and independent verification commands are
+in [`backend/PROFILE_LINKING_API.md`](backend/PROFILE_LINKING_API.md). Link-code
+limits are in-memory for local development only; persistent distributed limits
+and trusted proxy handling are production prerequisites. No dependency or
+schema migration was added, no automated suite ran and no Flutter file changed.
+Phase 5 is **Implemented**, not Completed, until verification and frontend
+integration pass. Phase 6 was not started.
 
 ## Basic development instructions
 

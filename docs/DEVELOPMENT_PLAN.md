@@ -560,3 +560,34 @@ requires real contact verification; password recovery/delivery, persistent
 distributed throttling and secret-rotation operations remain prerequisites.
 Phase 4 is therefore recorded as **Implemented — automated verification and
 Flutter integration pending**, not Completed. Phase 5 was not started.
+
+Phase 5 backend implementation was authorized and completed on 27/11/2026,
+but the phase remains open against its verification gate. The approved profile
+boundary exposes the authenticated user's full safe profile while allowing only
+`display_name` changes; email/mobile/role/verification remain authentication
+concerns. The four existing preference fields are readable and partially
+updatable with exact locale/boolean validation.
+
+The linking workflow now uses a ten-minute `SAR-XXXX-XXXX` code with eight
+random Crockford Base32 characters. Accessible input normalization ignores
+case, optional hyphens and whitespace. Only an HMAC-SHA-256 digest under a
+separate ignored 256-bit secret is stored. Generating a replacement revokes
+unused codes but cannot alter an already-consumed code or pending request.
+Generation and invalid-submission limits are process-local development controls;
+shared persistent counters and trusted proxy configuration remain production
+prerequisites.
+
+Caretaker request creation, code consumption, traveller approval/decline,
+caretaker cancellation, active-link listing and participant unlinking follow
+the approved role and ownership rules. Transactions and row locks protect code
+consumption, duplicate pairs and concurrent decisions. Reactivation requires a
+new request and fresh traveller approval. Unlinking deactivates the link and
+revokes every active progress/location consent with `link_unlinked` in one
+transaction; no historical request, link or consent row is deleted or
+reactivated.
+
+The contracts and independent verification commands are recorded in
+`backend/PROFILE_LINKING_API.md`. No schema migration, dependency, automated
+test suite, Flutter file or frontend worktree change belongs to this checkpoint.
+Phase 5 is **Implemented — automated verification and Flutter integration
+pending**, not Completed. Phase 6 was not started.

@@ -1,6 +1,7 @@
 # Backend architecture and API conventions
 
-Status: **Phase 2 foundation finalized; Phase 4 authentication implemented**
+Status: **Phase 2 foundation finalized; Phase 4 authentication and Phase 5
+profiles/linking implemented**
 
 This document defines the required boundary for future Sarthi backend features.
 It describes how new code must fit the existing Express, mysql2 and MySQL
@@ -175,8 +176,11 @@ connection release and transactional seed path. Phase 1 already verified the
 generic response/error middleware and readiness behavior. Per the Phase 2.4
 instruction, these checks were reviewed rather than repeated.
 
-Phase 4 now implements the authentication-specific validator, repository,
-service, controllers, middleware and endpoints. Profile, account-linking and
-all later feature repositories/endpoints remain unimplemented. Authentication
-automated verification and Flutter integration are pending and must not be
-reported as passed from implementation alone.
+Phase 4 implements the authentication-specific validator, repository, service,
+controllers, middleware and endpoints. Phase 5 applies the same layers to
+self-profile/preferences and transactional account linking, including
+role/participant scoping, row locks, bounded keyset lists and atomic unlink
+consent revocation. Place, route, journey and all later feature endpoints remain
+unimplemented. Automated verification and Flutter integration are pending for
+both implemented phases and must not be reported as passed from implementation
+alone.

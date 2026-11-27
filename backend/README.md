@@ -8,6 +8,9 @@ application tables and a separate administrative migration command. Phase 2.3
 adds development-only demonstration seeds and a reusable data-access boundary.
 Phase 4 adds the authentication and registration backend. Its automated
 verification and Flutter integration remain pending.
+Phase 5 adds authenticated self-profile/preferences and traveller–caretaker
+linking APIs. Its automated verification and Flutter integration also remain
+pending.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
@@ -76,6 +79,7 @@ variables take precedence over values loaded by dotenv. Supported values:
 | `DB_CONNECTION_LIMIT` | `10` | Integer 1–100 |
 | `DB_CONNECT_TIMEOUT` | `10000` | Milliseconds, integer 1–120000 |
 | `JWT_ACCESS_SECRET` | none | Required for auth; base64url text decoding to at least 32 random bytes |
+| `LINK_CODE_HMAC_SECRET` | none | Required for linking; separate base64url secret decoding to at least 32 random bytes |
 
 For example, `CORS_ORIGINS=http://localhost:4200` permits that browser
 origin during local development. An empty list grants no browser origin.
@@ -158,7 +162,7 @@ npm run migrate:verify
 `migrate:status` is read-only and stops on unknown tables, unknown/duplicate
 migration records, checksum changes, missing tracked tables, untracked partial
 tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
-the `_schema_migrations` ledger when the database is empty, and applies the 13
+the `_schema_migrations` ledger when the database is empty, and applies the 16
 ordered files in `database/migrations/`. Re-running it skips all recorded
 versions. The runner now supports ordered `ALTER TABLE` migrations and more
 than one migration per target table. `migrate:verify` requires all 16 versions,
@@ -280,6 +284,69 @@ the 6th account-wide failure and 11th identifier/IP or 51st IP attempt return
 and contain no password/session hashes. Running these checks creates local test
 records and is intentionally left to the separate verification checkpoint.
 
+## Profile and account-linking API
+
+Phase 5 implements `/api/profile`, `/api/profile/preferences` and `/api/links`
+endpoints using the existing authentication/session middleware. See
+[PROFILE_LINKING_API.md](PROFILE_LINKING_API.md) for every request, response,
+status, error, role and Flutter integration rule.
+
+Only the account's display name is mutable; email, mobile, role and verification
+remain authentication fields. Preferences support English/Nepali, large text,
+audio guidance and the SMS preference flag. Linked-account responses expose
+only minimal IDs/names/roles.
+
+Traveller codes use `SAR-XXXX-XXXX`, eight random Crockford Base32 characters,
+a ten-minute lifetime and an HMAC-SHA-256 database digest under the separate
+ignored `LINK_CODE_HMAC_SECRET`. Input accepts either letter case and optional
+hyphens/whitespace. Request insertion and code consumption share one
+transaction. Approval/reactivation requires a fresh traveller decision;
+unlinking and active consent revocation share another transaction. Historical
+requests, links and consent intervals are retained, and linking never grants
+journey or location sharing.
+
+Generation is limited to five attempts per traveller per hour. Submission is
+limited to five invalid-code failures per caretaker and 20 total attempts per
+IP per 15 minutes. These maps are local-process controls only; shared durable
+counters, trusted-proxy configuration and monitoring are production
+prerequisites.
+
+For independent verification, first create disposable traveller/caretaker
+accounts using [AUTH_API.md](AUTH_API.md), keep their access tokens private and
+start the server. Use private JSON files for mutable values and codes so secrets
+do not enter shared history:
+
+```bash
+curl -i http://127.0.0.1:3000/api/profile \
+  -H 'Authorization: Bearer <traveller-access-token>'
+curl -i -X PATCH http://127.0.0.1:3000/api/profile/preferences \
+  -H 'Authorization: Bearer <traveller-access-token>' \
+  -H 'Content-Type: application/json' --data @/path/to/private-preferences.json
+curl -i -X POST http://127.0.0.1:3000/api/links/codes \
+  -H 'Authorization: Bearer <traveller-access-token>' \
+  -H 'Content-Type: application/json' --data '{}'
+curl -i -X POST http://127.0.0.1:3000/api/links/requests \
+  -H 'Authorization: Bearer <caretaker-access-token>' \
+  -H 'Content-Type: application/json' --data @/path/to/private-link-code.json
+curl -i 'http://127.0.0.1:3000/api/links/requests/pending?limit=20' \
+  -H 'Authorization: Bearer <traveller-access-token>'
+curl -i -X POST http://127.0.0.1:3000/api/links/requests/<request-id>/approve \
+  -H 'Authorization: Bearer <traveller-access-token>' \
+  -H 'Content-Type: application/json' --data '{}'
+curl -i http://127.0.0.1:3000/api/links \
+  -H 'Authorization: Bearer <caretaker-access-token>'
+curl -i -X POST http://127.0.0.1:3000/api/links/<link-id>/unlink \
+  -H 'Authorization: Bearer <caretaker-access-token>' \
+  -H 'Content-Type: application/json' --data '{}'
+```
+
+Independently verify lowercase/space-normalized code entry, ten-minute expiry,
+single-use rollback, duplicate/pending rejection, role and ownership denial,
+fresh approval after unlink, non-restoration of revoked consent, keyset cursors,
+rate-limit `Retry-After`, minimal counterpart fields and `no-store` responses.
+These commands create or update local development records and were not run in
+this implementation checkpoint.
+
 ## API response and error convention
 
 Successful responses use `{ "success": true, "message": "..." }` plus only
@@ -288,7 +355,9 @@ and exact JSON contract. Errors use
 `{ "success": false, "message": "...", "code": "STABLE_CODE" }`.
 Foundation errors include 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
 `PAYLOAD_TOO_LARGE`, and 500 `INTERNAL_SERVER_ERROR`. Authentication-specific
-statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md). Handlers can
+statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md); profile and
+linking codes are defined in
+[PROFILE_LINKING_API.md](PROFILE_LINKING_API.md). Handlers can
 throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
 arguments normalize to a generic 500. Unexpected exceptions never send their
 message or stack to the client. The server logs only a generic marker for
