@@ -84,15 +84,13 @@ authentication refresh-session and targeted place-request tables, its 17-entry
 migration ledger and 47
 clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
-Phase 3
-frontend work continues independently on its unmerged branch.
-The Flutter app starts
-at a temporary themed Sarthi foundation screen with the original logo. GoRouter
-handles the navigation check and unknown paths; Provider now supplies stable
-app state and configuration services. English and Nepali resources cover these
-temporary views, and a temporary control switches the saved language. Tests
-and the debug build pass. The deferred physical Android checks passed on the
-Realme RMX3471 in 1F.2.
+The completed frontend implementation from `feature/frontend` is now combined
+with this backend on the isolated `integration/sarthi` branch. Its 570 Flutter
+tests, analysis, formatting check and debug APK build pass in the combined
+worktree. The app still uses mock feature services: actual endpoint wiring has
+not started, and the combined build has not yet been launched on a physical
+device. Historical frontend records remain under `docs/frontend/`; the
+controlled merge baseline is recorded under `docs/integration/`.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
@@ -144,7 +142,7 @@ The detailed phase scope and verification gates are in
 | 2.2 | Migration infrastructure and schema implementation | Completed |
 | 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Completed |
-| 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
+| 3 | Flutter UI foundation | Implementation combined on `integration/sarthi`; physical-device and API integration checks pending |
 | 4 | Authentication and registration | Implemented (automated verification and Flutter integration pending) |
 | 5 | Profiles and account linking | Implemented (automated verification and Flutter integration pending) |
 | 6 | Destinations and route management | Implemented (automated verification and Flutter integration pending) |

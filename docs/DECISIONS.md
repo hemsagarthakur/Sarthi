@@ -889,3 +889,21 @@ Reason: The checkpoint explicitly separates implementation from later
 verification and frontend integration.
 Effect on users: Project records distinguish available backend code from
 verified end-to-end destination and route behavior.
+
+### D61 — Establish an isolated combined baseline before API integration
+Date: 28/11/2026
+Decision: Merge `feature/frontend` into a new `integration/sarthi` branch and
+separate worktree based on backend `main` at `2aac415`. Preserve both original
+branches and worktrees. Correct only integration regressions at this checkpoint:
+adapt the debug connectivity probe to the frontend API failure boundary and
+scope feature-router authentication middleware to the paths those routers own.
+Do not connect Flutter services to backend endpoints yet.
+Options considered: Merging directly into `main`, beginning API integration in
+the merge checkpoint, or accepting the analyzer and backend routing failures.
+Reason: A separately verified combined baseline protects the independent work,
+keeps history intact and makes later contract work reviewable. Global router
+middleware incorrectly intercepted health, readiness and unknown endpoints;
+the debug probe also referenced an API helper removed by the frontend branch.
+Effect on users: Prototype behavior and mock services remain unchanged. The
+combined code passes automated checks, but real API use and physical-device
+verification remain explicit later checkpoints.
