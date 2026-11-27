@@ -2725,6 +2725,180 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.'**
   String get sharingBeforeStartOn;
+
+  /// H02 title (Figma 1:1269).
+  ///
+  /// In en, this message translates to:
+  /// **'Help is here'**
+  String get helpTitle;
+
+  /// H02 with one linked caretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is your trusted contact.'**
+  String helpOneCaretaker(String name);
+
+  /// H02 with several caretakers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your linked caretakers can help you.'**
+  String get helpManyCaretakers;
+
+  /// No caretaker to ask.
+  ///
+  /// In en, this message translates to:
+  /// **'No caretaker is linked, so a help request cannot be sent. Ask an adult you trust who is near you.'**
+  String get helpNoCaretaker;
+
+  /// Shown on every help screen.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarthi is not an emergency service. If you are in danger now, ask a nearby adult or the police for help.'**
+  String get emergencyNote;
+
+  /// Sends a help request.
+  ///
+  /// In en, this message translates to:
+  /// **'Send help request'**
+  String get sendHelpAction;
+
+  /// H02: lost assistance.
+  ///
+  /// In en, this message translates to:
+  /// **'I feel lost'**
+  String get feelLostAction;
+
+  /// Get-off step: missed-stop assistance.
+  ///
+  /// In en, this message translates to:
+  /// **'I missed my stop'**
+  String get missedStopAction;
+
+  /// Last walking step: cannot-find assistance.
+  ///
+  /// In en, this message translates to:
+  /// **'I cannot find it'**
+  String get cannotFindAction;
+
+  /// H01 title (Figma 1:1230).
+  ///
+  /// In en, this message translates to:
+  /// **'Stay in a safe place'**
+  String get assistLostTitle;
+
+  /// H01 guidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Move away from traffic. Stay where you are.'**
+  String get assistLostMessage;
+
+  /// Missed-stop assistance.
+  ///
+  /// In en, this message translates to:
+  /// **'You missed your stop'**
+  String get assistMissedTitle;
+
+  /// Missed-stop guidance: stay calm, ask the driver or conductor, contact the caretaker; no directions.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay calm and stay on the bus for now. Ask the driver or conductor for help. Contact your caretaker before you get off somewhere you do not know.'**
+  String get assistMissedMessage;
+
+  /// Cannot-find assistance.
+  ///
+  /// In en, this message translates to:
+  /// **'You cannot find it'**
+  String get assistCannotFindTitle;
+
+  /// Cannot-find guidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay where you are, somewhere safe. Do not walk around looking for it.'**
+  String get assistCannotFindMessage;
+
+  /// Help request assistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for help'**
+  String get assistHelpTitle;
+
+  /// Help request guidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Send a help request. Your caretaker will see it in Sarthi.'**
+  String get assistHelpMessage;
+
+  /// Consent to include the step when sharing is off.
+  ///
+  /// In en, this message translates to:
+  /// **'Also send my current step'**
+  String get includeStepLabel;
+
+  /// Explains the consent choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey sharing is off. Your step is sent only if you choose this.'**
+  String get includeStepHint;
+
+  /// Sharing on: the step goes with the request.
+  ///
+  /// In en, this message translates to:
+  /// **'Your current step will be included.'**
+  String get stepIncludedNote;
+
+  /// Help request failed.
+  ///
+  /// In en, this message translates to:
+  /// **'The help request could not be sent. Please try again.'**
+  String get helpSendFailed;
+
+  /// H06 title (Figma 1:1421).
+  ///
+  /// In en, this message translates to:
+  /// **'Help request sent'**
+  String get helpSentTitle;
+
+  /// H06 message; no external delivery is claimed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker can see your request in Sarthi. Stay in a safe place.'**
+  String get helpSentMessage;
+
+  /// Help screens in practice mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: no help request is sent.'**
+  String get practiceHelpNote;
+
+  /// H06 in practice mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice: this is what you would see. No request was sent.'**
+  String get practiceHelpSentMessage;
+
+  /// Returns to the journey step.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my step'**
+  String get backToStepAction;
+
+  /// Caretaker alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} feels lost'**
+  String alertLostTitle(String name);
+
+  /// Caretaker alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} said they missed their stop'**
+  String alertMissedStopTitle(String name);
+
+  /// Caretaker alert title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot find the place'**
+  String alertCannotFindTitle(String name);
 }
 
 class _AppLocalizationsDelegate

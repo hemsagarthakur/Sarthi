@@ -16,6 +16,7 @@ class StatusMessageLayout extends StatelessWidget {
     required this.message,
     required this.actions,
     this.footer,
+    this.autoHelp = true,
   });
 
   final String title;
@@ -28,10 +29,14 @@ class StatusMessageLayout extends StatelessWidget {
   /// Optional extra content under the message, such as an inline notice.
   final Widget? footer;
 
+  /// See `SarthiScreenLayout.autoHelp`.
+  final bool autoHelp;
+
   @override
   Widget build(BuildContext context) {
     return SarthiScreenLayout(
       title: title,
+      autoHelp: autoHelp,
       content: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [

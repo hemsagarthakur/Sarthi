@@ -1562,4 +1562,110 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get sharingBeforeStartOn =>
       'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले सार्थीमा तपाईंका यात्राका चरण देख्नुहुनेछ। यात्राका बेला तपाईं यसलाई बन्द गर्न सक्नुहुन्छ।';
+
+  @override
+  String get helpTitle => 'सहयोग यहाँ छ';
+
+  @override
+  String helpOneCaretaker(String name) {
+    return '$name तपाईंको भरपर्दो सम्पर्क हुनुहुन्छ।';
+  }
+
+  @override
+  String get helpManyCaretakers =>
+      'तपाईंका जोडिएका हेरचाहकर्ताले सहयोग गर्न सक्नुहुन्छ।';
+
+  @override
+  String get helpNoCaretaker =>
+      'कुनै हेरचाहकर्ता जोडिएको छैन, त्यसैले सहयोग अनुरोध पठाउन सकिँदैन। नजिकै रहेका, आफूले विश्वास गर्ने वयस्कलाई सोध्नुहोस्।';
+
+  @override
+  String get emergencyNote =>
+      'सार्थी आपतकालीन सेवा होइन। अहिले खतरामा हुनुहुन्छ भने नजिकैका वयस्क वा प्रहरीलाई सहयोग माग्नुहोस्।';
+
+  @override
+  String get sendHelpAction => 'सहयोग अनुरोध पठाउनुहोस्';
+
+  @override
+  String get feelLostAction => 'म हराएँ जस्तो लाग्छ';
+
+  @override
+  String get missedStopAction => 'मेरो स्टप छुट्यो';
+
+  @override
+  String get cannotFindAction => 'मैले भेटिनँ';
+
+  @override
+  String get assistLostTitle => 'सुरक्षित ठाउँमा बस्नुहोस्';
+
+  @override
+  String get assistLostMessage =>
+      'सवारीबाट टाढा जानुहोस्। जहाँ हुनुहुन्छ त्यहीँ बस्नुहोस्।';
+
+  @override
+  String get assistMissedTitle => 'तपाईंको स्टप छुट्यो';
+
+  @override
+  String get assistMissedMessage =>
+      'शान्त रहनुहोस् र अहिलेलाई बसमै बस्नुहोस्। चालक वा सहचालकलाई सहयोग माग्नुहोस्। नचिनेको ठाउँमा ओर्लनुअघि आफ्नो हेरचाहकर्तालाई सम्पर्क गर्नुहोस्।';
+
+  @override
+  String get assistCannotFindTitle => 'तपाईंले भेट्नुभएन';
+
+  @override
+  String get assistCannotFindMessage =>
+      'सुरक्षित ठाउँमा, जहाँ हुनुहुन्छ त्यहीँ बस्नुहोस्। खोज्दै यताउता नहिँड्नुहोस्।';
+
+  @override
+  String get assistHelpTitle => 'सहयोग माग्नुहोस्';
+
+  @override
+  String get assistHelpMessage =>
+      'सहयोग अनुरोध पठाउनुहोस्। तपाईंको हेरचाहकर्ताले यो सार्थीमा देख्नुहुनेछ।';
+
+  @override
+  String get includeStepLabel => 'मेरो अहिलेको चरण पनि पठाउनुहोस्';
+
+  @override
+  String get includeStepHint =>
+      'यात्रा साझेदारी बन्द छ। यो छान्नुभयो भने मात्र तपाईंको चरण पठाइन्छ।';
+
+  @override
+  String get stepIncludedNote => 'तपाईंको अहिलेको चरण पनि समावेश हुनेछ।';
+
+  @override
+  String get helpSendFailed =>
+      'सहयोग अनुरोध पठाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get helpSentTitle => 'सहयोग अनुरोध पठाइयो';
+
+  @override
+  String get helpSentMessage =>
+      'तपाईंको हेरचाहकर्ताले सार्थीमा तपाईंको अनुरोध देख्न सक्नुहुन्छ। सुरक्षित ठाउँमा बस्नुहोस्।';
+
+  @override
+  String get practiceHelpNote => 'अभ्यास: कुनै सहयोग अनुरोध पठाइँदैन।';
+
+  @override
+  String get practiceHelpSentMessage =>
+      'अभ्यास: वास्तविकमा यस्तो देखिन्छ। कुनै अनुरोध पठाइएको छैन।';
+
+  @override
+  String get backToStepAction => 'मेरो चरणमा फर्कनुहोस्';
+
+  @override
+  String alertLostTitle(String name) {
+    return '$nameलाई हराएँ जस्तो लागेको छ';
+  }
+
+  @override
+  String alertMissedStopTitle(String name) {
+    return '$nameले स्टप छुटेको बताउनुभयो';
+  }
+
+  @override
+  String alertCannotFindTitle(String name) {
+    return '$nameले ठाउँ भेट्नुभएन';
+  }
 }

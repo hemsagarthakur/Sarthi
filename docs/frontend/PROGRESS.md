@@ -15,7 +15,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
-| 3H | Safety, settings and accessibility | Pending |
+| 3H | Safety, settings and accessibility | In Progress — 3H.1 HELP, journey assistance and caretaker alerts built (27/11/2026); 3H.2 onwards not started |
 | 3I | Final frontend verification | Pending |
 
 ## Built screens
@@ -75,6 +75,9 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | B01 | `1:1459` | `screens/traveller/journey_step/` (paused view "Take a break") | 3G.3 |
 | B02 | `1:1496` | `screens/traveller/journey_end/` ("End this trip?", also before sign-out) | 3G.3 |
 | P01, P02 | `1:1151`, `1:1190` | `screens/traveller/journey_step/` (delayed and waiting views) | 3G.3 |
+| H02 | `1:1269` | `screens/traveller/help/` (opened by HELP on traveller screens) | 3H.1 |
+| H01 | `1:1230` | `screens/traveller/assist/` — one assistance screen: lost, missed stop, cannot find it, ask for help | 3H.1 |
+| H06 | `1:1421` | `screens/traveller/help_sent/` | 3H.1 |
 | E04–E06 | `1:1720`, `1:1760`, `1:1796` | `screens/traveller/journey_sharing/` (on/off status line; FD40) | 3G.3 |
 | L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
 | — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
@@ -1163,3 +1166,80 @@ Sarthi that you arrived" appears only when sharing is on, a caretaker is
 linked and the journey service confirmed the arrival update
 (`JourneyState.arrivalShared`; `JourneyReporter` now reports success). 3
 tests added (393 total); format, analysis, all tests and the debug APK pass.
+
+## 3H.1 record (27/11/2026) — HELP, journey assistance and caretaker alerts
+
+**Checkpoint before this:** 3G.3 committed as `e92bc40` with the FD40
+refinements (sharing status on J02; the arrival line only after a confirmed
+update).
+
+**Figma inspected (read-only), names and ids verified:** "lost · Stay in a
+safe place" `1:1230`, "help · Help is here" `1:1269`, "help-sent · Help request
+sent" `1:1421`, calls H03–H05 `1:1309`, `1:1348`, `1:1384` (3H.2), caretaker
+"c-alerts · Anish needs help" `1:2255`. There are no separate missed-stop or
+cannot-find frames: they are J05's "I missed my stop" and J06's "I cannot
+find it".
+
+**HELP:** the HELP button now works on every screen for a signed-in
+traveller (an app-level `HelpLauncher` used by the shared layout); it stays
+inactive for caretakers, signed-out screens and the help screens
+themselves. H02 names the linked caretaker (from the link store), shows
+"Sarthi is not an emergency service. If you are in danger now, ask a nearby
+adult or the police for help.", and offers Send help request, I feel lost and
+Back. With no caretaker it says a request cannot be sent and to ask a
+trusted adult nearby.
+
+**Assistance:** one reusable screen for lost (H01), missed stop (from the
+get-off step), cannot find it (from the last walking step) and asking for
+help. Each gives short, calm guidance without directions ("Stay where you
+are, somewhere safe…"), the emergency note, Send help request (only with a
+linked caretaker) and Back to my step. The journey is not paused, moved on
+or rerouted, and Back returns to the same step.
+
+**Sending:** `requestHelp` re-checks the link store, then raises an alert
+(`lost`, `missedStop`, `cannotFind` or `helpRequested`) through the
+existing `AlertService`; H06 opens only after it succeeds, replacing the
+screen so Back cannot resend; a double tap sends once; failures and a link
+removed meanwhile are reported and send nothing. H06 says the caretaker can
+see it in Sarthi; nothing is claimed to be delivered outside the app.
+
+**Consent:** while journey sharing is on, the current step goes with the
+request (and the screen says so). While it is off, the step is sent only if
+the traveller ticks "Also send my current step"; sharing itself is never
+turned on. No location is generated.
+
+**Caretaker side:** the new alerts appear in C06 ("There is a new alert."),
+the alert list and C09 with their own titles ("Asha feels lost", "Asha said
+they missed their stop", "Asha cannot find the place", "Asha needs help")
+and the last step when sent; Mark as seen works as before. Reads remain
+link-checked.
+
+**Practice:** HELP and every assistance screen work during practice with
+"Practice: no help request is sent."; Send shows a labelled practice
+confirmation and creates no alert, record, call or message.
+
+**Deferred to 3H.2:** calls (Figma "Call Mum", H03–H05), SMS, speech
+(Listen) and notifications; no packages were added.
+
+**Tests:** 16 new (409 total): help request unit tests (sent with step,
+no caretaker, removed link, failure); screens: HELP for travellers only,
+H02 content and emergency note, send only after the service, double tap,
+failure, no caretaker, link removed while open, missed stop with the step
+and back to the same step, HELP during a trip keeps the step, cannot find
+it, sharing-off consent (step only when ticked, sharing stays off),
+caretaker alert list and Mark as seen, practice isolation, 320 dp/2× in
+both languages, Nepali text.
+
+**Gate:** format clean (207 files), analysis clean, 409/409 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; account linking and authentication unchanged.
+
+**Outstanding (not passed):** phone check of HELP and assistance (deferred);
+Nepali review, especially of the safety wording; review of the guidance
+text with caretakers and support staff.
+
+**3H.1 revision before commit (27/11/2026, FD41 approval):** the missed-stop
+guidance now reads "Stay calm and stay on the bus for now. Ask the driver or
+conductor for help. Contact your caretaker before you get off somewhere you
+do not know." (Nepali updated; a test checks the English text). 409 tests
+pass.

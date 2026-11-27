@@ -42,6 +42,19 @@ enum TravellerFeature implements FeatureSegment {
   final String segment;
 }
 
+/// Situations the traveller can ask for help with (3H.1).
+enum AssistKind implements FeatureSegment {
+  lost('lost'),
+  missedStop('missed-stop'),
+  cannotFind('cannot-find'),
+  needHelp('need-help');
+
+  const AssistKind(this.segment);
+
+  @override
+  final String segment;
+}
+
 /// Caretaker features that are planned for a later checkpoint.
 enum CaretakerFeature implements FeatureSegment {
   call('call'),
@@ -121,6 +134,12 @@ abstract final class AppRoutePaths {
   static String travellerUnlink(String caretakerId) =>
       '${travellerCaretaker(caretakerId)}/unlink';
   static const travellerUnlinked = '/traveller/unlinked';
+
+  /// H02 help, the assistance screen for one situation and H06 sent (3H.1).
+  static const travellerHelp = '/traveller/help';
+  static String travellerAssist(AssistKind kind) =>
+      '/traveller/help/${kind.segment}';
+  static const travellerHelpSent = '/traveller/help/sent';
 
   static String travellerNotReady(TravellerFeature feature) =>
       '/traveller/not-ready/${feature.segment}';

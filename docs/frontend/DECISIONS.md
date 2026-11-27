@@ -536,3 +536,30 @@ Decision:
 Reason: Keeps control and consent with the traveller, gives caretakers
 accurate, timestamped, traveller-confirmed information, and never claims
 tracking or delivery that does not exist.
+
+### FD41 — HELP, journey assistance and caretaker alerts (3H.1)
+Status: Approved by the student (27/11/2026), with one revision before the
+3H.1 commit: missed-stop guidance now says to stay calm and stay on the bus
+for now, ask the driver or conductor for help, and contact the caretaker
+before getting off somewhere unfamiliar (no recovery directions)
+Decision:
+- HELP opens H02 for signed-in travellers on every screen; for caretakers
+  and before sign-in it stays visible but inactive.
+- H02 has three choices: Send help request, I feel lost, Back. "Call Mum"
+  waits for calling (3H.2).
+- One assistance screen serves lost (H01), missed stop (J05), cannot find it
+  (J06) and asking for help, with calm, direction-free guidance. The missed
+  stop text says to stay calm, ask the driver or conductor, and contact the
+  caretaker before getting off somewhere unfamiliar.
+- Every help screen says Sarthi is not an emergency service and to ask a
+  nearby adult or the police if in danger; it never says a call was made.
+- Requests re-check links, use the existing alert service (new kinds: lost,
+  missedStop, cannotFind) and are shown as sent only after it accepts them.
+  H06 says the caretaker can see it in Sarthi instead of Figma's "Demo: Mum
+  sees your request".
+- With sharing on, the current step goes with the request; with sharing off,
+  only if the traveller ticks "Also send my current step".
+- Practice shows the same screens, labelled, and sends nothing.
+Reason: Gives quick, calm help without inventing directions or claiming
+emergency response or delivery, and keeps journey information under the
+traveller's control.

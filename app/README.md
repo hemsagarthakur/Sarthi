@@ -44,7 +44,8 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
 | 3G — Routes and journey navigation | Implementation complete — device milestone 4 and verified route data outstanding |
-| 3H–3I | Pending |
+| 3H — Safety, settings and accessibility | In Progress — 3H.1 HELP and assistance built |
+| 3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -149,6 +150,13 @@ arrive, and can turn journey sharing off. Linked caretakers see the
 confirmed step and these reports on C06/C08 with the time, a late-bus
 alert, and the trip in history. Practice trips report nothing. Format,
 analysis, 390 tests and the debug APK build pass.
+
+3H.1 (27/11/2026): HELP works on every traveller screen. It opens "Help
+is here" with Send help request and I feel lost; during a trip, "I missed my
+stop" and "I cannot find it" give calm guidance. Requests go to linked
+caretakers' alerts in Sarthi (nothing is sent outside the app), and every
+help screen says Sarthi is not an emergency service. Format, analysis, 409
+tests and the debug APK build pass.
 
 ### Journey walkthrough on Android (device milestone 4)
 

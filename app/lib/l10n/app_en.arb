@@ -2279,5 +2279,141 @@
   "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.",
   "@sharingBeforeStartOn": {
     "description": "J02: sharing status before starting (FD40)."
+  },
+  "helpTitle": "Help is here",
+  "@helpTitle": {
+    "description": "H02 title (Figma 1:1269)."
+  },
+  "helpOneCaretaker": "{name} is your trusted contact.",
+  "@helpOneCaretaker": {
+    "description": "H02 with one linked caretaker.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "helpManyCaretakers": "Your linked caretakers can help you.",
+  "@helpManyCaretakers": {
+    "description": "H02 with several caretakers."
+  },
+  "helpNoCaretaker": "No caretaker is linked, so a help request cannot be sent. Ask an adult you trust who is near you.",
+  "@helpNoCaretaker": {
+    "description": "No caretaker to ask."
+  },
+  "emergencyNote": "Sarthi is not an emergency service. If you are in danger now, ask a nearby adult or the police for help.",
+  "@emergencyNote": {
+    "description": "Shown on every help screen."
+  },
+  "sendHelpAction": "Send help request",
+  "@sendHelpAction": {
+    "description": "Sends a help request."
+  },
+  "feelLostAction": "I feel lost",
+  "@feelLostAction": {
+    "description": "H02: lost assistance."
+  },
+  "missedStopAction": "I missed my stop",
+  "@missedStopAction": {
+    "description": "Get-off step: missed-stop assistance."
+  },
+  "cannotFindAction": "I cannot find it",
+  "@cannotFindAction": {
+    "description": "Last walking step: cannot-find assistance."
+  },
+  "assistLostTitle": "Stay in a safe place",
+  "@assistLostTitle": {
+    "description": "H01 title (Figma 1:1230)."
+  },
+  "assistLostMessage": "Move away from traffic. Stay where you are.",
+  "@assistLostMessage": {
+    "description": "H01 guidance."
+  },
+  "assistMissedTitle": "You missed your stop",
+  "@assistMissedTitle": {
+    "description": "Missed-stop assistance."
+  },
+  "assistMissedMessage": "Stay calm and stay on the bus for now. Ask the driver or conductor for help. Contact your caretaker before you get off somewhere you do not know.",
+  "@assistMissedMessage": {
+    "description": "Missed-stop guidance: stay calm, ask the driver or conductor, contact the caretaker; no directions."
+  },
+  "assistCannotFindTitle": "You cannot find it",
+  "@assistCannotFindTitle": {
+    "description": "Cannot-find assistance."
+  },
+  "assistCannotFindMessage": "Stay where you are, somewhere safe. Do not walk around looking for it.",
+  "@assistCannotFindMessage": {
+    "description": "Cannot-find guidance."
+  },
+  "assistHelpTitle": "Ask for help",
+  "@assistHelpTitle": {
+    "description": "Help request assistance."
+  },
+  "assistHelpMessage": "Send a help request. Your caretaker will see it in Sarthi.",
+  "@assistHelpMessage": {
+    "description": "Help request guidance."
+  },
+  "includeStepLabel": "Also send my current step",
+  "@includeStepLabel": {
+    "description": "Consent to include the step when sharing is off."
+  },
+  "includeStepHint": "Journey sharing is off. Your step is sent only if you choose this.",
+  "@includeStepHint": {
+    "description": "Explains the consent choice."
+  },
+  "stepIncludedNote": "Your current step will be included.",
+  "@stepIncludedNote": {
+    "description": "Sharing on: the step goes with the request."
+  },
+  "helpSendFailed": "The help request could not be sent. Please try again.",
+  "@helpSendFailed": {
+    "description": "Help request failed."
+  },
+  "helpSentTitle": "Help request sent",
+  "@helpSentTitle": {
+    "description": "H06 title (Figma 1:1421)."
+  },
+  "helpSentMessage": "Your caretaker can see your request in Sarthi. Stay in a safe place.",
+  "@helpSentMessage": {
+    "description": "H06 message; no external delivery is claimed."
+  },
+  "practiceHelpNote": "Practice: no help request is sent.",
+  "@practiceHelpNote": {
+    "description": "Help screens in practice mode."
+  },
+  "practiceHelpSentMessage": "Practice: this is what you would see. No request was sent.",
+  "@practiceHelpSentMessage": {
+    "description": "H06 in practice mode."
+  },
+  "backToStepAction": "Back to my step",
+  "@backToStepAction": {
+    "description": "Returns to the journey step."
+  },
+  "alertLostTitle": "{name} feels lost",
+  "@alertLostTitle": {
+    "description": "Caretaker alert title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertMissedStopTitle": "{name} said they missed their stop",
+  "@alertMissedStopTitle": {
+    "description": "Caretaker alert title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "alertCannotFindTitle": "{name} cannot find the place",
+  "@alertCannotFindTitle": {
+    "description": "Caretaker alert title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
   }
 }

@@ -304,6 +304,27 @@ class _Step extends StatelessWidget {
             variant: SarthiButtonVariant.secondary,
             onPressed: onBusLate,
           ),
+        // Figma J05 "I missed my stop" and J06 "I cannot find it" (3H.1).
+        if (step.kind == StepKind.getOff)
+          SarthiButton(
+            key: const Key('missed-stop'),
+            label: l10n.missedStopAction,
+            icon: Icons.directions_bus_outlined,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: () => context.push(
+              AppRoutePaths.travellerAssist(AssistKind.missedStop),
+            ),
+          ),
+        if (step.kind == StepKind.walkToDestination)
+          SarthiButton(
+            key: const Key('cannot-find'),
+            label: l10n.cannotFindAction,
+            icon: Icons.search_off,
+            variant: SarthiButtonVariant.secondary,
+            onPressed: () => context.push(
+              AppRoutePaths.travellerAssist(AssistKind.cannotFind),
+            ),
+          ),
         SarthiButton(
           key: const Key('pause-trip'),
           label: l10n.pauseTripAction,

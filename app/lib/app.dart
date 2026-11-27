@@ -17,6 +17,7 @@ import 'providers/journey_state.dart';
 import 'providers/session_state.dart';
 import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
+import 'routes/help_launcher.dart';
 import 'services/alert_service.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
@@ -146,6 +147,8 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<RouteService>.value(value: _routeService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
         ChangeNotifierProvider<JourneyState>.value(value: _journey),
+        // HELP on traveller screens opens H02 (3H.1).
+        Provider<HelpLauncher>.value(value: HelpLauncher(_session)),
       ],
       child: Consumer<AppState>(
         builder: (context, appState, child) => MaterialApp.router(

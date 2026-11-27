@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+
+import '../routes/help_launcher.dart';
 
 import '../theme/app_spacing.dart';
 import '../theme/app_typography.dart';
@@ -20,6 +23,7 @@ class SarthiScreenLayout extends StatelessWidget {
     this.showListenHelp = true,
     this.onListen,
     this.onHelp,
+    this.autoHelp = true,
     this.headerTrailing,
     this.headerTrailingWidth = 0,
   });
@@ -34,6 +38,10 @@ class SarthiScreenLayout extends StatelessWidget {
   final bool showListenHelp;
   final VoidCallback? onListen;
   final VoidCallback? onHelp;
+
+  /// When [onHelp] is null, use the app's [HelpLauncher] (travellers get the
+  /// help screen). Help screens themselves turn this off.
+  final bool autoHelp;
 
   /// Optional control after the language pill (see [BrandHeader]).
   final Widget? headerTrailing;
@@ -60,7 +68,17 @@ class SarthiScreenLayout extends StatelessWidget {
                     ),
                     if (showListenHelp) ...[
                       const SizedBox(height: AppSpacing.section),
-                      ListenHelpRow(onListen: onListen, onHelp: onHelp),
+                      ListenHelpRow(
+                        onListen: onListen,
+                        onHelp:
+                            onHelp ??
+                            (autoHelp
+                                ? Provider.of<HelpLauncher?>(
+                                    context,
+                                    listen: false,
+                                  )?.actionFor(context)
+                                : null),
+                      ),
                     ],
                     const SizedBox(height: AppSpacing.section),
                     Semantics(

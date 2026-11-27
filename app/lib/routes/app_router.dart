@@ -55,6 +55,9 @@ import '../screens/common/page_not_found/page_not_found_screen.dart';
 import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
 import '../providers/journey_state.dart';
+import '../screens/traveller/assist/assist_screen.dart';
+import '../screens/traveller/help/help_screen.dart';
+import '../screens/traveller/help_sent/help_sent_screen.dart';
 import '../screens/traveller/journey_end/journey_end_screen.dart';
 import '../screens/traveller/journey_sharing/journey_sharing_screen.dart';
 import '../screens/traveller/journey_step/journey_step_screen.dart';
@@ -128,6 +131,27 @@ abstract final class AppRouter {
       GoRoute(
         path: AppRoutePaths.travellerJourneySharing,
         builder: (context, state) => const JourneySharingScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerHelp,
+        builder: (context, state) => const HelpScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerHelpSent,
+        // Only after a send (true marks practice).
+        redirect: (context, state) =>
+            state.extra is bool ? null : AppRoutePaths.travellerHelp,
+        builder: (context, state) =>
+            HelpSentScreen(practice: state.extra! as bool),
+      ),
+      GoRoute(
+        path: '/traveller/help/:kind',
+        redirect: (context, state) =>
+            _feature(state, AssistKind.values, 'kind') == null
+            ? AppRoutePaths.travellerHelp
+            : null,
+        builder: (context, state) =>
+            AssistScreen(kind: _feature(state, AssistKind.values, 'kind')!),
       ),
       GoRoute(
         path: AppRoutePaths.travellerPractice,
@@ -448,9 +472,10 @@ abstract final class AppRouter {
 
   static T? _feature<T extends FeatureSegment>(
     GoRouterState state,
-    List<T> values,
-  ) {
-    final segment = state.pathParameters['feature'];
+    List<T> values, [
+    String parameter = 'feature',
+  ]) {
+    final segment = state.pathParameters[parameter];
     for (final feature in values) {
       if (feature.segment == segment) return feature;
     }

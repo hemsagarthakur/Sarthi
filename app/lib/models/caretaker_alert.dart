@@ -3,8 +3,17 @@ enum AlertKind {
   /// The traveller pressed HELP (3H sends these).
   helpRequested,
 
-  /// The trip is running late (late alerts, 3G).
+  /// The traveller said the bus is late (3G.3).
   runningLate,
+
+  /// The traveller said they feel lost (H01).
+  lost,
+
+  /// The traveller said they missed their stop (J05).
+  missedStop,
+
+  /// The traveller cannot find the destination (J06).
+  cannotFind,
 }
 
 /// An alert about one traveller. Alerts come from the traveller's app and

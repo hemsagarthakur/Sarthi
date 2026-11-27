@@ -1559,4 +1559,108 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sharingBeforeStartOn =>
       'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.';
+
+  @override
+  String get helpTitle => 'Help is here';
+
+  @override
+  String helpOneCaretaker(String name) {
+    return '$name is your trusted contact.';
+  }
+
+  @override
+  String get helpManyCaretakers => 'Your linked caretakers can help you.';
+
+  @override
+  String get helpNoCaretaker =>
+      'No caretaker is linked, so a help request cannot be sent. Ask an adult you trust who is near you.';
+
+  @override
+  String get emergencyNote =>
+      'Sarthi is not an emergency service. If you are in danger now, ask a nearby adult or the police for help.';
+
+  @override
+  String get sendHelpAction => 'Send help request';
+
+  @override
+  String get feelLostAction => 'I feel lost';
+
+  @override
+  String get missedStopAction => 'I missed my stop';
+
+  @override
+  String get cannotFindAction => 'I cannot find it';
+
+  @override
+  String get assistLostTitle => 'Stay in a safe place';
+
+  @override
+  String get assistLostMessage => 'Move away from traffic. Stay where you are.';
+
+  @override
+  String get assistMissedTitle => 'You missed your stop';
+
+  @override
+  String get assistMissedMessage =>
+      'Stay calm and stay on the bus for now. Ask the driver or conductor for help. Contact your caretaker before you get off somewhere you do not know.';
+
+  @override
+  String get assistCannotFindTitle => 'You cannot find it';
+
+  @override
+  String get assistCannotFindMessage =>
+      'Stay where you are, somewhere safe. Do not walk around looking for it.';
+
+  @override
+  String get assistHelpTitle => 'Ask for help';
+
+  @override
+  String get assistHelpMessage =>
+      'Send a help request. Your caretaker will see it in Sarthi.';
+
+  @override
+  String get includeStepLabel => 'Also send my current step';
+
+  @override
+  String get includeStepHint =>
+      'Journey sharing is off. Your step is sent only if you choose this.';
+
+  @override
+  String get stepIncludedNote => 'Your current step will be included.';
+
+  @override
+  String get helpSendFailed =>
+      'The help request could not be sent. Please try again.';
+
+  @override
+  String get helpSentTitle => 'Help request sent';
+
+  @override
+  String get helpSentMessage =>
+      'Your caretaker can see your request in Sarthi. Stay in a safe place.';
+
+  @override
+  String get practiceHelpNote => 'Practice: no help request is sent.';
+
+  @override
+  String get practiceHelpSentMessage =>
+      'Practice: this is what you would see. No request was sent.';
+
+  @override
+  String get backToStepAction => 'Back to my step';
+
+  @override
+  String alertLostTitle(String name) {
+    return '$name feels lost';
+  }
+
+  @override
+  String alertMissedStopTitle(String name) {
+    return '$name said they missed their stop';
+  }
+
+  @override
+  String alertCannotFindTitle(String name) {
+    return '$name cannot find the place';
+  }
 }
