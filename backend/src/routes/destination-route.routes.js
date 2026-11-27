@@ -19,8 +19,13 @@ const {
 
 const router = express.Router();
 
-router.use(noStore);
-router.use(authenticate);
+// Scope shared middleware so health, readiness and unknown /api paths are not
+// intercepted by this feature router.
+router.use(
+  ['/destinations', '/destination-requests', '/routes'],
+  noStore,
+  authenticate,
+);
 
 router.post('/destinations', validateDestinationCreate, controller.createDestination);
 router.get('/destinations', validateDestinationList, controller.listDestinations);

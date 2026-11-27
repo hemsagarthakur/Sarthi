@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:sarthi/app.dart';
+import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/screens/common/foundation_screen.dart';
 import 'package:sarthi/screens/common/navigation_verification_screen.dart';
@@ -11,7 +12,9 @@ void main() {
     tester,
   ) async {
     final state = AppState();
-    await tester.pumpWidget(SarthiApp(appState: state));
+    await tester.pumpWidget(
+      SarthiApp(appState: state, initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     final foundationContext = tester.element(find.byType(FoundationScreen));

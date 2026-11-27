@@ -102,7 +102,7 @@ Future<void> _verifyServerUnavailable(Dio dio) async {
       _ => false,
     };
     if (expectedFailure) {
-      debugPrint(ApiClient.describeError(error));
+      debugPrint('Expected server connection failure observed.');
       return;
     }
     throw StateError('Unexpected server failure category.');

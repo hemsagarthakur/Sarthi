@@ -18,8 +18,9 @@ const {
 
 const router = express.Router();
 
-router.use(noStore);
-router.use(authenticate);
+// Scope shared middleware so unrelated /api routes can continue to the next
+// router instead of being treated as protected profile/linking requests.
+router.use(['/profile', '/links'], noStore, authenticate);
 
 router.get('/profile', controller.getProfile);
 router.patch('/profile', validateProfileUpdate, controller.updateProfile);

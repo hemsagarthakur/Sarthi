@@ -1,4 +1,8 @@
+import 'dart:convert';
+
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+
+import '../models/auth_tokens.dart';
 
 abstract interface class SecureStorageBackend {
   Future<String?> read(String key);
@@ -23,12 +27,18 @@ class FlutterSecureStorageBackend implements SecureStorageBackend {
   Future<void> delete(String key) => _storage.delete(key: key);
 }
 
-/// The token key is reserved for future authentication; no token is created here.
+/// Tokens live only here (Android Keystore-backed secure storage), never in
+/// SharedPreferences (AUTH_API.md). Nothing is stored in prototype mode.
 class SecureTokenStore {
   SecureTokenStore({SecureStorageBackend? backend})
     : _backend = backend ?? FlutterSecureStorageBackend();
 
+  /// Legacy single-token key from Phase 1C.7; cleared with the session.
   static const accessTokenKey = 'auth_access_token';
+
+  /// One JSON record per session, so tokens are written and removed
+  /// together and a half-written pair can never be read back.
+  static const sessionKey = 'auth_session';
   final SecureStorageBackend _backend;
 
   Future<String?> readAccessToken() => _backend.read(accessTokenKey);
@@ -39,4 +49,27 @@ class SecureTokenStore {
   }
 
   Future<void> deleteAccessToken() => _backend.delete(accessTokenKey);
+
+  Future<void> saveSession(AuthTokens tokens) =>
+      _backend.write(sessionKey, jsonEncode(tokens.toStorage()));
+
+  /// The stored session, or null. A damaged record is deleted rather than
+  /// trusted.
+  Future<AuthTokens?> readSession() async {
+    final raw = await _backend.read(sessionKey);
+    if (raw == null) return null;
+    try {
+      final json = jsonDecode(raw);
+      if (json is! Map<String, dynamic>) throw const FormatException();
+      return AuthTokens.fromStorage(json);
+    } on FormatException {
+      await deleteSession();
+      return null;
+    }
+  }
+
+  Future<void> deleteSession() async {
+    await _backend.delete(sessionKey);
+    await _backend.delete(accessTokenKey);
+  }
 }

@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -120,6 +121,30 @@ class FoundationScreen extends StatelessWidget {
                     label: Text(l10n.namedRouteAction),
                   ),
                 ),
+                // Temporary debug entries until 3C.3 makes Welcome the start.
+                if (kDebugMode) ...[
+                  const SizedBox(height: AppSpacing.medium),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      key: const Key('open-welcome'),
+                      onPressed: () => context.push(AppRoutePaths.welcome),
+                      icon: const Icon(Icons.waving_hand_outlined),
+                      label: Text(l10n.openWelcomeAction),
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.medium),
+                  SizedBox(
+                    width: double.infinity,
+                    child: OutlinedButton.icon(
+                      key: const Key('foundation-open-gallery'),
+                      onPressed: () =>
+                          context.push(AppRoutePaths.componentGallery),
+                      icon: const Icon(Icons.widgets_outlined),
+                      label: Text(l10n.galleryOpenAction),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),
