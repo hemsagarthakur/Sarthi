@@ -56,9 +56,6 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
     });
   }
 
-  void _notReady(CaretakerFeature feature) =>
-      context.push(AppRoutePaths.caretakerNotReady(feature));
-
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -155,7 +152,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
         label: l10n.linkTravellerAction,
         icon: Icons.person_add_alt,
         variant: variant,
-        onPressed: () => _notReady(CaretakerFeature.linkTraveller),
+        onPressed: () => context.push(AppRoutePaths.caretakerLink),
       );
 
   List<Widget> _journeyActions(

@@ -3,6 +3,13 @@ import 'package:flutter/widgets.dart';
 import 'package:go_router/go_router.dart';
 
 import '../models/auth_flow_data.dart';
+import '../services/account_link_service.dart';
+import '../screens/caretaker/enter_code/enter_code_screen.dart';
+import '../screens/caretaker/link_sent/link_sent_screen.dart';
+import '../screens/traveller/link_approve/link_approve_screen.dart';
+import '../screens/traveller/link_code/link_code_screen.dart';
+import '../screens/traveller/link_result/link_result_screen.dart';
+import '../screens/traveller/share_consent/share_consent_screen.dart';
 import '../models/place_flow_data.dart';
 import '../models/saved_place.dart';
 import '../screens/caretaker/alert_detail/alert_detail_screen.dart';
@@ -119,6 +126,35 @@ abstract final class AppRouter {
         path: '/traveller/trips/:tripId',
         builder: (context, state) =>
             TripDetailScreen(tripId: state.pathParameters['tripId']!),
+      ),
+      // Linking (3F): the traveller's code, request answers and results.
+      GoRoute(
+        path: AppRoutePaths.travellerLink,
+        builder: (context, state) => const LinkCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerLinked,
+        redirect: (context, state) =>
+            state.extra is LinkApproved ? null : AppRoutePaths.travellerProfile,
+        builder: (context, state) =>
+            LinkResultScreen.linked(result: state.extra! as LinkApproved),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerLinkDeclined,
+        redirect: (context, state) =>
+            state.extra is LinkDeclined ? null : AppRoutePaths.travellerProfile,
+        builder: (context, state) =>
+            LinkResultScreen.declined(result: state.extra! as LinkDeclined),
+      ),
+      GoRoute(
+        path: '/traveller/link/requests/:linkId',
+        builder: (context, state) =>
+            LinkApproveScreen(linkId: state.pathParameters['linkId']!),
+      ),
+      GoRoute(
+        path: '/traveller/link/requests/:linkId/share',
+        builder: (context, state) =>
+            ShareConsentScreen(linkId: state.pathParameters['linkId']!),
       ),
       GoRoute(
         path: '/traveller/not-ready/:feature',
@@ -274,6 +310,17 @@ abstract final class AppRouter {
         redirect: (context, state) => _needsTraveller(session),
         builder: (context, state) =>
             JourneyTripScreen(tripId: state.pathParameters['tripId']!),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerLink,
+        builder: (context, state) => const EnterCodeScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.caretakerLinkSent,
+        redirect: (context, state) =>
+            state.extra is LinkRequestSent ? null : AppRoutePaths.caretakerLink,
+        builder: (context, state) =>
+            LinkSentScreen(result: state.extra! as LinkRequestSent),
       ),
       GoRoute(
         path: '/caretaker/not-ready/:feature',

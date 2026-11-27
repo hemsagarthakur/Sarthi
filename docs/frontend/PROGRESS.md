@@ -13,7 +13,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
-| 3F | Account linking and consent | Pending |
+| 3F | Account linking and consent | In Progress — 3F.1 linking requests and consent built (27/11/2026); 3F.2 (unlinking, cross-module verification) not started |
 | 3G | Routes and journey navigation | Pending |
 | 3H | Safety, settings and accessibility | Pending |
 | 3I | Final frontend verification | Pending |
@@ -62,6 +62,12 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | — | no frame | `caretaker/alerts/` — alert list (C06 Alerts) | 3E.3 |
 | C17 | `1:2591` | `screens/caretaker/journey_history/` | 3E.3 |
 | C18 | `1:2625` | `screens/caretaker/journey_trip/` | 3E.3 |
+| L03 | `76:2674` | `screens/traveller/link_code/` (code display; no share or demo code; FD36) | 3F.1 |
+| L04 | `76:2688` | `screens/caretaker/enter_code/` | 3F.1 |
+| L05 | `76:2700` | `screens/caretaker/link_sent/` (C04 `1:2067` covered by the waiting row on L02) | 3F.1 |
+| L06 | `76:2708` | `screens/traveller/link_approve/` | 3F.1 |
+| T10 | `1:589` | `screens/traveller/share_consent/` (what is shared, before approval) | 3F.1 |
+| L07 | `76:2720` | `screens/traveller/link_result/` (also "Request declined"; C05 `1:2105` covered by "Not approved" on L02) | 3F.1 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -762,3 +768,71 @@ from 3G; HELP alerts, calling, notifications and Settings/SMS in 3H; linking
 and consent in 3F (the lists stay empty on a device until then); backend APIs
 for journeys, alerts, trips, places and requests with server-side link
 checks.
+
+## 3F.1 record (27/11/2026) — account linking, linking requests and consent
+
+**Checkpoint before this:** 3E.3 committed as `67598fb`; FD35 approved; 3E
+remains "Implementation complete" with device milestone 3, Nepali review and
+backend dependencies outstanding.
+
+**Preliminary fix (Y02):** the traveller's trip screen kept the previous
+trip when only the trip id in the link changed. It now reloads; a
+regression test opens one trip, then another, then another traveller's trip
+and checks no earlier trip text remains (it fails without the fix).
+
+**Figma inspected (read-only), names and ids verified:** T10 "consent ·
+Share with Mum?" `1:589`, L03 "link · Traveller linking code" `76:2674`, L04
+"link · Enter traveller code" `76:2688`, L05 "link · Waiting for approval"
+`76:2700`, L06 "link · Approve caretaker" `76:2708`, L07 "link · Accounts
+connected" `76:2720`; also C03–C05 `1:2030`, `1:2067`, `1:2105`.
+
+**Shared link store:** `AccountLinkService` is the one source of
+relationships and also implements `LinkedTravellerService` and
+`CaretakerLinkService`, so traveller profiles, caretaker dashboards and the
+places, request, trip, journey and alert services all read the same links.
+`MockAccountLinkService` replaces the two separate link mocks and the
+request mock's own name map; it is empty by default, keeps links only for
+this app session (`isLocalOnly`), and only active links count anywhere.
+
+**Codes:** random six-digit codes shown as "SAR-123456" (entered with or
+without SAR, spaces, dashes or case), valid 10 minutes, single use; a new
+code replaces the old one. Wrong, expired and used codes are refused with
+their own messages.
+
+**Requests and consent:** a caretaker enters the code (L04) → a pending
+request (L05), which gives no access. Duplicate requests, wrong roles and
+self-linking are refused and do not spend the code. The traveller sees
+"Requests to link" on L01 and L03 → L06 (who is asking, "Only approve
+someone you know") → T10 (what the caretaker can and cannot see) → "Yes,
+share" approves → L07. Decline gives "Request declined" and no access;
+"Not now" leaves the request waiting. L02 lists the caretaker's waiting and
+declined requests. Link a caretaker / Link a traveller now open L03 / L04.
+
+**Honesty:** L03 and L04 say that in this test version linking works only
+between accounts on this phone while the app is open. Figma's "Share code",
+"Demo code" and "See traveller approval demo" are not used. T10 says
+stopping sharing comes later (3F.2) and that the exact location is not
+shared.
+
+**Tests:** 23 new (315 total): Y02 regression; link store unit tests
+(empty default, codes, normalising, expired/used/unknown, roles,
+self-linking, duplicates, pending grants no access to places, trips,
+alerts, journeys or requests, only that traveller decides, approval reaches
+every service, decline grants nothing); end-to-end screens in one app
+session (L03 code and spoken label, expired code, request → consent →
+approval visible to both roles and N02, decline and Not now, L04 errors,
+route guards, 320 dp/2× in both languages, Nepali); code display widget
+tests. Existing tests now use the shared mock's fixtures; one expectation
+changed because a removed link now also removes the traveller's caretaker.
+
+**Gate:** format clean (173 files), analysis clean, 315/315 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; authentication screens unchanged.
+
+**Outstanding (not passed):** phone check of the linking flow (two accounts
+on one phone), Nepali review of 48 new strings, temporary caretaker and
+traveller artwork (FD20). **3F.2:** unlinking, and full cross-module
+verification with real linked accounts.
+
+**Backend dependencies:** a linking API (codes, requests, decisions) so
+linking can work across phones; server-side link checks for every data API.

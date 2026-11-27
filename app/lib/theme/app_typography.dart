@@ -108,6 +108,18 @@ abstract final class AppTypography {
     color: AppColors.brand,
   );
 
+  /// One-time code (Figma `76:2679`: Bold 38, burgundy), spaced for
+  /// reading aloud.
+  static const codeDisplay = TextStyle(
+    fontFamily: _latin,
+    fontFamilyFallback: [_nepali],
+    fontSize: 38,
+    fontWeight: FontWeight.w700,
+    height: 1.2,
+    letterSpacing: 2,
+    color: AppColors.brand,
+  );
+
   static const textTheme = TextTheme(
     displaySmall: heading,
     headlineMedium: heading,

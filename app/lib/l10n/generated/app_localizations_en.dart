@@ -516,7 +516,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCaretakerMessage =>
-      'To ask for a new place, you need a linked caretaker. Linking will be added in a later version.';
+      'To ask for a new place, you need a linked caretaker. You can link one from your profile.';
 
   @override
   String get placeRequestUnavailable =>
@@ -616,10 +616,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get backToHomeAction => 'Back to home';
 
   @override
-  String get linkCaretakerNotReady =>
-      'Linking a caretaker will be added in a later version.';
-
-  @override
   String get roleCaretakerLabel => 'Caretaker';
 
   @override
@@ -638,7 +634,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noLinkedTravellers =>
-      'No travellers are linked yet. Linking will be added in a later version.';
+      'No travellers are linked yet. Use Link a traveller to send a request.';
 
   @override
   String get viewProgressAction => 'View progress';
@@ -685,10 +681,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeRequestsAction => 'Place requests';
-
-  @override
-  String get linkTravellerNotReady =>
-      'Linking a traveller will be added in a later version.';
 
   @override
   String get callNotReady =>
@@ -1001,4 +993,176 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get tripNotInHistory =>
       'This trip is not in this traveller’s history.';
+
+  @override
+  String get linkCodeIntro => 'Give this code to a person you trust.';
+
+  @override
+  String get linkCodeLabel => 'Your short code';
+
+  @override
+  String linkCodeWorksUntil(String time) {
+    return 'Works until $time. It can be used once.';
+  }
+
+  @override
+  String get linkCodeExpired => 'This code has expired. Make a new one.';
+
+  @override
+  String get linkCodeExplain =>
+      'Your caretaker enters this code in their caretaker account. They cannot see anything until you say yes.';
+
+  @override
+  String get linkLocalOnly =>
+      'Test version: linking works only between accounts on this phone while the app is open.';
+
+  @override
+  String get newCodeAction => 'Make a new code';
+
+  @override
+  String get backToProfileAction => 'Back to profile';
+
+  @override
+  String get linkRequestsTitle => 'Requests to link';
+
+  @override
+  String get linkRequestRowStatus => 'Wants to link • Tap to answer';
+
+  @override
+  String get enterCodeIntro => 'Ask the traveller for their short code.';
+
+  @override
+  String get linkCodeFieldLabel => 'Linking code';
+
+  @override
+  String get sendLinkRequestAction => 'Send link request';
+
+  @override
+  String get linkCodeMissing => 'Enter the code.';
+
+  @override
+  String get linkCodeInvalid =>
+      'This code is not right. Check it with the traveller.';
+
+  @override
+  String get linkCodeExpiredError =>
+      'This code has expired. Ask the traveller for a new one.';
+
+  @override
+  String get linkCodeUsed =>
+      'This code was already used. Ask the traveller for a new one.';
+
+  @override
+  String linkAlreadyPending(String name) {
+    return 'You already asked $name. Wait for $name to answer.';
+  }
+
+  @override
+  String linkAlreadyActive(String name) {
+    return 'You are already linked to $name.';
+  }
+
+  @override
+  String get linkNotAllowed => 'This code cannot be used with this account.';
+
+  @override
+  String get linkRequestSentTitle => 'Request sent';
+
+  @override
+  String linkRequestSentMessage(String name) {
+    return 'Waiting for $name to approve your request. A code does not give access until the traveller approves.';
+  }
+
+  @override
+  String get linkRequestsSentTitle => 'Requests you sent';
+
+  @override
+  String get linkWaitingStatus => 'Waiting for approval';
+
+  @override
+  String get linkDeclinedStatus => 'Not approved';
+
+  @override
+  String get approveCaretakerTitle => 'Approve caretaker?';
+
+  @override
+  String get approveCaretakerWants => 'Wants to support you on your journeys.';
+
+  @override
+  String get approveOnlyKnown => 'Only approve someone you know.';
+
+  @override
+  String get yesLinkAction => 'Yes, link caretaker';
+
+  @override
+  String get declineRequestAction => 'Decline request';
+
+  @override
+  String get linkRequestGone => 'This request is no longer waiting.';
+
+  @override
+  String shareWithTitle(String name) {
+    return 'Share with $name?';
+  }
+
+  @override
+  String shareIntro(String name) {
+    return 'If you say yes, $name can:';
+  }
+
+  @override
+  String get sharePlaces => 'see and change your saved places';
+
+  @override
+  String get shareTrips => 'see your finished trips';
+
+  @override
+  String get shareJourney => 'see your journey steps while you travel';
+
+  @override
+  String get shareAlerts => 'get your help alerts';
+
+  @override
+  String shareNot(String name) {
+    return '$name cannot see your password. Your exact location is not shared.';
+  }
+
+  @override
+  String get shareStopLater =>
+      'Stopping sharing will be added in a later version.';
+
+  @override
+  String get yesShareAction => 'Yes, share';
+
+  @override
+  String get notNowAction => 'Not now';
+
+  @override
+  String get linkedTitle => 'Accounts linked';
+
+  @override
+  String linkedMessage(String name) {
+    return '$name can now support you during journeys.';
+  }
+
+  @override
+  String linkedPair(String traveller, String caretaker) {
+    return '$traveller ↔ $caretaker';
+  }
+
+  @override
+  String get linkedApprovedBy => 'Link approved by traveller';
+
+  @override
+  String get requestDeclinedTitle => 'Request declined';
+
+  @override
+  String requestDeclinedMessage(String name) {
+    return '$name cannot see anything about you.';
+  }
+
+  @override
+  String codeSpoken(String label, String code) {
+    return '$label: $code';
+  }
 }

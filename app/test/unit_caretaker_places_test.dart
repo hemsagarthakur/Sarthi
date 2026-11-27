@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sarthi/mock/mock_linked_traveller_service.dart';
+import 'package:sarthi/services/account_link_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_place_request_service.dart';
 import 'package:sarthi/mock/mock_places_service.dart';
 import 'package:sarthi/models/linked_traveller.dart';
@@ -13,12 +14,10 @@ import 'package:sarthi/utils/place_draft_validator.dart';
 const asha = LinkedTraveller(id: 't-asha', name: 'Asha');
 const other = LinkedTraveller(id: 't-other', name: 'Other');
 
-MockLinkedTravellerService links() => MockLinkedTravellerService(
-  links: const {
-    'c1': [asha],
-    'c3': [other],
-  },
-);
+MockAccountLinkService links() => MockAccountLinkService.byCaretaker(const {
+  'c1': [asha],
+  'c3': [other],
+});
 
 const library = PlaceDraft(kind: PlaceKind.other, name: 'Library');
 
@@ -233,11 +232,8 @@ void main() {
   });
 
   group('MockPlaceRequestService for caretakers', () {
-    MockPlaceRequestService requests(LinkedTravellerService links) =>
-        MockPlaceRequestService(
-          linkedCaretakers: const {'t-asha': 'Care', 't-other': 'Care'},
-          links: links,
-        );
+    MockPlaceRequestService requests(AccountLinkService links) =>
+        MockPlaceRequestService(links: links);
 
     test('the default service has no incoming requests', () async {
       expect(await MockPlaceRequestService().incomingRequests('c1'), isEmpty);
@@ -309,7 +305,8 @@ void main() {
         ),
         isA<PlaceRequestDenied>(),
       );
-      expect(await service.status('t-asha'), isA<RequestPending>());
+      // One link store: the traveller now has no linked caretaker either.
+      expect(await service.status('t-asha'), isA<NoCaretakerLinked>());
     });
   });
 }

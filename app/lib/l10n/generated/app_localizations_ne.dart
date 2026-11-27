@@ -517,7 +517,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get noCaretakerMessage =>
-      'नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+      'नयाँ ठाउँ माग्न जोडिएको हेरचाहकर्ता चाहिन्छ। तपाईं आफ्नो प्रोफाइलबाट जोड्न सक्नुहुन्छ।';
 
   @override
   String get placeRequestUnavailable =>
@@ -617,10 +617,6 @@ class AppLocalizationsNe extends AppLocalizations {
   String get backToHomeAction => 'गृहपृष्ठमा फर्कनुहोस्';
 
   @override
-  String get linkCaretakerNotReady =>
-      'हेरचाहकर्ता जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
-
-  @override
   String get roleCaretakerLabel => 'हेरचाहकर्ता';
 
   @override
@@ -639,7 +635,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get noLinkedTravellers =>
-      'अहिलेसम्म कुनै यात्री जोडिएको छैन। जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+      'अहिलेसम्म कुनै यात्री जोडिएको छैन। अनुरोध पठाउन \"यात्री जोड्नुहोस्\" थिच्नुहोस्।';
 
   @override
   String get viewProgressAction => 'प्रगति हेर्नुहोस्';
@@ -686,10 +682,6 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get placeRequestsAction => 'ठाउँका अनुरोधहरू';
-
-  @override
-  String get linkTravellerNotReady =>
-      'यात्री जोड्ने सुविधा पछिको संस्करणमा थपिनेछ।';
 
   @override
   String get callNotReady => 'एपबाट फोन गर्ने सुविधा पछिको संस्करणमा थपिनेछ।';
@@ -1001,4 +993,177 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get tripNotInHistory => 'यो यात्रा यस यात्रीको इतिहासमा छैन।';
+
+  @override
+  String get linkCodeIntro => 'यो कोड आफूले विश्वास गर्ने व्यक्तिलाई दिनुहोस्।';
+
+  @override
+  String get linkCodeLabel => 'तपाईंको छोटो कोड';
+
+  @override
+  String linkCodeWorksUntil(String time) {
+    return '$time सम्म चल्छ। एक पटक मात्र प्रयोग गर्न मिल्छ।';
+  }
+
+  @override
+  String get linkCodeExpired => 'यो कोडको समय सकियो। नयाँ बनाउनुहोस्।';
+
+  @override
+  String get linkCodeExplain =>
+      'तपाईंको हेरचाहकर्ताले यो कोड आफ्नो हेरचाहकर्ता खातामा हाल्नुहुन्छ। तपाईंले हो नभनेसम्म उहाँले केही देख्न सक्नुहुन्न।';
+
+  @override
+  String get linkLocalOnly =>
+      'परीक्षण संस्करण: एप खुला रहँदा यही फोनका खाताहरूबीच मात्र जोड्न मिल्छ।';
+
+  @override
+  String get newCodeAction => 'नयाँ कोड बनाउनुहोस्';
+
+  @override
+  String get backToProfileAction => 'प्रोफाइलमा फर्कनुहोस्';
+
+  @override
+  String get linkRequestsTitle => 'जोड्ने अनुरोधहरू';
+
+  @override
+  String get linkRequestRowStatus => 'जोडिन चाहनुहुन्छ • जवाफ दिन थिच्नुहोस्';
+
+  @override
+  String get enterCodeIntro => 'यात्रीसँग उहाँको छोटो कोड माग्नुहोस्।';
+
+  @override
+  String get linkCodeFieldLabel => 'जोड्ने कोड';
+
+  @override
+  String get sendLinkRequestAction => 'जोड्ने अनुरोध पठाउनुहोस्';
+
+  @override
+  String get linkCodeMissing => 'कोड हाल्नुहोस्।';
+
+  @override
+  String get linkCodeInvalid => 'यो कोड मिलेन। यात्रीसँग जाँच गर्नुहोस्।';
+
+  @override
+  String get linkCodeExpiredError =>
+      'यो कोडको समय सकियो। यात्रीसँग नयाँ कोड माग्नुहोस्।';
+
+  @override
+  String get linkCodeUsed =>
+      'यो कोड पहिले नै प्रयोग भयो। यात्रीसँग नयाँ कोड माग्नुहोस्।';
+
+  @override
+  String linkAlreadyPending(String name) {
+    return 'तपाईंले $nameलाई पहिले नै सोध्नुभयो। $nameको जवाफ कुर्नुहोस्।';
+  }
+
+  @override
+  String linkAlreadyActive(String name) {
+    return 'तपाईं $nameसँग पहिले नै जोडिनुभएको छ।';
+  }
+
+  @override
+  String get linkNotAllowed => 'यो कोड यो खातासँग प्रयोग गर्न मिल्दैन।';
+
+  @override
+  String get linkRequestSentTitle => 'अनुरोध पठाइयो';
+
+  @override
+  String linkRequestSentMessage(String name) {
+    return '$nameले तपाईंको अनुरोध स्वीकार गर्नुहुन्छ कि भनेर कुर्दै। यात्रीले स्वीकार नगरेसम्म कोडले मात्र पहुँच दिँदैन।';
+  }
+
+  @override
+  String get linkRequestsSentTitle => 'तपाईंले पठाएका अनुरोधहरू';
+
+  @override
+  String get linkWaitingStatus => 'स्वीकृतिको प्रतीक्षामा';
+
+  @override
+  String get linkDeclinedStatus => 'स्वीकृत भएन';
+
+  @override
+  String get approveCaretakerTitle => 'हेरचाहकर्ता स्वीकार गर्ने?';
+
+  @override
+  String get approveCaretakerWants => 'तपाईंको यात्रामा सहयोग गर्न चाहनुहुन्छ।';
+
+  @override
+  String get approveOnlyKnown =>
+      'आफूले चिनेको व्यक्तिलाई मात्र स्वीकार गर्नुहोस्।';
+
+  @override
+  String get yesLinkAction => 'हो, हेरचाहकर्ता जोड्नुहोस्';
+
+  @override
+  String get declineRequestAction => 'अनुरोध अस्वीकार गर्नुहोस्';
+
+  @override
+  String get linkRequestGone => 'यो अनुरोध अब बाँकी छैन।';
+
+  @override
+  String shareWithTitle(String name) {
+    return '$nameसँग साझा गर्ने?';
+  }
+
+  @override
+  String shareIntro(String name) {
+    return 'तपाईंले हो भन्नुभयो भने $nameले:';
+  }
+
+  @override
+  String get sharePlaces => 'तपाईंका सुरक्षित ठाउँहरू हेर्न र बदल्न सक्नुहुन्छ';
+
+  @override
+  String get shareTrips => 'तपाईंका सकिएका यात्राहरू हेर्न सक्नुहुन्छ';
+
+  @override
+  String get shareJourney =>
+      'यात्रा गर्दा तपाईंका यात्राका चरणहरू हेर्न सक्नुहुन्छ';
+
+  @override
+  String get shareAlerts => 'तपाईंका सहयोग सूचनाहरू पाउन सक्नुहुन्छ';
+
+  @override
+  String shareNot(String name) {
+    return '$nameले तपाईंको पासवर्ड देख्न सक्नुहुन्न। तपाईंको ठ्याक्कै स्थान साझा गरिँदैन।';
+  }
+
+  @override
+  String get shareStopLater =>
+      'साझा गर्न रोक्ने सुविधा पछिको संस्करणमा थपिनेछ।';
+
+  @override
+  String get yesShareAction => 'हो, साझा गर्नुहोस्';
+
+  @override
+  String get notNowAction => 'अहिले होइन';
+
+  @override
+  String get linkedTitle => 'खाताहरू जोडिए';
+
+  @override
+  String linkedMessage(String name) {
+    return '$nameले अब यात्रामा तपाईंलाई सहयोग गर्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String linkedPair(String traveller, String caretaker) {
+    return '$traveller ↔ $caretaker';
+  }
+
+  @override
+  String get linkedApprovedBy => 'यात्रीले जोड्न स्वीकार गर्नुभयो';
+
+  @override
+  String get requestDeclinedTitle => 'अनुरोध अस्वीकार गरियो';
+
+  @override
+  String requestDeclinedMessage(String name) {
+    return '$nameले तपाईंको बारेमा केही देख्न सक्नुहुन्न।';
+  }
+
+  @override
+  String codeSpoken(String label, String code) {
+    return '$label: $code';
+  }
 }

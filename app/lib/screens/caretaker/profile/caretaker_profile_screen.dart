@@ -3,14 +3,17 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../models/account_link.dart';
 import '../../../models/linked_traveller.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/account_link_service.dart';
 import '../../../services/linked_traveller_service.dart';
 import '../../../services/traveller_selection.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/link_labels.dart';
 import '../../../widgets/account_card.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
@@ -20,7 +23,8 @@ import '../../../widgets/sarthi_screen_layout.dart';
 /// L02 "My profile" for the signed-in caretaker (Figma `76:2655`): name,
 /// role and email or masked mobile (never a password), then the linked
 /// travellers. Tapping a traveller chooses them and returns to C06. Link a
-/// traveller (3F) and Settings (3H) are not ready yet. The standard layout
+/// traveller opens L04; requests waiting for a traveller (or declined) are
+/// listed and give no access; Settings is not ready yet (3H). The standard layout
 /// keeps Listen and HELP, as on L01 (FD32).
 class CaretakerProfileScreen extends StatefulWidget {
   const CaretakerProfileScreen({super.key});
@@ -31,11 +35,27 @@ class CaretakerProfileScreen extends StatefulWidget {
 
 class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
   Future<List<LinkedTraveller>>? _travellers;
+  Future<List<AccountLink>>? _sent;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _travellers ??= _load();
+    _sent ??= _loadSent();
+  }
+
+  Future<List<AccountLink>> _loadSent() {
+    final id = context.read<SessionState>().account?.id ?? '';
+    return context.read<AccountLinkService>().requestsFromCaretaker(id);
+  }
+
+  Future<void> _linkTraveller() async {
+    await context.push(AppRoutePaths.caretakerLink);
+    if (!mounted) return;
+    final sent = _loadSent()..ignore();
+    setState(() {
+      _sent = sent;
+    });
   }
 
   Future<List<LinkedTraveller>> _load() => loadLinkedTravellers(
@@ -142,6 +162,38 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
               );
             },
           ),
+          // Requests waiting for the traveller, or declined; they give no
+          // access (3F).
+          FutureBuilder<List<AccountLink>>(
+            future: _sent,
+            builder: (context, snapshot) {
+              final sent = snapshot.data ?? const <AccountLink>[];
+              if (sent.isEmpty) return const SizedBox.shrink();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: AppSpacing.section),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.linkRequestsSentTitle,
+                      style: AppTypography.sectionHeading,
+                    ),
+                  ),
+                  for (final link in sent) ...[
+                    const SizedBox(height: AppSpacing.medium),
+                    LinkedPersonRow(
+                      key: ValueKey('sent-${link.id}'),
+                      name: linkTravellerName(l10n, link),
+                      status: link.status == LinkStatus.declined
+                          ? l10n.linkDeclinedStatus
+                          : l10n.linkWaitingStatus,
+                    ),
+                  ],
+                ],
+              );
+            },
+          ),
         ],
       ),
       actions: [
@@ -149,9 +201,7 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
           key: const Key('link-traveller'),
           label: l10n.linkTravellerAction,
           icon: Icons.person_add_alt,
-          onPressed: () => context.push(
-            AppRoutePaths.caretakerNotReady(CaretakerFeature.linkTraveller),
-          ),
+          onPressed: _linkTraveller,
         ),
         SarthiButton(
           key: const Key('profile-settings'),

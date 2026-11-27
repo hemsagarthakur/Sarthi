@@ -3,13 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sarthi/mock/mock_linked_traveller_service.dart';
+import 'package:sarthi/services/account_link_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/models/linked_traveller.dart';
 import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
+import 'package:sarthi/models/account_link.dart';
 import 'package:sarthi/screens/caretaker/dashboard/caretaker_dashboard_screen.dart';
+import 'package:sarthi/screens/caretaker/enter_code/enter_code_screen.dart';
 import 'package:sarthi/screens/caretaker/profile/caretaker_profile_screen.dart';
 import 'package:sarthi/screens/caretaker/tools/caretaker_tools_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
@@ -24,13 +27,11 @@ const asha = LinkedTraveller(id: 't-asha', name: 'Asha');
 const bina = LinkedTraveller(id: 't-bina', name: 'Bina');
 const other = LinkedTraveller(id: 't-other', name: 'Other Person');
 
-MockLinkedTravellerService fixtures() => MockLinkedTravellerService(
-  links: const {
-    'c1': [asha],
-    'c2': [asha, bina],
-    'c3': [other],
-  },
-);
+MockAccountLinkService fixtures() => MockAccountLinkService.byCaretaker(const {
+  'c1': [asha],
+  'c2': [asha, bina],
+  'c3': [other],
+});
 
 const secret = 'secret pass 123';
 
@@ -72,7 +73,7 @@ Future<FakeAuthService> signInAs(
   WidgetTester tester, {
   String id = 'c1',
   String identifier = 'care@example.com',
-  LinkedTravellerService? travellers,
+  AccountLinkService? travellers,
   String language = 'en',
   Size size = figmaPhone,
   double textScale = 1,
@@ -86,13 +87,13 @@ Future<FakeAuthService> signInAs(
     size: size,
     textScale: textScale,
     authService: auth,
-    linkedTravellerService: travellers ?? fixtures(),
+    accountLinkService: travellers ?? fixtures(),
   );
   await signIn(tester, identifier);
   return auth;
 }
 
-class _FlakyTravellers implements LinkedTravellerService {
+class _FlakyTravellers extends Fake implements AccountLinkService {
   int calls = 0;
 
   @override
@@ -101,9 +102,13 @@ class _FlakyTravellers implements LinkedTravellerService {
     if (calls == 1) throw const TravellersUnavailableException();
     return const [asha];
   }
+
+  @override
+  Future<List<AccountLink>> requestsFromCaretaker(String caretakerId) async =>
+      const [];
 }
 
-class _SlowTravellers implements LinkedTravellerService {
+class _SlowTravellers extends Fake implements AccountLinkService {
   final completer = Completer<List<LinkedTraveller>>();
 
   @override
@@ -114,7 +119,7 @@ class _SlowTravellers implements LinkedTravellerService {
 void main() {
   group('C06 dashboard', () {
     testWidgets('no linked traveller is invented', (tester) async {
-      await signInAs(tester, travellers: MockLinkedTravellerService());
+      await signInAs(tester, travellers: MockAccountLinkService());
       expect(find.byType(CaretakerDashboardScreen), findsOneWidget);
       expect(find.text('Your travellers'), findsOneWidget);
       expect(find.byKey(const Key('no-linked-travellers')), findsOneWidget);
@@ -122,12 +127,10 @@ void main() {
       expect(find.byKey(const Key('view-progress')), findsNothing);
       expect(find.byKey(const Key('more')), findsNothing);
 
+      // Link a traveller opens L04 (3F).
       await tapVisible(tester, find.byKey(const Key('link-traveller')));
-      expect(
-        find.text('Linking a traveller will be added in a later version.'),
-        findsOneWidget,
-      );
-      await tapVisible(tester, find.byKey(const Key('not-ready-back')));
+      expect(find.byType(EnterCodeScreen), findsOneWidget);
+      await tapVisible(tester, find.byKey(const Key('enter-code-back')));
       expect(find.byType(CaretakerDashboardScreen), findsOneWidget);
       await expectAccessibleGuidelines(tester);
     });
@@ -277,7 +280,7 @@ void main() {
     });
 
     testWidgets('empty and failed lists', (tester) async {
-      await signInAs(tester, travellers: MockLinkedTravellerService());
+      await signInAs(tester, travellers: MockAccountLinkService());
       await tapVisible(tester, find.byKey(const Key('open-profile')));
       expect(find.byKey(const Key('no-linked-travellers')), findsOneWidget);
     });
@@ -291,17 +294,14 @@ void main() {
       expect(travellers.calls, greaterThanOrEqualTo(3));
     });
 
-    testWidgets('actions: link and settings not ready, back, sign out', (
+    testWidgets('actions: link opens L04, settings not ready, back, sign out', (
       tester,
     ) async {
       await signInAs(tester);
       await tapVisible(tester, find.byKey(const Key('open-profile')));
 
       await tapVisible(tester, find.byKey(const Key('link-traveller')));
-      expect(
-        find.text('Linking a traveller will be added in a later version.'),
-        findsOneWidget,
-      );
+      expect(find.byType(EnterCodeScreen), findsOneWidget);
       await systemBack(tester);
       await tapVisible(tester, find.byKey(const Key('profile-settings')));
       expect(
@@ -354,7 +354,7 @@ void main() {
       await pumpApp(
         tester,
         AppRoutePaths.travellerSignIn,
-        linkedTravellerService: fixtures(),
+        accountLinkService: fixtures(),
         authService: FakeAuthService()
           ..signInResult = const SignInSuccess(
             SignedInAccount(id: 't-asha', role: UserRole.traveller, name: ''),
@@ -472,7 +472,7 @@ void main() {
     await pumpApp(
       tester,
       AppRoutePaths.welcome,
-      linkedTravellerService: fixtures(),
+      accountLinkService: fixtures(),
       authService: FakeAuthService()..signInResult = caretaker('c2'),
     );
     await tapVisible(tester, find.byKey(const Key('welcome-start')));

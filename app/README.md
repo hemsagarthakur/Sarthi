@@ -42,7 +42,8 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
-| 3F–3I | Pending |
+| 3F — Account linking and consent | In Progress — 3F.1 built; unlinking and cross-module verification in 3F.2 |
+| 3G–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
 analyze` found no issues and all 26 tests passed. The Figma exports were
@@ -114,6 +115,13 @@ progress shows each step as Completed, Now, Next or Then; Alerts lists alerts
 and lets the caretaker mark one as seen; Journey history lists finished
 trips. On a device there are no journeys or alerts until 3G/3H. Format,
 analysis, 292 tests and the debug APK build pass.
+
+3F.1 (27/11/2026): a traveller can make a short code (Profile → Link a
+caretaker), a caretaker enters it (Link a traveller), and the traveller
+approves after seeing what will be shared. Only approved links give access.
+In this test version links exist only on this phone while the app is open:
+register both accounts, then sign in as each in turn. Format, analysis, 315
+tests and the debug APK build pass.
 
 ### Caretaker walkthrough on Android (device milestone 3)
 

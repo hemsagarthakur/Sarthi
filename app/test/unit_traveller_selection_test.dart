@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:sarthi/mock/mock_linked_traveller_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/models/linked_traveller.dart';
 import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
@@ -14,15 +14,13 @@ SessionState caretaker(String id) =>
       ..signIn(SignedInAccount(id: id, role: UserRole.caretaker, name: ''));
 
 void main() {
-  final service = MockLinkedTravellerService(
-    links: const {
-      'one': [a],
-      'two': [a, b],
-    },
-  );
+  final service = MockAccountLinkService.byCaretaker(const {
+    'one': [a],
+    'two': [a, b],
+  });
 
   test('the mock links nobody by default', () async {
-    expect(await MockLinkedTravellerService().linkedTravellers('one'), isEmpty);
+    expect(await MockAccountLinkService().linkedTravellers('one'), isEmpty);
   });
 
   test('a single linked traveller is chosen', () async {

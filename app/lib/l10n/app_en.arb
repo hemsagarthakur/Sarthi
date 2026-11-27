@@ -692,7 +692,7 @@
   "@noCaretakerTitle": {
     "description": "Shown when no caretaker is linked."
   },
-  "noCaretakerMessage": "To ask for a new place, you need a linked caretaker. Linking will be added in a later version.",
+  "noCaretakerMessage": "To ask for a new place, you need a linked caretaker. You can link one from your profile.",
   "@noCaretakerMessage": {
     "description": "Shown when no caretaker is linked."
   },
@@ -854,10 +854,6 @@
   "@backToHomeAction": {
     "description": "Returns from the profile to the traveller home."
   },
-  "linkCaretakerNotReady": "Linking a caretaker will be added in a later version.",
-  "@linkCaretakerNotReady": {
-    "description": "Not-ready message for linking."
-  },
   "roleCaretakerLabel": "Caretaker",
   "@roleCaretakerLabel": {
     "description": "Role name on the caretaker profile (L02)."
@@ -883,7 +879,7 @@
       }
     }
   },
-  "noLinkedTravellers": "No travellers are linked yet. Linking will be added in a later version.",
+  "noLinkedTravellers": "No travellers are linked yet. Use Link a traveller to send a request.",
   "@noLinkedTravellers": {
     "description": "Shown when a caretaker has no linked traveller."
   },
@@ -952,10 +948,6 @@
   "placeRequestsAction": "Place requests",
   "@placeRequestsAction": {
     "description": "C07: place requests from the traveller (later)."
-  },
-  "linkTravellerNotReady": "Linking a traveller will be added in a later version.",
-  "@linkTravellerNotReady": {
-    "description": "Not-ready message."
   },
   "callNotReady": "Calling from the app will be added in a later version.",
   "@callNotReady": {
@@ -1449,5 +1441,258 @@
   "tripNotInHistory": "This trip is not in this traveller’s history.",
   "@tripNotInHistory": {
     "description": "C18: trip not found."
+  },
+  "linkCodeIntro": "Give this code to a person you trust.",
+  "@linkCodeIntro": {
+    "description": "L03 intro."
+  },
+  "linkCodeLabel": "Your short code",
+  "@linkCodeLabel": {
+    "description": "L03 code card label."
+  },
+  "linkCodeWorksUntil": "Works until {time}. It can be used once.",
+  "@linkCodeWorksUntil": {
+    "description": "L03: when the code stops working.",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCodeExpired": "This code has expired. Make a new one.",
+  "@linkCodeExpired": {
+    "description": "L03: expired code."
+  },
+  "linkCodeExplain": "Your caretaker enters this code in their caretaker account. They cannot see anything until you say yes.",
+  "@linkCodeExplain": {
+    "description": "L03 explanation."
+  },
+  "linkLocalOnly": "Test version: linking works only between accounts on this phone while the app is open.",
+  "@linkLocalOnly": {
+    "description": "Shown while links are kept only in this app session."
+  },
+  "newCodeAction": "Make a new code",
+  "@newCodeAction": {
+    "description": "L03: replace the code."
+  },
+  "backToProfileAction": "Back to profile",
+  "@backToProfileAction": {
+    "description": "Returns to the profile."
+  },
+  "linkRequestsTitle": "Requests to link",
+  "@linkRequestsTitle": {
+    "description": "Traveller: caretakers waiting for an answer."
+  },
+  "linkRequestRowStatus": "Wants to link • Tap to answer",
+  "@linkRequestRowStatus": {
+    "description": "Traveller: a waiting request."
+  },
+  "enterCodeIntro": "Ask the traveller for their short code.",
+  "@enterCodeIntro": {
+    "description": "L04 intro."
+  },
+  "linkCodeFieldLabel": "Linking code",
+  "@linkCodeFieldLabel": {
+    "description": "L04 field."
+  },
+  "sendLinkRequestAction": "Send link request",
+  "@sendLinkRequestAction": {
+    "description": "L04 primary action."
+  },
+  "linkCodeMissing": "Enter the code.",
+  "@linkCodeMissing": {
+    "description": "L04: empty code."
+  },
+  "linkCodeInvalid": "This code is not right. Check it with the traveller.",
+  "@linkCodeInvalid": {
+    "description": "L04: unknown code."
+  },
+  "linkCodeExpiredError": "This code has expired. Ask the traveller for a new one.",
+  "@linkCodeExpiredError": {
+    "description": "L04: expired code."
+  },
+  "linkCodeUsed": "This code was already used. Ask the traveller for a new one.",
+  "@linkCodeUsed": {
+    "description": "L04: used code."
+  },
+  "linkAlreadyPending": "You already asked {name}. Wait for {name} to answer.",
+  "@linkAlreadyPending": {
+    "description": "L04: duplicate request.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkAlreadyActive": "You are already linked to {name}.",
+  "@linkAlreadyActive": {
+    "description": "L04: already linked.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkNotAllowed": "This code cannot be used with this account.",
+  "@linkNotAllowed": {
+    "description": "L04: wrong role or own account."
+  },
+  "linkRequestSentTitle": "Request sent",
+  "@linkRequestSentTitle": {
+    "description": "L05 title."
+  },
+  "linkRequestSentMessage": "Waiting for {name} to approve your request. A code does not give access until the traveller approves.",
+  "@linkRequestSentMessage": {
+    "description": "L05 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkRequestsSentTitle": "Requests you sent",
+  "@linkRequestsSentTitle": {
+    "description": "Caretaker: outgoing requests."
+  },
+  "linkWaitingStatus": "Waiting for approval",
+  "@linkWaitingStatus": {
+    "description": "Caretaker: pending request."
+  },
+  "linkDeclinedStatus": "Not approved",
+  "@linkDeclinedStatus": {
+    "description": "Caretaker: declined request."
+  },
+  "approveCaretakerTitle": "Approve caretaker?",
+  "@approveCaretakerTitle": {
+    "description": "L06 title."
+  },
+  "approveCaretakerWants": "Wants to support you on your journeys.",
+  "@approveCaretakerWants": {
+    "description": "L06 card."
+  },
+  "approveOnlyKnown": "Only approve someone you know.",
+  "@approveOnlyKnown": {
+    "description": "L06 advice."
+  },
+  "yesLinkAction": "Yes, link caretaker",
+  "@yesLinkAction": {
+    "description": "L06: continue to the sharing details."
+  },
+  "declineRequestAction": "Decline request",
+  "@declineRequestAction": {
+    "description": "L06: decline."
+  },
+  "linkRequestGone": "This request is no longer waiting.",
+  "@linkRequestGone": {
+    "description": "L06/T10: request already answered."
+  },
+  "shareWithTitle": "Share with {name}?",
+  "@shareWithTitle": {
+    "description": "T10 title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareIntro": "If you say yes, {name} can:",
+  "@shareIntro": {
+    "description": "T10: list intro.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "sharePlaces": "see and change your saved places",
+  "@sharePlaces": {
+    "description": "T10 list item."
+  },
+  "shareTrips": "see your finished trips",
+  "@shareTrips": {
+    "description": "T10 list item."
+  },
+  "shareJourney": "see your journey steps while you travel",
+  "@shareJourney": {
+    "description": "T10 list item."
+  },
+  "shareAlerts": "get your help alerts",
+  "@shareAlerts": {
+    "description": "T10 list item."
+  },
+  "shareNot": "{name} cannot see your password. Your exact location is not shared.",
+  "@shareNot": {
+    "description": "T10: what is not shared.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareStopLater": "Stopping sharing will be added in a later version.",
+  "@shareStopLater": {
+    "description": "T10: unlinking is not built yet."
+  },
+  "yesShareAction": "Yes, share",
+  "@yesShareAction": {
+    "description": "T10: approve."
+  },
+  "notNowAction": "Not now",
+  "@notNowAction": {
+    "description": "T10: leave the request waiting."
+  },
+  "linkedTitle": "Accounts linked",
+  "@linkedTitle": {
+    "description": "L07 title."
+  },
+  "linkedMessage": "{name} can now support you during journeys.",
+  "@linkedMessage": {
+    "description": "L07 message.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedPair": "{traveller} ↔ {caretaker}",
+  "@linkedPair": {
+    "description": "L07 card.",
+    "placeholders": {
+      "traveller": {
+        "type": "String"
+      },
+      "caretaker": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedApprovedBy": "Link approved by traveller",
+  "@linkedApprovedBy": {
+    "description": "L07 card."
+  },
+  "requestDeclinedTitle": "Request declined",
+  "@requestDeclinedTitle": {
+    "description": "After declining."
+  },
+  "requestDeclinedMessage": "{name} cannot see anything about you.",
+  "@requestDeclinedMessage": {
+    "description": "After declining.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "codeSpoken": "{label}: {code}",
+  "@codeSpoken": {
+    "description": "Screen-reader text of a code, read letter by letter.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "code": {
+        "type": "String"
+      }
+    }
   }
 }

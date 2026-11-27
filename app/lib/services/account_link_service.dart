@@ -1,0 +1,135 @@
+import '../models/account_link.dart';
+import '../models/signed_in_account.dart';
+import 'caretaker_link_service.dart';
+import 'linked_traveller_service.dart';
+
+sealed class LinkCodeResult {
+  const LinkCodeResult();
+}
+
+final class LinkCodeCreated extends LinkCodeResult {
+  const LinkCodeCreated(this.code);
+
+  final LinkCode code;
+}
+
+/// Only a signed-in traveller can make a code.
+final class LinkCodeNotAllowed extends LinkCodeResult {
+  const LinkCodeNotAllowed();
+}
+
+final class LinkCodeUnavailable extends LinkCodeResult {
+  const LinkCodeUnavailable();
+}
+
+sealed class LinkRequestResult {
+  const LinkRequestResult();
+}
+
+/// The request is waiting for the traveller; it gives no access yet.
+final class LinkRequestSent extends LinkRequestResult {
+  const LinkRequestSent(this.link);
+
+  final AccountLink link;
+}
+
+/// No such code (or not a code at all).
+final class LinkCodeInvalid extends LinkRequestResult {
+  const LinkCodeInvalid();
+}
+
+final class LinkCodeExpired extends LinkRequestResult {
+  const LinkCodeExpired();
+}
+
+final class LinkCodeAlreadyUsed extends LinkRequestResult {
+  const LinkCodeAlreadyUsed();
+}
+
+/// This caretaker already asked this traveller and is waiting.
+final class LinkAlreadyPending extends LinkRequestResult {
+  const LinkAlreadyPending(this.travellerName);
+
+  final String travellerName;
+}
+
+final class LinkAlreadyActive extends LinkRequestResult {
+  const LinkAlreadyActive(this.travellerName);
+
+  final String travellerName;
+}
+
+/// Wrong role or the same account on both sides.
+final class LinkRequestNotAllowed extends LinkRequestResult {
+  const LinkRequestNotAllowed();
+}
+
+final class LinkRequestUnavailable extends LinkRequestResult {
+  const LinkRequestUnavailable();
+}
+
+sealed class LinkDecisionResult {
+  const LinkDecisionResult();
+}
+
+final class LinkApproved extends LinkDecisionResult {
+  const LinkApproved(this.link);
+
+  final AccountLink link;
+}
+
+final class LinkDeclined extends LinkDecisionResult {
+  const LinkDeclined(this.link);
+
+  final AccountLink link;
+}
+
+/// No pending request with this id for this traveller.
+final class LinkDecisionNotPending extends LinkDecisionResult {
+  const LinkDecisionNotPending();
+}
+
+final class LinkDecisionUnavailable extends LinkDecisionResult {
+  const LinkDecisionUnavailable();
+}
+
+/// The one source of caretaker–traveller relationships (3F).
+///
+/// It also answers the older read-only interfaces, so traveller profiles,
+/// caretaker dashboards and every authorization check read the same links.
+/// Only active links count there. A code alone never grants access: the
+/// traveller must approve the request it creates. No endpoints are assumed.
+abstract interface class AccountLinkService
+    implements LinkedTravellerService, CaretakerLinkService {
+  /// True when links exist only inside this app session on this phone (the
+  /// temporary mock); screens then say so instead of implying that another
+  /// phone can take part.
+  bool get isLocalOnly;
+
+  /// Makes a new code for [traveller], replacing any unused one.
+  Future<LinkCodeResult> createCode(SignedInAccount traveller);
+
+  /// The traveller's unused code, or null; it may have expired.
+  Future<LinkCode?> currentCode(String travellerId);
+
+  Future<LinkRequestResult> requestLink({
+    required SignedInAccount caretaker,
+    required String code,
+  });
+
+  /// Requests waiting for this traveller's decision.
+  Future<List<AccountLink>> pendingForTraveller(String travellerId);
+
+  /// This caretaker's requests that are waiting or were declined.
+  Future<List<AccountLink>> requestsFromCaretaker(String caretakerId);
+
+  Future<LinkDecisionResult> approve({
+    required SignedInAccount traveller,
+    required String linkId,
+  });
+
+  Future<LinkDecisionResult> decline({
+    required SignedInAccount traveller,
+    required String linkId,
+  });
+}

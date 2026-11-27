@@ -27,8 +27,6 @@ class NotReadyScreen extends StatelessWidget {
   String _message(AppLocalizations l10n) => switch (feature) {
     TravellerFeature.settings ||
     CaretakerFeature.settings => l10n.settingsNotReady,
-    TravellerFeature.linkCaretaker => l10n.linkCaretakerNotReady,
-    CaretakerFeature.linkTraveller => l10n.linkTravellerNotReady,
     CaretakerFeature.call => l10n.callNotReady,
     _ => l10n.notReadyTitle,
   };

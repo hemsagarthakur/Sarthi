@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
 import 'package:sarthi/mock/mock_journey_monitor_service.dart';
-import 'package:sarthi/mock/mock_linked_traveller_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_trip_history_service.dart';
 import 'package:sarthi/models/caretaker_alert.dart';
 import 'package:sarthi/models/journey_snapshot.dart';
@@ -15,11 +15,9 @@ import 'package:sarthi/services/trip_history_service.dart';
 const asha = LinkedTraveller(id: 't-asha', name: 'Asha');
 final at = DateTime(2026, 11, 27, 8);
 
-MockLinkedTravellerService links() => MockLinkedTravellerService(
-  links: const {
-    'c1': [asha],
-  },
-);
+MockAccountLinkService links() => MockAccountLinkService.byCaretaker(const {
+  'c1': [asha],
+});
 
 JourneySnapshot journey(DateTime updatedAt) => JourneySnapshot(
   id: 'j1',

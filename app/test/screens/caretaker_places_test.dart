@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sarthi/mock/mock_linked_traveller_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_place_request_service.dart';
 import 'package:sarthi/mock/mock_places_service.dart';
 import 'package:sarthi/models/linked_traveller.dart';
@@ -29,21 +29,16 @@ const other = LinkedTraveller(id: 't-other', name: 'Other Person');
 /// One shared set of mocks, as the app wires them.
 class World {
   World()
-    : links = MockLinkedTravellerService(
-        links: const {
-          'c1': [asha],
-          'c2': [asha, bina],
-          'c3': [other],
-        },
-      ) {
+    : links = MockAccountLinkService.byCaretaker(const {
+        'c1': [asha],
+        'c2': [asha, bina],
+        'c3': [other],
+      }) {
     places = MockPlacesService(links: links);
-    requests = MockPlaceRequestService(
-      linkedCaretakers: const {'t-asha': 'Care Person', 't-other': 'Someone'},
-      links: links,
-    );
+    requests = MockPlaceRequestService(links: links);
   }
 
-  final MockLinkedTravellerService links;
+  final MockAccountLinkService links;
   late final MockPlacesService places;
   late final MockPlaceRequestService requests;
   final auth = FakeAuthService();
@@ -103,7 +98,7 @@ Future<World> start(
     size: size,
     textScale: textScale,
     authService: w.auth,
-    linkedTravellerService: w.links,
+    accountLinkService: w.links,
     placesService: places ?? w.places,
     placeRequestService: requests ?? w.requests,
   );
@@ -170,8 +165,7 @@ class _FlakyPlaces extends MockPlacesService {
 }
 
 class _RequestsThatCannotClose extends MockPlaceRequestService {
-  _RequestsThatCannotClose(World w)
-    : super(linkedCaretakers: const {'t-asha': 'Care Person'}, links: w.links);
+  _RequestsThatCannotClose(World w) : super(links: w.links);
 
   @override
   Future<PlaceRequestResolution> resolveRequest({
@@ -508,7 +502,7 @@ void main() {
         tester,
         AppRoutePaths.travellerSignIn,
         authService: w.auth,
-        linkedTravellerService: w.links,
+        accountLinkService: w.links,
         placesService: w.places,
         placeRequestService: w.requests,
       );

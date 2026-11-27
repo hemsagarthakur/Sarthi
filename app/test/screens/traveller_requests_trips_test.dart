@@ -3,6 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
+import 'package:sarthi/models/linked_caretaker.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_place_request_service.dart';
 import 'package:sarthi/mock/mock_trip_history_service.dart';
 import 'package:sarthi/models/signed_in_account.dart';
@@ -124,14 +126,20 @@ List<TripRecord> sampleTrips(String owner) => [
   ),
 ];
 
+/// Test fixture: traveller t1 actively linked to "Carer One" in the shared
+/// link store, which the request service reads.
+MockPlaceRequestService carerOneRequests() => MockPlaceRequestService(
+  links: MockAccountLinkService.byTraveller(const {
+    't1': [LinkedCaretaker(id: 'c-1', name: 'Carer One')],
+  }),
+);
+
 void main() {
   group('N02/N03 new-place request', () {
     testWidgets('linked caretaker: request, confirmation, then pending', (
       tester,
     ) async {
-      final requests = MockPlaceRequestService(
-        linkedCaretakers: const {'t1': 'Carer One'},
-      );
+      final requests = carerOneRequests();
       await signInAs(tester, requests: requests);
       await tapVisible(tester, find.byKey(const Key('new-place-card')));
       await tapVisible(tester, find.byKey(const Key('ask-caretaker-place')));
@@ -158,9 +166,7 @@ void main() {
     });
 
     testWidgets('requests are kept per traveller', (tester) async {
-      final requests = MockPlaceRequestService(
-        linkedCaretakers: const {'t1': 'Carer One'},
-      );
+      final requests = carerOneRequests();
       await signInAs(tester, id: 't2', requests: requests);
       go(tester, AppRoutePaths.travellerPlaceRequest);
       await tester.pumpAndSettle();
@@ -227,13 +233,7 @@ void main() {
     testWidgets('Nepali request screen uses the caretaker name', (
       tester,
     ) async {
-      await signInAs(
-        tester,
-        language: 'ne',
-        requests: MockPlaceRequestService(
-          linkedCaretakers: const {'t1': 'Carer One'},
-        ),
-      );
+      await signInAs(tester, language: 'ne', requests: carerOneRequests());
       go(tester, AppRoutePaths.travellerPlaceRequest);
       await tester.pumpAndSettle();
       expect(find.text('Carer Oneलाई ठाउँ माग्नुहोस्'), findsOneWidget);
@@ -258,6 +258,31 @@ void main() {
       expect(find.byKey(const ValueKey('trip-t2-new')), findsNothing);
       expect(find.text('Repeat Work / Centre trip'), findsOneWidget);
       await expectAccessibleGuidelines(tester);
+    });
+
+    testWidgets('Y02 clears the previous trip when the link changes', (
+      tester,
+    ) async {
+      final trips = MockTripHistoryService(
+        trips: {'t1': sampleTrips('t1'), 't2': sampleTrips('t2')},
+      );
+      await signInAs(tester, trips: trips);
+      go(tester, AppRoutePaths.travellerTrip('t1-new'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Place C → Work / Centre'), findsOneWidget);
+
+      // Same screen, new id: the other trip, never the old one.
+      go(tester, AppRoutePaths.travellerTrip('t1-old'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Place A → Place B'), findsOneWidget);
+      expect(find.textContaining('Place C'), findsNothing);
+
+      // Another traveller's trip: not found, and nothing stale is shown.
+      go(tester, AppRoutePaths.travellerTrip('t2-new'));
+      await tester.pumpAndSettle();
+      expect(find.text('Trip not found'), findsOneWidget);
+      expect(find.textContaining('Place A'), findsNothing);
+      expect(find.textContaining('Place C'), findsNothing);
     });
 
     testWidgets('View last trip and a row open Y02', (tester) async {
@@ -384,9 +409,7 @@ void main() {
           language: language,
           size: narrowPhone,
           textScale: 2,
-          requests: MockPlaceRequestService(
-            linkedCaretakers: const {'t1': 'Carer One'},
-          ),
+          requests: carerOneRequests(),
           trips: MockTripHistoryService(trips: {'t1': sampleTrips('t1')}),
         );
         go(tester, location);

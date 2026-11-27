@@ -389,3 +389,32 @@ Decision:
 Reason: Never presents old or invented journey data as current, never
 claims a delivery that did not happen, and keeps calling and notification
 work together in 3H.
+
+### FD36 — Account linking and sharing consent (3F.1)
+Status: Approved by the student (27/11/2026), including the single shared
+link service, random six-digit single-use 10-minute codes, two-step approval
+and consent, waiting/declined rows on the profiles, no demo controls, native
+Share code deferred, the standard header, and the first linked caretaker as
+the temporary place-request recipient
+Decision:
+- One `AccountLinkService` holds every relationship and answers the older
+  read interfaces, so all screens and access checks use the same links. Only
+  active (approved) links give access.
+- The mock keeps links only inside the running app; L03 and L04 say so.
+  Linking across phones needs the backend.
+- Codes are random "SAR-" plus six digits, last 10 minutes, work once, and
+  a new code replaces the old one. The screen shows when the code stops
+  working; there is no countdown.
+- Figma's "Share code" (would need a share package), "Demo code" and the
+  approval demo button are left out.
+- Approval takes two screens: L06 says who is asking, T10 says what will be
+  shared; only "Yes, share" approves. Decline needs no confirmation because
+  it grants nothing. "Not now" leaves the request waiting.
+- C04/C05 (caretaker waiting/declined) are shown as "Waiting for approval" /
+  "Not approved" rows on L02 rather than separate screens.
+- L04's button is "Back" (it opens from C06 or L02); L05 always returns to
+  the caretaker profile.
+- N02 names the first linked caretaker when a traveller has several.
+Reason: Consolidates links as planned, keeps consent explicit and
+understandable, and avoids implying cross-device communication or adding
+dependencies.

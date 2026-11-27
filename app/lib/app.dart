@@ -6,9 +6,8 @@ import 'config/app_config.dart';
 import 'l10n/generated/app_localizations.dart';
 import 'mock/mock_alert_service.dart';
 import 'mock/mock_auth_service.dart';
-import 'mock/mock_caretaker_link_service.dart';
+import 'mock/mock_account_link_service.dart';
 import 'mock/mock_journey_monitor_service.dart';
-import 'mock/mock_linked_traveller_service.dart';
 import 'mock/mock_place_request_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
@@ -19,6 +18,7 @@ import 'routes/app_router.dart';
 import 'services/alert_service.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
+import 'services/account_link_service.dart';
 import 'services/caretaker_link_service.dart';
 import 'services/journey_monitor_service.dart';
 import 'services/linked_traveller_service.dart';
@@ -37,8 +37,7 @@ class SarthiApp extends StatefulWidget {
     this.placesService,
     this.placeRequestService,
     this.tripHistoryService,
-    this.caretakerLinkService,
-    this.linkedTravellerService,
+    this.accountLinkService,
     this.journeyMonitorService,
     this.alertService,
     this.initialLocation = AppRoutePaths.root,
@@ -59,11 +58,9 @@ class SarthiApp extends StatefulWidget {
   final PlaceRequestService? placeRequestService;
   final TripHistoryService? tripHistoryService;
 
-  /// Default mock: no linked caretakers until linking exists (3F).
-  final CaretakerLinkService? caretakerLinkService;
-
-  /// Default mock: no linked travellers until linking exists (3F).
-  final LinkedTravellerService? linkedTravellerService;
+  /// The one source of caretaker–traveller links (3F); the default mock is
+  /// empty and keeps links only for this app session.
+  final AccountLinkService? accountLinkService;
 
   /// Default mocks: no journeys (3G) and no alerts (3G/3H) are invented.
   final JourneyMonitorService? journeyMonitorService;
@@ -83,22 +80,17 @@ class _SarthiAppState extends State<SarthiApp> {
   late final SecureTokenStore _tokenStore = SecureTokenStore();
   late final AuthService _authService = widget.authService ?? MockAuthService();
   late final PlacesService _placesService =
-      widget.placesService ?? MockPlacesService(links: _linkedTravellerService);
+      widget.placesService ?? MockPlacesService(links: _links);
   late final PlaceRequestService _placeRequestService =
-      widget.placeRequestService ??
-      MockPlaceRequestService(links: _linkedTravellerService);
+      widget.placeRequestService ?? MockPlaceRequestService(links: _links);
   late final TripHistoryService _tripHistoryService =
-      widget.tripHistoryService ??
-      MockTripHistoryService(links: _linkedTravellerService);
-  late final CaretakerLinkService _caretakerLinkService =
-      widget.caretakerLinkService ?? MockCaretakerLinkService();
-  late final LinkedTravellerService _linkedTravellerService =
-      widget.linkedTravellerService ?? MockLinkedTravellerService();
+      widget.tripHistoryService ?? MockTripHistoryService(links: _links);
+  late final AccountLinkService _links =
+      widget.accountLinkService ?? MockAccountLinkService();
   late final JourneyMonitorService _journeyMonitorService =
-      widget.journeyMonitorService ??
-      MockJourneyMonitorService(links: _linkedTravellerService);
+      widget.journeyMonitorService ?? MockJourneyMonitorService(links: _links);
   late final AlertService _alertService =
-      widget.alertService ?? MockAlertService(links: _linkedTravellerService);
+      widget.alertService ?? MockAlertService(links: _links);
   late final SessionState _session = SessionState();
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
@@ -126,8 +118,10 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<PlacesService>.value(value: _placesService),
         Provider<PlaceRequestService>.value(value: _placeRequestService),
         Provider<TripHistoryService>.value(value: _tripHistoryService),
-        Provider<CaretakerLinkService>.value(value: _caretakerLinkService),
-        Provider<LinkedTravellerService>.value(value: _linkedTravellerService),
+        // One link store, offered under each interface that reads it.
+        Provider<AccountLinkService>.value(value: _links),
+        Provider<CaretakerLinkService>.value(value: _links),
+        Provider<LinkedTravellerService>.value(value: _links),
         Provider<JourneyMonitorService>.value(value: _journeyMonitorService),
         Provider<AlertService>.value(value: _alertService),
         ChangeNotifierProvider<SessionState>.value(value: _session),

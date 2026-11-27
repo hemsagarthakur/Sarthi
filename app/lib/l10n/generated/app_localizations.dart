@@ -1025,7 +1025,7 @@ abstract class AppLocalizations {
   /// Shown when no caretaker is linked.
   ///
   /// In en, this message translates to:
-  /// **'To ask for a new place, you need a linked caretaker. Linking will be added in a later version.'**
+  /// **'To ask for a new place, you need a linked caretaker. You can link one from your profile.'**
   String get noCaretakerMessage;
 
   /// Shown when a place request cannot be sent.
@@ -1190,12 +1190,6 @@ abstract class AppLocalizations {
   /// **'Back to home'**
   String get backToHomeAction;
 
-  /// Not-ready message for linking.
-  ///
-  /// In en, this message translates to:
-  /// **'Linking a caretaker will be added in a later version.'**
-  String get linkCaretakerNotReady;
-
   /// Role name on the caretaker profile (L02).
   ///
   /// In en, this message translates to:
@@ -1229,7 +1223,7 @@ abstract class AppLocalizations {
   /// Shown when a caretaker has no linked traveller.
   ///
   /// In en, this message translates to:
-  /// **'No travellers are linked yet. Linking will be added in a later version.'**
+  /// **'No travellers are linked yet. Use Link a traveller to send a request.'**
   String get noLinkedTravellers;
 
   /// Opens journey progress (C08, later).
@@ -1315,12 +1309,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place requests'**
   String get placeRequestsAction;
-
-  /// Not-ready message.
-  ///
-  /// In en, this message translates to:
-  /// **'Linking a traveller will be added in a later version.'**
-  String get linkTravellerNotReady;
 
   /// Not-ready message.
   ///
@@ -1807,6 +1795,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This trip is not in this traveller’s history.'**
   String get tripNotInHistory;
+
+  /// L03 intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Give this code to a person you trust.'**
+  String get linkCodeIntro;
+
+  /// L03 code card label.
+  ///
+  /// In en, this message translates to:
+  /// **'Your short code'**
+  String get linkCodeLabel;
+
+  /// L03: when the code stops working.
+  ///
+  /// In en, this message translates to:
+  /// **'Works until {time}. It can be used once.'**
+  String linkCodeWorksUntil(String time);
+
+  /// L03: expired code.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Make a new one.'**
+  String get linkCodeExpired;
+
+  /// L03 explanation.
+  ///
+  /// In en, this message translates to:
+  /// **'Your caretaker enters this code in their caretaker account. They cannot see anything until you say yes.'**
+  String get linkCodeExplain;
+
+  /// Shown while links are kept only in this app session.
+  ///
+  /// In en, this message translates to:
+  /// **'Test version: linking works only between accounts on this phone while the app is open.'**
+  String get linkLocalOnly;
+
+  /// L03: replace the code.
+  ///
+  /// In en, this message translates to:
+  /// **'Make a new code'**
+  String get newCodeAction;
+
+  /// Returns to the profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to profile'**
+  String get backToProfileAction;
+
+  /// Traveller: caretakers waiting for an answer.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests to link'**
+  String get linkRequestsTitle;
+
+  /// Traveller: a waiting request.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to link • Tap to answer'**
+  String get linkRequestRowStatus;
+
+  /// L04 intro.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask the traveller for their short code.'**
+  String get enterCodeIntro;
+
+  /// L04 field.
+  ///
+  /// In en, this message translates to:
+  /// **'Linking code'**
+  String get linkCodeFieldLabel;
+
+  /// L04 primary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link request'**
+  String get sendLinkRequestAction;
+
+  /// L04: empty code.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the code.'**
+  String get linkCodeMissing;
+
+  /// L04: unknown code.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not right. Check it with the traveller.'**
+  String get linkCodeInvalid;
+
+  /// L04: expired code.
+  ///
+  /// In en, this message translates to:
+  /// **'This code has expired. Ask the traveller for a new one.'**
+  String get linkCodeExpiredError;
+
+  /// L04: used code.
+  ///
+  /// In en, this message translates to:
+  /// **'This code was already used. Ask the traveller for a new one.'**
+  String get linkCodeUsed;
+
+  /// L04: duplicate request.
+  ///
+  /// In en, this message translates to:
+  /// **'You already asked {name}. Wait for {name} to answer.'**
+  String linkAlreadyPending(String name);
+
+  /// L04: already linked.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already linked to {name}.'**
+  String linkAlreadyActive(String name);
+
+  /// L04: wrong role or own account.
+  ///
+  /// In en, this message translates to:
+  /// **'This code cannot be used with this account.'**
+  String get linkNotAllowed;
+
+  /// L05 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Request sent'**
+  String get linkRequestSentTitle;
+
+  /// L05 message.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for {name} to approve your request. A code does not give access until the traveller approves.'**
+  String linkRequestSentMessage(String name);
+
+  /// Caretaker: outgoing requests.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests you sent'**
+  String get linkRequestsSentTitle;
+
+  /// Caretaker: pending request.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for approval'**
+  String get linkWaitingStatus;
+
+  /// Caretaker: declined request.
+  ///
+  /// In en, this message translates to:
+  /// **'Not approved'**
+  String get linkDeclinedStatus;
+
+  /// L06 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve caretaker?'**
+  String get approveCaretakerTitle;
+
+  /// L06 card.
+  ///
+  /// In en, this message translates to:
+  /// **'Wants to support you on your journeys.'**
+  String get approveCaretakerWants;
+
+  /// L06 advice.
+  ///
+  /// In en, this message translates to:
+  /// **'Only approve someone you know.'**
+  String get approveOnlyKnown;
+
+  /// L06: continue to the sharing details.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, link caretaker'**
+  String get yesLinkAction;
+
+  /// L06: decline.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline request'**
+  String get declineRequestAction;
+
+  /// L06/T10: request already answered.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer waiting.'**
+  String get linkRequestGone;
+
+  /// T10 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with {name}?'**
+  String shareWithTitle(String name);
+
+  /// T10: list intro.
+  ///
+  /// In en, this message translates to:
+  /// **'If you say yes, {name} can:'**
+  String shareIntro(String name);
+
+  /// T10 list item.
+  ///
+  /// In en, this message translates to:
+  /// **'see and change your saved places'**
+  String get sharePlaces;
+
+  /// T10 list item.
+  ///
+  /// In en, this message translates to:
+  /// **'see your finished trips'**
+  String get shareTrips;
+
+  /// T10 list item.
+  ///
+  /// In en, this message translates to:
+  /// **'see your journey steps while you travel'**
+  String get shareJourney;
+
+  /// T10 list item.
+  ///
+  /// In en, this message translates to:
+  /// **'get your help alerts'**
+  String get shareAlerts;
+
+  /// T10: what is not shared.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot see your password. Your exact location is not shared.'**
+  String shareNot(String name);
+
+  /// T10: unlinking is not built yet.
+  ///
+  /// In en, this message translates to:
+  /// **'Stopping sharing will be added in a later version.'**
+  String get shareStopLater;
+
+  /// T10: approve.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, share'**
+  String get yesShareAction;
+
+  /// T10: leave the request waiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get notNowAction;
+
+  /// L07 title.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts linked'**
+  String get linkedTitle;
+
+  /// L07 message.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can now support you during journeys.'**
+  String linkedMessage(String name);
+
+  /// L07 card.
+  ///
+  /// In en, this message translates to:
+  /// **'{traveller} ↔ {caretaker}'**
+  String linkedPair(String traveller, String caretaker);
+
+  /// L07 card.
+  ///
+  /// In en, this message translates to:
+  /// **'Link approved by traveller'**
+  String get linkedApprovedBy;
+
+  /// After declining.
+  ///
+  /// In en, this message translates to:
+  /// **'Request declined'**
+  String get requestDeclinedTitle;
+
+  /// After declining.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} cannot see anything about you.'**
+  String requestDeclinedMessage(String name);
+
+  /// Screen-reader text of a code, read letter by letter.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {code}'**
+  String codeSpoken(String label, String code);
 }
 
 class _AppLocalizationsDelegate

@@ -29,6 +29,14 @@ class TripDetailScreen extends StatefulWidget {
 class _TripDetailScreenState extends State<TripDetailScreen> {
   Future<TripRecord?>? _trip;
 
+  // The router reuses this screen when only the trip id in the link
+  // changes; load the new trip so the previous one is never shown.
+  @override
+  void didUpdateWidget(covariant TripDetailScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.tripId != widget.tripId) _trip = _find();
+  }
+
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();

@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
-import 'package:sarthi/mock/mock_caretaker_link_service.dart';
+import 'package:sarthi/services/account_link_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/models/linked_caretaker.dart';
 import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/routes/app_route_names.dart';
+import 'package:sarthi/models/account_link.dart';
 import 'package:sarthi/screens/authentication/sign_in/sign_in_screen.dart';
+import 'package:sarthi/screens/traveller/link_code/link_code_screen.dart';
 import 'package:sarthi/screens/traveller/home/traveller_home_screen.dart';
 import 'package:sarthi/screens/traveller/profile/traveller_profile_screen.dart';
 import 'package:sarthi/services/auth_service.dart';
@@ -43,7 +46,7 @@ Future<void> signInAs(
   String name = 'Test Person',
   String identifier = 'me@example.com',
   UserRole role = UserRole.traveller,
-  CaretakerLinkService? links,
+  AccountLinkService? links,
   String language = 'en',
   Size size = figmaPhone,
   double textScale = 1,
@@ -54,7 +57,7 @@ Future<void> signInAs(
     language: language,
     size: size,
     textScale: textScale,
-    caretakerLinkService: links,
+    accountLinkService: links,
     authService: FakeAuthService()
       ..signInResult = SignInSuccess(
         SignedInAccount(id: id, role: role, name: name, identifier: identifier),
@@ -65,7 +68,7 @@ Future<void> signInAs(
   await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
 }
 
-class _FlakyLinks implements CaretakerLinkService {
+class _FlakyLinks extends Fake implements AccountLinkService {
   int calls = 0;
 
   @override
@@ -74,6 +77,10 @@ class _FlakyLinks implements CaretakerLinkService {
     if (calls == 1) throw const LinksUnavailableException();
     return const [];
   }
+
+  @override
+  Future<List<AccountLink>> pendingForTraveller(String travellerId) async =>
+      const [];
 }
 
 void main() {
@@ -175,12 +182,10 @@ void main() {
   testWidgets('linked caretakers belong to this traveller only', (
     tester,
   ) async {
-    final links = MockCaretakerLinkService(
-      links: const {
-        't1': [LinkedCaretaker(id: 'c1', name: 'Carer One')],
-        't2': [LinkedCaretaker(id: 'c2', name: 'Carer Two')],
-      },
-    );
+    final links = MockAccountLinkService.byTraveller(const {
+      't1': [LinkedCaretaker(id: 'c1', name: 'Carer One')],
+      't2': [LinkedCaretaker(id: 'c2', name: 'Carer Two')],
+    });
     await signInAs(tester, links: links);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     expect(find.text('Carer One'), findsOneWidget);
@@ -198,17 +203,16 @@ void main() {
     expect(links.calls, 2);
   });
 
-  testWidgets('profile actions: linking and settings are not ready yet', (
+  testWidgets('profile actions: link opens L03, settings not ready', (
     tester,
   ) async {
     await signInAs(tester);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
 
+    // Link a caretaker opens L03 with a new code (3F).
     await tapVisible(tester, find.byKey(const Key('link-caretaker')));
-    expect(
-      find.text('Linking a caretaker will be added in a later version.'),
-      findsOneWidget,
-    );
+    expect(find.byType(LinkCodeScreen), findsOneWidget);
+    expect(find.byKey(const Key('link-code')), findsOneWidget);
     await systemBack(tester);
 
     await tapVisible(tester, find.byKey(const Key('profile-settings')));

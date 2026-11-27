@@ -5,9 +5,8 @@ import 'package:sarthi/constants/preference_keys.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/services/alert_service.dart';
 import 'package:sarthi/services/auth_service.dart';
-import 'package:sarthi/services/caretaker_link_service.dart';
+import 'package:sarthi/services/account_link_service.dart';
 import 'package:sarthi/services/journey_monitor_service.dart';
-import 'package:sarthi/services/linked_traveller_service.dart';
 import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
 import 'package:sarthi/services/trip_history_service.dart';
@@ -27,8 +26,7 @@ Future<AppState> pumpApp(
   PlacesService? placesService,
   PlaceRequestService? placeRequestService,
   TripHistoryService? tripHistoryService,
-  CaretakerLinkService? caretakerLinkService,
-  LinkedTravellerService? linkedTravellerService,
+  AccountLinkService? accountLinkService,
   JourneyMonitorService? journeyMonitorService,
   AlertService? alertService,
 }) async {
@@ -52,8 +50,7 @@ Future<AppState> pumpApp(
         placesService: placesService,
         placeRequestService: placeRequestService,
         tripHistoryService: tripHistoryService,
-        caretakerLinkService: caretakerLinkService,
-        linkedTravellerService: linkedTravellerService,
+        accountLinkService: accountLinkService,
         journeyMonitorService: journeyMonitorService,
         alertService: alertService,
         initialLocation: location,

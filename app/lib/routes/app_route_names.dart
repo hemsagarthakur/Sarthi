@@ -34,8 +34,7 @@ abstract interface class FeatureSegment {
 
 /// Traveller features that are planned for a later phase.
 enum TravellerFeature implements FeatureSegment {
-  settings('settings'),
-  linkCaretaker('link-caretaker');
+  settings('settings');
 
   const TravellerFeature(this.segment);
 
@@ -46,8 +45,7 @@ enum TravellerFeature implements FeatureSegment {
 /// Caretaker features that are planned for a later checkpoint.
 enum CaretakerFeature implements FeatureSegment {
   call('call'),
-  settings('settings'),
-  linkTraveller('link-traveller');
+  settings('settings');
 
   const CaretakerFeature(this.segment);
 
@@ -95,6 +93,16 @@ abstract final class AppRoutePaths {
   static String travellerTrip(String tripId) =>
       '/traveller/trips/${Uri.encodeComponent(tripId)}';
 
+  /// L03 linking code, L06 approve, T10 sharing consent, L07 linked and
+  /// the declined result (3F).
+  static const travellerLink = '/traveller/link';
+  static String travellerLinkRequest(String linkId) =>
+      '/traveller/link/requests/${Uri.encodeComponent(linkId)}';
+  static String travellerShareConsent(String linkId) =>
+      '${travellerLinkRequest(linkId)}/share';
+  static const travellerLinked = '/traveller/link/linked';
+  static const travellerLinkDeclined = '/traveller/link/declined';
+
   static String travellerNotReady(TravellerFeature feature) =>
       '/traveller/not-ready/${feature.segment}';
 
@@ -135,6 +143,10 @@ abstract final class AppRoutePaths {
   static const caretakerHistory = '/caretaker/history';
   static String caretakerTrip(String tripId) =>
       '/caretaker/history/${Uri.encodeComponent(tripId)}';
+
+  /// L04 enter a traveller's code and L05 request sent (3F).
+  static const caretakerLink = '/caretaker/link';
+  static const caretakerLinkSent = '/caretaker/link/sent';
 
   static String caretakerNotReady(CaretakerFeature feature) =>
       '/caretaker/not-ready/${feature.segment}';

@@ -5,7 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
 import 'package:sarthi/mock/mock_journey_monitor_service.dart';
-import 'package:sarthi/mock/mock_linked_traveller_service.dart';
+import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_trip_history_service.dart';
 import 'package:sarthi/models/caretaker_alert.dart';
 import 'package:sarthi/models/journey_snapshot.dart';
@@ -92,13 +92,11 @@ class World {
     bool alerts = false,
     bool trips = false,
     Duration journeyAge = const Duration(minutes: 2),
-  }) : links = MockLinkedTravellerService(
-         links: const {
-           'c1': [asha],
-           'c2': [asha, bina],
-           'c3': [other],
-         },
-       ) {
+  }) : links = MockAccountLinkService.byCaretaker(const {
+         'c1': [asha],
+         'c2': [asha, bina],
+         'c3': [other],
+       }) {
     journeys = MockJourneyMonitorService(
       journeys: {
         if (journey) 't-asha': journeyFixture(age: journeyAge),
@@ -122,7 +120,7 @@ class World {
     );
   }
 
-  final MockLinkedTravellerService links;
+  final MockAccountLinkService links;
   late final MockJourneyMonitorService journeys;
   late final MockAlertService alerts;
   late final MockTripHistoryService trips;
@@ -176,7 +174,7 @@ Future<World> start(
     size: size,
     textScale: textScale,
     authService: w.auth,
-    linkedTravellerService: w.links,
+    accountLinkService: w.links,
     journeyMonitorService: journeys ?? w.journeys,
     alertService: alerts ?? w.alerts,
     tripHistoryService: trips ?? w.trips,

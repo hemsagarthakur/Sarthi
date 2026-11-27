@@ -1,33 +1,32 @@
-import '../services/linked_traveller_service.dart';
+import '../services/account_link_service.dart';
 import '../services/place_request_service.dart';
 
 /// TEMPORARY in-memory place requests for UI development only (FD8).
 ///
-/// No caretaker is linked by default, because linking arrives in 3F; the
-/// app therefore shows "No caretaker linked" on a device. Tests pass
-/// [linkedCaretakers] (traveller id → caretaker name) for the traveller
-/// side and [links] for the caretaker side (3F will serve both from one
-/// link source). A sent request is kept in memory for this session as open
-/// until a linked caretaker answers it; nothing is delivered to a person or
-/// a server.
+/// Both sides read the one link store ([links]): a traveller can ask once a
+/// caretaker is actively linked (the first linked caretaker is named), and
+/// only actively linked caretakers see and answer the request. Without
+/// links nobody is linked. A sent request is kept in memory for this
+/// session as open until a linked caretaker answers it; nothing is
+/// delivered to a person or a server.
 class MockPlaceRequestService implements PlaceRequestService {
-  MockPlaceRequestService({
-    Map<String, String> linkedCaretakers = const {},
-    this.links,
-  }) : _linked = Map.of(linkedCaretakers);
+  MockPlaceRequestService({this.links});
 
-  final Map<String, String> _linked;
-
-  /// Caretaker → traveller links, asked on every caretaker call.
-  final LinkedTravellerService? links;
+  /// The shared link store, asked on every call.
+  final AccountLinkService? links;
 
   /// Open requests by traveller id, in the order they were sent.
   final Map<String, IncomingPlaceRequest> _open = {};
   int _nextId = 1;
 
+  Future<String?> _caretakerName(String travellerId) async {
+    final caretakers = await links?.linkedCaretakers(travellerId) ?? const [];
+    return caretakers.isEmpty ? null : caretakers.first.name;
+  }
+
   @override
   Future<PlaceRequestStatus> status(String travellerId) async {
-    final name = _linked[travellerId];
+    final name = await _caretakerName(travellerId);
     if (name == null) return const NoCaretakerLinked();
     return _open.containsKey(travellerId)
         ? RequestPending(name)
@@ -36,7 +35,7 @@ class MockPlaceRequestService implements PlaceRequestService {
 
   @override
   Future<PlaceRequestResult> sendRequest(String travellerId) async {
-    final name = _linked[travellerId];
+    final name = await _caretakerName(travellerId);
     if (name == null) return const PlaceRequestNoCaretaker();
     if (_open.containsKey(travellerId)) return PlaceRequestAlreadyPending(name);
     _open[travellerId] = IncomingPlaceRequest(

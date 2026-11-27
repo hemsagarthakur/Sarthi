@@ -6,6 +6,7 @@ import '../../../l10n/generated/app_localizations.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../widgets/code_display.dart';
 import '../../../widgets/illustration_panel.dart';
 import '../../../widgets/labelled_text_field.dart';
 import '../../../widgets/linked_person_row.dart';
@@ -134,6 +135,17 @@ class _ComponentGalleryScreenState extends State<ComponentGalleryScreen> {
                 label: l10n.gallerySampleName,
                 detail: l10n.gallerySampleStatus,
                 onTap: () => _record(l10n.gallerySampleName),
+              ),
+            ],
+          ),
+          _Section(
+            title: l10n.linkCodeLabel,
+            children: [
+              // Debug gallery only: a fixed sample, never a working code.
+              CodeDisplay(
+                label: l10n.linkCodeLabel,
+                code: 'SAR-123456',
+                note: l10n.linkCodeWorksUntil('09:10'),
               ),
             ],
           ),

@@ -3,13 +3,16 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../models/account_link.dart';
 import '../../../models/linked_caretaker.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/account_link_service.dart';
 import '../../../services/caretaker_link_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
+import '../../../utils/link_labels.dart';
 import '../../../widgets/account_card.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
@@ -18,8 +21,9 @@ import '../../../widgets/sarthi_screen_layout.dart';
 
 /// L01 "My profile" (Figma `76:2636`) for the signed-in traveller: name,
 /// role and the email or masked mobile they signed in with (never a
-/// password), linked caretakers from the link service, then Link a
-/// caretaker (3F), Settings (3H), Sign out and Back to home. It uses the
+/// password), caretakers waiting for an answer (tap to answer, L06),
+/// linked caretakers from the shared link store, then Link a caretaker
+/// (L03), Settings (3H), Sign out and Back to home. It uses the
 /// standard layout so HELP stays visible (FD32).
 class TravellerProfileScreen extends StatefulWidget {
   const TravellerProfileScreen({super.key});
@@ -30,11 +34,30 @@ class TravellerProfileScreen extends StatefulWidget {
 
 class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
   Future<List<LinkedCaretaker>>? _links;
+  Future<List<AccountLink>>? _requests;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _links ??= _load();
+    _requests ??= _loadRequests();
+  }
+
+  Future<List<AccountLink>> _loadRequests() {
+    final id = context.read<SessionState>().account?.id ?? '';
+    return context.read<AccountLinkService>().pendingForTraveller(id);
+  }
+
+  /// After linking screens, show the links and requests as they are now.
+  Future<void> _open(String location) async {
+    await context.push(location);
+    if (!mounted) return;
+    final links = _load()..ignore();
+    final requests = _loadRequests()..ignore();
+    setState(() {
+      _links = links;
+      _requests = requests;
+    });
   }
 
   Future<List<LinkedCaretaker>> _load() {
@@ -43,7 +66,7 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
   }
 
   void _retry() {
-    final links = _load();
+    final links = _load()..ignore();
     setState(() {
       _links = links;
     });
@@ -67,6 +90,37 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
             key: const Key('profile-account'),
             account: account,
             roleLabel: l10n.roleTravellerLabel,
+          ),
+          // Caretakers waiting for an answer (3F); none is approved here.
+          FutureBuilder<List<AccountLink>>(
+            future: _requests,
+            builder: (context, snapshot) {
+              final requests = snapshot.data ?? const <AccountLink>[];
+              if (requests.isEmpty) return const SizedBox.shrink();
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  const SizedBox(height: AppSpacing.section),
+                  Semantics(
+                    header: true,
+                    child: Text(
+                      l10n.linkRequestsTitle,
+                      style: AppTypography.sectionHeading,
+                    ),
+                  ),
+                  for (final link in requests) ...[
+                    const SizedBox(height: AppSpacing.medium),
+                    LinkedPersonRow(
+                      key: ValueKey('link-request-${link.id}'),
+                      name: linkCaretakerName(l10n, link),
+                      status: l10n.linkRequestRowStatus,
+                      onTap: () =>
+                          _open(AppRoutePaths.travellerLinkRequest(link.id)),
+                    ),
+                  ],
+                ],
+              );
+            },
           ),
           const SizedBox(height: AppSpacing.section),
           Semantics(
@@ -135,9 +189,7 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
           key: const Key('link-caretaker'),
           label: l10n.linkCaretakerAction,
           icon: Icons.person_add_alt,
-          onPressed: () => context.push(
-            AppRoutePaths.travellerNotReady(TravellerFeature.linkCaretaker),
-          ),
+          onPressed: () => _open(AppRoutePaths.travellerLink),
         ),
         SarthiButton(
           key: const Key('profile-settings'),

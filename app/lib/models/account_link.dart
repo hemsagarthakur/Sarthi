@@ -1,0 +1,58 @@
+/// Where a caretaker–traveller link stands. Only [active] links give the
+/// caretaker any access; a pending or declined link gives none.
+enum LinkStatus { pending, active, declined }
+
+/// A link between one traveller and one caretaker. It starts pending when
+/// a caretaker enters the traveller's code, and becomes active only when
+/// the traveller approves.
+class AccountLink {
+  const AccountLink({
+    required this.id,
+    required this.travellerId,
+    required this.travellerName,
+    required this.caretakerId,
+    required this.caretakerName,
+    required this.status,
+  });
+
+  final String id;
+  final String travellerId;
+  final String travellerName;
+  final String caretakerId;
+  final String caretakerName;
+  final LinkStatus status;
+
+  AccountLink withStatus(LinkStatus value) => AccountLink(
+    id: id,
+    travellerId: travellerId,
+    travellerName: travellerName,
+    caretakerId: caretakerId,
+    caretakerName: caretakerName,
+    status: value,
+  );
+}
+
+/// A temporary, single-use code a traveller gives a caretaker (L03).
+class LinkCode {
+  const LinkCode({
+    required this.code,
+    required this.travellerId,
+    required this.expiresAt,
+  });
+
+  /// Shown as "SAR-123456"; entered with or without "SAR", spaces or dashes.
+  final String code;
+  final String travellerId;
+  final DateTime expiresAt;
+
+  /// How long a new code works.
+  static const lifetime = Duration(minutes: 10);
+
+  bool isExpired(DateTime now) => !now.isBefore(expiresAt);
+
+  /// "SAR-123456", "sar 123456" and "123456" all become "123456".
+  static String normalize(String input) {
+    final compact = input.toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
+    return compact.startsWith('SAR') ? compact.substring(3) : compact;
+  }
+}
