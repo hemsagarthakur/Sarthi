@@ -297,15 +297,16 @@ void main() {
       final id = (await service.incomingRequests('c1')).single.id;
       linkService.removeLink('c1', 't-asha');
       expect(await service.incomingRequests('c1'), isEmpty);
+      // With no caretaker left the request is closed, not kept for a
+      // caretaker linked later (FD37); the old one can no longer act on it.
       expect(
         await service.resolveRequest(
           caretakerId: 'c1',
           requestId: id,
           outcome: PlaceRequestOutcome.closed,
         ),
-        isA<PlaceRequestDenied>(),
+        isA<PlaceRequestNotOpen>(),
       );
-      // One link store: the traveller now has no linked caretaker either.
       expect(await service.status('t-asha'), isA<NoCaretakerLinked>());
     });
   });

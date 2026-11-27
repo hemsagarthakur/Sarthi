@@ -1166,4 +1166,69 @@ class AppLocalizationsNe extends AppLocalizations {
   String codeSpoken(String label, String code) {
     return '$label: $code';
   }
+
+  @override
+  String accountOfTitle(String name) {
+    return '$nameको खाता';
+  }
+
+  @override
+  String get linkedToYou => 'तपाईंसँग जोडिएको';
+
+  @override
+  String caretakerCanSee(String name) {
+    return '$nameले तपाईंका सुरक्षित ठाउँ, यात्रा, यात्राका चरण र सहयोग सूचना हेर्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String youCanSee(String name) {
+    return 'तपाईं $nameका सुरक्षित ठाउँ, यात्रा, यात्राका चरण र सहयोग सूचना हेर्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String supportTravellerAction(String name) {
+    return '$nameलाई सहयोग गर्नुहोस्';
+  }
+
+  @override
+  String unlinkAction(String name) {
+    return '$nameसँगको जोडाइ हटाउनुहोस्';
+  }
+
+  @override
+  String unlinkTitle(String name) {
+    return '$nameसँगको जोडाइ हटाउने?';
+  }
+
+  @override
+  String unlinkTravellerMessage(String name) {
+    return '$nameले अब तपाईंका सुरक्षित ठाउँ, यात्रा, यात्राका चरण वा सूचना देख्नुहुने छैन। तपाईंका आफ्नै ठाउँ र यात्रा तपाईंसँगै रहन्छन्। पछि नयाँ कोडले फेरि जोड्न सक्नुहुन्छ।';
+  }
+
+  @override
+  String unlinkCaretakerMessage(String name) {
+    return 'तपाईंले अब $nameका ठाउँ, यात्रा, यात्राका चरण वा सूचना देख्नुहुने छैन, न त उहाँका ठाउँ अनुरोध पाउनुहुनेछ। $nameका आफ्नै ठाउँ र यात्रा राखिन्छन्। $nameले पछि नयाँ कोड दिन सक्नुहुन्छ।';
+  }
+
+  @override
+  String get keepLinkAction => 'जोडाइ राख्नुहोस्';
+
+  @override
+  String get unlinkConfirmAction => 'जोडाइ हटाउनुहोस्';
+
+  @override
+  String get unlinkedTitle => 'खाताहरूको जोडाइ हटाइयो';
+
+  @override
+  String unlinkedTravellerMessage(String name) {
+    return '$nameले अब तपाईंको बारेमा केही देख्न सक्नुहुन्न।';
+  }
+
+  @override
+  String unlinkedCaretakerMessage(String name) {
+    return 'तपाईं अब $nameको बारेमा केही देख्न सक्नुहुन्न।';
+  }
+
+  @override
+  String get accountNoLongerLinked => 'यो खाता अब जोडिएको छैन।';
 }

@@ -6,8 +6,8 @@ class TravellersUnavailableException implements Exception {
 }
 
 /// Travellers who have linked one caretaker. A caretaker may support several
-/// travellers. 3F adds linking and consent on top of this; no endpoints are
-/// assumed here.
+/// travellers. `AccountLinkService` answers this from the
+/// shared link store; no endpoints are assumed here.
 abstract interface class LinkedTravellerService {
   Future<List<LinkedTraveller>> linkedTravellers(String caretakerId);
 }

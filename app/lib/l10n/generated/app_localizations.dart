@@ -2083,6 +2083,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{label}: {code}'**
   String codeSpoken(String label, String code);
+
+  /// L08 connected-account title.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}’s account'**
+  String accountOfTitle(String name);
+
+  /// L08 status.
+  ///
+  /// In en, this message translates to:
+  /// **'Linked to you'**
+  String get linkedToYou;
+
+  /// L08 for a traveller: what the caretaker sees.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can see your saved places, trips, journey steps and help alerts.'**
+  String caretakerCanSee(String name);
+
+  /// L08 for a caretaker: what they see.
+  ///
+  /// In en, this message translates to:
+  /// **'You can see {name}’s saved places, trips, journey steps and help alerts.'**
+  String youCanSee(String name);
+
+  /// L08: choose this traveller and open C06.
+  ///
+  /// In en, this message translates to:
+  /// **'Support {name}'**
+  String supportTravellerAction(String name);
+
+  /// L08: start unlinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {name}'**
+  String unlinkAction(String name);
+
+  /// Unlink confirmation title.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink {name}?'**
+  String unlinkTitle(String name);
+
+  /// Unlink confirmation for a traveller.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} will no longer see your saved places, trips, journeys or alerts. Your own places and trips stay with you. You can link again later with a new code.'**
+  String unlinkTravellerMessage(String name);
+
+  /// Unlink confirmation for a caretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'You will no longer see {name}’s places, trips, journeys or alerts, or get their place requests. {name}’s own places and trips are kept. {name} can give you a new code later.'**
+  String unlinkCaretakerMessage(String name);
+
+  /// Unlink confirmation: safe choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep link'**
+  String get keepLinkAction;
+
+  /// Unlink confirmation: confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlink'**
+  String get unlinkConfirmAction;
+
+  /// After unlinking.
+  ///
+  /// In en, this message translates to:
+  /// **'Accounts unlinked'**
+  String get unlinkedTitle;
+
+  /// After a traveller unlinks.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} can no longer see anything about you.'**
+  String unlinkedTravellerMessage(String name);
+
+  /// After a caretaker unlinks.
+  ///
+  /// In en, this message translates to:
+  /// **'You can no longer see anything about {name}.'**
+  String unlinkedCaretakerMessage(String name);
+
+  /// L08/unlink when the link is gone.
+  ///
+  /// In en, this message translates to:
+  /// **'This account is no longer linked.'**
+  String get accountNoLongerLinked;
 }
 
 class _AppLocalizationsDelegate

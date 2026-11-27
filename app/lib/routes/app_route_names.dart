@@ -103,6 +103,13 @@ abstract final class AppRoutePaths {
   static const travellerLinked = '/traveller/link/linked';
   static const travellerLinkDeclined = '/traveller/link/declined';
 
+  /// L08 a linked caretaker, the unlink confirmation and result (3F.2).
+  static String travellerCaretaker(String caretakerId) =>
+      '/traveller/caretakers/${Uri.encodeComponent(caretakerId)}';
+  static String travellerUnlink(String caretakerId) =>
+      '${travellerCaretaker(caretakerId)}/unlink';
+  static const travellerUnlinked = '/traveller/unlinked';
+
   static String travellerNotReady(TravellerFeature feature) =>
       '/traveller/not-ready/${feature.segment}';
 
@@ -147,6 +154,27 @@ abstract final class AppRoutePaths {
   /// L04 enter a traveller's code and L05 request sent (3F).
   static const caretakerLink = '/caretaker/link';
   static const caretakerLinkSent = '/caretaker/link/sent';
+
+  /// L08 a linked traveller, the unlink confirmation and result (3F.2).
+  static String caretakerTraveller(String travellerId) =>
+      '/caretaker/travellers/${Uri.encodeComponent(travellerId)}';
+  static String caretakerUnlink(String travellerId) =>
+      '${caretakerTraveller(travellerId)}/unlink';
+  static const caretakerUnlinked = '/caretaker/unlinked';
+
+  /// Connected-account pages for [role]'s side of a link.
+  static String connectedAccount(UserRole role, String otherId) =>
+      role == UserRole.traveller
+      ? travellerCaretaker(otherId)
+      : caretakerTraveller(otherId);
+  static String unlink(UserRole role, String otherId) =>
+      role == UserRole.traveller
+      ? travellerUnlink(otherId)
+      : caretakerUnlink(otherId);
+  static String unlinked(UserRole role) =>
+      role == UserRole.traveller ? travellerUnlinked : caretakerUnlinked;
+  static String profile(UserRole role) =>
+      role == UserRole.traveller ? travellerProfile : caretakerProfile;
 
   static String caretakerNotReady(CaretakerFeature feature) =>
       '/caretaker/not-ready/${feature.segment}';

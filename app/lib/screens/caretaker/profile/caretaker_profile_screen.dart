@@ -22,7 +22,7 @@ import '../../../widgets/sarthi_screen_layout.dart';
 
 /// L02 "My profile" for the signed-in caretaker (Figma `76:2655`): name,
 /// role and email or masked mobile (never a password), then the linked
-/// travellers. Tapping a traveller chooses them and returns to C06. Link a
+/// travellers. Tapping a traveller opens L08 (support them or unlink). Link a
 /// traveller opens L04; requests waiting for a traveller (or declined) are
 /// listed and give no access; Settings is not ready yet (3H). The standard layout
 /// keeps Listen and HELP, as on L01 (FD32).
@@ -74,9 +74,16 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
       ? context.pop()
       : context.go(AppRoutePaths.home(UserRole.caretaker));
 
-  void _choose(LinkedTraveller traveller) {
-    context.read<SessionState>().selectTraveller(traveller);
-    context.go(AppRoutePaths.home(UserRole.caretaker));
+  /// Back from L08 (perhaps after unlinking): show the links as they are.
+  Future<void> _openTraveller(String travellerId) async {
+    await context.push(AppRoutePaths.caretakerTraveller(travellerId));
+    if (!mounted) return;
+    final travellers = _load()..ignore();
+    final sent = _loadSent()..ignore();
+    setState(() {
+      _travellers = travellers;
+      _sent = sent;
+    });
   }
 
   @override
@@ -155,7 +162,8 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
                       status: traveller.id == chosenId
                           ? l10n.supportingNowStatus
                           : l10n.linkedStatus,
-                      onTap: () => _choose(traveller),
+                      // L08: support this traveller or unlink (3F.2).
+                      onTap: () => _openTraveller(traveller.id),
                     ),
                   ],
                 ],

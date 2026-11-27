@@ -5,8 +5,10 @@ import '../services/place_request_service.dart';
 ///
 /// Both sides read the one link store ([links]): a traveller can ask once a
 /// caretaker is actively linked (the first linked caretaker is named), and
-/// only actively linked caretakers see and answer the request. Without
-/// links nobody is linked. A sent request is kept in memory for this
+/// only actively linked caretakers see and answer the request. When the
+/// traveller's last caretaker is unlinked, their open request is closed, so
+/// it never reappears for a caretaker linked later. Without links nobody is
+/// linked. A sent request is kept in memory for this
 /// session as open until a linked caretaker answers it; nothing is
 /// delivered to a person or a server.
 class MockPlaceRequestService implements PlaceRequestService {
@@ -21,7 +23,19 @@ class MockPlaceRequestService implements PlaceRequestService {
 
   Future<String?> _caretakerName(String travellerId) async {
     final caretakers = await links?.linkedCaretakers(travellerId) ?? const [];
-    return caretakers.isEmpty ? null : caretakers.first.name;
+    if (caretakers.isEmpty) {
+      // Nobody can answer it any more (FD37).
+      _open.remove(travellerId);
+      return null;
+    }
+    return caretakers.first.name;
+  }
+
+  /// Closes open requests whose traveller has no caretaker left.
+  Future<void> _closeOrphans() async {
+    for (final travellerId in _open.keys.toList()) {
+      await _caretakerName(travellerId);
+    }
   }
 
   @override
@@ -55,6 +69,7 @@ class MockPlaceRequestService implements PlaceRequestService {
   Future<List<IncomingPlaceRequest>> incomingRequests(
     String caretakerId,
   ) async {
+    await _closeOrphans();
     final linked = await _linkedIds(caretakerId);
     return List.unmodifiable(
       _open.values.where((r) => linked.contains(r.travellerId)),

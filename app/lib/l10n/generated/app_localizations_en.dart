@@ -1165,4 +1165,69 @@ class AppLocalizationsEn extends AppLocalizations {
   String codeSpoken(String label, String code) {
     return '$label: $code';
   }
+
+  @override
+  String accountOfTitle(String name) {
+    return '$name’s account';
+  }
+
+  @override
+  String get linkedToYou => 'Linked to you';
+
+  @override
+  String caretakerCanSee(String name) {
+    return '$name can see your saved places, trips, journey steps and help alerts.';
+  }
+
+  @override
+  String youCanSee(String name) {
+    return 'You can see $name’s saved places, trips, journey steps and help alerts.';
+  }
+
+  @override
+  String supportTravellerAction(String name) {
+    return 'Support $name';
+  }
+
+  @override
+  String unlinkAction(String name) {
+    return 'Unlink $name';
+  }
+
+  @override
+  String unlinkTitle(String name) {
+    return 'Unlink $name?';
+  }
+
+  @override
+  String unlinkTravellerMessage(String name) {
+    return '$name will no longer see your saved places, trips, journeys or alerts. Your own places and trips stay with you. You can link again later with a new code.';
+  }
+
+  @override
+  String unlinkCaretakerMessage(String name) {
+    return 'You will no longer see $name’s places, trips, journeys or alerts, or get their place requests. $name’s own places and trips are kept. $name can give you a new code later.';
+  }
+
+  @override
+  String get keepLinkAction => 'Keep link';
+
+  @override
+  String get unlinkConfirmAction => 'Unlink';
+
+  @override
+  String get unlinkedTitle => 'Accounts unlinked';
+
+  @override
+  String unlinkedTravellerMessage(String name) {
+    return '$name can no longer see anything about you.';
+  }
+
+  @override
+  String unlinkedCaretakerMessage(String name) {
+    return 'You can no longer see anything about $name.';
+  }
+
+  @override
+  String get accountNoLongerLinked => 'This account is no longer linked.';
 }

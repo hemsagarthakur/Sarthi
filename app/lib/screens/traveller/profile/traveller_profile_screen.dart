@@ -175,6 +175,9 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
                       key: ValueKey('linked-${link.id}'),
                       name: link.name,
                       status: l10n.linkedStatus,
+                      // L08: see what they can see, or unlink (3F.2).
+                      onTap: () =>
+                          _open(AppRoutePaths.travellerCaretaker(link.id)),
                     ),
                     const SizedBox(height: AppSpacing.medium),
                   ],

@@ -498,5 +498,20 @@
   "linkedApprovedBy": "यात्रीले जोड्न स्वीकार गर्नुभयो",
   "requestDeclinedTitle": "अनुरोध अस्वीकार गरियो",
   "requestDeclinedMessage": "{name}ले तपाईंको बारेमा केही देख्न सक्नुहुन्न।",
-  "codeSpoken": "{label}: {code}"
+  "codeSpoken": "{label}: {code}",
+  "accountOfTitle": "{name}को खाता",
+  "linkedToYou": "तपाईंसँग जोडिएको",
+  "caretakerCanSee": "{name}ले तपाईंका सुरक्षित ठाउँ, यात्रा, यात्राका चरण र सहयोग सूचना हेर्न सक्नुहुन्छ।",
+  "youCanSee": "तपाईं {name}का सुरक्षित ठाउँ, यात्रा, यात्राका चरण र सहयोग सूचना हेर्न सक्नुहुन्छ।",
+  "supportTravellerAction": "{name}लाई सहयोग गर्नुहोस्",
+  "unlinkAction": "{name}सँगको जोडाइ हटाउनुहोस्",
+  "unlinkTitle": "{name}सँगको जोडाइ हटाउने?",
+  "unlinkTravellerMessage": "{name}ले अब तपाईंका सुरक्षित ठाउँ, यात्रा, यात्राका चरण वा सूचना देख्नुहुने छैन। तपाईंका आफ्नै ठाउँ र यात्रा तपाईंसँगै रहन्छन्। पछि नयाँ कोडले फेरि जोड्न सक्नुहुन्छ।",
+  "unlinkCaretakerMessage": "तपाईंले अब {name}का ठाउँ, यात्रा, यात्राका चरण वा सूचना देख्नुहुने छैन, न त उहाँका ठाउँ अनुरोध पाउनुहुनेछ। {name}का आफ्नै ठाउँ र यात्रा राखिन्छन्। {name}ले पछि नयाँ कोड दिन सक्नुहुन्छ।",
+  "keepLinkAction": "जोडाइ राख्नुहोस्",
+  "unlinkConfirmAction": "जोडाइ हटाउनुहोस्",
+  "unlinkedTitle": "खाताहरूको जोडाइ हटाइयो",
+  "unlinkedTravellerMessage": "{name}ले अब तपाईंको बारेमा केही देख्न सक्नुहुन्न।",
+  "unlinkedCaretakerMessage": "तपाईं अब {name}को बारेमा केही देख्न सक्नुहुन्न।",
+  "accountNoLongerLinked": "यो खाता अब जोडिएको छैन।"
 }

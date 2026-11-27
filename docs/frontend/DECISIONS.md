@@ -418,3 +418,28 @@ Decision:
 Reason: Consolidates links as planned, keeps consent explicit and
 understandable, and avoids implying cross-device communication or adding
 dependencies.
+
+### FD37 — Connected accounts and unlinking (3F.2)
+Status: Approved by the student in full (27/11/2026), including L08 for both
+roles with Support, the unlink confirmation and result screens, immediate
+revocation, keeping traveller data, closing requests when the last caretaker
+is unlinked, preserving other links and the shared link architecture
+Decision:
+- L08 (`77:2691`) is the connected-account page for both roles, opened from
+  the profile rows. On L02 this replaces choosing a traveller directly from
+  the row (FD33): the row opens L08, whose main action is "Support <name>".
+- Unlinking uses an explicit confirmation in the X02 layout (Keep link
+  first) and a status result; Figma has no unlink frame.
+- Either side may end its own link. Unlinking keeps both accounts' own data
+  and other links; a caretaker's choice of that traveller is dropped.
+- When a traveller's last caretaker is unlinked, their open place request is
+  closed; with other caretakers left it stays open for them.
+- Protected screens re-check links when shown again (C06) or reloaded; old
+  links show "no longer linked" or lead to C06.
+- The router refreshes only on sign-in and sign-out; route guards still read
+  the current state on every navigation.
+- Journey sharing on/off (E05–E07) is not unlinking and stays with journeys
+  (3G/3H).
+Reason: Gives each person control over their own links with a clear,
+reversible-by-relinking confirmation, stops access immediately, and avoids
+stale screens showing data after a link ends.

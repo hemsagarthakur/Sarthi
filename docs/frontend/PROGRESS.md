@@ -13,7 +13,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3C | Onboarding and authentication interfaces | Implementation complete (26/11/2026) — device milestone 2 not yet performed |
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
-| 3F | Account linking and consent | In Progress — 3F.1 linking requests and consent built (27/11/2026); 3F.2 (unlinking, cross-module verification) not started |
+| 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Pending |
 | 3H | Safety, settings and accessibility | Pending |
 | 3I | Final frontend verification | Pending |
@@ -46,7 +46,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | L01 | `76:2636` | `screens/traveller/profile/` (standard header; FD32) | 3D.3 |
 | C06 | `1:2140` | `screens/caretaker/dashboard/` (replaces the caretaker placeholder; chooser, empty, loading, failure states; FD33) | 3E.1 |
 | C07 | `1:2184` | `screens/caretaker/tools/` (menu rows; "Caretaker tools") | 3E.1 |
-| L02 | `76:2655` | `screens/caretaker/profile/` (standard header; FD33) | 3E.1 |
+| L02 | `76:2655` | `screens/caretaker/profile/` (standard header; FD33; rows open L08 since 3F.2) | 3E.1 |
 | — | `77:2691` (L08) | folded into C06: a chosen traveller with no journey (FD33) | 3E.1 |
 | C12 | `1:2367` | `screens/caretaker/saved_places/` (C16 `1:2552` is the same list after a save) | 3E.2 |
 | C13 | `1:2406` | `screens/caretaker/add_place/` (real form, no sample fill; FD34) | 3E.2 |
@@ -68,6 +68,8 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | L06 | `76:2708` | `screens/traveller/link_approve/` | 3F.1 |
 | T10 | `1:589` | `screens/traveller/share_consent/` (what is shared, before approval) | 3F.1 |
 | L07 | `76:2720` | `screens/traveller/link_result/` (also "Request declined"; C05 `1:2105` covered by "Not approved" on L02) | 3F.1 |
+| L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
+| — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
 
 Built means implemented and covered by automated tests; device checks are
@@ -836,3 +838,88 @@ verification with real linked accounts.
 
 **Backend dependencies:** a linking API (codes, requests, decisions) so
 linking can work across phones; server-side link checks for every data API.
+
+## 3F.2 record (27/11/2026) — connected accounts, unlinking and cross-module integration
+
+**Checkpoint before this:** 3F.1 committed as `deeb79b`; FD36 approved.
+
+**Figma inspected (read-only):** L01 `76:2636`, L02 `76:2655`, L08 "c-traveller
+· Maya sample" `77:2691`, and the sharing frames E05–E07 (`1:1720`,
+`1:1760`, `1:1796`). Those sharing frames turn journey sharing on/off during
+a trip (3G/3H), not unlinking; Figma has no unlink frame.
+
+**Connected accounts:** rows under "Linked caretakers" (L01) and "Linked
+travellers" (L02) open L08: name and role, "Linked to you" (or "Supporting
+now • Linked"), what the caretaker can see, Unlink, Back to profile. A
+caretaker also has "Support <name>", which chooses that traveller and opens
+C06 (L02 rows used to choose directly; FD37).
+
+**Unlinking:** Unlink → confirmation (X02 layout, Keep link first) saying in
+plain words what stops and what is kept → the service ends the link →
+"Accounts unlinked". Cancel, already-unlinked and failure states are shown;
+nothing is reported as done unless the service confirms. Either side may end
+its own link only. On the caretaker side the chosen traveller is dropped and
+C06 reloads; a choice of another traveller is kept.
+
+**Consistency and stale data:**
+- Every protected read checks the shared link store, so access ends at once.
+  C06 now re-checks links and status whenever it is shown again, and
+  profiles and L08 reload after linking screens.
+- Old links to place, journey, alert, history and tools screens go to C06
+  once the choice is gone; L08 and the unlink screen for an unlinked id say
+  "This account is no longer linked".
+- The router now refreshes only on sign-in/sign-out (`authChanges`); with
+  every session change it could reopen a closing screen when a lost link
+  dropped the chosen traveller.
+- A traveller's open place request stays with remaining caretakers and is
+  closed when the last caretaker is unlinked, so it never reappears.
+- Unlinking keeps the traveller's saved places (including ones the caretaker
+  added) and trips, and other links.
+- Obsolete "linking comes in 3F" comments were updated.
+
+**Cross-module integration (automated, app's own services, no fixtures):**
+register a traveller and a caretaker through the screens → traveller makes a
+code → caretaker sends a request (no access yet) → traveller approves after
+T10 → both profiles show the link → traveller asks for a new place → the
+caretaker receives it and adds "Library" (request answered) → it appears on
+the traveller's D01 → caretaker renames it (traveller sees "City Library")
+and removes it → caretaker unlinks → C06 is empty, old links show nothing,
+the traveller keeps their own places, has no caretaker, and N02 says "No
+caretaker linked". All 13 steps pass in one running app.
+
+**Tests:** 19 new (334 total): unlink unit tests (who may unlink, multiple
+caretakers, immediate loss of places/trips/alerts/journey access, own data
+kept, request stays/closes, selection dropped only for that traveller);
+screen tests (L08 both roles, Keep link, unlink one of two caretakers,
+failure, link ended meanwhile, stranger ids, result guard, caretaker unlink
+with stale routes, Support, C06 re-check on return, 320 dp/2× both roles
+and languages, Nepali); the 13-step integration test. Two 3E.1 tests now go
+through L08; one request expectation follows the closing rule.
+
+**Gate:** format clean (180 files), analysis clean, 334/334 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; authentication screens unchanged.
+
+**3F acceptance review (plan criteria):**
+- A code alone never shows linked data: pending requests give no access to
+  any service (unit and screen tests). ✓
+- The traveller must approve: only "Yes, share" on T10 activates a link. ✓
+- Decline reveals nothing: no access; the caretaker sees only "Not
+  approved". ✓
+- Screens follow the shared header decision (C3, FD32): all L screens use
+  the standard header with Listen and HELP. ✓
+- Expired/invalid code and unlink states only with an approved design:
+  code states were approved in FD36; the unlink screens in FD37. ✓
+- No sample code: codes are random (FD36 replaces "sample code labelled as
+  sample data"). ✓
+- Automated tests for each state, consent rules in the mock service, both
+  locales. ✓
+
+**Outstanding (not passed):** phone check of linking and unlinking (two
+accounts on one phone, both languages, largest font); Nepali review of the
+new 3F strings; temporary person artwork (FD20).
+
+**Backend dependencies:** linking API (codes, requests, decisions, unlink)
+so links work across phones and survive restarts; server-side link checks
+for places, requests, trips, journeys and alerts; closing or reassigning
+open requests when links end.

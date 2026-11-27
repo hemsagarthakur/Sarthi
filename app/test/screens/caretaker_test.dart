@@ -274,7 +274,10 @@ void main() {
       expect(find.text('Supporting now • Linked'), findsOneWidget);
       expect(find.text('Linked'), findsOneWidget);
 
+      // L02 rows open L08; Support chooses the traveller (FD37).
       await tapVisible(tester, find.byKey(const ValueKey('linked-t-bina')));
+      expect(find.text('Bina’s account'), findsOneWidget);
+      await tapVisible(tester, find.byKey(const Key('connected-support')));
       expect(find.byType(CaretakerDashboardScreen), findsOneWidget);
       expect(find.text('Bina’s journey'), findsOneWidget);
     });
@@ -485,6 +488,7 @@ void main() {
     await systemBack(tester);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const ValueKey('linked-t-bina')));
+    await tapVisible(tester, find.byKey(const Key('connected-support')));
     expect(find.text('Bina’s journey'), findsOneWidget);
     await tapVisible(tester, find.byKey(const Key('open-profile')));
     await tapVisible(tester, find.byKey(const Key('sign-out')));

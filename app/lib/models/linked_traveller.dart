@@ -1,5 +1,5 @@
-/// A traveller linked to a caretaker. Linking and sharing consent arrive in
-/// 3F; this is only what the caretaker screens list and select.
+/// A traveller actively linked to a caretaker, as the caretaker screens
+/// list and select it.
 class LinkedTraveller {
   const LinkedTraveller({required this.id, required this.name});
 

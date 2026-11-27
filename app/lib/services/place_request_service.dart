@@ -3,7 +3,7 @@ sealed class PlaceRequestStatus {
   const PlaceRequestStatus();
 }
 
-/// No caretaker is linked, so there is nobody to ask (linking is 3F).
+/// No caretaker is linked, so there is nobody to ask.
 final class NoCaretakerLinked extends PlaceRequestStatus {
   const NoCaretakerLinked();
 }

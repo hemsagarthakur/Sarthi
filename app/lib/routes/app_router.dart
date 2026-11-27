@@ -45,6 +45,9 @@ import '../screens/authentication/reset_code/reset_code_screen.dart';
 import '../screens/authentication/sign_in/sign_in_screen.dart';
 import '../screens/authentication/sign_in_failed/sign_in_failed_screen.dart';
 import '../screens/common/component_gallery/component_gallery_screen.dart';
+import '../screens/common/connected_account/connected_account_screen.dart';
+import '../screens/common/unlink_confirm/unlink_confirm_screen.dart';
+import '../screens/common/unlinked/unlinked_screen.dart';
 import '../screens/common/foundation_screen.dart';
 import '../screens/common/navigation_verification_screen.dart';
 import '../screens/common/not_ready/not_ready_screen.dart';
@@ -69,7 +72,7 @@ abstract final class AppRouter {
     String initialLocation = AppRoutePaths.root,
   }) => GoRouter(
     initialLocation: initialLocation,
-    refreshListenable: session,
+    refreshListenable: session.authChanges,
     redirect: (context, state) => _guard(session, state.uri.path),
     routes: [
       GoRoute(
@@ -156,6 +159,34 @@ abstract final class AppRouter {
         builder: (context, state) =>
             ShareConsentScreen(linkId: state.pathParameters['linkId']!),
       ),
+      // Connected accounts and unlinking (3F.2), the same for both roles.
+      for (final role in UserRole.values) ...[
+        GoRoute(
+          path: AppRoutePaths.unlinked(role),
+          redirect: (context, state) =>
+              state.extra is String ? null : AppRoutePaths.profile(role),
+          builder: (context, state) =>
+              UnlinkedScreen(role: role, name: state.extra! as String),
+        ),
+        GoRoute(
+          path: role == UserRole.traveller
+              ? '/traveller/caretakers/:otherId'
+              : '/caretaker/travellers/:otherId',
+          builder: (context, state) => ConnectedAccountScreen(
+            role: role,
+            otherId: state.pathParameters['otherId']!,
+          ),
+        ),
+        GoRoute(
+          path: role == UserRole.traveller
+              ? '/traveller/caretakers/:otherId/unlink'
+              : '/caretaker/travellers/:otherId/unlink',
+          builder: (context, state) => UnlinkConfirmScreen(
+            role: role,
+            otherId: state.pathParameters['otherId']!,
+          ),
+        ),
+      ],
       GoRoute(
         path: '/traveller/not-ready/:feature',
         redirect: (context, state) =>

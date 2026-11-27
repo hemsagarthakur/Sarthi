@@ -245,8 +245,27 @@ class MockAccountLinkService implements AccountLinkService {
     required String linkId,
   }) => _decide(traveller, linkId, LinkStatus.declined);
 
-  /// Ends a link at once. Tests use it to check that access stops; the
-  /// unlinking screens arrive in 3F.2.
+  @override
+  Future<UnlinkResult> unlink({
+    required SignedInAccount account,
+    required String otherId,
+  }) async {
+    final index = _links.indexWhere(
+      (l) =>
+          l.status == LinkStatus.active &&
+          switch (account.role) {
+            UserRole.traveller =>
+              l.travellerId == account.id && l.caretakerId == otherId,
+            UserRole.caretaker =>
+              l.caretakerId == account.id && l.travellerId == otherId,
+          },
+    );
+    if (index < 0) return const UnlinkNotLinked();
+    return Unlinked(_links.removeAt(index));
+  }
+
+  /// Ends a link without either account acting, so tests can check that
+  /// access stops even while a screen is open.
   void removeLink(String caretakerId, String travellerId) => _links.removeWhere(
     (l) => l.caretakerId == caretakerId && l.travellerId == travellerId,
   );

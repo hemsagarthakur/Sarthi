@@ -1,5 +1,4 @@
-/// A caretaker linked to a traveller. Linking itself arrives in 3F; this is
-/// only what the profile lists.
+/// A caretaker actively linked to a traveller, as the profile lists it.
 class LinkedCaretaker {
   const LinkedCaretaker({required this.id, required this.name});
 

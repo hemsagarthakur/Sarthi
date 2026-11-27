@@ -42,7 +42,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3C — Onboarding and authentication | Implementation complete — device walkthrough pending |
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
-| 3F — Account linking and consent | In Progress — 3F.1 built; unlinking and cross-module verification in 3F.2 |
+| 3F — Account linking and consent | Implementation complete — phone check outstanding |
 | 3G–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -122,6 +122,29 @@ approves after seeing what will be shared. Only approved links give access.
 In this test version links exist only on this phone while the app is open:
 register both accounts, then sign in as each in turn. Format, analysis, 315
 tests and the debug APK build pass.
+
+3F.2 (27/11/2026): tapping a linked person on a profile opens their account
+page, where either side can unlink after a confirmation; access stops at
+once and each account keeps its own data. An automated test runs the whole
+flow (register both, link, place request, add/edit/remove a place, unlink).
+Format, analysis, 334 tests and the debug APK build pass.
+
+### Linking walkthrough on Android (3F phone check)
+
+Not yet performed. Links exist only while the app stays open, so do not
+close it between steps. In English, then Nepali, with the largest font:
+1. Register a traveller and a caretaker (Create account on each sign-in).
+2. As the traveller: Profile → Link a caretaker; note the code.
+3. Sign out; as the caretaker: Link a traveller → enter the code → "Request
+   sent"; C06 still shows no traveller.
+4. Sign out; as the traveller: Profile → the request → Yes → read what is
+   shared → Yes, share → "Accounts linked".
+5. As the traveller: New place → ask the caretaker → "Request sent".
+6. As the caretaker: C06 shows the traveller; More → Place requests → Add a
+   place; then edit and remove it; check the traveller's home each time.
+7. As either: Profile → the linked person → Unlink → Keep link (nothing
+   changes) → Unlink again → Unlink → "Accounts unlinked"; the caretaker's
+   C06 is empty and the traveller's places remain.
 
 ### Caretaker walkthrough on Android (device milestone 3)
 

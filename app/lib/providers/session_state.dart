@@ -13,6 +13,13 @@ class SessionState extends ChangeNotifier {
   SignedInAccount? _account;
   LinkedTraveller? _selectedTraveller;
   int _linkCheck = 0;
+  final _authChanges = ValueNotifier<int>(0);
+
+  /// Changes only on sign-in and sign-out. The router listens to this, not
+  /// to every session change: refreshing it while a screen is closing (for
+  /// example when a lost link drops the chosen traveller) would reopen that
+  /// screen. Route guards still read the current choice on every navigation.
+  Listenable get authChanges => _authChanges;
 
   SignedInAccount? get account => _account;
   UserRole? get role => _account?.role;
@@ -40,6 +47,7 @@ class SessionState extends ChangeNotifier {
   void signIn(SignedInAccount account) {
     _account = account;
     _selectedTraveller = null;
+    _authChanges.value++;
     notifyListeners();
   }
 
@@ -47,7 +55,14 @@ class SessionState extends ChangeNotifier {
     if (_account == null) return;
     _account = null;
     _selectedTraveller = null;
+    _authChanges.value++;
     notifyListeners();
+  }
+
+  @override
+  void dispose() {
+    _authChanges.dispose();
+    super.dispose();
   }
 
   /// Changes whenever a service reported that a link no longer exists, so
@@ -55,11 +70,14 @@ class SessionState extends ChangeNotifier {
   /// it loaded before.
   int get linkCheck => _linkCheck;
 
-  /// A service refused access to the chosen traveller: drop the choice and
-  /// ask C06 to check the links again.
-  void travellerAccessLost() {
+  /// A link was refused or ended: ask C06 to check the links again. The
+  /// chosen traveller is dropped when it is [travellerId] (or when no id is
+  /// given); a choice of another, still linked traveller is kept.
+  void travellerAccessLost({String? travellerId}) {
     if (_account?.role != UserRole.caretaker) return;
-    _selectedTraveller = null;
+    if (travellerId == null || _selectedTraveller?.id == travellerId) {
+      _selectedTraveller = null;
+    }
     _linkCheck++;
     notifyListeners();
   }

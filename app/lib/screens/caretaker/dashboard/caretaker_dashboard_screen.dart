@@ -48,6 +48,21 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
     context.read<LinkedTravellerService>(),
   );
 
+  /// Bumped when C06 is shown again, so the status card reloads too.
+  int _resumed = 0;
+
+  /// After any screen opened from C06, check links and status again (FD37),
+  /// so a link removed meanwhile is never shown from old data.
+  Future<void> _open(String location) async {
+    await context.push(location);
+    if (!mounted) return;
+    final travellers = _load()..ignore();
+    setState(() {
+      _travellers = travellers;
+      _resumed++;
+    });
+  }
+
   void _retry() {
     final travellers = _load()..ignore();
     // Block body: an arrow would return the Future to setState.
@@ -125,7 +140,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
         } else {
           title = l10n.travellerJourneyTitle(current.name);
           content = _JourneyStatus(
-            key: ValueKey(current.id),
+            key: ValueKey('${current.id}-$_resumed'),
             traveller: current,
           );
           actions = _journeyActions(l10n, canChange: travellers.length > 1);
@@ -136,7 +151,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
           headerTrailing: ProfileButton(
             key: const Key('open-profile'),
             label: l10n.profileTitle,
-            onTap: () => context.push(AppRoutePaths.caretakerProfile),
+            onTap: () => _open(AppRoutePaths.caretakerProfile),
           ),
           headerTrailingWidth: ProfileButton.size,
           content: content,
@@ -152,7 +167,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
         label: l10n.linkTravellerAction,
         icon: Icons.person_add_alt,
         variant: variant,
-        onPressed: () => context.push(AppRoutePaths.caretakerLink),
+        onPressed: () => _open(AppRoutePaths.caretakerLink),
       );
 
   List<Widget> _journeyActions(
@@ -163,7 +178,7 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
       key: const Key('view-progress'),
       label: l10n.viewProgressAction,
       icon: Icons.route_outlined,
-      onPressed: () => context.push(AppRoutePaths.caretakerJourney),
+      onPressed: () => _open(AppRoutePaths.caretakerJourney),
     ),
     // Figma's "Alerts · 1 new": a new alert is announced in the status
     // card instead, in words, only when the alert service reports one.
@@ -172,21 +187,21 @@ class _CaretakerDashboardScreenState extends State<CaretakerDashboardScreen> {
       label: l10n.alertsAction,
       icon: Icons.notifications_none,
       variant: SarthiButtonVariant.secondary,
-      onPressed: () => context.push(AppRoutePaths.caretakerAlerts),
+      onPressed: () => _open(AppRoutePaths.caretakerAlerts),
     ),
     SarthiButton(
       key: const Key('saved-places'),
       label: l10n.savedPlacesAction,
       icon: Icons.place_outlined,
       variant: SarthiButtonVariant.secondary,
-      onPressed: () => context.push(AppRoutePaths.caretakerPlaces),
+      onPressed: () => _open(AppRoutePaths.caretakerPlaces),
     ),
     SarthiButton(
       key: const Key('more'),
       label: l10n.moreAction,
       icon: Icons.more_horiz,
       variant: SarthiButtonVariant.secondary,
-      onPressed: () => context.push(AppRoutePaths.caretakerTools),
+      onPressed: () => _open(AppRoutePaths.caretakerTools),
     ),
     if (canChange)
       SarthiButton(

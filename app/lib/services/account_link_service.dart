@@ -93,6 +93,26 @@ final class LinkDecisionUnavailable extends LinkDecisionResult {
   const LinkDecisionUnavailable();
 }
 
+sealed class UnlinkResult {
+  const UnlinkResult();
+}
+
+/// The link is gone: the caretaker has no access from now on.
+final class Unlinked extends UnlinkResult {
+  const Unlinked(this.link);
+
+  final AccountLink link;
+}
+
+/// There is no active link between this account and the other one.
+final class UnlinkNotLinked extends UnlinkResult {
+  const UnlinkNotLinked();
+}
+
+final class UnlinkUnavailable extends UnlinkResult {
+  const UnlinkUnavailable();
+}
+
 /// The one source of caretaker–traveller relationships (3F).
 ///
 /// It also answers the older read-only interfaces, so traveller profiles,
@@ -131,5 +151,13 @@ abstract interface class AccountLinkService
   Future<LinkDecisionResult> decline({
     required SignedInAccount traveller,
     required String linkId,
+  });
+
+  /// Ends [account]'s own active link with [otherId] (a caretaker id for a
+  /// traveller, a traveller id for a caretaker). Either side may unlink;
+  /// nobody else can. Other links and both accounts' own data are kept.
+  Future<UnlinkResult> unlink({
+    required SignedInAccount account,
+    required String otherId,
   });
 }

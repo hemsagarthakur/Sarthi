@@ -1694,5 +1694,115 @@
         "type": "String"
       }
     }
+  },
+  "accountOfTitle": "{name}’s account",
+  "@accountOfTitle": {
+    "description": "L08 connected-account title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkedToYou": "Linked to you",
+  "@linkedToYou": {
+    "description": "L08 status."
+  },
+  "caretakerCanSee": "{name} can see your saved places, trips, journey steps and help alerts.",
+  "@caretakerCanSee": {
+    "description": "L08 for a traveller: what the caretaker sees.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "youCanSee": "You can see {name}’s saved places, trips, journey steps and help alerts.",
+  "@youCanSee": {
+    "description": "L08 for a caretaker: what they see.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "supportTravellerAction": "Support {name}",
+  "@supportTravellerAction": {
+    "description": "L08: choose this traveller and open C06.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkAction": "Unlink {name}",
+  "@unlinkAction": {
+    "description": "L08: start unlinking.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkTitle": "Unlink {name}?",
+  "@unlinkTitle": {
+    "description": "Unlink confirmation title.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkTravellerMessage": "{name} will no longer see your saved places, trips, journeys or alerts. Your own places and trips stay with you. You can link again later with a new code.",
+  "@unlinkTravellerMessage": {
+    "description": "Unlink confirmation for a traveller.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkCaretakerMessage": "You will no longer see {name}’s places, trips, journeys or alerts, or get their place requests. {name}’s own places and trips are kept. {name} can give you a new code later.",
+  "@unlinkCaretakerMessage": {
+    "description": "Unlink confirmation for a caretaker.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "keepLinkAction": "Keep link",
+  "@keepLinkAction": {
+    "description": "Unlink confirmation: safe choice."
+  },
+  "unlinkConfirmAction": "Unlink",
+  "@unlinkConfirmAction": {
+    "description": "Unlink confirmation: confirm."
+  },
+  "unlinkedTitle": "Accounts unlinked",
+  "@unlinkedTitle": {
+    "description": "After unlinking."
+  },
+  "unlinkedTravellerMessage": "{name} can no longer see anything about you.",
+  "@unlinkedTravellerMessage": {
+    "description": "After a traveller unlinks.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unlinkedCaretakerMessage": "You can no longer see anything about {name}.",
+  "@unlinkedCaretakerMessage": {
+    "description": "After a caretaker unlinks.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "accountNoLongerLinked": "This account is no longer linked.",
+  "@accountNoLongerLinked": {
+    "description": "L08/unlink when the link is gone."
   }
 }

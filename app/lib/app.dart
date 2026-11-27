@@ -53,8 +53,8 @@ class SarthiApp extends StatefulWidget {
   /// traveller for this session) until the backend places API exists.
   final PlacesService? placesService;
 
-  /// Default mocks: no caretaker linked (linking is 3F) and no trips (no
-  /// journeys until 3G).
+  /// Default mocks: requests read the shared link store; no trips exist
+  /// until journeys are recorded (3G).
   final PlaceRequestService? placeRequestService;
   final TripHistoryService? tripHistoryService;
 
