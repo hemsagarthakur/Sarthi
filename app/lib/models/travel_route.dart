@@ -3,10 +3,22 @@ import 'saved_place.dart';
 /// The kinds of route J01 offers (Figma: Easiest, Fastest, Less walking).
 enum RouteKind { easiest, fastest, lessWalking }
 
-/// What one journey step asks the traveller to do. The order of a complete
-/// route is: walk to a stop, board, get off (repeated for each bus), then
-/// walk to the destination. A walking-only route is just the last step.
-enum StepKind { walkToStop, board, getOff, walkToDestination }
+/// What one journey step asks the traveller to do. A complete route walks
+/// to a stop, boards, may ride and change buses, gets off (repeated for each
+/// bus), then walks to the destination. A walking-only route is just the
+/// last step.
+enum StepKind {
+  walkToStop,
+  board,
+
+  /// Stay on the bus (only while on a bus; when route data supplies it).
+  ride,
+
+  /// Get off one bus and onto the next (R04 "Change at …"); still on a bus.
+  transfer,
+  getOff,
+  walkToDestination,
+}
 
 /// One instruction of a route, in the words the traveller will see. The
 /// text comes from route data (verified routes later); the app never makes
@@ -75,6 +87,9 @@ class TravelRoute {
         case StepKind.board:
           if (onBus) busOk = false;
           onBus = true;
+        case StepKind.ride:
+        case StepKind.transfer:
+          if (!onBus) busOk = false;
         case StepKind.getOff:
           if (!onBus) busOk = false;
           onBus = false;
@@ -94,11 +109,15 @@ class TravelRoute {
   bool get isComplete => issues.isEmpty;
 }
 
-/// What 3G.2's journey screens start from: the destination and the chosen,
-/// complete route.
+/// What the journey screens start from: the destination and the chosen
+/// route. Only a complete route can be started (`JourneyState.start`).
 class JourneyPlan {
   const JourneyPlan({required this.place, required this.route});
 
   final SavedPlace place;
   final TravelRoute route;
+
+  /// Practice journeys are made up; they are never saved as trips or sent
+  /// to a caretaker (FD39).
+  bool get isPractice => route.isPractice;
 }

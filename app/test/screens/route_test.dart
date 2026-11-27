@@ -125,13 +125,15 @@ void main() {
       await expectAccessibleGuidelines(tester);
     });
 
-    testWidgets('practice route data is labelled as not real', (tester) async {
+    testWidgets('practice routes are never listed for a saved place', (
+      tester,
+    ) async {
       await signIn(tester, routes: fixtureRoutes(practice: true));
       await openCentre(tester);
-      expect(
-        find.text('Practice route: these are not real directions.'),
-        findsOneWidget,
-      );
+      // The practice "Easiest" route is dropped; only real ones remain.
+      expect(find.text('Easiest · 35 min'), findsNothing);
+      expect(find.text('Fastest · 28 min'), findsOneWidget);
+      expect(find.byKey(const Key('practice-route')), findsNothing);
     });
 
     testWidgets('no route: an honest unavailable state', (tester) async {
@@ -194,11 +196,9 @@ void main() {
       await expectAccessibleGuidelines(tester);
 
       await tapVisible(tester, find.byKey(const Key('start-trip')));
-      expect(find.text('Ready to start'), findsOneWidget);
-      expect(
-        find.text('Step-by-step guidance will be added in a later version.'),
-        findsOneWidget,
-      );
+      expect(find.text('Walk to the bus stop'), findsOneWidget);
+      expect(find.text('STEP 1 OF 4'), findsOneWidget);
+      // Back from the first step leaves the journey for J02.
       await systemBack(tester);
       await tapVisible(tester, find.byKey(const Key('change-route')));
       expect(find.byType(RouteChoiceScreen), findsOneWidget);
@@ -215,12 +215,12 @@ void main() {
       expect(start.onPressed, isNull);
       await tester.tap(find.byKey(const Key('start-trip')));
       await tester.pumpAndSettle();
-      expect(find.text('Ready to start'), findsNothing);
+      expect(find.text('STEP 1 OF 4'), findsNothing);
 
-      // The journey entry point needs a complete route.
-      go(tester, AppRoutePaths.travellerJourneyStart);
+      // With no journey started, the journey screen says so.
+      go(tester, AppRoutePaths.travellerJourney);
       await tester.pumpAndSettle();
-      expect(path(tester), AppRoutePaths.home(UserRole.traveller));
+      expect(find.byKey(const Key('no-trip')), findsOneWidget);
     });
 
     testWidgets('an unknown route id says it is no longer available', (
@@ -281,12 +281,9 @@ void main() {
 
   group('responsive and Nepali', () {
     for (final language in ['en', 'ne']) {
-      testWidgets('$language J01, J02 and start fit at 320 dp and 2x', (
-        tester,
-      ) async {
+      testWidgets('$language J01 and J02 fit at 320 dp and 2x', (tester) async {
         await signIn(
           tester,
-          routes: fixtureRoutes(practice: true),
           language: language,
           size: narrowPhone,
           textScale: 2,
@@ -300,9 +297,7 @@ void main() {
         go(tester, AppRoutePaths.travellerRoute('t1-centre', 'easy'));
         await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
-        await tapVisible(tester, find.byKey(const Key('start-trip')));
-        expect(tester.takeException(), isNull);
-        final last = find.byKey(const Key('journey-start-back'));
+        final last = find.byKey(const Key('change-route'));
         await tester.scrollUntilVisible(
           last,
           300,

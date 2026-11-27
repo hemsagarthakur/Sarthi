@@ -13,6 +13,7 @@ import 'mock/mock_route_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
 import 'providers/app_state.dart';
+import 'providers/journey_state.dart';
 import 'providers/session_state.dart';
 import 'routes/app_route_names.dart';
 import 'routes/app_router.dart';
@@ -100,6 +101,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final RouteService _routeService =
       widget.routeService ?? MockRouteService();
   late final SessionState _session = SessionState();
+  late final JourneyState _journey = JourneyState(_session);
   late final GoRouter _router = AppRouter.createRouter(
     session: _session,
     initialLocation: widget.initialLocation,
@@ -108,6 +110,7 @@ class _SarthiAppState extends State<SarthiApp> {
   @override
   void dispose() {
     _router.dispose();
+    _journey.dispose();
     _session.dispose();
     _apiClient.dispose();
     _appState.dispose();
@@ -134,6 +137,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<AlertService>.value(value: _alertService),
         Provider<RouteService>.value(value: _routeService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
+        ChangeNotifierProvider<JourneyState>.value(value: _journey),
       ],
       child: Consumer<AppState>(
         builder: (context, appState, child) => MaterialApp.router(

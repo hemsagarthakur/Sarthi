@@ -39,7 +39,8 @@ Future<PlaceRoutes?> loadPlaceRoutes(BuildContext context, String placeId) {
       travellerId: account.id,
       placeId: place.id,
     );
-    return (place: place, routes: found);
+    // Practice routes belong to practice mode only, never to a saved place.
+    return (place: place, routes: [...found.where((r) => !r.isPractice)]);
   }();
 }
 

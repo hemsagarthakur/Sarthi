@@ -1314,12 +1314,101 @@ class AppLocalizationsEn extends AppLocalizations {
       'Practice route: these are not real directions.';
 
   @override
-  String get journeyStartTitle => 'Ready to start';
-
-  @override
-  String get journeyGuidanceNotReady =>
-      'Step-by-step guidance will be added in a later version.';
-
-  @override
   String get routeOneStep => '1 step';
+
+  @override
+  String get stepTitleWalkToStop => 'Walk to the bus stop';
+
+  @override
+  String get stepTitleBoard => 'Get on the bus';
+
+  @override
+  String get stepTitleRide => 'Ride the bus';
+
+  @override
+  String get stepTitleTransfer => 'Change buses';
+
+  @override
+  String get stepTitleGetOff => 'Get off the bus';
+
+  @override
+  String stepTitleWalkToPlace(String place) {
+    return 'Walk to $place';
+  }
+
+  @override
+  String get stepDoneAtStop => 'I am at the stop';
+
+  @override
+  String get stepDoneOnBus => 'I am on the bus';
+
+  @override
+  String get stepDoneRide => 'Next step';
+
+  @override
+  String get stepDoneTransfer => 'I am on the next bus';
+
+  @override
+  String get stepDoneGotOff => 'I got off safely';
+
+  @override
+  String stepDoneAtPlace(String place) {
+    return 'I am at $place';
+  }
+
+  @override
+  String get arrivedTitle => 'You have arrived!';
+
+  @override
+  String arrivedMessage(String name, String place) {
+    return 'Well done, $name. You said you are at $place.';
+  }
+
+  @override
+  String arrivedMessageNoName(String place) {
+    return 'Well done. You said you are at $place.';
+  }
+
+  @override
+  String get finishTripAction => 'Finish trip';
+
+  @override
+  String get noTripInProgress => 'There is no trip in progress.';
+
+  @override
+  String get practiceAction => 'Practice a trip';
+
+  @override
+  String get practiceIntro =>
+      'This is practice only. The steps are made up. Do not follow them on a real street or bus.';
+
+  @override
+  String get practiceNoRecord =>
+      'Practice trips are not saved and are not sent to your caretaker.';
+
+  @override
+  String get startPracticeAction => 'Start practice';
+
+  @override
+  String get practiceBanner => 'Practice mode — not real directions';
+
+  @override
+  String get practicePlace => 'the practice place';
+
+  @override
+  String get practiceStepWalk => 'Walk to the practice bus stop.';
+
+  @override
+  String get practiceStepBoard =>
+      'Pretend to get on the bus. Ask where it goes.';
+
+  @override
+  String get practiceStepRide => 'Pretend to ride. Count three stops.';
+
+  @override
+  String get practiceStepGetOff =>
+      'Pretend the bus has stopped. Get off carefully.';
+
+  @override
+  String get practiceStepWalkToPlace => 'Walk to the practice place.';
 }

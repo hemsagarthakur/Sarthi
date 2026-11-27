@@ -1940,16 +1940,143 @@
   "@practiceRouteNotice": {
     "description": "Shown for practice route data."
   },
-  "journeyStartTitle": "Ready to start",
-  "@journeyStartTitle": {
-    "description": "Journey entry point (3G.2)."
-  },
-  "journeyGuidanceNotReady": "Step-by-step guidance will be added in a later version.",
-  "@journeyGuidanceNotReady": {
-    "description": "Journey entry point until 3G.2."
-  },
   "routeOneStep": "1 step",
   "@routeOneStep": {
     "description": "Route summary: a single step."
+  },
+  "stepTitleWalkToStop": "Walk to the bus stop",
+  "@stepTitleWalkToStop": {
+    "description": "Step heading (J03)."
+  },
+  "stepTitleBoard": "Get on the bus",
+  "@stepTitleBoard": {
+    "description": "Step heading (J04)."
+  },
+  "stepTitleRide": "Ride the bus",
+  "@stepTitleRide": {
+    "description": "Step heading (riding)."
+  },
+  "stepTitleTransfer": "Change buses",
+  "@stepTitleTransfer": {
+    "description": "Step heading (R04)."
+  },
+  "stepTitleGetOff": "Get off the bus",
+  "@stepTitleGetOff": {
+    "description": "Step heading (J05)."
+  },
+  "stepTitleWalkToPlace": "Walk to {place}",
+  "@stepTitleWalkToPlace": {
+    "description": "Step heading (J06).",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "stepDoneAtStop": "I am at the stop",
+  "@stepDoneAtStop": {
+    "description": "Confirms the walking step."
+  },
+  "stepDoneOnBus": "I am on the bus",
+  "@stepDoneOnBus": {
+    "description": "Confirms boarding."
+  },
+  "stepDoneRide": "Next step",
+  "@stepDoneRide": {
+    "description": "Confirms the riding step."
+  },
+  "stepDoneTransfer": "I am on the next bus",
+  "@stepDoneTransfer": {
+    "description": "Confirms a change of bus."
+  },
+  "stepDoneGotOff": "I got off safely",
+  "@stepDoneGotOff": {
+    "description": "Confirms getting off."
+  },
+  "stepDoneAtPlace": "I am at {place}",
+  "@stepDoneAtPlace": {
+    "description": "Confirms the last step.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedTitle": "You have arrived!",
+  "@arrivedTitle": {
+    "description": "J07 title."
+  },
+  "arrivedMessage": "Well done, {name}. You said you are at {place}.",
+  "@arrivedMessage": {
+    "description": "J07 message; arrival is what the traveller confirmed, not GPS.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "arrivedMessageNoName": "Well done. You said you are at {place}.",
+  "@arrivedMessageNoName": {
+    "description": "J07 message without a name.",
+    "placeholders": {
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "finishTripAction": "Finish trip",
+  "@finishTripAction": {
+    "description": "J07: back home."
+  },
+  "noTripInProgress": "There is no trip in progress.",
+  "@noTripInProgress": {
+    "description": "Journey screen without a journey."
+  },
+  "practiceAction": "Practice a trip",
+  "@practiceAction": {
+    "description": "D01: opens practice mode."
+  },
+  "practiceIntro": "This is practice only. The steps are made up. Do not follow them on a real street or bus.",
+  "@practiceIntro": {
+    "description": "Practice introduction."
+  },
+  "practiceNoRecord": "Practice trips are not saved and are not sent to your caretaker.",
+  "@practiceNoRecord": {
+    "description": "Practice introduction."
+  },
+  "startPracticeAction": "Start practice",
+  "@startPracticeAction": {
+    "description": "Starts the practice journey."
+  },
+  "practiceBanner": "Practice mode — not real directions",
+  "@practiceBanner": {
+    "description": "Shown on every practice step."
+  },
+  "practicePlace": "the practice place",
+  "@practicePlace": {
+    "description": "Destination name in practice mode."
+  },
+  "practiceStepWalk": "Walk to the practice bus stop.",
+  "@practiceStepWalk": {
+    "description": "Practice step."
+  },
+  "practiceStepBoard": "Pretend to get on the bus. Ask where it goes.",
+  "@practiceStepBoard": {
+    "description": "Practice step."
+  },
+  "practiceStepRide": "Pretend to ride. Count three stops.",
+  "@practiceStepRide": {
+    "description": "Practice step."
+  },
+  "practiceStepGetOff": "Pretend the bus has stopped. Get off carefully.",
+  "@practiceStepGetOff": {
+    "description": "Practice step."
+  },
+  "practiceStepWalkToPlace": "Walk to the practice place.",
+  "@practiceStepWalkToPlace": {
+    "description": "Practice step."
   }
 }

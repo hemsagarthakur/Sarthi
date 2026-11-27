@@ -1314,12 +1314,102 @@ class AppLocalizationsNe extends AppLocalizations {
   String get practiceRouteNotice => 'अभ्यास बाटो: यी वास्तविक निर्देशन होइनन्।';
 
   @override
-  String get journeyStartTitle => 'सुरु गर्न तयार';
-
-  @override
-  String get journeyGuidanceNotReady =>
-      'चरण-चरणको मार्गदर्शन पछिको संस्करणमा थपिनेछ।';
-
-  @override
   String get routeOneStep => '१ चरण';
+
+  @override
+  String get stepTitleWalkToStop => 'बस स्टपसम्म हिँड्नुहोस्';
+
+  @override
+  String get stepTitleBoard => 'बस चढ्नुहोस्';
+
+  @override
+  String get stepTitleRide => 'बसमा जानुहोस्';
+
+  @override
+  String get stepTitleTransfer => 'बस फेर्नुहोस्';
+
+  @override
+  String get stepTitleGetOff => 'बसबाट ओर्लनुहोस्';
+
+  @override
+  String stepTitleWalkToPlace(String place) {
+    return '$placeसम्म हिँड्नुहोस्';
+  }
+
+  @override
+  String get stepDoneAtStop => 'म बस स्टपमा छु';
+
+  @override
+  String get stepDoneOnBus => 'म बसमा छु';
+
+  @override
+  String get stepDoneRide => 'अर्को चरण';
+
+  @override
+  String get stepDoneTransfer => 'म अर्को बसमा छु';
+
+  @override
+  String get stepDoneGotOff => 'म सुरक्षित ओर्लेँ';
+
+  @override
+  String stepDoneAtPlace(String place) {
+    return 'म $placeमा छु';
+  }
+
+  @override
+  String get arrivedTitle => 'तपाईं पुग्नुभयो!';
+
+  @override
+  String arrivedMessage(String name, String place) {
+    return 'स्याबास, $name। तपाईंले $placeमा पुगेको बताउनुभयो।';
+  }
+
+  @override
+  String arrivedMessageNoName(String place) {
+    return 'स्याबास। तपाईंले $placeमा पुगेको बताउनुभयो।';
+  }
+
+  @override
+  String get finishTripAction => 'यात्रा सक्नुहोस्';
+
+  @override
+  String get noTripInProgress => 'अहिले कुनै यात्रा चलिरहेको छैन।';
+
+  @override
+  String get practiceAction => 'यात्रा अभ्यास गर्नुहोस्';
+
+  @override
+  String get practiceIntro =>
+      'यो अभ्यास मात्र हो। चरणहरू काल्पनिक हुन्। वास्तविक सडक वा बसमा यिनलाई नपछ्याउनुहोस्।';
+
+  @override
+  String get practiceNoRecord =>
+      'अभ्यास यात्रा सेभ हुँदैन र हेरचाहकर्तालाई पठाइँदैन।';
+
+  @override
+  String get startPracticeAction => 'अभ्यास सुरु गर्नुहोस्';
+
+  @override
+  String get practiceBanner => 'अभ्यास मोड — वास्तविक निर्देशन होइन';
+
+  @override
+  String get practicePlace => 'अभ्यास ठाउँ';
+
+  @override
+  String get practiceStepWalk => 'अभ्यास बस स्टपसम्म हिँड्नुहोस्।';
+
+  @override
+  String get practiceStepBoard =>
+      'बस चढेको अभिनय गर्नुहोस्। बस कहाँ जान्छ सोध्नुहोस्।';
+
+  @override
+  String get practiceStepRide =>
+      'बसमा गएको अभिनय गर्नुहोस्। तीन स्टप गन्नुहोस्।';
+
+  @override
+  String get practiceStepGetOff =>
+      'बस रोकिएको मान्नुहोस्। होसियारीसाथ ओर्लनुहोस्।';
+
+  @override
+  String get practiceStepWalkToPlace => 'अभ्यास ठाउँसम्म हिँड्नुहोस्।';
 }

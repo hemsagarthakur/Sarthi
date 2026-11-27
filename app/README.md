@@ -43,7 +43,7 @@ Phase 3 (Flutter UI from the Figma prototype) is developed on branch
 | 3D — Traveller module | Implementation complete — artwork and phone spot-check outstanding |
 | 3E — Caretaker module | Implementation complete — device milestone 3 outstanding; C11 and C19–C22 moved to 3H (approved) |
 | 3F — Account linking and consent | Implementation complete — phone check outstanding |
-| 3G — Routes and journey navigation | In Progress — 3G.1 built; journey steps in 3G.2 |
+| 3G — Routes and journey navigation | In Progress — 3G.1 and 3G.2 built; journey events in 3G.3 |
 | 3H–3I | Pending |
 
 3A (26/11/2026): `flutter pub get` left the lockfile unchanged, `flutter
@@ -135,6 +135,13 @@ your route". There is no verified route data yet, so on a phone it says no
 route is ready; with route data it lists Easiest/Fastest/Less walking, the
 overview lists the steps, and only a complete route can be started. Format,
 analysis, 352 tests and the debug APK build pass.
+
+3G.2 (27/11/2026): starting a complete route shows one step at a time
+("STEP 1 OF 4", the instruction, one button) until "You have arrived!".
+Nothing moves on by itself. "Practice a trip" on the home screen runs a
+made-up journey labelled "Practice mode — not real directions" on every
+screen; it is not saved or shared. Format, analysis, 368 tests and the
+debug APK build pass.
 
 ### Linking walkthrough on Android (3F phone check)
 

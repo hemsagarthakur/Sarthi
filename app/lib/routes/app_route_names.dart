@@ -82,8 +82,9 @@ abstract final class AppRoutePaths {
   static String travellerRoute(String placeId, String routeId) =>
       '${travellerDestination(placeId)}/routes/${Uri.encodeComponent(routeId)}';
 
-  /// Where a journey starts (3G.2 builds the step screens from here).
-  static const travellerJourneyStart = '/traveller/journey/start';
+  /// The journey in progress (steps, then arrival) and practice mode (3G.2).
+  static const travellerJourney = '/traveller/journey';
+  static const travellerPractice = '/traveller/practice';
 
   /// N01 "Choose a new place".
   static const travellerNewPlace = '/traveller/new-place';

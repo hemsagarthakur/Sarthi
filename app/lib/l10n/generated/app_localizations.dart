@@ -2300,23 +2300,179 @@ abstract class AppLocalizations {
   /// **'Practice route: these are not real directions.'**
   String get practiceRouteNotice;
 
-  /// Journey entry point (3G.2).
-  ///
-  /// In en, this message translates to:
-  /// **'Ready to start'**
-  String get journeyStartTitle;
-
-  /// Journey entry point until 3G.2.
-  ///
-  /// In en, this message translates to:
-  /// **'Step-by-step guidance will be added in a later version.'**
-  String get journeyGuidanceNotReady;
-
   /// Route summary: a single step.
   ///
   /// In en, this message translates to:
   /// **'1 step'**
   String get routeOneStep;
+
+  /// Step heading (J03).
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to the bus stop'**
+  String get stepTitleWalkToStop;
+
+  /// Step heading (J04).
+  ///
+  /// In en, this message translates to:
+  /// **'Get on the bus'**
+  String get stepTitleBoard;
+
+  /// Step heading (riding).
+  ///
+  /// In en, this message translates to:
+  /// **'Ride the bus'**
+  String get stepTitleRide;
+
+  /// Step heading (R04).
+  ///
+  /// In en, this message translates to:
+  /// **'Change buses'**
+  String get stepTitleTransfer;
+
+  /// Step heading (J05).
+  ///
+  /// In en, this message translates to:
+  /// **'Get off the bus'**
+  String get stepTitleGetOff;
+
+  /// Step heading (J06).
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to {place}'**
+  String stepTitleWalkToPlace(String place);
+
+  /// Confirms the walking step.
+  ///
+  /// In en, this message translates to:
+  /// **'I am at the stop'**
+  String get stepDoneAtStop;
+
+  /// Confirms boarding.
+  ///
+  /// In en, this message translates to:
+  /// **'I am on the bus'**
+  String get stepDoneOnBus;
+
+  /// Confirms the riding step.
+  ///
+  /// In en, this message translates to:
+  /// **'Next step'**
+  String get stepDoneRide;
+
+  /// Confirms a change of bus.
+  ///
+  /// In en, this message translates to:
+  /// **'I am on the next bus'**
+  String get stepDoneTransfer;
+
+  /// Confirms getting off.
+  ///
+  /// In en, this message translates to:
+  /// **'I got off safely'**
+  String get stepDoneGotOff;
+
+  /// Confirms the last step.
+  ///
+  /// In en, this message translates to:
+  /// **'I am at {place}'**
+  String stepDoneAtPlace(String place);
+
+  /// J07 title.
+  ///
+  /// In en, this message translates to:
+  /// **'You have arrived!'**
+  String get arrivedTitle;
+
+  /// J07 message; arrival is what the traveller confirmed, not GPS.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done, {name}. You said you are at {place}.'**
+  String arrivedMessage(String name, String place);
+
+  /// J07 message without a name.
+  ///
+  /// In en, this message translates to:
+  /// **'Well done. You said you are at {place}.'**
+  String arrivedMessageNoName(String place);
+
+  /// J07: back home.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish trip'**
+  String get finishTripAction;
+
+  /// Journey screen without a journey.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no trip in progress.'**
+  String get noTripInProgress;
+
+  /// D01: opens practice mode.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice a trip'**
+  String get practiceAction;
+
+  /// Practice introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'This is practice only. The steps are made up. Do not follow them on a real street or bus.'**
+  String get practiceIntro;
+
+  /// Practice introduction.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice trips are not saved and are not sent to your caretaker.'**
+  String get practiceNoRecord;
+
+  /// Starts the practice journey.
+  ///
+  /// In en, this message translates to:
+  /// **'Start practice'**
+  String get startPracticeAction;
+
+  /// Shown on every practice step.
+  ///
+  /// In en, this message translates to:
+  /// **'Practice mode — not real directions'**
+  String get practiceBanner;
+
+  /// Destination name in practice mode.
+  ///
+  /// In en, this message translates to:
+  /// **'the practice place'**
+  String get practicePlace;
+
+  /// Practice step.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to the practice bus stop.'**
+  String get practiceStepWalk;
+
+  /// Practice step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretend to get on the bus. Ask where it goes.'**
+  String get practiceStepBoard;
+
+  /// Practice step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretend to ride. Count three stops.'**
+  String get practiceStepRide;
+
+  /// Practice step.
+  ///
+  /// In en, this message translates to:
+  /// **'Pretend the bus has stopped. Get off carefully.'**
+  String get practiceStepGetOff;
+
+  /// Practice step.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk to the practice place.'**
+  String get practiceStepWalkToPlace;
 }
 
 class _AppLocalizationsDelegate

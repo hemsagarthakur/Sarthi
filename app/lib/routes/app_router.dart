@@ -54,8 +54,8 @@ import '../screens/common/not_ready/not_ready_screen.dart';
 import '../screens/common/page_not_found/page_not_found_screen.dart';
 import '../screens/onboarding/role_choice/role_choice_screen.dart';
 import '../screens/onboarding/welcome/welcome_screen.dart';
-import '../models/travel_route.dart';
-import '../screens/traveller/journey_start/journey_start_screen.dart';
+import '../screens/traveller/journey_step/journey_step_screen.dart';
+import '../screens/traveller/practice_intro/practice_intro_screen.dart';
 import '../screens/traveller/route_choice/route_choice_screen.dart';
 import '../screens/traveller/route_overview/route_overview_screen.dart';
 import '../screens/traveller/home/traveller_home_screen.dart';
@@ -111,16 +111,12 @@ abstract final class AppRouter {
         ),
       ),
       GoRoute(
-        path: AppRoutePaths.travellerJourneyStart,
-        // Only from J02 with a complete route.
-        redirect: (context, state) {
-          final extra = state.extra;
-          return extra is JourneyPlan && extra.route.isComplete
-              ? null
-              : AppRoutePaths.home(UserRole.traveller);
-        },
-        builder: (context, state) =>
-            JourneyStartScreen(plan: state.extra! as JourneyPlan),
+        path: AppRoutePaths.travellerJourney,
+        builder: (context, state) => const JourneyStepScreen(),
+      ),
+      GoRoute(
+        path: AppRoutePaths.travellerPractice,
+        builder: (context, state) => const PracticeIntroScreen(),
       ),
       GoRoute(
         path: AppRoutePaths.travellerNewPlace,

@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/travel_route.dart';
+import '../../../providers/journey_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -167,10 +169,14 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
               icon: Icons.play_arrow,
               // Only a complete route can be started.
               onPressed: chosen.isComplete
-                  ? () => context.push(
-                      AppRoutePaths.travellerJourneyStart,
-                      extra: JourneyPlan(place: place, route: chosen),
-                    )
+                  ? () {
+                      final started = context.read<JourneyState>().start(
+                        JourneyPlan(place: place, route: chosen),
+                      );
+                      if (started) {
+                        context.push(AppRoutePaths.travellerJourney);
+                      }
+                    }
                   : null,
             ),
             change,

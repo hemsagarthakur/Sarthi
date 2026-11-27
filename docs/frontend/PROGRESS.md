@@ -14,7 +14,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3D | Traveller module | Implementation complete (26/11/2026) — artwork and phone spot-check outstanding (see 3D.3) |
 | 3E | Caretaker module | Implementation complete (27/11/2026) — C11 call screen and C19–C22 settings/SMS moved to 3H (FD35 approved); device milestone 3, Nepali review and backend dependencies outstanding (see 3E.3) |
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
-| 3G | Routes and journey navigation | In Progress — 3G.1 route choice, overview and journey entry built (27/11/2026); 3G.2 onwards not started |
+| 3G | Routes and journey navigation | In Progress — 3G.1 route choice and overview (27/11/2026); 3G.2 step-by-step guidance and practice mode (27/11/2026); 3G.3 not started |
 | 3H | Safety, settings and accessibility | Pending |
 | 3I | Final frontend verification | Pending |
 
@@ -69,7 +69,9 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | L07 | `76:2720` | `screens/traveller/link_result/` (also "Request declined"; C05 `1:2105` covered by "Not approved" on L02) | 3F.1 |
 | J01 | `1:799` | `screens/traveller/route_choice/` (replaces the 3D.1 destination screen) | 3G.1 |
 | J02 | `1:839` | `screens/traveller/route_overview/` (also R01 `1:3679`, R05 `1:3810`) | 3G.1 |
-| — | no frame | `traveller/journey_start/` — journey entry point until J03 (3G.2) | 3G.1 |
+| J03–J06 | `1:873`, `1:924`, `1:964`, `1:1004` | `screens/traveller/journey_step/` — one step screen for every step kind (also R02–R04, R06–R07) | 3G.2 |
+| J07 | `1:1077` | `screens/traveller/journey_step/` (arrival view) | 3G.2 |
+| — | no frame | `traveller/practice_intro/` — practice mode entry (FD39) | 3G.2 |
 | L08 | `77:2691` | `screens/common/connected_account/` — connected account for both roles (from L01/L02 rows; FD37) | 3F.2 |
 | — | no frame | `common/unlink_confirm/` (X02 layout) and `common/unlinked/` (status layout) | 3F.2 |
 | — | no frame | `common/page_not_found/` — unknown links | 3C.3 |
@@ -988,3 +990,64 @@ debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
 show routes); Nepali review of the new strings; verified route data and its
 source. **Backend/data dependencies:** a routes API or approved route data
 set; real-time and GPS data later.
+
+## 3G.2 record (27/11/2026) — step-by-step journey guidance and practice mode
+
+**Checkpoint before this:** 3G.1 committed as `06b2b40`; FD38 approved,
+including a separate, clearly labelled practice mode.
+
+**Figma inspected (read-only):** J03 "walk · Walk to the bus stop" `1:873`,
+J04 "board · Take the blue microbus" `1:924`, J05 "ride · Get off at
+Ratnapark" `1:964`, J06 "last-walk · Walk to the Centre" `1:1004`, J07
+"arrived · You have arrived!" `1:1077`, R04 "fast-change · Change at
+Tripureshwor" `1:3941`. All step frames share one layout: heading, picture
+panel, "STEP n OF m" with the instruction, a confirm button and a second
+button (Pause / Bus is late / I missed my stop / I cannot find it / Need
+help).
+
+**Journey screen:** one reusable step screen for every step kind — walk to
+the stop, board, ride (new, when the data has it), change buses (new, R04),
+get off, walk to the destination — with the heading, picture and confirm
+button chosen by kind ("I am at the stop", "I am on the bus", "Next step",
+"I am on the next bus", "I got off safely", "I am at <place>"), the step
+count and the route's own instruction. Then J07: "Well done, <name>. You
+said you are at <place>." and Finish trip. Listen and HELP stay in the
+header (working in 3H).
+
+**Progression:** `JourneyState` (in memory) starts only a complete route
+for the signed-in traveller and moves on only when the traveller taps the
+step shown, so a double tap moves one step. No timers or location; arrival
+is what the traveller confirmed. System Back goes to the previous step,
+leaves the journey from the first step, and finishes from arrival. Signing
+out or in ends the journey. Opening the journey screen with no journey says
+"There is no trip in progress."
+
+**Practice mode:** D01 "Practice a trip" → an introduction ("This is
+practice only. The steps are made up. Do not follow them on a real street
+or bus." and "Practice trips are not saved and are not sent to your
+caretaker.") → a five-step made-up journey from `lib/mock/practice_journey.dart`
+with generic, localized wording and no real roads, stops or times. "Practice
+mode — not real directions" shows on every step and on arrival. Practice
+routes are never listed for a saved place (J01 drops them), and practice
+creates no trip records, alerts or caretaker events.
+
+**Deferred:** Figma's second buttons (Pause trip, Bus is late, I missed my
+stop, I cannot find it, Need help) and "Tell Mum" — pause, cancel and
+caretaker updates in 3G.3, help in 3H; recording real trips in 3G.3.
+
+**Tests:** 16 new (368 total): ride/change rules, `JourneyState` (start
+rules, once-per-tap, back, arrival, sign-out), the practice journey;
+screens: every step kind in order with headings, counts, instructions and
+buttons, arrival message, Finish, no trip records, double tap, no automatic
+progress after 30 minutes, Back behaviour, sign-out, practice labelled on
+every screen and not saved, 320 dp/2× in both languages, Nepali text. Route
+tests now check that practice routes are not listed and that Start trip
+opens step 1.
+
+**Gate:** format clean (194 files), analysis clean, 368/368 tests passed,
+debug APK built, `pubspec.yaml`/`pubspec.lock` unchanged, changes limited to
+`app/` and `docs/frontend/`; account linking unchanged.
+
+**Outstanding (not passed):** integrated journey phone check (deferred to
+the journey-testing milestone); Nepali review of the new strings;
+temporary walk artwork (FD20). Real routes still need verified data.

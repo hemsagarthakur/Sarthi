@@ -49,3 +49,22 @@ TravelRoute walkingOnly(String placeId) => TravelRoute(
   kind: RouteKind.lessWalking,
   steps: const [arrive],
 );
+
+const ride = JourneyStep(
+  kind: StepKind.ride,
+  instruction: 'Stay on the bus and count the stops',
+);
+const change = JourneyStep(
+  kind: StepKind.transfer,
+  instruction: 'Get off and wait for the next bus',
+);
+
+/// Every step kind once: walk, board, ride, change, get off, walk.
+TravelRoute withChange(String placeId) => TravelRoute(
+  id: 'change',
+  placeId: placeId,
+  kind: RouteKind.fastest,
+  steps: const [walk, board, ride, change, getOff, arrive],
+  busCount: 2,
+  transferCount: 1,
+);

@@ -117,6 +117,14 @@ class _TravellerHomeScreenState extends State<TravellerHomeScreen> {
           icon: Icons.history,
           onPressed: () => context.push(AppRoutePaths.travellerTrips),
         ),
+        // Practice mode: a made-up journey, clearly labelled (FD39).
+        SarthiButton(
+          key: const Key('practice'),
+          label: l10n.practiceAction,
+          icon: Icons.directions_walk,
+          variant: SarthiButtonVariant.secondary,
+          onPressed: () => context.push(AppRoutePaths.travellerPractice),
+        ),
         SarthiButton(
           key: const Key('settings'),
           label: l10n.settingsAction,

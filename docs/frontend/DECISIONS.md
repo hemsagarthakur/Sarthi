@@ -472,3 +472,33 @@ Decision:
   used only for practice data.
 Reason: Never presents illustrative or partial directions as real, keeps
 choices simple, and gives 3G.2 a safe, validated starting point.
+
+### FD39 — Step-by-step guidance and practice mode (3G.2)
+Status: Approved by the student (27/11/2026), including the reusable step
+screen, ride and transfer steps, manual confirmation with duplicate-tap
+protection, the practice entry and labelling, the arrival wording and
+practice separation; going back a step is approved provided progress stays
+consistent, and leaving or ending an active journey must be confirmed
+(built in 3G.3)
+Decision:
+- One step screen for all step kinds (J03–J06 and R02–R07 share the
+  layout). Two step kinds are added: ride (when route data supplies it) and
+  change buses (R04). Headings are generic by kind ("Get off the bus"); stop
+  names appear only in the route's own instruction text.
+- Each step has one confirm button; Figma's second buttons and "Tell Mum"
+  wait for 3G.3 (pause, cancel, caretaker updates) and 3H (help).
+- Progress moves only on the traveller's tap of the step shown; no timers
+  or location. Arrival says "You said you are at <place>" rather than
+  claiming the app knows.
+- System Back goes back one step, leaves the journey from step 1 (pause and
+  a cancel confirmation come in 3G.3) and finishes from arrival.
+- Practice mode opens from D01 "Practice a trip", explains that the steps
+  are made up and are not saved or shared, and shows "Practice mode — not
+  real directions" on every screen. Its five generic, localized steps live
+  in `lib/mock/practice_journey.dart`. Practice routes are never listed for
+  saved places and create no trip records, alerts or caretaker events.
+- Finished real journeys are not yet recorded in trip history; recording
+  comes with 3G.3 journey events.
+Reason: Keeps one instruction per screen with explicit control, never
+implies GPS confirmation, and lets the flow be practised safely without
+real or fabricated directions.
