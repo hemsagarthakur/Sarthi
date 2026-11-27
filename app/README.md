@@ -165,6 +165,19 @@ Packages added: flutter_tts 4.2.5 and url_launcher 6.3.3. Format, analysis,
 432 tests and the debug APK build pass (tests use fakes for speech and the
 dialler).
 
+### External testing APKs (27/11/2026)
+
+Build from `app/` (the define is required: release builds refuse a non-HTTPS
+API address; the prototype makes no network calls):
+
+```bash
+flutter build apk --release --split-per-abi --dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid
+```
+
+Recommended for testers: the arm64-v8a APK (19.6 MB); universal 54.2 MB.
+Instructions, checklist and feedback template:
+[`docs/frontend/testing/EXTERNAL_TESTING.md`](../docs/frontend/testing/EXTERNAL_TESTING.md).
+
 ### Speech and calling check on Android (3H.2; not yet done)
 
 Automated tests do not prove these work on a phone. On the phone:

@@ -1321,3 +1321,61 @@ apart from storing sign-up mobile numbers on new links.
 
 **Required phone checks (not yet done):** see app/README.md "Speech and
 calling check on Android".
+
+## 3H.2 packaging record (27/11/2026) — APK size and external testing build
+
+**Checkpoint before this:** 3H.2 committed as `73622cb` (FD42 approved).
+
+**Release configuration:** release builds are signed with this machine's
+debug key (Flutter template; no release keystore or `key.properties`) — fine
+for sideloaded prototype testing, not for a store. minSdk 24 (Android 7.0),
+target/compile SDK 36, versionName 1.0.0 (build 1), launcher label "sarthi".
+R8 shrinking is on by default.
+
+**Blocker found and resolved without weakening security:** `AppConfig`
+fails closed in release: with no `SARTHI_API_BASE_URL`, the default
+`http://localhost:3000` throws `Production API URL must use HTTPS` when the
+app starts (the `ApiClient` is created at start-up), so a plain
+`flutter build apk --release` would stop on an error screen. The testing
+APKs are built with `--dart-define=SARTHI_API_BASE_URL=https://api.sarthi.invalid`
+(a reserved, never-resolving HTTPS address; the prototype makes no network
+calls). The HTTPS check is unchanged; existing tests confirm release config
+rejects localhost and accepts HTTPS. Confirmed in the binaries: the plain
+release `libapp.so` contains the localhost default, the testing one contains
+only the placeholder.
+
+**Sizes (bytes):** debug 211,106,712; universal release 54,191,535 (−74.33%);
+arm64-v8a 19,578,894 (−90.73%); armeabi-v7a 17,118,584 (−91.89%); x86_64
+21,013,469 (−90.05%). The plain and testing builds have the same sizes.
+
+**Where the size goes:**
+- Debug (uncompressed): Flutter debug engine for three ABIs 106.9 MB, Dart
+  JIT kernel 94.3 MB, unshrunk dex 15.5 MB, Vulkan validation layers 14.5
+  MB, debug snapshots 11.1 MB, fonts 3.0 MB — all debug-only except fonts.
+- ARM64 release (`--analyze-size`, compressed): Flutter engine
+  `libflutter.so` 11.20 MB, Dart AOT `libapp.so` 5.75 MB, fonts 0.77 MB
+  (Inter 0.88 MB and Noto Sans Devanagari 0.64 MB uncompressed, both needed;
+  Material Icons tree-shaken to 9 KB), images 0.12 MB (approved place, bus,
+  done, help, logo), dex 0.40 MB, resources 0.21 MB, licence notices
+  0.09 MB, plugin native code negligible. No unnecessary files found;
+  `cupertino_icons` (template dependency) contributes 848 bytes.
+
+**Release contents checked:** no gallery, foundation or navigation-check
+routes or screens in the release Dart code; no pending or unconfirmed
+artwork, documents, keys or credentials in the APK; only INTERNET permission
+(plus AndroidX's internal receiver permission); no call permission.
+
+**Functional verification:** no Android device or emulator was available,
+so the release APK was **not launched**. Behaviour is covered by the 432
+automated tests (debug mode, fakes for speech and dialler); the tester
+checklist covers it on a phone.
+
+**Approved by the student (27/11/2026):** the HTTPS placeholder for the
+isolated mock-only testing build, the unchanged HTTPS validation, debug-key
+signing for private prototype distribution only, the ARM64 APK as the
+recommended artifact with the universal APK as fallback, the tester guide
+and checksums, APKs kept outside Git, and no further size work for now.
+
+**Files (not committed; in `app/build/sarthi-testing/`):** four APKs,
+`SHA256SUMS.txt`, `README-TESTERS.md` (copy of
+`docs/frontend/testing/EXTERNAL_TESTING.md`).
