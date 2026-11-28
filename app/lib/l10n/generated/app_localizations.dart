@@ -536,6 +536,66 @@ abstract class AppLocalizations {
   /// **'Enter email or mobile'**
   String get identifierHint;
 
+  /// Email field label on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailLabel;
+
+  /// Email field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get emailHint;
+
+  /// Mobile field label on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number'**
+  String get mobileLabel;
+
+  /// Mobile field hint.
+  ///
+  /// In en, this message translates to:
+  /// **'For example 98XXXXXXXX'**
+  String get mobileHint;
+
+  /// Second password field on T04/C02.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get confirmPasswordLabel;
+
+  /// Email field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email.'**
+  String get emailMissing;
+
+  /// Email is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your email.'**
+  String get emailInvalid;
+
+  /// Mobile field is empty.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your mobile number.'**
+  String get mobileMissing;
+
+  /// Mobile number is not valid.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your mobile number.'**
+  String get mobileInvalid;
+
+  /// Confirm password does not match.
+  ///
+  /// In en, this message translates to:
+  /// **'The two passwords are not the same.'**
+  String get passwordMismatch;
+
   /// Password field label.
   ///
   /// In en, this message translates to:
@@ -647,7 +707,7 @@ abstract class AppLocalizations {
   /// Supporting text on T04/C02.
   ///
   /// In en, this message translates to:
-  /// **'Enter your name, email or mobile, and a password.'**
+  /// **'Enter your name, email, mobile number and a password.'**
   String get registerIntro;
 
   /// Name field label.
@@ -659,7 +719,7 @@ abstract class AppLocalizations {
   /// Hint under a new password field.
   ///
   /// In en, this message translates to:
-  /// **'Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.'**
+  /// **'Use at least {count} characters.'**
   String passwordRule(String count);
 
   /// Moves to the next step.
@@ -704,11 +764,17 @@ abstract class AppLocalizations {
   /// **'Name: {name}'**
   String reviewName(String name);
 
-  /// Identifier line on T05.
+  /// Email on T05.
   ///
   /// In en, this message translates to:
-  /// **'Email or mobile: {value}'**
-  String reviewIdentifier(String value);
+  /// **'Email: {value}'**
+  String reviewEmail(String value);
+
+  /// Mobile number on T05.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile: {value}'**
+  String reviewMobile(String value);
 
   /// Password line on T05; the password is never shown.
   ///

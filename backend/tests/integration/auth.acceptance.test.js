@@ -105,7 +105,7 @@ test.each([
   [{ role: 'helper' }, 'VALIDATION_ERROR'],
   [{ email: 'not-an-email' }, 'VALIDATION_ERROR'],
   [{ email: undefined, mobile: '9812345678' }, 'VALIDATION_ERROR'],
-  [{ password: 'too short' }, 'PASSWORD_TOO_SHORT'],
+  [{ password: 'short12' }, 'PASSWORD_TOO_SHORT'],
   [{ password: 'x'.repeat(73) }, 'PASSWORD_TOO_LONG'],
   [{ password: 'password123456789' }, 'PASSWORD_COMPROMISED'],
   [{ accountStatus: 'active' }, 'VALIDATION_ERROR'],

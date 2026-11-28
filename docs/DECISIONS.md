@@ -947,3 +947,23 @@ security boundary, and prevent demonstration data from appearing verified.
 Effect on users: Real accounts can use completed Phase 5/6 features without
 fictional transport claims; unsupported metrics and later-phase behavior stay
 visibly unavailable.
+
+### D64 — Simpler registration and short numeric link codes
+Date: 28/11/2026
+Decision: At the student's request: show the shared HELP button only after a
+traveller or caretaker signs in (Listen stays); collect email and mobile number
+in separate, both-required fields at registration; lower the new-password
+minimum from 15 to 8 characters in Flutter and the backend and add a "Confirm
+password" field; and change link codes to `SAR-` plus six random digits, still
+single-use and valid for ten minutes. Sign-in keeps one email-or-mobile field.
+The backend still accepts registration with only one of email or mobile.
+Options considered: Keeping the 15-character passphrase rule and 8-character
+Base32 codes; a number-only keyboard for code entry.
+Reason: Shorter rules are easier for the app's users to type and remember. The
+common-password block-list and 72-byte limit stay. Six digits give one million
+codes instead of about a trillion, which stays acceptable because each code is
+single-use, short-lived, needs traveller approval and is rate-limited; code
+generation retries up to ten times on a rare clash. The text keyboard was kept
+so the shown `SAR-` prefix can be typed; the digits alone are also accepted.
+Effect on users: Easier sign-up and code sharing; no HELP button before sign-in
+(general guidance is still reachable from the failed sign-in screen).

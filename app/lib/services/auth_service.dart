@@ -97,7 +97,8 @@ abstract interface class AuthService {
   Future<RegisterResult> register({
     required UserRole role,
     required String name,
-    required String identifier,
+    required String email,
+    required String mobile,
     required String password,
   });
 

@@ -91,6 +91,10 @@ explicitly; prototype mode retains its mocks. The backend-connected build was
 installed and launched on a physical Android 14 device through ADB reverse.
 Historical frontend records remain under `docs/frontend/`; the
 controlled merge baseline is recorded under `docs/integration/`.
+On 28/11/2026 a student-requested change (D64) hid HELP before sign-in,
+split registration into separate email and mobile fields with a confirm
+password, lowered the password minimum to 8 characters and changed link codes
+to `SAR-` plus six digits; automated checks passed, device testing is pending.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.

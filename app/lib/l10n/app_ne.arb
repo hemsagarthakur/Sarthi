@@ -107,6 +107,16 @@
   "signInIntro": "जारी राख्न आफ्नो विवरण लेख्नुहोस्।",
   "identifierLabel": "इमेल वा मोबाइल नम्बर",
   "identifierHint": "इमेल वा मोबाइल लेख्नुहोस्",
+  "emailLabel": "इमेल",
+  "emailHint": "आफ्नो इमेल लेख्नुहोस्",
+  "mobileLabel": "मोबाइल नम्बर",
+  "mobileHint": "जस्तै 98XXXXXXXX",
+  "confirmPasswordLabel": "पासवर्ड फेरि लेख्नुहोस्",
+  "emailMissing": "कृपया आफ्नो इमेल लेख्नुहोस्।",
+  "emailInvalid": "कृपया आफ्नो इमेल जाँच्नुहोस्।",
+  "mobileMissing": "कृपया आफ्नो मोबाइल नम्बर लेख्नुहोस्।",
+  "mobileInvalid": "कृपया आफ्नो मोबाइल नम्बर जाँच्नुहोस्।",
+  "passwordMismatch": "दुवै पासवर्ड एउटै छैनन्।",
   "passwordLabel": "पासवर्ड",
   "loginAction": "सार्थीमा लगइन गर्नुहोस्",
   "backToRoleAction": "भूमिका छनोटमा फर्कनुहोस्",
@@ -125,9 +135,9 @@
   "tryAgainAction": "फेरि प्रयास गर्नुहोस्",
   "registerTravellerTitle": "आफ्नो खाता बनाउनुहोस्",
   "registerCaretakerTitle": "हेरचाहकर्ता खाता",
-  "registerIntro": "आफ्नो नाम, इमेल वा मोबाइल, र पासवर्ड लेख्नुहोस्।",
+  "registerIntro": "आफ्नो नाम, इमेल, मोबाइल नम्बर र पासवर्ड लेख्नुहोस्।",
   "nameLabel": "नाम",
-  "passwordRule": "सम्झन सजिलो हुने कम्तीमा {count} अक्षरको पासफ्रेज प्रयोग गर्नुहोस्। आपसमा नमिल्ने केही शब्द सम्झन सजिलो हुन सक्छ।",
+  "passwordRule": "कम्तीमा {count} अक्षर प्रयोग गर्नुहोस्।",
   "@passwordRule": {
     "placeholders": {
       "count": {
@@ -156,8 +166,16 @@
       }
     }
   },
-  "reviewIdentifier": "इमेल वा मोबाइल: {value}",
-  "@reviewIdentifier": {
+  "reviewEmail": "इमेल: {value}",
+  "@reviewEmail": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMobile": "मोबाइल: {value}",
+  "@reviewMobile": {
     "placeholders": {
       "value": {
         "type": "String"

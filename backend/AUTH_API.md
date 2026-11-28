@@ -83,7 +83,7 @@ Request:
 - Email is trimmed and lowercased. Mobile must be a valid canonical E.164
   number. Each supplied identifier is unique.
 - `displayName` is 1–100 Unicode characters after outer trimming.
-- Password is at least 15 Unicode characters and no more than 72 UTF-8 bytes.
+- Password is at least 8 Unicode characters and no more than 72 UTF-8 bytes.
   Spaces and Unicode are allowed. Common compromised values are rejected.
 - `deviceLabel` is optional and limited to 120 characters.
 - Unknown fields are rejected. Clients cannot set account status, verification,

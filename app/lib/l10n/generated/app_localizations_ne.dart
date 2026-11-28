@@ -239,6 +239,36 @@ class AppLocalizationsNe extends AppLocalizations {
   String get identifierHint => 'इमेल वा मोबाइल लेख्नुहोस्';
 
   @override
+  String get emailLabel => 'इमेल';
+
+  @override
+  String get emailHint => 'आफ्नो इमेल लेख्नुहोस्';
+
+  @override
+  String get mobileLabel => 'मोबाइल नम्बर';
+
+  @override
+  String get mobileHint => 'जस्तै 98XXXXXXXX';
+
+  @override
+  String get confirmPasswordLabel => 'पासवर्ड फेरि लेख्नुहोस्';
+
+  @override
+  String get emailMissing => 'कृपया आफ्नो इमेल लेख्नुहोस्।';
+
+  @override
+  String get emailInvalid => 'कृपया आफ्नो इमेल जाँच्नुहोस्।';
+
+  @override
+  String get mobileMissing => 'कृपया आफ्नो मोबाइल नम्बर लेख्नुहोस्।';
+
+  @override
+  String get mobileInvalid => 'कृपया आफ्नो मोबाइल नम्बर जाँच्नुहोस्।';
+
+  @override
+  String get passwordMismatch => 'दुवै पासवर्ड एउटै छैनन्।';
+
+  @override
   String get passwordLabel => 'पासवर्ड';
 
   @override
@@ -300,14 +330,14 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get registerIntro =>
-      'आफ्नो नाम, इमेल वा मोबाइल, र पासवर्ड लेख्नुहोस्।';
+      'आफ्नो नाम, इमेल, मोबाइल नम्बर र पासवर्ड लेख्नुहोस्।';
 
   @override
   String get nameLabel => 'नाम';
 
   @override
   String passwordRule(String count) {
-    return 'सम्झन सजिलो हुने कम्तीमा $count अक्षरको पासफ्रेज प्रयोग गर्नुहोस्। आपसमा नमिल्ने केही शब्द सम्झन सजिलो हुन सक्छ।';
+    return 'कम्तीमा $count अक्षर प्रयोग गर्नुहोस्।';
   }
 
   @override
@@ -338,8 +368,13 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String reviewIdentifier(String value) {
-    return 'इमेल वा मोबाइल: $value';
+  String reviewEmail(String value) {
+    return 'इमेल: $value';
+  }
+
+  @override
+  String reviewMobile(String value) {
+    return 'मोबाइल: $value';
   }
 
   @override

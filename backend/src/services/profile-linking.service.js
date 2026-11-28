@@ -62,13 +62,17 @@ function paginated(rows, limit, mapper) {
   };
 }
 
+const LINK_CODE_ATTEMPTS = 10;
+
 function linkCodeInvalid() {
   return new AppError(400, 'Link code is invalid', 'LINK_CODE_INVALID');
 }
 
 function normalizeLinkCode(rawCode) {
   if (rawCode.length < 1 || rawCode.length > 64) throw linkCodeInvalid();
-  const compact = rawCode.replace(/[-\s]/g, '').toUpperCase();
+  const stripped = rawCode.replace(/[-\s]/g, '').toUpperCase();
+  // The six digits alone are accepted too ("482913" = "SAR-482913").
+  const compact = stripped.startsWith('SAR') ? stripped : `SAR${stripped}`;
   const config = loadLinkingConfig();
   const pattern = new RegExp(
     `^SAR[${config.alphabet}]{${config.randomLength}}$`,
@@ -78,8 +82,7 @@ function normalizeLinkCode(rawCode) {
 }
 
 function formatLinkCode(compact) {
-  const random = compact.slice(3);
-  return `SAR-${random.slice(0, 4)}-${random.slice(4)}`;
+  return `SAR-${compact.slice(3)}`;
 }
 
 function hashLinkCode(compact) {
@@ -135,7 +138,9 @@ async function generateLinkCode(travellerId) {
     }
 
     await repository.revokeUnusedLinkCodes(travellerId, connection);
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    // Six digits give fewer possible codes, so allow a few more retries on
+    // the rare clash with an earlier code.
+    for (let attempt = 0; attempt < LINK_CODE_ATTEMPTS; attempt += 1) {
       const compact = generateCompactLinkCode();
       try {
         const row = await repository.createLinkCode(
@@ -152,7 +157,7 @@ async function generateLinkCode(travellerId) {
         if (
           !(error instanceof DatabaseAccessError) ||
           error.code !== 'DATABASE_CONFLICT' ||
-          attempt === 2
+          attempt === LINK_CODE_ATTEMPTS - 1
         ) {
           throw error;
         }

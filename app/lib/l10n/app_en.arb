@@ -318,6 +318,46 @@
   "@identifierHint": {
     "description": "Account identifier field hint."
   },
+  "emailLabel": "Email",
+  "@emailLabel": {
+    "description": "Email field label on T04/C02."
+  },
+  "emailHint": "Enter your email",
+  "@emailHint": {
+    "description": "Email field hint."
+  },
+  "mobileLabel": "Mobile number",
+  "@mobileLabel": {
+    "description": "Mobile field label on T04/C02."
+  },
+  "mobileHint": "For example 98XXXXXXXX",
+  "@mobileHint": {
+    "description": "Mobile field hint."
+  },
+  "confirmPasswordLabel": "Confirm password",
+  "@confirmPasswordLabel": {
+    "description": "Second password field on T04/C02."
+  },
+  "emailMissing": "Please enter your email.",
+  "@emailMissing": {
+    "description": "Email field is empty."
+  },
+  "emailInvalid": "Please check your email.",
+  "@emailInvalid": {
+    "description": "Email is not valid."
+  },
+  "mobileMissing": "Please enter your mobile number.",
+  "@mobileMissing": {
+    "description": "Mobile field is empty."
+  },
+  "mobileInvalid": "Please check your mobile number.",
+  "@mobileInvalid": {
+    "description": "Mobile number is not valid."
+  },
+  "passwordMismatch": "The two passwords are not the same.",
+  "@passwordMismatch": {
+    "description": "Confirm password does not match."
+  },
   "passwordLabel": "Password",
   "@passwordLabel": {
     "description": "Password field label."
@@ -381,7 +421,7 @@
   "@registerCaretakerTitle": {
     "description": "Title of C02 (FD22)."
   },
-  "registerIntro": "Enter your name, email or mobile, and a password.",
+  "registerIntro": "Enter your name, email, mobile number and a password.",
   "@registerIntro": {
     "description": "Supporting text on T04/C02."
   },
@@ -389,7 +429,7 @@
   "@nameLabel": {
     "description": "Name field label."
   },
-  "passwordRule": "Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.",
+  "passwordRule": "Use at least {count} characters.",
   "@passwordRule": {
     "description": "Hint under a new password field.",
     "placeholders": {
@@ -430,9 +470,18 @@
       }
     }
   },
-  "reviewIdentifier": "Email or mobile: {value}",
-  "@reviewIdentifier": {
-    "description": "Identifier line on T05.",
+  "reviewEmail": "Email: {value}",
+  "@reviewEmail": {
+    "description": "Email on T05.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "reviewMobile": "Mobile: {value}",
+  "@reviewMobile": {
+    "description": "Mobile number on T05.",
     "placeholders": {
       "value": {
         "type": "String"

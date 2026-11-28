@@ -81,7 +81,7 @@ test('link code is normalized, single-use, requested, approved and paginated', a
     '/api/links/codes',
   ).send({});
   expect(code.status).toBe(201);
-  expect(code.body.linkCode.code).toMatch(/^SAR-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/);
+  expect(code.body.linkCode.code).toMatch(/^SAR-[0-9]{6}$/);
 
   const accessibleCode = code.body.linkCode.code.toLowerCase().replaceAll('-', ' ');
   const created = await authenticated(

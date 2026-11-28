@@ -63,17 +63,22 @@ class ApiAuthService implements AuthService, BackendSessionService {
   Future<RegisterResult> register({
     required UserRole role,
     required String name,
-    required String identifier,
+    required String email,
+    required String mobile,
     required String password,
   }) async {
-    final normalized = IdentifierNormalizer.normalize(identifier);
-    if (normalized is InvalidIdentifier) return const RegisterUnavailable();
+    final normalizedEmail = IdentifierNormalizer.normalize(email);
+    final normalizedMobile = IdentifierNormalizer.normalize(mobile);
+    if (normalizedEmail is! EmailIdentifier ||
+        normalizedMobile is! MobileIdentifier) {
+      return const RegisterUnavailable();
+    }
     final body = <String, Object?>{
       'role': role.name,
       'displayName': name.trim(),
       'password': password,
-      if (normalized is EmailIdentifier) 'email': normalized.email,
-      if (normalized is MobileIdentifier) 'mobile': normalized.e164,
+      'email': normalizedEmail.email,
+      'mobile': normalizedMobile.e164,
     };
     try {
       final reply = await _api.register(body);

@@ -369,7 +369,7 @@ void main() {
         final transport = FakeTransport((request) {
           if (request.path == '/api/auth/register') {
             expect(request.data, containsPair('mobile', '+9779812345678'));
-            expect(request.data, isNot(contains('email')));
+            expect(request.data, containsPair('email', 'test@example.com'));
             return reply(
               201,
               authReply('registration-access', 'unused-refresh'),
@@ -388,7 +388,8 @@ void main() {
           await service.register(
             role: UserRole.traveller,
             name: ' Test Traveller ',
-            identifier: '98 1234 5678',
+            email: 'test@example.com',
+            mobile: '98 1234 5678',
             password: 'a safe test passphrase',
           ),
           isA<RegisterSuccess>(),

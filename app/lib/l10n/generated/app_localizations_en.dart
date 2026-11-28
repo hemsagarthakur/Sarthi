@@ -239,6 +239,36 @@ class AppLocalizationsEn extends AppLocalizations {
   String get identifierHint => 'Enter email or mobile';
 
   @override
+  String get emailLabel => 'Email';
+
+  @override
+  String get emailHint => 'Enter your email';
+
+  @override
+  String get mobileLabel => 'Mobile number';
+
+  @override
+  String get mobileHint => 'For example 98XXXXXXXX';
+
+  @override
+  String get confirmPasswordLabel => 'Confirm password';
+
+  @override
+  String get emailMissing => 'Please enter your email.';
+
+  @override
+  String get emailInvalid => 'Please check your email.';
+
+  @override
+  String get mobileMissing => 'Please enter your mobile number.';
+
+  @override
+  String get mobileInvalid => 'Please check your mobile number.';
+
+  @override
+  String get passwordMismatch => 'The two passwords are not the same.';
+
+  @override
   String get passwordLabel => 'Password';
 
   @override
@@ -299,14 +329,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerIntro =>
-      'Enter your name, email or mobile, and a password.';
+      'Enter your name, email, mobile number and a password.';
 
   @override
   String get nameLabel => 'Name';
 
   @override
   String passwordRule(String count) {
-    return 'Use a memorable passphrase with at least $count characters. A few unrelated words can be easier to remember.';
+    return 'Use at least $count characters.';
   }
 
   @override
@@ -337,8 +367,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String reviewIdentifier(String value) {
-    return 'Email or mobile: $value';
+  String reviewEmail(String value) {
+    return 'Email: $value';
+  }
+
+  @override
+  String reviewMobile(String value) {
+    return 'Mobile: $value';
   }
 
   @override

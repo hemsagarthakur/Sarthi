@@ -105,14 +105,16 @@ The Figma `SAR-4827` value is illustrative only. The backend returns codes in
 this format:
 
 ```text
-SAR-7K3M-P9Q2
+SAR-482913
 ```
 
-The eight random characters use Crockford Base32 without `I`, `L`, `O` or `U`,
-providing 40 bits of randomness. Flutter should display and share the exact
-formatted value, but entry is accessibility-tolerant: the API accepts lowercase
-or uppercase and ignores optional ASCII hyphens and whitespace. For example,
-`sar-7k3m-p9q2`, `SAR 7K3M P9Q2` and `SAR7K3MP9Q2` normalize identically.
+The six random digits (one million possible codes, D64) are easy to read aloud
+and type. Flutter should display and share the exact formatted value, but entry
+is accessibility-tolerant: the API accepts lowercase or uppercase, ignores
+optional ASCII hyphens and whitespace, and accepts the digits without `SAR`.
+For example, `sar-482913`, `SAR 482 913` and `482913` normalize identically.
+Single use, the ten-minute lifetime, traveller approval and the submission rate
+limit keep the shorter code safe.
 
 Only an HMAC-SHA-256 digest is stored. `LINK_CODE_HMAC_SECRET` is a separate
 ignored base64url secret decoding to at least 32 random bytes and must differ
@@ -136,7 +138,7 @@ Success: HTTP 201. The raw code is returned only here.
   "success": true,
   "message": "Link code created",
   "linkCode": {
-    "code": "SAR-7K3M-P9Q2",
+    "code": "SAR-482913",
     "expiresAt": "2026-11-27T10:10:00.000Z",
     "expiresInSeconds": 600
   }

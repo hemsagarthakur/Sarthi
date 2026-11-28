@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/screens/caretaker/help/caretaker_help_screen.dart';
-import 'package:sarthi/screens/common/general_help/general_help_screen.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
@@ -155,12 +154,10 @@ void main() {
   testWidgets('HELP opens H02 for travellers only', (tester) async {
     final w = World();
     await open(tester, w);
-    // Not signed in: HELP opens general guidance, never H02 (FD44).
+    // Not signed in: no HELP button at all.
     go(tester, AppRoutePaths.travellerSignIn);
     await tester.pumpAndSettle();
-    await tap(tester, 'help-button');
-    expect(find.byType(GeneralHelpScreen), findsOneWidget);
-    expect(find.text('Help is here'), findsNothing);
+    expect(find.byKey(const Key('help-button')), findsNothing);
 
     await signIn(tester, w, traveller);
     await tap(tester, 'help-button');
