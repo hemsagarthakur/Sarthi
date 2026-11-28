@@ -1943,4 +1943,25 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get sessionRestoring =>
       'तपाईंको सुरक्षित साइन इन जाँचिँदै छ। कृपया पर्खनुहोस्।';
+
+  @override
+  String get chooseRequestCaretakerMessage =>
+      'यो ठाउँ थप्न सहयोग गर्ने हेरचाहकर्ता छान्नुहोस्।';
+
+  @override
+  String get placeRequestBackendText =>
+      'कृपया मलाई नयाँ परिचित ठाउँ थप्न सहयोग गर्नुहोस्।';
+
+  @override
+  String get editDisplayNameAction => 'नाम सच्याउनुहोस्';
+
+  @override
+  String get editDisplayNameTitle => 'आफ्नो नाम परिवर्तन गर्नुहोस्';
+
+  @override
+  String get cancelLinkRequestTitle => 'यो जोड्ने अनुरोध रद्द गर्ने?';
+
+  @override
+  String get cancelLinkRequestMessage =>
+      'यात्रीले अब यो अनुरोध देख्नुहुने छैन। नयाँ कोड लिएर फेरि अनुरोध गर्न सक्नुहुन्छ।';
 }

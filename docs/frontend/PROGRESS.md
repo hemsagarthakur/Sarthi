@@ -1783,3 +1783,19 @@ branch; tree clean).
 
 **Not done (by design):** no endpoint connected, no backend file changed,
 nothing started for 3I.2C.
+
+## Phase 3I.2C — backend integration completed through Phase 6 (28/11/2026)
+
+- Backend-connected mode now uses real authentication, profile/preferences,
+  linking, destinations, selected-caretaker requests and verified route reads.
+- Prototype mode remains mock-only. Journey, realtime and alert services remain
+  explicitly unavailable in backend mode.
+- Device language and text size still work before sign-in; signed-in changes
+  are also persisted through the supported account preferences.
+- A new accessible display-name action updates the server and current session.
+- Place-request fulfilment is one backend transaction. The prototype retains
+  its existing local save-then-close behavior.
+- Honest limitations: custom destination categories are not persisted; route
+  origin uses saved Home; structured bus/transfer/walk metrics are unavailable.
+- Gate: format and analysis clean; 573 ordinary tests plus two live HTTP tests
+  pass; the development APK built, installed and launched on Android 14.

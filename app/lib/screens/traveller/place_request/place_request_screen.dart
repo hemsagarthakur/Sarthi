@@ -48,7 +48,7 @@ class _PlaceRequestScreenState extends State<PlaceRequestScreen> {
     });
   }
 
-  Future<void> _send() async {
+  Future<void> _send(String? targetLinkId) async {
     if (_sending) return;
     setState(() {
       _sending = true;
@@ -56,6 +56,8 @@ class _PlaceRequestScreenState extends State<PlaceRequestScreen> {
     });
     final result = await context.read<PlaceRequestService>().sendRequest(
       _travellerId,
+      targetLinkId: targetLinkId,
+      requestText: AppLocalizations.of(context).placeRequestBackendText,
     );
     if (!mounted) return;
     switch (result) {
@@ -74,6 +76,18 @@ class _PlaceRequestScreenState extends State<PlaceRequestScreen> {
           _unavailable = true;
         });
     }
+  }
+
+  Future<void> _cancelPending(String requestId) async {
+    if (_sending) return;
+    setState(() => _sending = true);
+    await context.read<PlaceRequestService>().cancelRequest(
+      travellerId: _travellerId,
+      requestId: requestId,
+    );
+    if (!mounted) return;
+    _sending = false;
+    _reload();
   }
 
   void _leave() => context.canPop()
@@ -126,36 +140,67 @@ class _PlaceRequestScreenState extends State<PlaceRequestScreen> {
             message: l10n.noCaretakerMessage,
             actions: [back],
           ),
-          RequestPending(:final caretakerName) => StatusMessageLayout(
-            title: l10n.placeRequestPendingTitle,
-            artwork: AppArtwork.caretaker,
-            message: l10n.placeRequestPendingMessage(caretakerName),
-            actions: [back],
-          ),
-          ReadyToRequest(:final caretakerName) => StatusMessageLayout(
-            title: l10n.placeRequestTitle(caretakerName),
-            artwork: AppArtwork.caretaker,
-            message: l10n.placeRequestMessage(caretakerName),
-            footer: _unavailable
-                ? InlineNotice(
-                    key: const Key('place-request-unavailable'),
-                    message: l10n.placeRequestUnavailable,
-                  )
-                : null,
+          RequestPending(:final caretakerName, :final requestId) =>
+            StatusMessageLayout(
+              title: l10n.placeRequestPendingTitle,
+              artwork: AppArtwork.caretaker,
+              message: l10n.placeRequestPendingMessage(caretakerName),
+              actions: [
+                if (requestId != null)
+                  SarthiButton(
+                    key: const Key('place-request-cancel-pending'),
+                    label: l10n.cancelAction,
+                    icon: Icons.close,
+                    variant: SarthiButtonVariant.secondary,
+                    onPressed: _sending
+                        ? null
+                        : () => _cancelPending(requestId),
+                  ),
+                back,
+              ],
+            ),
+          ReadyToRequest(:final caretakerName, :final linkId) =>
+            StatusMessageLayout(
+              title: l10n.placeRequestTitle(caretakerName),
+              artwork: AppArtwork.caretaker,
+              message: l10n.placeRequestMessage(caretakerName),
+              footer: _unavailable
+                  ? InlineNotice(
+                      key: const Key('place-request-unavailable'),
+                      message: l10n.placeRequestUnavailable,
+                    )
+                  : null,
+              actions: [
+                SarthiButton(
+                  key: const Key('place-request-send'),
+                  label: l10n.sendRequestAction,
+                  icon: Icons.send,
+                  onPressed: _sending ? null : () => _send(linkId),
+                ),
+                SarthiButton(
+                  key: const Key('place-request-cancel'),
+                  label: l10n.cancelAction,
+                  icon: Icons.close,
+                  variant: SarthiButtonVariant.secondary,
+                  onPressed: _leave,
+                ),
+              ],
+            ),
+          ChooseRequestCaretaker(:final targets) => SarthiScreenLayout(
+            title: l10n.linkedCaretakersTitle,
+            content: Text(
+              l10n.chooseRequestCaretakerMessage,
+              style: AppTypography.body,
+            ),
             actions: [
-              SarthiButton(
-                key: const Key('place-request-send'),
-                label: l10n.sendRequestAction,
-                icon: Icons.send,
-                onPressed: _sending ? null : _send,
-              ),
-              SarthiButton(
-                key: const Key('place-request-cancel'),
-                label: l10n.cancelAction,
-                icon: Icons.close,
-                variant: SarthiButtonVariant.secondary,
-                onPressed: _leave,
-              ),
+              for (final target in targets)
+                SarthiButton(
+                  key: ValueKey('request-caretaker-${target.caretakerId}'),
+                  label: target.caretakerName,
+                  icon: Icons.person_outline,
+                  onPressed: _sending ? null : () => _send(target.linkId),
+                ),
+              back,
             ],
           ),
         };

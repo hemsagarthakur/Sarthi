@@ -562,8 +562,9 @@ On 28/11/2026 Phase 4 passed 17 isolated MySQL/Supertest acceptance tests, the
 73-test backend regression, mocked Flutter adapter/session tests and an actual
 HTTP Flutter registration/sign-in/me/refresh/logout check. The refresh response
 user-ID defect was corrected. Phase 4 is therefore **Completed**. Production
-verification/recovery/shared throttling and physical-device authentication
-remain later release gates; Phase 5 integration was not started.
+verification/recovery/shared throttling remains a later release gate. The
+backend-connected app now launches on Android through ADB reverse; complete
+human authentication review remains part of manual testing.
 
 Phase 5 backend implementation was authorized and completed on 27/11/2026,
 but the phase remains open against its verification gate. The approved profile
@@ -591,10 +592,11 @@ transaction; no historical request, link or consent row is deleted or
 reactivated.
 
 The contracts and independent verification commands are recorded in
-`backend/PROFILE_LINKING_API.md`. No schema migration, dependency, automated
-test suite, Flutter file or frontend worktree change belongs to this checkpoint.
-Phase 5 is **Implemented — automated verification and Flutter integration
-pending**, not Completed.
+`backend/PROFILE_LINKING_API.md`. On 28/11/2026 the isolated Phase 5/6 suite,
+Flutter regression and actual HTTP workflow passed profile/preference
+persistence, link expiry/single use, request decisions, authorization and
+unlink revocation. Flutter backend mode now uses the real APIs with no mock
+fallback. Phase 5 is **Completed**.
 
 Phase 6 backend implementation was authorized and completed on 27/11/2026,
 but the phase remains open against its verification gate. Travellers can
@@ -621,9 +623,9 @@ verified route exists the list succeeds with an empty result; no live schedule,
 availability or transport claim is fabricated.
 
 The contract and independent verification sequence are recorded in
-`backend/DESTINATION_ROUTE_API.md`. The isolated migration runner applied 017,
-bringing the local ledger to 17 entries. Only non-test syntax/module-load and
-essential migration checks were performed. No external API, dependency,
-automated suite, Flutter file or frontend worktree changed. Phase 6 is
-**Implemented — automated verification and Flutter integration pending**, not
-Completed. Phase 7 was not started.
+`backend/DESTINATION_ROUTE_API.md`. The migration ledger remains at 17 entries.
+On 28/11/2026 the isolated acceptance and actual HTTP gates passed destination
+persistence, active-link authorization, cancellation, transactional concurrent
+fulfilment, unlink cleanup and verified-route filtering. Flutter backend mode
+uses these APIs and shows an honest empty state when no verified route exists.
+Phase 6 is **Completed**. Phase 7 was not started.

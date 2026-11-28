@@ -2,66 +2,56 @@
 
 Status date: 28/11/2026
 
-## Completed and verified in this checkpoint
+## Completed and verified through Phase 6
 
-- Combined the complete frontend branch with backend `main` on the isolated
-  `integration/sarthi` branch and worktree.
-- Preserved both original branches/worktrees and full commit history.
-- Preserved frontend mock behavior, practice-mode isolation, debug-only tools,
-  accessibility implementation, backend/database code and historical records.
-- Passed Flutter format, analysis, 570 tests and the debug APK build.
-- Passed 73 existing backend tests, lockfile installs and zero-vulnerability
-  npm audits.
-- Verified all 17 migrations, the live schema, restricted runtime grants, 47
-  fictional seed records, database connectivity and runtime health/readiness.
+- The complete frontend and backend remain combined on the isolated
+  `integration/sarthi` branch with original history preserved.
+- Phase 4 authentication is connected: registration, separate sign-in,
+  refresh, `/me` restoration and logout use secure sessions.
+- Phase 5 is connected: self-profile/display-name changes, supported account
+  preferences, real linking codes, request decisions, multiple relationships
+  and unlinking use the backend. Linking never grants journey sharing.
+- Phase 6 is connected: scoped destination management, selected-caretaker
+  place requests, atomic fulfilment/cancellation and verified-route discovery
+  use the backend. No verified route produces an honest empty state.
+- Prototype mode remains entirely mock based. Backend-connected mode never
+  falls back to mock data; Phase 7+ services remain explicitly unavailable.
 
-## Completed in Phase 3I.2C.1
+## Verification evidence
 
-- Backend Phase 4: 17/17 isolated MySQL endpoint acceptance tests; 73/73
-  regression tests; registration, login, `/me`, rotation/reuse, rate limits,
-  logout/logout-all, persistence and authorization verified.
-- Flutter authentication: actual registration and separate sign-in, secure
-  tokens, `/me` restoration, refresh, role navigation and logout. Actual HTTP
-  integration passed against `sarthi_auth_test`.
-- Flutter analysis is clean, 573/573 ordinary tests pass (plus the separately
-  run live HTTP test), and the debug APK builds successfully.
-- Backend-connected mode has no authentication mock fallback. Unfinished
-  services return explicit unavailable states; prototype mode is unchanged.
+- Flutter: formatting, clean analysis, 573 ordinary tests and two separately
+  enabled live HTTP tests passed.
+- Backend: 73 regression, 17 auth acceptance and 10 Phase 5/6 acceptance tests
+  passed. The high-severity npm audit reported zero vulnerabilities.
+- Live integration: a Flutter → Express → isolated MySQL workflow passed for
+  two accounts, profile/preferences, linking, destination changes, atomic
+  request fulfilment, session restoration, access rejection and unlinking.
+- Database: all 17 migrations, file/live checksums, 161 columns, 82 indexes,
+  36 foreign keys, 36 checks and restricted runtime privileges passed.
+- Runtime: health and readiness passed. The backend-connected debug APK built,
+  installed and launched on a connected Android 14 phone through ADB reverse;
+  its process remained alive after launch.
 
-## Implemented but not fully verified
+## Remaining development and limitations
 
-- Backend Phase 5: self-profile/preferences and traveller–caretaker linking.
-- Backend Phase 6: destination CRUD/search, targeted place requests and
-  read-only verified-route discovery.
+- Journey execution/progress/history and per-journey consent are Phase 7;
+  GPS/realtime, alerts, offline behavior, notification delivery and deployment
+  remain later phases.
+- Password recovery, production contact verification, consent-based contact
+  lookup, real SMS/push delivery and production shared rate limiting remain
+  unavailable.
+- Phase 6 has no place-kind column. Exact names `home`, `centre`, `market` and
+  `other` represent unnamed category cards; custom names use neutral artwork.
+- The UI has no origin selector. Route discovery uses a saved `home` as origin,
+  otherwise it shows the empty state. The API provides duration and a nullable
+  text summary, not structured bus/transfer/walking counts.
+- Four fictional development routes remain inactive drafts and are never
+  exposed. No verified Nepal transport data was invented.
+- The device run was an automated launch smoke check, not a complete human
+  review of all screens, TalkBack, TTS, dialler, Nepali copy or safety wording.
 
-Phases 5 and 6 have no dedicated feature endpoint suites yet. Authentication
-is the only frontend feature connected to backend endpoints.
+## Next checkpoint
 
-## Remaining development
-
-- Add Phase 4–6 backend contract, authorization and concurrency tests.
-- Approve the open contract decisions in `INTEGRATION_PLAN.md`.
-- Implement Flutter API adapters in the documented sequence; do not silently
-  fall back to mocks in backend modes.
-- Implement backend Phase 7 journeys/consent/history, Phase 8 GPS/realtime,
-  Phase 9 alerts/safety, and later offline/notification/deployment work.
-- Obtain and publish only verified Nepal route data.
-
-## Manual verification and known limitations
-
-- No Android device/emulator was connected during this checkpoint.
-- The combined app was not launched on a phone and does not communicate with
-  the backend yet.
-- Prototype links, places, journeys and alerts remain session-only mock data.
-- Password recovery, production registration/contact verification, SMS/push
-  delivery and consent-based phone-number access remain unavailable.
-- Four development routes are inactive fictional drafts and are never returned
-  by the verified-route API.
-- Nepali review, TalkBack/largest-font checks, TTS/dialler checks, artwork
-  licensing decisions and human safety validation remain manual gates.
-
-## Next recommended checkpoint
-
-Phase 3I.2C.2 may verify and connect the next explicitly approved service group.
-Do not connect profiles, linking, places, routes, journeys or alerts before its
-own contract and authorization gate. Physical-device auth remains pending.
+Phase 7 is the next backend boundary. Do not connect journey, consent, history,
+GPS, realtime or alerts without their own verified contracts and authorization
+gates.

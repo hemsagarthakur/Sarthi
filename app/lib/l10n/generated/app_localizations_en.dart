@@ -1936,4 +1936,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sessionRestoring => 'Checking your secure sign-in. Please wait.';
+
+  @override
+  String get chooseRequestCaretakerMessage =>
+      'Choose the caretaker who should help add this place.';
+
+  @override
+  String get placeRequestBackendText =>
+      'Please help me add a new familiar place.';
+
+  @override
+  String get editDisplayNameAction => 'Edit name';
+
+  @override
+  String get editDisplayNameTitle => 'Change your name';
+
+  @override
+  String get cancelLinkRequestTitle => 'Cancel this link request?';
+
+  @override
+  String get cancelLinkRequestMessage =>
+      'The traveller will no longer see this request. You can ask again with a new code.';
 }

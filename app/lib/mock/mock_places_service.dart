@@ -62,6 +62,23 @@ class MockPlacesService implements PlacesService {
     return List.unmodifiable(_of(travellerId));
   }
 
+  @override
+  Future<List<SavedPlace>> searchPlaces({
+    required String travellerId,
+    required String query,
+    String? caretakerId,
+  }) async {
+    if (caretakerId != null && !await _isLinked(caretakerId, travellerId)) {
+      throw const PlacesAccessDeniedException();
+    }
+    final term = query.trim().toLowerCase();
+    return List.unmodifiable(
+      _of(travellerId).where(
+        (place) => (place.name ?? place.kind.name).toLowerCase().contains(term),
+      ),
+    );
+  }
+
   /// Runs [change] only after the link and the draft are checked.
   Future<PlaceChangeResult> _guarded(
     String caretakerId,

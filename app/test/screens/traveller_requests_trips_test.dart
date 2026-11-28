@@ -83,7 +83,11 @@ class _ScriptedRequests extends Fake implements PlaceRequestService {
   Future<PlaceRequestStatus> status(String travellerId) async => statusResult;
 
   @override
-  Future<PlaceRequestResult> sendRequest(String travellerId) async {
+  Future<PlaceRequestResult> sendRequest(
+    String travellerId, {
+    String? targetLinkId,
+    String? requestText,
+  }) async {
     sends++;
     await hold?.future;
     return sendResult;

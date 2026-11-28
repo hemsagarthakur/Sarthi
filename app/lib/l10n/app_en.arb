@@ -2733,5 +2733,11 @@
   "@apiErrorServiceUnavailable": {
     "description": "Network error: the service or database is unavailable (503)."
   },
-  "sessionRestoring": "Checking your secure sign-in. Please wait."
+  "sessionRestoring": "Checking your secure sign-in. Please wait.",
+  "chooseRequestCaretakerMessage": "Choose the caretaker who should help add this place.",
+  "placeRequestBackendText": "Please help me add a new familiar place.",
+  "editDisplayNameAction": "Edit name",
+  "editDisplayNameTitle": "Change your name",
+  "cancelLinkRequestTitle": "Cancel this link request?",
+  "cancelLinkRequestMessage": "The traveller will no longer see this request. You can ask again with a new code."
 }

@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../config/app_config.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/app_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/account_profile_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/inline_notice.dart';
@@ -29,7 +31,16 @@ class _TextSizeScreenState extends State<TextSizeScreen> {
   bool _saveFailed = false;
 
   Future<void> _choose(bool large) async {
+    final config = context.read<AppConfig>();
+    final profile = context.read<AccountProfileService>();
     final saved = await context.read<AppState>().setLargeTextEnabled(large);
+    if (saved && mounted && config.mode.usesBackend) {
+      try {
+        await profile.updatePreferences(largeTextEnabled: large);
+      } on Exception {
+        // Device accessibility remains available if account sync is offline.
+      }
+    }
     if (!mounted) return;
     setState(() {
       _saveFailed = !saved;

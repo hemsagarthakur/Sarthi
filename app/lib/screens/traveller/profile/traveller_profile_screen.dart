@@ -14,6 +14,7 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/link_labels.dart';
 import '../../../widgets/account_card.dart';
+import '../../../widgets/edit_display_name_button.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -189,6 +190,7 @@ class _TravellerProfileScreenState extends State<TravellerProfileScreen> {
         ],
       ),
       actions: [
+        const EditDisplayNameButton(),
         SarthiButton(
           key: const Key('link-caretaker'),
           label: l10n.linkCaretakerAction,

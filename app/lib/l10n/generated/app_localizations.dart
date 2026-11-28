@@ -3373,6 +3373,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Checking your secure sign-in. Please wait.'**
   String get sessionRestoring;
+
+  /// No description provided for @chooseRequestCaretakerMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the caretaker who should help add this place.'**
+  String get chooseRequestCaretakerMessage;
+
+  /// No description provided for @placeRequestBackendText.
+  ///
+  /// In en, this message translates to:
+  /// **'Please help me add a new familiar place.'**
+  String get placeRequestBackendText;
+
+  /// No description provided for @editDisplayNameAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit name'**
+  String get editDisplayNameAction;
+
+  /// No description provided for @editDisplayNameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Change your name'**
+  String get editDisplayNameTitle;
+
+  /// No description provided for @cancelLinkRequestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this link request?'**
+  String get cancelLinkRequestTitle;
+
+  /// No description provided for @cancelLinkRequestMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'The traveller will no longer see this request. You can ask again with a new code.'**
+  String get cancelLinkRequestMessage;
 }
 
 class _AppLocalizationsDelegate

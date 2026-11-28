@@ -274,6 +274,22 @@ class MockAccountLinkService implements AccountLinkService {
   }) => _decide(traveller, linkId, LinkStatus.declined);
 
   @override
+  Future<LinkDecisionResult> cancelRequest({
+    required SignedInAccount caretaker,
+    required String requestId,
+  }) async {
+    final index = _links.indexWhere(
+      (link) =>
+          link.id == requestId &&
+          link.caretakerId == caretaker.id &&
+          link.status == LinkStatus.pending,
+    );
+    if (index < 0) return const LinkDecisionNotPending();
+    final cancelled = _links.removeAt(index).withStatus(LinkStatus.declined);
+    return LinkDeclined(cancelled);
+  }
+
+  @override
   Future<UnlinkResult> unlink({
     required SignedInAccount account,
     required String otherId,

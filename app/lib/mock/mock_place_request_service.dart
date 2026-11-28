@@ -1,5 +1,6 @@
 import '../services/account_link_service.dart';
 import '../services/place_request_service.dart';
+import '../models/saved_place.dart';
 
 /// TEMPORARY in-memory place requests for UI development only (FD8).
 ///
@@ -16,6 +17,9 @@ class MockPlaceRequestService implements PlaceRequestService {
 
   /// The shared link store, asked on every call.
   final AccountLinkService? links;
+
+  @override
+  bool get supportsAtomicFulfillment => false;
 
   /// Open requests by traveller id, in the order they were sent.
   final Map<String, IncomingPlaceRequest> _open = {};
@@ -48,7 +52,11 @@ class MockPlaceRequestService implements PlaceRequestService {
   }
 
   @override
-  Future<PlaceRequestResult> sendRequest(String travellerId) async {
+  Future<PlaceRequestResult> sendRequest(
+    String travellerId, {
+    String? targetLinkId,
+    String? requestText,
+  }) async {
     final name = await _caretakerName(travellerId);
     if (name == null) return const PlaceRequestNoCaretaker();
     if (_open.containsKey(travellerId)) return PlaceRequestAlreadyPending(name);
@@ -57,6 +65,19 @@ class MockPlaceRequestService implements PlaceRequestService {
       travellerId: travellerId,
     );
     return PlaceRequestSent(name);
+  }
+
+  @override
+  Future<PlaceRequestResolution> cancelRequest({
+    required String travellerId,
+    required String requestId,
+  }) async {
+    final request = _open[travellerId];
+    if (request == null || request.id != requestId) {
+      return const PlaceRequestNotOpen();
+    }
+    _open.remove(travellerId);
+    return const PlaceRequestResolved();
   }
 
   Future<Set<String>> _linkedIds(String caretakerId) async {
@@ -99,4 +120,19 @@ class MockPlaceRequestService implements PlaceRequestService {
     _open.remove(request.travellerId);
     return const PlaceRequestResolved();
   }
+
+  @override
+  Future<({PlaceRequestResolution resolution, SavedPlace? place})>
+  fulfillRequest({
+    required String caretakerId,
+    required String requestId,
+    required PlaceDraft draft,
+  }) async => (
+    resolution: await resolveRequest(
+      caretakerId: caretakerId,
+      requestId: requestId,
+      outcome: PlaceRequestOutcome.placeAdded,
+    ),
+    place: null,
+  );
 }

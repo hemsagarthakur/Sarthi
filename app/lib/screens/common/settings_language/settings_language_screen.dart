@@ -3,9 +3,11 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../config/app_config.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/app_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/account_profile_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/inline_notice.dart';
@@ -20,6 +22,22 @@ class SettingsLanguageScreen extends StatelessWidget {
   const SettingsLanguageScreen({super.key, required this.role});
 
   final UserRole role;
+
+  Future<void> _choose(BuildContext context, String value) async {
+    final saved = await context.read<AppState>().setLanguagePreference(value);
+    if (!saved ||
+        !context.mounted ||
+        !context.read<AppConfig>().mode.usesBackend) {
+      return;
+    }
+    try {
+      await context.read<AccountProfileService>().updatePreferences(
+        locale: value,
+      );
+    } on Exception {
+      // The device-wide choice remains saved; account sync can be retried.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,13 +63,13 @@ class SettingsLanguageScreen extends StatelessWidget {
           key: const Key('language-en'),
           label: l10n.languageOptionEnglish,
           selected: appState.languageCode == 'en',
-          onPressed: () => appState.setLanguagePreference('en'),
+          onPressed: () => _choose(context, 'en'),
         ),
         OptionButton(
           key: const Key('language-ne'),
           label: l10n.languageOptionNepali,
           selected: appState.languageCode == 'ne',
-          onPressed: () => appState.setLanguagePreference('ne'),
+          onPressed: () => _choose(context, 'ne'),
         ),
         SarthiButton(
           key: const Key('language-back'),

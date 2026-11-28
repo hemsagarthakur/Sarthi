@@ -25,6 +25,12 @@ import 'routes/speech_route_observer.dart';
 import 'services/alert_service.dart';
 import 'services/api_client.dart';
 import 'services/api_auth_service.dart';
+import 'services/api_account_link_service.dart';
+import 'services/api_account_profile_service.dart';
+import 'services/api_place_request_service.dart';
+import 'services/api_places_service.dart';
+import 'services/api_route_service.dart';
+import 'services/account_profile_service.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
 import 'services/backend_session_service.dart';
@@ -123,15 +129,18 @@ class _SarthiAppState extends State<SarthiApp> {
       _authService is BackendSessionService
       ? _authService as BackendSessionService
       : const LocalSessionService();
+  late final AccountProfileService _profileService = _config.mode.usesBackend
+      ? ApiAccountProfileService(_apiClient)
+      : const LocalAccountProfileService();
   late final PlacesService _placesService = _service(
     widget.placesService,
     () => MockPlacesService(links: _links),
-    BackendUnavailablePlaces.new,
+    () => ApiPlacesService(_apiClient),
   );
   late final PlaceRequestService _placeRequestService = _service(
     widget.placeRequestService,
     () => MockPlaceRequestService(links: _links),
-    BackendUnavailablePlaceRequests.new,
+    () => ApiPlaceRequestService(_apiClient),
   );
   late final TripHistoryService _tripHistoryService = _service(
     widget.tripHistoryService,
@@ -141,7 +150,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AccountLinkService _links = _service(
     widget.accountLinkService,
     MockAccountLinkService.new,
-    BackendUnavailableAccountLinks.new,
+    () => ApiAccountLinkService(_apiClient),
   );
   late final JourneyMonitorService _journeyMonitorService = _service(
     widget.journeyMonitorService,
@@ -156,7 +165,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final RouteService _routeService = _service(
     widget.routeService,
     MockRouteService.new,
-    BackendUnavailableRoutes.new,
+    () => ApiRouteService(_apiClient, () => _appState.languageCode),
   );
 
   /// The given service, the session-only mock in prototype mode, or an
@@ -281,6 +290,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<SecureTokenStore>.value(value: _tokenStore),
         Provider<AuthService>.value(value: _authService),
         Provider<BackendSessionService>.value(value: _backendSession),
+        Provider<AccountProfileService>.value(value: _profileService),
         Provider<PlacesService>.value(value: _placesService),
         Provider<PlaceRequestService>.value(value: _placeRequestService),
         Provider<TripHistoryService>.value(value: _tripHistoryService),

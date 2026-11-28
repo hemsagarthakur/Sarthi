@@ -1,5 +1,11 @@
 # Frontend-to-backend handover
 
+**Integration update (28/11/2026):** Phases 4–6 are now verified and connected
+on `integration/sarthi`. The historical audit below preserves the contract
+state originally inspected. Current evidence and limitations are in
+`docs/integration/INTEGRATION_STATUS.md` and
+`docs/integration/FEATURE_INTEGRATION_VERIFICATION.md`.
+
 Prepared 27/11/2026 for the integration phases; **updated in 3I.2B** (backend
 re-inspected, endpoint classes, contract resolutions, API foundation, session
 design, integration modes). The decisions and backend changes required before
@@ -23,8 +29,8 @@ frontend needs; the backend phase designs the API.
 
 **Current verification note (28/11/2026):** the original handover audit found
 only 73 foundation tests. Phase 3I.2C.1 has since added and passed 17 isolated
-auth acceptance tests and connected authentication. Profile and linking still
-have no feature acceptance suites or Flutter adapters.
+auth acceptance tests and connected authentication. Phase 5/6 now share a
+10-test isolated feature suite and real Flutter adapters.
 There are no backend models (`src/models/` is empty); data access goes
 through repositories.
 
@@ -32,9 +38,10 @@ through repositories.
 |---|---|
 | **Implemented and verified** | `GET /api/health`, `GET /api/ready` (Jest/Supertest; physical-device check in 1F.2) |
 | **Completed and connected** (Phase 4; 3I.2C.1) | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`; `GET /api/auth/me` (`logout-all` backend-verified, not exposed in current UI) |
-| **Implemented, not verified** (Phase 5) | `GET`/`PATCH /api/profile`; `GET`/`PATCH /api/profile/preferences`; `POST /api/links/codes`; `POST /api/links/requests`; `GET /api/links/requests/pending`; `POST /api/links/requests/:requestId/approve` \| `/decline` \| `/cancel`; `GET /api/links`; `POST /api/links/:linkId/unlink` |
-| **Planned** (no route, no contract) | Places and routes (Phase 6); journeys, events, progress, history (7); Socket.IO monitoring (8; the app has no GPS, `live_location` stays unused); alerts (9); offline (10) |
-| **Blocked by unresolved requirements** | Password recovery and production registration (need a real verification and delivery channel; `verification_tokens` not migrated); place requests (`place_requests` not migrated); help alerts outside a journey (`alerts.journey_id` NOT NULL); contact numbers for calling (D52); a sharing default (no column); routes (no verified data); SMS and push delivery (no channel or approval) |
+| **Completed and connected** (Phase 5) | Profile/preferences and link code/request/decision/list/unlink endpoints |
+| **Completed and connected** (Phase 6) | Destination CRUD/search, targeted request/cancel/fulfil and verified route list/details |
+| **Planned** | Journeys/progress/history (7); Socket.IO monitoring (8); alerts (9); offline (10) |
+| **Blocked by unresolved requirements** | Password recovery and production registration; contact-number consent; sharing default; verified route publication; real SMS/push delivery |
 
 **Contract facts confirmed in code:**
 - Every reply is `{ success, message, … }`; every error is

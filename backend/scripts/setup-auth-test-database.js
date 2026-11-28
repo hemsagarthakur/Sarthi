@@ -8,13 +8,9 @@ const ROOT_DIRECTORY = path.resolve(__dirname, '../..');
 const ADMIN_ENV_PATH = path.join(ROOT_DIRECTORY, 'database/.env.admin');
 const RUNTIME_ENV_PATH = path.join(ROOT_DIRECTORY, 'backend/.env');
 const MIGRATIONS_DIRECTORY = path.join(ROOT_DIRECTORY, 'database/migrations');
-const AUTH_MIGRATIONS = [
-  '001_create_users.sql',
-  '002_create_user_preferences.sql',
-  '014_separate_user_activation.sql',
-  '015_create_auth_refresh_sessions.sql',
-  '016_require_refresh_session_created_at.sql',
-];
+const MIGRATIONS = fs.readdirSync(MIGRATIONS_DIRECTORY)
+  .filter((name) => /^\d{3}_.+\.sql$/.test(name))
+  .sort();
 
 function readEnv(filePath, label) {
   if (!fs.existsSync(filePath)) {
@@ -68,7 +64,7 @@ async function main() {
       `GRANT SELECT, INSERT, UPDATE, DELETE ON \`${TEST_DATABASE}\`.* TO 'sarthi_app'@'127.0.0.1'`,
     );
     await connection.changeUser({ database: TEST_DATABASE });
-    for (const migration of AUTH_MIGRATIONS) {
+    for (const migration of MIGRATIONS) {
       const sql = fs.readFileSync(path.join(MIGRATIONS_DIRECTORY, migration), 'utf8');
       await connection.query(sql);
     }

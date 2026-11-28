@@ -1,5 +1,10 @@
 # Backend contract decisions needed before frontend integration
 
+**Integration update (28/11/2026):** A1–A4, L2 and the supported part of P2
+are implemented. Phase 5/6 adapters use keyset pagination and string IDs. The
+place-kind, route-origin and route-metric limitations are resolved truthfully
+under D63; P1, P3 and Phase 7 per-journey consent remain open.
+
 Prepared 27/11/2026 (Phase 3I.2B) for the student and the backend agent
 (Codex). Backend inspected read-only: `main` at **`a321be0`**. Frontend:
 `feature/frontend`. Details and reasoning:
@@ -56,9 +61,9 @@ the backend:
 | A3 | After registration | **Approved override:** preserve account-created then sign-in. Revoke the registration session returned by the backend and never store it. | Implemented 3I.2C.1 |
 | A4 | App restart (FD29 signs out on restart) | With a backend, restore from secure storage, refresh if needed, and confirm with `GET /api/auth/me`; prototype mode keeps FD29. | Approved and implemented 3I.2C.1 |
 | L1 | T10 "Yes, share" when approving a link vs "a link never grants sharing" (D54) | Keep T10 as the approval step. Its wording must say the caretaker sees a trip **only when the traveller shares that trip** (FD40 default and the J02 switch). Consent is then recorded per journey (B, Phase 7). Wording change needs Nepali review. | S, then F + B |
-| L2 | Caretaker's declined requests | The API lists only pending requests; declined ones disappear from L02. Accept this (no backend change). Optional later: a caretaker Cancel action (API exists). | S |
+| L2 | Caretaker's declined requests | Declined requests disappear from L02; caretakers can cancel their own pending request. | Implemented 28/11/2026 |
 | P1 | Calling a linked person: D52 forbids contact identifiers in link responses | Do **not** change D52 silently. Recommended: a separate, link-checked contact endpoint that returns the other side's mobile number **only after that person agreed to share it** (new per-link consent). Until decided, the app shows "no phone number" in backend mode. Alternatives: let each person type a contact number on their own phone (unverified), or drop in-app calling in backend mode. | S + B |
-| P2 | Language and large text: device-wide (app) vs per account (API) | Keep them device-wide so they work before sign-in (FD43). When changed while signed in, also save them to the account; apply the account's values only when a phone has no saved choice yet. | S, then F |
+| P2 | Language and large text: device-wide (app) vs per account (API) | Device settings remain authoritative and work before sign-in; signed-in changes are also saved to the account. Automatic account-to-device application remains deferred. | Implemented supported subset 28/11/2026 |
 | P3 | Default journey sharing (FD40/FD43, per account) | Add a backend preference field so the choice follows the account to another phone. Alternative: keep it on the phone only. | S + B |
 
 ## 2. Backend changes requested from Codex

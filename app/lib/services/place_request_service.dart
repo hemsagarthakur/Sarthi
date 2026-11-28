@@ -1,3 +1,5 @@
+import '../models/saved_place.dart';
+
 /// Where a traveller stands with asking their caretaker for a new place.
 sealed class PlaceRequestStatus {
   const PlaceRequestStatus();
@@ -9,16 +11,36 @@ final class NoCaretakerLinked extends PlaceRequestStatus {
 }
 
 final class ReadyToRequest extends PlaceRequestStatus {
-  const ReadyToRequest(this.caretakerName);
+  const ReadyToRequest(this.caretakerName, {this.linkId});
 
   final String caretakerName;
+  final String? linkId;
+}
+
+class PlaceRequestTarget {
+  const PlaceRequestTarget({
+    required this.linkId,
+    required this.caretakerId,
+    required this.caretakerName,
+  });
+
+  final String linkId;
+  final String caretakerId;
+  final String caretakerName;
+}
+
+final class ChooseRequestCaretaker extends PlaceRequestStatus {
+  const ChooseRequestCaretaker(this.targets);
+
+  final List<PlaceRequestTarget> targets;
 }
 
 /// A request was already sent and the caretaker has not acted on it yet.
 final class RequestPending extends PlaceRequestStatus {
-  const RequestPending(this.caretakerName);
+  const RequestPending(this.caretakerName, {this.requestId});
 
   final String caretakerName;
+  final String? requestId;
 }
 
 sealed class PlaceRequestResult {
@@ -91,9 +113,22 @@ final class PlaceRequestResolutionUnavailable extends PlaceRequestResolution {
 /// caretaker so the link is checked on every call. No endpoints are
 /// assumed here.
 abstract interface class PlaceRequestService {
+  /// Whether fulfilling a request and creating its destination is one
+  /// backend transaction. Prototype services keep the earlier two-step flow.
+  bool get supportsAtomicFulfillment;
+
   Future<PlaceRequestStatus> status(String travellerId);
 
-  Future<PlaceRequestResult> sendRequest(String travellerId);
+  Future<PlaceRequestResult> sendRequest(
+    String travellerId, {
+    String? targetLinkId,
+    String? requestText,
+  });
+
+  Future<PlaceRequestResolution> cancelRequest({
+    required String travellerId,
+    required String requestId,
+  });
 
   /// Open requests from travellers linked to [caretakerId] only.
   Future<List<IncomingPlaceRequest>> incomingRequests(String caretakerId);
@@ -102,5 +137,14 @@ abstract interface class PlaceRequestService {
     required String caretakerId,
     required String requestId,
     required PlaceRequestOutcome outcome,
+  });
+
+  /// Atomically creates the requested destination and fulfils the request.
+  /// Phase 6 requires both changes in one server transaction.
+  Future<({PlaceRequestResolution resolution, SavedPlace? place})>
+  fulfillRequest({
+    required String caretakerId,
+    required String requestId,
+    required PlaceDraft draft,
   });
 }

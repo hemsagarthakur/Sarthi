@@ -51,6 +51,13 @@ class SessionState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Replaces safe profile fields for the same authenticated account.
+  void updateAccount(SignedInAccount account) {
+    if (_account?.id != account.id || _account?.role != account.role) return;
+    _account = account;
+    notifyListeners();
+  }
+
   void signOut() {
     if (_account == null) return;
     _account = null;

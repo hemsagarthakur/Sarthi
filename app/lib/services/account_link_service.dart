@@ -187,6 +187,12 @@ abstract interface class AccountLinkService
     required String linkId,
   });
 
+  /// The caretaker withdraws their own still-pending request.
+  Future<LinkDecisionResult> cancelRequest({
+    required SignedInAccount caretaker,
+    required String requestId,
+  });
+
   /// Ends [account]'s own active link with [otherId] (a caretaker id for a
   /// traveller, a traveller id for a caretaker). Either side may unlink;
   /// nobody else can. Other links and both accounts' own data are kept.

@@ -74,6 +74,13 @@ abstract interface class PlacesService {
     required String travellerId,
   });
 
+  /// Searches the authorized traveller's active destinations by name/address.
+  Future<List<SavedPlace>> searchPlaces({
+    required String travellerId,
+    required String query,
+    String? caretakerId,
+  });
+
   Future<PlaceChangeResult> addPlace({
     required String caretakerId,
     required String travellerId,

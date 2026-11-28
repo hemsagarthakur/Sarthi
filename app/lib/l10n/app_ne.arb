@@ -713,5 +713,11 @@
   "apiErrorInvalidInput": "तपाईंले लेखेको कुरा जाँच गरेर फेरि प्रयास गर्नुहोस्।",
   "apiErrorTooManyTries": "धेरै पटक प्रयास भयो। केही समय पर्खेर फेरि प्रयास गर्नुहोस्।",
   "apiErrorServiceUnavailable": "सार्थी अहिले उपलब्ध छैन। पछि फेरि प्रयास गर्नुहोस्।",
-  "sessionRestoring": "तपाईंको सुरक्षित साइन इन जाँचिँदै छ। कृपया पर्खनुहोस्।"
+  "sessionRestoring": "तपाईंको सुरक्षित साइन इन जाँचिँदै छ। कृपया पर्खनुहोस्।",
+  "chooseRequestCaretakerMessage": "यो ठाउँ थप्न सहयोग गर्ने हेरचाहकर्ता छान्नुहोस्।",
+  "placeRequestBackendText": "कृपया मलाई नयाँ परिचित ठाउँ थप्न सहयोग गर्नुहोस्।",
+  "editDisplayNameAction": "नाम सच्याउनुहोस्",
+  "editDisplayNameTitle": "आफ्नो नाम परिवर्तन गर्नुहोस्",
+  "cancelLinkRequestTitle": "यो जोड्ने अनुरोध रद्द गर्ने?",
+  "cancelLinkRequestMessage": "यात्रीले अब यो अनुरोध देख्नुहुने छैन। नयाँ कोड लिएर फेरि अनुरोध गर्न सक्नुहुन्छ।"
 }

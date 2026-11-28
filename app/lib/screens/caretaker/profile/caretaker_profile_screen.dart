@@ -15,6 +15,7 @@ import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../utils/link_labels.dart';
 import '../../../widgets/account_card.dart';
+import '../../../widgets/edit_display_name_button.dart';
 import '../../../widgets/inline_notice.dart';
 import '../../../widgets/linked_person_row.dart';
 import '../../../widgets/sarthi_button.dart';
@@ -57,6 +58,39 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
     setState(() {
       _sent = sent;
     });
+  }
+
+  Future<void> _cancelLinkRequest(AccountLink link) async {
+    final l10n = AppLocalizations.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.cancelLinkRequestTitle),
+        content: Text(l10n.cancelLinkRequestMessage),
+        actions: [
+          TextButton.icon(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            icon: const Icon(Icons.undo),
+            label: Text(l10n.keepRequestAction),
+          ),
+          TextButton.icon(
+            key: const Key('confirm-cancel-link-request'),
+            onPressed: () => Navigator.pop(dialogContext, true),
+            icon: const Icon(Icons.close),
+            label: Text(l10n.cancelAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+    final account = context.read<SessionState>().account;
+    if (account == null) return;
+    await context.read<AccountLinkService>().cancelRequest(
+      caretaker: account,
+      requestId: link.id,
+    );
+    if (!mounted) return;
+    setState(() => _sent = _loadSent()..ignore());
   }
 
   Future<List<LinkedTraveller>> _load() => loadLinkedTravellers(
@@ -197,6 +231,9 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
                       status: link.status == LinkStatus.declined
                           ? l10n.linkDeclinedStatus
                           : l10n.linkWaitingStatus,
+                      onTap: link.status == LinkStatus.pending
+                          ? () => _cancelLinkRequest(link)
+                          : null,
                     ),
                   ],
                 ],
@@ -206,6 +243,7 @@ class _CaretakerProfileScreenState extends State<CaretakerProfileScreen> {
         ],
       ),
       actions: [
+        const EditDisplayNameButton(),
         SarthiButton(
           key: const Key('link-traveller'),
           label: l10n.linkTravellerAction,

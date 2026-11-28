@@ -1,7 +1,6 @@
 # Destination and transport-route API contract
 
-Status: **Phase 6 backend implemented; automated verification and Flutter
-integration pending**
+Status: **Phase 6 Completed and connected (28/11/2026)**
 
 All endpoints use JSON, require `Authorization: Bearer <accessToken>`, validate
 the referenced active authentication session, and return `Cache-Control:
@@ -309,5 +308,6 @@ retired, unauthorized or step-less routes return HTTP 404
 | 422 | `VALIDATION_ERROR` | Body, field, ID, status or pagination input invalid. |
 
 External maps/routing/transit feeds, route verification/publishing, route
-authoring, journey execution, GPS, realtime tracking, notifications, safety
-features and Flutter integration remain outside Phase 6.
+authoring, journey execution, GPS, realtime tracking, notifications and safety
+features remain outside Phase 6. The isolated MySQL/Supertest feature suite
+verifies this contract, and Flutter backend mode uses it without mock fallback.

@@ -6,14 +6,12 @@ localhost server and automated tests; Phase 1E adds restricted MySQL
 connectivity and separate readiness reporting. Phase 2.2 adds the approved
 application tables and a separate administrative migration command. Phase 2.3
 adds development-only demonstration seeds and a reusable data-access boundary.
-Phase 4 adds the authentication and registration backend. Its automated
-verification and Flutter integration remain pending.
+Phase 4 adds the completed authentication and registration backend.
 Phase 5 adds authenticated self-profile/preferences and traveller–caretaker
-linking APIs. Its automated verification and Flutter integration also remain
-pending.
+linking APIs, now verified and connected to Flutter backend mode.
 Phase 6 adds authenticated destination management, targeted place requests
-and read-only discovery of approved active route versions. Its automated
-verification and Flutter integration remain pending.
+and read-only discovery of approved active route versions, now verified and
+connected to Flutter backend mode.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
@@ -408,8 +406,20 @@ Also verify that another caretaker cannot see or fulfil the request, a
 cancelled request cannot be fulfilled, unlinking cancels pending requests,
 relinking does not reactivate them, destination removal hides affected routes
 without deleting their steps, and the route list is empty rather than
-fabricated when no verified version exists. These commands mutate local
-development data and were not run in this implementation checkpoint.
+fabricated when no verified version exists.
+
+Phase 5 and 6 are Completed as of 28/11/2026. Their isolated acceptance gate
+passes 10 tests and is run only against the fixed `_test` schema:
+
+```bash
+npm run test:auth:setup
+npm run test:features
+npm run test:auth:revoke
+```
+
+The setup applies all tracked migrations; the final command removes the
+temporary test-schema grant from `sarthi_app`. The Flutter live-HTTP workflow
+is recorded in `docs/integration/FEATURE_INTEGRATION_VERIFICATION.md`.
 
 ## API response and error convention
 

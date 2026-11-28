@@ -7,6 +7,8 @@ import '../../../models/user_role.dart';
 import '../../../providers/app_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../config/app_config.dart';
+import '../../../services/account_profile_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
 import '../../../widgets/inline_notice.dart';
@@ -28,13 +30,23 @@ class _SmsSettingsScreenState extends State<SmsSettingsScreen> {
   bool _saveFailed = false;
 
   Future<void> _set(String accountId, bool value) async {
+    final config = context.read<AppConfig>();
+    final profile = context.read<AccountProfileService>();
     final saved = await context.read<AppState>().setSmsUpdates(
       accountId,
       value,
     );
+    var synced = true;
+    if (saved && mounted && config.mode.usesBackend) {
+      try {
+        await profile.updatePreferences(smsUpdatesEnabled: value);
+      } on Exception {
+        synced = false;
+      }
+    }
     if (!mounted) return;
     setState(() {
-      _saveFailed = !saved;
+      _saveFailed = !saved || !synced;
     });
   }
 

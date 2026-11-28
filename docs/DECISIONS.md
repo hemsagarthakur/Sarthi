@@ -926,3 +926,24 @@ backend security/session contract or exposing fictional data to real accounts.
 Effect on users: Real accounts can register and sign in safely; unfinished
 features fail honestly. Passphrase usability and physical-device behavior still
 require human verification.
+
+### D63 — Connect only truthful Phase 5/6 representations
+Date: 28/11/2026
+Decision: Connect profile/preferences, linking, destinations, targeted place
+requests and verified-route reads only after their isolated acceptance and live
+HTTP gates pass. Keep device language and text size as local settings while
+also persisting supported account values. Because Phase 6 has no place-kind
+column, encode exact enum names only for unnamed category cards and map custom
+names to neutral artwork. Because the UI has no origin selector, use an active
+saved `home` destination as route origin or show the honest empty state. Do not
+derive structured bus, transfer or walking counts from free text. Keep request
+fulfilment atomic in backend mode and retain the prototype's local two-step
+behavior only in prototype mode.
+Options considered: Inventing a kind or origin, parsing transport-summary text,
+showing draft routes, silently falling back to mocks, or splitting backend
+fulfilment into separate destination/request calls.
+Reason: These mappings use only persisted facts, preserve the approved UI and
+security boundary, and prevent demonstration data from appearing verified.
+Effect on users: Real accounts can use completed Phase 5/6 features without
+fictional transport claims; unsupported metrics and later-phase behavior stay
+visibly unavailable.

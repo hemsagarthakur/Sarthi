@@ -45,11 +45,44 @@ class _CheckPlaceScreenState extends State<CheckPlaceScreen> {
       _notice = null;
     });
 
-    final result = await places.addPlace(
-      caretakerId: scope.caretakerId,
-      travellerId: scope.traveller.id,
-      draft: widget.check.draft,
-    );
+    PlaceChangeResult result;
+    bool? requestResolved;
+    if (widget.check.requestId case final requestId?) {
+      if (requests.supportsAtomicFulfillment) {
+        final fulfilment = await requests.fulfillRequest(
+          caretakerId: scope.caretakerId,
+          requestId: requestId,
+          draft: widget.check.draft,
+        );
+        requestResolved = fulfilment.resolution is PlaceRequestResolved;
+        final place = fulfilment.place;
+        result = place == null
+            ? const PlaceChangeUnavailable()
+            : PlaceSaved(place);
+      } else {
+        // The prototype has no server transaction. Preserve its established
+        // save-then-close behavior while the backend path stays atomic.
+        result = await places.addPlace(
+          caretakerId: scope.caretakerId,
+          travellerId: scope.traveller.id,
+          draft: widget.check.draft,
+        );
+        if (result is PlaceSaved) {
+          final resolution = await requests.resolveRequest(
+            caretakerId: scope.caretakerId,
+            requestId: requestId,
+            outcome: PlaceRequestOutcome.placeAdded,
+          );
+          requestResolved = resolution is PlaceRequestResolved;
+        }
+      }
+    } else {
+      result = await places.addPlace(
+        caretakerId: scope.caretakerId,
+        travellerId: scope.traveller.id,
+        draft: widget.check.draft,
+      );
+    }
     if (!mounted) return;
     if (result is! PlaceSaved) {
       setState(() {
@@ -63,15 +96,6 @@ class _CheckPlaceScreenState extends State<CheckPlaceScreen> {
       return;
     }
 
-    bool? requestResolved;
-    if (widget.check.requestId case final requestId?) {
-      final resolution = await requests.resolveRequest(
-        caretakerId: scope.caretakerId,
-        requestId: requestId,
-        outcome: PlaceRequestOutcome.placeAdded,
-      );
-      requestResolved = resolution is PlaceRequestResolved;
-    }
     if (!mounted) return;
     // Replaces the whole add flow so Back cannot save the place twice.
     context.go(

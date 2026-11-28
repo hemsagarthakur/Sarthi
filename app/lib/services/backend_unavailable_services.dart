@@ -60,6 +60,12 @@ class BackendUnavailableAccountLinks implements AccountLinkService {
   }) async => const LinkDecisionUnavailable();
 
   @override
+  Future<LinkDecisionResult> cancelRequest({
+    required SignedInAccount caretaker,
+    required String requestId,
+  }) async => const LinkDecisionUnavailable();
+
+  @override
   Future<UnlinkResult> unlink({
     required SignedInAccount account,
     required String otherId,
@@ -94,6 +100,13 @@ class BackendUnavailablePlaces implements PlacesService {
   }) => Future.error(const PlacesUnavailableException());
 
   @override
+  Future<List<SavedPlace>> searchPlaces({
+    required String travellerId,
+    required String query,
+    String? caretakerId,
+  }) => Future.error(const PlacesUnavailableException());
+
+  @override
   Future<PlaceChangeResult> addPlace({
     required String caretakerId,
     required String travellerId,
@@ -120,12 +133,24 @@ class BackendUnavailablePlaceRequests implements PlaceRequestService {
   const BackendUnavailablePlaceRequests();
 
   @override
+  bool get supportsAtomicFulfillment => true;
+
+  @override
   Future<PlaceRequestStatus> status(String travellerId) =>
       Future.error(const PlaceRequestsUnavailableException());
 
   @override
-  Future<PlaceRequestResult> sendRequest(String travellerId) async =>
-      const PlaceRequestUnavailable();
+  Future<PlaceRequestResult> sendRequest(
+    String travellerId, {
+    String? targetLinkId,
+    String? requestText,
+  }) async => const PlaceRequestUnavailable();
+
+  @override
+  Future<PlaceRequestResolution> cancelRequest({
+    required String travellerId,
+    required String requestId,
+  }) async => const PlaceRequestResolutionUnavailable();
 
   @override
   Future<List<IncomingPlaceRequest>> incomingRequests(String caretakerId) =>
@@ -137,6 +162,15 @@ class BackendUnavailablePlaceRequests implements PlaceRequestService {
     required String requestId,
     required PlaceRequestOutcome outcome,
   }) async => const PlaceRequestResolutionUnavailable();
+
+  @override
+  Future<({PlaceRequestResolution resolution, SavedPlace? place})>
+  fulfillRequest({
+    required String caretakerId,
+    required String requestId,
+    required PlaceDraft draft,
+  }) async =>
+      (resolution: const PlaceRequestResolutionUnavailable(), place: null);
 }
 
 class BackendUnavailableTrips implements TripHistoryService {

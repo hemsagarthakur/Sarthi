@@ -1,7 +1,6 @@
 # Profile and account-linking API contract
 
-Status: **Phase 5 backend implemented; automated verification and Flutter
-integration pending**
+Status: **Phase 5 Completed and connected (28/11/2026)**
 
 All endpoints use JSON, require `Authorization: Bearer <accessToken>`, validate
 the referenced active refresh session, and return `Cache-Control: no-store` and
@@ -302,5 +301,7 @@ HTTP 404 `LINK_NOT_FOUND`; an already inactive relationship returns HTTP 409
 The link-code generation/submission limiters are process-local and approved
 only for single-instance local development. Production or multi-instance
 deployment requires shared persistent counters, trusted-proxy configuration
-and operational monitoring. Live GPS, Socket.IO subscriptions, contact
-verification and Flutter integration are not implemented by Phase 5.
+and operational monitoring. Live GPS, Socket.IO subscriptions, journey
+execution and consent-based contact-number sharing are not implemented by Phase 5.
+The isolated MySQL/Supertest feature suite verifies this contract, and Flutter
+backend mode uses it without mock fallback.

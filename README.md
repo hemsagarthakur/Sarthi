@@ -74,11 +74,11 @@ approved the schema, Phase 2.2 implemented migrations, Phase 2.3 established
 development seeds and data access, and Phase 2.4 finalized the architecture
 contract. Phase 4 is Completed: backend and Flutter authentication now provide
 registration, separate sign-in, refresh rotation, `/me` restoration and logout. The
-Phase 5 backend now provides authenticated self-profile/preferences and
-traveller–caretaker linking APIs. Phase 6 now provides scoped saved-destination
-management, targeted caretaker place requests and read-only verified-route
-discovery. Phases 5–6 remain pending automated verification and Flutter
-integration and are therefore not marked Completed. The
+Phase 5 now provides verified, Flutter-connected self-profile/preferences and
+traveller–caretaker linking. Phase 6 now provides verified, Flutter-connected
+saved destinations, targeted place requests and read-only verified-route
+discovery. Both phases passed their acceptance and actual-HTTP integration
+gates and are Completed. The
 local `sarthi` database contains the 13 approved essential tables, the new
 authentication refresh-session and targeted place-request tables, its 17-entry
 migration ledger and 47
@@ -86,9 +86,10 @@ clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
 The completed frontend implementation from `feature/frontend` is now combined
 with this backend on the isolated `integration/sarthi` branch. Authentication
-uses the actual API in backend mode while unfinished services fail explicitly;
-prototype mode retains its mocks. The build has not yet been launched on a physical
-device. Historical frontend records remain under `docs/frontend/`; the
+uses the actual Phase 4–6 APIs in backend mode while later services fail
+explicitly; prototype mode retains its mocks. The backend-connected build was
+installed and launched on a physical Android 14 device through ADB reverse.
+Historical frontend records remain under `docs/frontend/`; the
 controlled merge baseline is recorded under `docs/integration/`.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
@@ -141,10 +142,10 @@ The detailed phase scope and verification gates are in
 | 2.2 | Migration infrastructure and schema implementation | Completed |
 | 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Completed |
-| 3 | Flutter UI foundation | Implementation combined on `integration/sarthi`; physical-device and API integration checks pending |
+| 3 | Flutter UI foundation | Combined on `integration/sarthi`; Phase 4–6 API and Android launch checks passed |
 | 4 | Authentication and registration | Completed (28/11/2026) |
-| 5 | Profiles and account linking | Implemented (automated verification and Flutter integration pending) |
-| 6 | Destinations and route management | Implemented (automated verification and Flutter integration pending) |
+| 5 | Profiles and account linking | Completed (28/11/2026) |
+| 6 | Destinations and route management | Completed (28/11/2026) |
 | 7 | Step-by-step journey navigation | Pending |
 | 8 | GPS and real-time caretaker monitoring | Pending |
 | 9 | Safety and emergency assistance | Pending |
@@ -786,8 +787,8 @@ uses the real API for registration, separate sign-in, `/me`-validated session
 restoration, refresh rotation and logout in backend-connected mode. An actual
 HTTP check against `sarthi_auth_test` passed those operations, including token
 rotation; prototype mode remains mock-only. The defect where a refresh response
-returned the refresh-session row ID as `user.id` was corrected. Other real
-services remain explicitly unavailable and Phase 5 integration has not begun.
+returned the refresh-session row ID as `user.id` was corrected. Phase 5 and 6
+services are now connected; later services remain explicitly unavailable.
 
 ### Phase 5 profiles and account linking backend (27/11/2026)
 
@@ -820,10 +821,11 @@ introduced.
 The complete Flutter-facing contract and independent verification commands are
 in [`backend/PROFILE_LINKING_API.md`](backend/PROFILE_LINKING_API.md). Link-code
 limits are in-memory for local development only; persistent distributed limits
-and trusted proxy handling are production prerequisites. No dependency or
-schema migration was added, no automated suite ran and no Flutter file changed.
-Phase 5 is **Implemented**, not Completed, until verification and frontend
-integration pass.
+and trusted proxy handling are production prerequisites. Phase 5 is
+**Completed** as of 28/11/2026. The isolated feature suite and actual Flutter
+HTTP workflow verify profile persistence, code expiry/single use, request
+decisions, multiple links, authorization and unlink revocation. Backend-mode
+Flutter screens use these APIs without changing prototype mode.
 
 ### Phase 6 destinations and route management backend (27/11/2026)
 
@@ -852,22 +854,55 @@ verified route is a successful empty result.
 The complete Flutter-facing contract and independent verification commands are
 in [`backend/DESTINATION_ROUTE_API.md`](backend/DESTINATION_ROUTE_API.md).
 Migration 017 was applied through the isolated administrative runner, leaving
-17 ledger entries and the restricted runtime privileges unchanged. No external
-service, dependency, automated suite or Flutter file was added or run. Phase 6
-is **Implemented**, not Completed, until automated verification and frontend
-integration pass. Phase 7 was not started.
+17 ledger entries and restricted runtime privileges unchanged. Phase 6 is
+**Completed** as of 28/11/2026. Acceptance and actual-HTTP tests verify
+destination persistence, authorization, search/update/removal, cancellation,
+transactional fulfilment, concurrency, unlink cleanup and route filtering.
+Flutter uses a saved `home` as its current honest origin; otherwise it shows
+the empty route state. Phase 7 was not started.
 
-## Basic development instructions
+## Local backend-connected Android development
 
-Prerequisites for the existing app are Flutter 3.47 or newer, Dart, an Android
-or iOS toolchain, and a physical phone for assessment. From `app/`, run:
+Prerequisites are Flutter 3.47+, Node 24+, local MySQL, the ignored credential
+files described in `backend/README.md` and an Android phone with USB debugging.
+From the repository root:
 
 ```bash
+brew services start mysql
+cd backend
+npm ci
+npm run migrate:status
+npm start
+```
+
+In a second terminal:
+
+```bash
+curl --fail http://localhost:3000/api/health
+curl --fail http://localhost:3000/api/ready
+adb devices
+adb reverse tcp:3000 tcp:3000
+cd app
 flutter pub get
-flutter devices
-flutter run
-flutter analyze
-flutter test
+flutter run -d <device-id> --dart-define=SARTHI_MODE=development \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
+```
+
+Build and install the same backend-connected APK:
+
+```bash
+cd app
+flutter build apk --debug --dart-define=SARTHI_MODE=development \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
+adb -s <device-id> install -r build/app/outputs/flutter-apk/app-debug.apk
+adb -s <device-id> shell monkey -p com.sarthi.sarthi 1
+```
+
+Prototype mode is separate and never calls the API:
+
+```bash
+cd app
+flutter run -d <device-id> --dart-define=SARTHI_MODE=prototype
 ```
 
 The backend run and test commands are in `backend/README.md`; database setup
