@@ -15,17 +15,27 @@ Status date: 28/11/2026
 - Verified all 17 migrations, the live schema, restricted runtime grants, 47
   fictional seed records, database connectivity and runtime health/readiness.
 
+## Completed in Phase 3I.2C.1
+
+- Backend Phase 4: 17/17 isolated MySQL endpoint acceptance tests; 73/73
+  regression tests; registration, login, `/me`, rotation/reuse, rate limits,
+  logout/logout-all, persistence and authorization verified.
+- Flutter authentication: actual registration and separate sign-in, secure
+  tokens, `/me` restoration, refresh, role navigation and logout. Actual HTTP
+  integration passed against `sarthi_auth_test`.
+- Flutter analysis is clean, 573/573 ordinary tests pass (plus the separately
+  run live HTTP test), and the debug APK builds successfully.
+- Backend-connected mode has no authentication mock fallback. Unfinished
+  services return explicit unavailable states; prototype mode is unchanged.
+
 ## Implemented but not fully verified
 
-- Backend Phase 4: registration, login, token refresh/rotation, logout and
-  authenticated user lookup.
 - Backend Phase 5: self-profile/preferences and traveller–caretaker linking.
 - Backend Phase 6: destination CRUD/search, targeted place requests and
   read-only verified-route discovery.
 
-These phases have no dedicated feature endpoint suites yet. The 73 passing
-backend tests are foundation/database/readiness tests, not Phase 4–6 acceptance
-coverage. No frontend feature is connected to these endpoints.
+Phases 5 and 6 have no dedicated feature endpoint suites yet. Authentication
+is the only frontend feature connected to backend endpoints.
 
 ## Remaining development
 
@@ -52,8 +62,6 @@ coverage. No frontend feature is connected to these endpoints.
 
 ## Next recommended checkpoint
 
-Verify the Phase 4 authentication contract with dedicated backend tests and
-obtain decisions A1–A4. After approval, connect only authentication and secure
-session restoration in Flutter, test it against an isolated local database and
-run it on the real Android device. Do not start broader service integration
-until that checkpoint passes.
+Phase 3I.2C.2 may verify and connect the next explicitly approved service group.
+Do not connect profiles, linking, places, routes, journeys or alerts before its
+own contract and authorization gate. Physical-device auth remains pending.

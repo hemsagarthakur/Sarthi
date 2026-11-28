@@ -31,9 +31,9 @@ abstract final class IdentifierNormalizer {
   static final _email = RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$');
   static final _e164 = RegExp(r'^\+[1-9][0-9]{1,14}$');
 
-  /// Nepali mobile numbers: ten digits starting 96, 97 or 98. The accepted
-  /// local forms are a proposal awaiting confirmation (BACKEND_CONTRACT_
-  /// DECISIONS.md, decision A2).
+  /// Approved A2 contract: Nepali mobile numbers are ten digits starting
+  /// 96, 97 or 98. Local, 977, +977 and 00977 forms are accepted; harmless
+  /// spaces, dashes and parentheses may separate digits.
   static final _nepalMobile = RegExp(r'^9[678][0-9]{8}$');
 
   static NormalizedIdentifier normalize(String raw) {

@@ -14,10 +14,10 @@ seeds. Auth uses session-backed JWT access tokens and rotating refresh tokens.
 
 ## Integration sequence and dependencies
 
-1. Add dedicated backend contract tests for Phase 4 authentication and verify
+1. **Completed 28/11/2026:** add dedicated backend contract tests for Phase 4 authentication and verify
    registration, login, refresh rotation/reuse, logout, authorization, rate
    limits and no-store behavior.
-2. Resolve A1–A4, then implement the Flutter auth/session adapter without mock
+2. **Completed 28/11/2026:** resolve A1–A4, then implement the Flutter auth/session adapter without mock
    fallback in development mode. Confirm restored sessions through `/auth/me`.
 3. Add Phase 5 profile/linking endpoint tests. Resolve L1/L2 and P1–P3, then
    connect profile, preferences and linking. Keep contact lookup unavailable
@@ -38,13 +38,9 @@ validation.
 
 ## Contract decisions still requiring approval or implementation
 
-- A1: retain the backend 15-character/72-byte password policy and approve the
-  accessible English/Nepali passphrase guidance. Current prototype screens
-  still validate eight characters.
-- A2: approve exact Nepal mobile input forms; the E.164 normalizer exists but
-  prototype screens do not yet use it.
-- A3/A4: decide immediate post-registration session behavior and the exact
-  `/auth/me` restoration check.
+- A1–A4 are approved and implemented: 15-character accessible passphrase
+  guidance; Nepali 96/97/98 local and +977/977/00977 forms normalized to E.164;
+  registration followed by sign-in; secure restoration validated by `/me`.
 - L1/L2: approve revised T10 per-journey sharing wording and caretaker handling
   of declined/cancelled link requests.
 - P1: design explicit consent-based phone-number access. Link responses must

@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
@@ -22,8 +24,11 @@ import 'routes/help_launcher.dart';
 import 'routes/speech_route_observer.dart';
 import 'services/alert_service.dart';
 import 'services/api_client.dart';
+import 'services/api_auth_service.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
+import 'services/backend_session_service.dart';
+import 'services/backend_unavailable_services.dart';
 import 'services/call_service.dart';
 import 'services/caretaker_link_service.dart';
 import 'services/flutter_tts_speech_service.dart';
@@ -47,6 +52,7 @@ class SarthiApp extends StatefulWidget {
     this.appState,
     this.config,
     this.authService,
+    this.tokenStore,
     this.placesService,
     this.placeRequestService,
     this.tripHistoryService,
@@ -64,9 +70,12 @@ class SarthiApp extends StatefulWidget {
   /// Build configuration; tests pass one, the app reads `--dart-define`s.
   final AppConfig? config;
 
-  /// Defaults to the temporary [MockAuthService] until the backend
-  /// authentication API exists (Phase 4).
+  /// Defaults to the temporary [MockAuthService] in prototype mode and the
+  /// verified Phase 4 API adapter in backend-connected modes.
   final AuthService? authService;
+
+  /// Secure session storage; tests inject an in-memory backend.
+  final SecureTokenStore? tokenStore;
 
   /// Defaults to the temporary [MockPlacesService] (sample places per
   /// traveller for this session) until the backend places API exists.
@@ -103,52 +112,63 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AppState _appState = widget.appState ?? AppState();
   late final AppConfig _config = widget.config ?? AppConfig.fromEnvironment();
   late final ApiClient _apiClient = ApiClient(_config);
-  late final SecureTokenStore _tokenStore = SecureTokenStore();
-  late final AuthService _authService = _service(
-    widget.authService,
-    MockAuthService.new,
-  );
+  late final SecureTokenStore _tokenStore =
+      widget.tokenStore ?? SecureTokenStore();
+  late final AuthService _authService =
+      widget.authService ??
+      (_config.mode.usesBackend
+          ? ApiAuthService(_apiClient, _tokenStore)
+          : MockAuthService());
+  late final BackendSessionService _backendSession =
+      _authService is BackendSessionService
+      ? _authService as BackendSessionService
+      : const LocalSessionService();
   late final PlacesService _placesService = _service(
     widget.placesService,
     () => MockPlacesService(links: _links),
+    BackendUnavailablePlaces.new,
   );
   late final PlaceRequestService _placeRequestService = _service(
     widget.placeRequestService,
     () => MockPlaceRequestService(links: _links),
+    BackendUnavailablePlaceRequests.new,
   );
   late final TripHistoryService _tripHistoryService = _service(
     widget.tripHistoryService,
     () => MockTripHistoryService(links: _links),
+    BackendUnavailableTrips.new,
   );
   late final AccountLinkService _links = _service(
     widget.accountLinkService,
     MockAccountLinkService.new,
+    BackendUnavailableAccountLinks.new,
   );
   late final JourneyMonitorService _journeyMonitorService = _service(
     widget.journeyMonitorService,
     () => MockJourneyMonitorService(links: _links),
+    BackendUnavailableJourneys.new,
   );
   late final AlertService _alertService = _service(
     widget.alertService,
     () => MockAlertService(links: _links),
+    BackendUnavailableAlerts.new,
   );
   late final RouteService _routeService = _service(
     widget.routeService,
     MockRouteService.new,
+    BackendUnavailableRoutes.new,
   );
 
-  /// The given service, or the session-only mock in prototype mode. A
-  /// backend-connected build never falls back to a mock (FD45): a missing
-  /// service stops the app at start-up instead of showing made-up data.
-  T _service<T extends Object>(T? given, T Function() mock) {
+  /// The given service, the session-only mock in prototype mode, or an
+  /// explicit unavailable implementation in backend-connected modes. Real
+  /// accounts never see prototype data for unfinished features.
+  T _service<T extends Object>(
+    T? given,
+    T Function() mock,
+    T Function() unavailable,
+  ) {
     if (given != null) return given;
-    if (_config.mode.usesBackend) {
-      throw StateError(
-        'No API service for $T in ${_config.mode.name} mode. '
-        'Backend services are connected one at a time from 3I.2C.',
-      );
-    }
-    return mock();
+    return _config.mode.usesBackend ? unavailable() : mock();
   }
 
   late final SessionState _session = SessionState();
@@ -175,8 +195,8 @@ class _SarthiAppState extends State<SarthiApp> {
   @override
   void initState() {
     super.initState();
-    // Resolve every data service now, so a backend-connected build with a
-    // missing service fails at start-up rather than on some later screen.
+    // Resolve every service now. Backend-connected builds use explicit
+    // unavailable adapters for capabilities outside this checkpoint.
     for (final _ in [
       _authService,
       _links,
@@ -187,6 +207,8 @@ class _SarthiAppState extends State<SarthiApp> {
       _alertService,
       _routeService,
     ]) {}
+    _restoringSession = _config.mode.usesBackend;
+    if (_restoringSession) unawaited(_restoreSession());
     // Changing the language stops speech in the old language, and a new
     // journey step (or pause, delay, end) stops speech about the old one.
     _appState.addListener(_stopSpeech);
@@ -201,6 +223,16 @@ class _SarthiAppState extends State<SarthiApp> {
   }
 
   late final AppLifecycleListener _lifecycle;
+  late bool _restoringSession;
+
+  Future<void> _restoreSession() async {
+    final result = await _backendSession.restoreSession();
+    if (!mounted) return;
+    if (result case SessionRestored(:final account)) {
+      _session.signIn(account);
+    }
+    setState(() => _restoringSession = false);
+  }
 
   void _stopSpeech() {
     if (_speech.speaking) _speech.stop();
@@ -222,6 +254,25 @@ class _SarthiAppState extends State<SarthiApp> {
 
   @override
   Widget build(BuildContext context) {
+    if (_restoringSession) {
+      return MaterialApp(
+        theme: AppTheme.light,
+        locale: Locale(_appState.languageCode),
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Builder(
+          builder: (context) => Scaffold(
+            body: Center(
+              child: Semantics(
+                liveRegion: true,
+                label: AppLocalizations.of(context).sessionRestoring,
+                child: const CircularProgressIndicator(),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
     return MultiProvider(
       providers: [
         ChangeNotifierProvider<AppState>.value(value: _appState),
@@ -229,6 +280,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<ApiClient>.value(value: _apiClient),
         Provider<SecureTokenStore>.value(value: _tokenStore),
         Provider<AuthService>.value(value: _authService),
+        Provider<BackendSessionService>.value(value: _backendSession),
         Provider<PlacesService>.value(value: _placesService),
         Provider<PlaceRequestService>.value(value: _placeRequestService),
         Provider<TripHistoryService>.value(value: _tripHistoryService),

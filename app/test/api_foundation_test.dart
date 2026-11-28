@@ -10,7 +10,10 @@ import 'package:sarthi/config/app_config.dart';
 import 'package:sarthi/models/auth_tokens.dart';
 import 'package:sarthi/models/user_role.dart';
 import 'package:sarthi/services/api_client.dart';
+import 'package:sarthi/services/api_auth_service.dart';
 import 'package:sarthi/services/auth_api.dart';
+import 'package:sarthi/services/auth_service.dart';
+import 'package:sarthi/services/backend_session_service.dart';
 import 'package:sarthi/services/auth_session_manager.dart';
 import 'package:sarthi/services/secure_token_store.dart';
 import 'package:sarthi/utils/identifier_normalizer.dart';
@@ -73,6 +76,17 @@ Map<String, Object?> tokenReply(String access, String refresh) => {
   'refreshToken': refresh,
   'refreshTokenExpiresAt': '2026-12-27T10:00:00.000Z',
   'user': {'id': '42', 'role': 'traveller', 'displayName': 'Test'},
+};
+
+Map<String, Object?> authReply(String access, String refresh) => {
+  ...tokenReply(access, refresh),
+  'user': {
+    'id': '42',
+    'role': 'traveller',
+    'displayName': 'Test Traveller',
+    'email': 'test@example.com',
+    'mobile': null,
+  },
 };
 
 AuthTokens tokens(String access, String refresh, {DateTime? accessUntil}) =>
@@ -203,13 +217,14 @@ void main() {
       await tester.pumpWidget(
         SarthiApp(
           config: devConfig(),
+          tokenStore: SecureTokenStore(backend: FakeSecureStorage()),
           speechService: FakeSpeechService(),
           callService: FakeCallService(),
         ),
       );
-      final error = tester.takeException();
-      expect(error, isA<StateError>());
-      expect('$error', contains('No API service'));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+      expect(find.byType(SarthiApp), findsOneWidget);
     });
 
     testWidgets('prototype mode uses the session-only mocks', (tester) async {
@@ -343,6 +358,113 @@ void main() {
           ),
         );
         expect(transport.requests, isEmpty);
+      },
+    );
+  });
+
+  group('authentication adapter (mocked HTTP)', () {
+    test(
+      'registration normalizes a mobile and revokes its server session',
+      () async {
+        final transport = FakeTransport((request) {
+          if (request.path == '/api/auth/register') {
+            expect(request.data, containsPair('mobile', '+9779812345678'));
+            expect(request.data, isNot(contains('email')));
+            return reply(
+              201,
+              authReply('registration-access', 'unused-refresh'),
+            );
+          }
+          expect(request.path, '/api/auth/logout');
+          expect(bearerOf(request), 'Bearer registration-access');
+          return reply(200, {'success': true, 'message': 'Logged out'});
+        });
+        final storage = FakeSecureStorage();
+        final service = ApiAuthService(
+          ApiClient(devConfig(), adapter: transport),
+          SecureTokenStore(backend: storage),
+        );
+        expect(
+          await service.register(
+            role: UserRole.traveller,
+            name: ' Test Traveller ',
+            identifier: '98 1234 5678',
+            password: 'a safe test passphrase',
+          ),
+          isA<RegisterSuccess>(),
+        );
+        expect(storage.values, isEmpty);
+        expect(transport.requests.map((r) => r.path), [
+          '/api/auth/register',
+          '/api/auth/logout',
+        ]);
+      },
+    );
+
+    test(
+      'sign-in stores tokens and restore validates the account with me',
+      () async {
+        final transport = FakeTransport((request) {
+          if (request.path == '/api/auth/login') {
+            expect(
+              request.data,
+              containsPair('identifier', 'test@example.com'),
+            );
+            return reply(200, authReply('access-1', 'refresh-1'));
+          }
+          expect(request.path, '/api/auth/me');
+          expect(bearerOf(request), 'Bearer access-1');
+          return reply(200, {
+            'success': true,
+            'message': 'Authenticated user',
+            'user': authReply('x', 'y')['user'],
+          });
+        });
+        final storage = FakeSecureStorage();
+        final service = ApiAuthService(
+          ApiClient(devConfig(), adapter: transport),
+          SecureTokenStore(backend: storage),
+        );
+        final signedIn = await service.signIn(
+          role: UserRole.traveller,
+          identifier: ' TEST@EXAMPLE.COM ',
+          password: 'a safe test passphrase',
+        );
+        expect(signedIn, isA<SignInSuccess>());
+        expect(storage.values, contains(SecureTokenStore.sessionKey));
+
+        final restored = ApiAuthService(
+          ApiClient(devConfig(), adapter: transport),
+          SecureTokenStore(backend: storage),
+        );
+        expect(await restored.restoreSession(), isA<SessionRestored>());
+      },
+    );
+
+    test(
+      'localized screens receive stable rejected and limited outcomes',
+      () async {
+        for (final entry in [
+          (401, 'AUTHENTICATION_FAILED'),
+          (429, 'LOGIN_RATE_LIMITED'),
+        ]) {
+          final service = ApiAuthService(
+            ApiClient(
+              devConfig(),
+              adapter: FakeTransport((_) => failure(entry.$1, entry.$2)),
+            ),
+            SecureTokenStore(backend: FakeSecureStorage()),
+          );
+          final result = await service.signIn(
+            role: UserRole.traveller,
+            identifier: 'test@example.com',
+            password: 'wrong',
+          );
+          expect(
+            result,
+            entry.$1 == 401 ? isA<SignInRejected>() : isA<SignInRateLimited>(),
+          );
+        }
       },
     );
   });

@@ -1,3 +1,5 @@
+import 'identifier_normalizer.dart';
+
 /// Problems found before an account request is sent.
 enum CredentialIssue {
   nameMissing,
@@ -9,24 +11,20 @@ enum CredentialIssue {
 }
 
 /// Client-side checks only; the server remains responsible for real
-/// validation once it exists.
+/// validation.
 abstract final class CredentialValidator {
-  /// Minimum length for a new password (FD27).
-  static const minimumPasswordLength = 8;
-
-  static final _email = RegExp(r'^[^@\s]+@[^@\s]+\.[^@\s]+$');
-  static final _mobile = RegExp(r'^\+?[0-9]{7,15}$');
+  /// Backend Phase 4 contract: count Unicode characters, minimum 15.
+  static const minimumPasswordLength = 15;
 
   static CredentialIssue? checkName(String value) =>
       value.trim().isEmpty ? CredentialIssue.nameMissing : null;
 
-  /// Accepts an email address or a mobile number (spaces and dashes allowed).
+  /// Accepts the exact email and Nepali-mobile forms normalized for the API.
   static CredentialIssue? checkIdentifier(String value) {
-    final trimmed = value.trim();
-    if (trimmed.isEmpty) return CredentialIssue.identifierMissing;
-    final isEmail = _email.hasMatch(trimmed);
-    final isMobile = _mobile.hasMatch(trimmed.replaceAll(RegExp(r'[\s-]'), ''));
-    return isEmail || isMobile ? null : CredentialIssue.identifierInvalid;
+    if (value.trim().isEmpty) return CredentialIssue.identifierMissing;
+    return IdentifierNormalizer.normalize(value) is InvalidIdentifier
+        ? CredentialIssue.identifierInvalid
+        : null;
   }
 
   /// For signing in: any existing password is accepted as typed.
@@ -36,7 +34,7 @@ abstract final class CredentialValidator {
   /// For a new password (registration or reset).
   static CredentialIssue? checkNewPassword(String value) {
     if (value.isEmpty) return CredentialIssue.passwordMissing;
-    return value.length < minimumPasswordLength
+    return value.runes.length < minimumPasswordLength
         ? CredentialIssue.passwordTooShort
         : null;
   }

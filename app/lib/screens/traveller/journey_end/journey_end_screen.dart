@@ -8,6 +8,7 @@ import '../../../models/user_role.dart';
 import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/backend_session_service.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/status_message_layout.dart';
 
@@ -40,6 +41,7 @@ class JourneyEndScreen extends StatelessWidget {
         );
       case EndTripNext.signOut:
         journey.finish();
+        context.read<BackendSessionService>().signOut().ignore();
         context.read<SessionState>().signOut();
         context.go(AppRoutePaths.travellerSignIn);
     }

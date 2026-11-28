@@ -263,6 +263,18 @@ class AppLocalizationsNe extends AppLocalizations {
       'अहिले साइन इन भइरहेको छैन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
 
   @override
+  String get signInRateLimited =>
+      'धेरै पटक साइन इन प्रयास भयो। केही समय पर्खेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get signInUseTraveller =>
+      'यी विवरण यात्री खाताका हुन्। पछाडि गएर यात्री छान्नुहोस्।';
+
+  @override
+  String get signInUseCaretaker =>
+      'यी विवरण हेरचाहकर्ता खाताका हुन्। पछाडि गएर हेरचाहकर्ता छान्नुहोस्।';
+
+  @override
   String get openWelcomeAction => 'स्वागत पृष्ठ';
 
   @override
@@ -295,7 +307,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String passwordRule(String count) {
-    return 'कम्तीमा $count अक्षर प्रयोग गर्नुहोस्।';
+    return 'सम्झन सजिलो हुने कम्तीमा $count अक्षरको पासफ्रेज प्रयोग गर्नुहोस्। आपसमा नमिल्ने केही शब्द सम्झन सजिलो हुन सक्छ।';
   }
 
   @override
@@ -308,6 +320,14 @@ class AppLocalizationsNe extends AppLocalizations {
   String passwordTooShort(String count) {
     return 'कृपया कम्तीमा $count अक्षर प्रयोग गर्नुहोस्।';
   }
+
+  @override
+  String get passwordTooLong =>
+      'यो पासवर्ड धेरै लामो छ। ७२ बाइटभन्दा लामो नहुने पासफ्रेज प्रयोग गर्नुहोस्।';
+
+  @override
+  String get passwordCompromised =>
+      'यो पासवर्ड धेरैलाई थाहा भएकोले सुरक्षित छैन। कृपया अर्को पासफ्रेज छान्नुहोस्।';
 
   @override
   String get reviewTitle => 'आफ्नो विवरण जाँच्नुहोस्';
@@ -1919,4 +1939,8 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get apiErrorServiceUnavailable =>
       'सार्थी अहिले उपलब्ध छैन। पछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get sessionRestoring =>
+      'तपाईंको सुरक्षित साइन इन जाँचिँदै छ। कृपया पर्खनुहोस्।';
 }

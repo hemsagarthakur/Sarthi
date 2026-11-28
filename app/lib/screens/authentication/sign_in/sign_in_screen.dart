@@ -35,7 +35,7 @@ class _SignInScreenState extends State<SignInScreen> {
   final _password = TextEditingController();
   CredentialIssue? _identifierIssue;
   CredentialIssue? _passwordIssue;
-  bool _unavailable = false;
+  String? _failureMessage;
   bool _submitting = false;
 
   @override
@@ -55,7 +55,7 @@ class _SignInScreenState extends State<SignInScreen> {
     setState(() {
       _identifierIssue = identifierIssue;
       _passwordIssue = passwordIssue;
-      _unavailable = false;
+      _failureMessage = null;
     });
     if (identifierIssue != null || passwordIssue != null) return;
 
@@ -86,7 +86,19 @@ class _SignInScreenState extends State<SignInScreen> {
       case SignInUnavailable():
         setState(() {
           _submitting = false;
-          _unavailable = true;
+          _failureMessage = AppLocalizations.of(context).signInUnavailable;
+        });
+      case SignInRateLimited():
+        setState(() {
+          _submitting = false;
+          _failureMessage = AppLocalizations.of(context).signInRateLimited;
+        });
+      case SignInWrongRole(:final actualRole):
+        setState(() {
+          _submitting = false;
+          _failureMessage = actualRole == UserRole.traveller
+              ? AppLocalizations.of(context).signInUseTraveller
+              : AppLocalizations.of(context).signInUseCaretaker;
         });
     }
   }
@@ -151,11 +163,11 @@ class _SignInScreenState extends State<SignInScreen> {
                 label: Text(l10n.forgotPasswordAction),
               ),
             ),
-            if (_unavailable) ...[
+            if (_failureMessage != null) ...[
               const SizedBox(height: AppSpacing.medium),
               InlineNotice(
                 key: const Key('sign-in-failure'),
-                message: l10n.signInUnavailable,
+                message: _failureMessage!,
               ),
             ],
           ],

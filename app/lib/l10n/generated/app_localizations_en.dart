@@ -261,6 +261,18 @@ class AppLocalizationsEn extends AppLocalizations {
       'Sign in is not working right now. Please try again later.';
 
   @override
+  String get signInRateLimited =>
+      'There have been too many sign-in tries. Please wait a while, then try again.';
+
+  @override
+  String get signInUseTraveller =>
+      'These details belong to a traveller account. Go back and choose Traveller.';
+
+  @override
+  String get signInUseCaretaker =>
+      'These details belong to a caretaker account. Go back and choose Caretaker.';
+
+  @override
   String get openWelcomeAction => 'Welcome screen';
 
   @override
@@ -294,7 +306,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String passwordRule(String count) {
-    return 'Use at least $count characters.';
+    return 'Use a memorable passphrase with at least $count characters. A few unrelated words can be easier to remember.';
   }
 
   @override
@@ -307,6 +319,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String passwordTooShort(String count) {
     return 'Please use at least $count characters.';
   }
+
+  @override
+  String get passwordTooLong =>
+      'This password is too long. Use a passphrase that is no more than 72 bytes.';
+
+  @override
+  String get passwordCompromised =>
+      'This password is widely known and is not safe. Please choose a different passphrase.';
 
   @override
   String get reviewTitle => 'Check your details';
@@ -1913,4 +1933,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get apiErrorServiceUnavailable =>
       'Sarthi is not available right now. Please try again later.';
+
+  @override
+  String get sessionRestoring => 'Checking your secure sign-in. Please wait.';
 }

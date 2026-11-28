@@ -82,9 +82,9 @@ void main() {
 
     await tester.enterText(field('new-password'), 'short');
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
-    expect(find.text('Please use at least 8 characters.'), findsOneWidget);
+    expect(find.text('Please use at least 15 characters.'), findsOneWidget);
 
-    await tester.enterText(field('new-password'), 'a new password');
+    await tester.enterText(field('new-password'), 'a new secure password');
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
     expect(find.text('Password changed'), findsOneWidget);
     expect(auth.calls, [
@@ -92,7 +92,7 @@ void main() {
       'verify:98 1111 2222:111',
       'request:traveller:98 1111 2222',
       'verify:98 1111 2222:222',
-      'complete:98 1111 2222:222:a new password',
+      'complete:98 1111 2222:222:a new secure password',
     ]);
 
     await tapVisible(tester, find.byKey(const Key('password-changed-sign-in')));
@@ -122,7 +122,7 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('reset-send')));
     await tester.enterText(field('reset-code'), '1');
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
-    await tester.enterText(field('new-password'), 'a new password');
+    await tester.enterText(field('new-password'), 'a new secure password');
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
     expect(
       find.text('That code did not match. Please check it and try again.'),

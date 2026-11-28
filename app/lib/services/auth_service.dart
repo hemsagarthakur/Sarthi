@@ -23,6 +23,17 @@ final class SignInUnavailable extends SignInResult {
   const SignInUnavailable();
 }
 
+/// The credentials were valid, but they belong to the other Sarthi role.
+final class SignInWrongRole extends SignInResult {
+  const SignInWrongRole(this.actualRole);
+
+  final UserRole actualRole;
+}
+
+final class SignInRateLimited extends SignInResult {
+  const SignInRateLimited();
+}
+
 sealed class RegisterResult {
   const RegisterResult();
 }
@@ -38,6 +49,14 @@ final class RegisterDuplicate extends RegisterResult {
 
 final class RegisterUnavailable extends RegisterResult {
   const RegisterUnavailable();
+}
+
+enum RegistrationPasswordProblem { tooShort, tooLong, compromised }
+
+final class RegisterPasswordRejected extends RegisterResult {
+  const RegisterPasswordRejected(this.problem);
+
+  final RegistrationPasswordProblem problem;
 }
 
 /// Outcome of each password-recovery step.

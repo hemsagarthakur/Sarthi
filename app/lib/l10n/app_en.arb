@@ -346,6 +346,9 @@
   "@signInUnavailable": {
     "description": "Shown when sign-in cannot be attempted."
   },
+  "signInRateLimited": "There have been too many sign-in tries. Please wait a while, then try again.",
+  "signInUseTraveller": "These details belong to a traveller account. Go back and choose Traveller.",
+  "signInUseCaretaker": "These details belong to a caretaker account. Go back and choose Caretaker.",
   "openWelcomeAction": "Welcome screen",
   "@openWelcomeAction": {
     "description": "Debug-only button that opens the welcome screen."
@@ -386,7 +389,7 @@
   "@nameLabel": {
     "description": "Name field label."
   },
-  "passwordRule": "Use at least {count} characters.",
+  "passwordRule": "Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.",
   "@passwordRule": {
     "description": "Hint under a new password field.",
     "placeholders": {
@@ -412,6 +415,8 @@
       }
     }
   },
+  "passwordTooLong": "This password is too long. Use a passphrase that is no more than 72 bytes.",
+  "passwordCompromised": "This password is widely known and is not safe. Please choose a different passphrase.",
   "reviewTitle": "Check your details",
   "@reviewTitle": {
     "description": "Title of T05."
@@ -2727,5 +2732,6 @@
   "apiErrorServiceUnavailable": "Sarthi is not available right now. Please try again later.",
   "@apiErrorServiceUnavailable": {
     "description": "Network error: the service or database is unavailable (503)."
-  }
+  },
+  "sessionRestoring": "Checking your secure sign-in. Please wait."
 }

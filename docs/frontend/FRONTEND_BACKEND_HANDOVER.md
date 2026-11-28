@@ -21,19 +21,17 @@ frontend needs; the backend phase designs the API.
 
 ## 1. Endpoint status at `a321be0`
 
-**Verification evidence found:** `backend/tests/` holds only the foundation
-suites (`app`, `readiness`, configuration, database, response helpers): 73
-tests passed on 26/11/2026. There are **no automated tests for auth,
-profile or linking**; backend/README.md says that verification "was
-explicitly deferred", and the root README lists Phases 4 and 5 as
-"Implemented (automated verification and Flutter integration pending)".
+**Current verification note (28/11/2026):** the original handover audit found
+only 73 foundation tests. Phase 3I.2C.1 has since added and passed 17 isolated
+auth acceptance tests and connected authentication. Profile and linking still
+have no feature acceptance suites or Flutter adapters.
 There are no backend models (`src/models/` is empty); data access goes
 through repositories.
 
 | Class | Endpoints |
 |---|---|
 | **Implemented and verified** | `GET /api/health`, `GET /api/ready` (Jest/Supertest; physical-device check in 1F.2) |
-| **Implemented, not verified** (Phase 4) | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`, `/logout-all`; `GET /api/auth/me` |
+| **Completed and connected** (Phase 4; 3I.2C.1) | `POST /api/auth/register`, `/login`, `/refresh`, `/logout`; `GET /api/auth/me` (`logout-all` backend-verified, not exposed in current UI) |
 | **Implemented, not verified** (Phase 5) | `GET`/`PATCH /api/profile`; `GET`/`PATCH /api/profile/preferences`; `POST /api/links/codes`; `POST /api/links/requests`; `GET /api/links/requests/pending`; `POST /api/links/requests/:requestId/approve` \| `/decline` \| `/cancel`; `GET /api/links`; `POST /api/links/:linkId/unlink` |
 | **Planned** (no route, no contract) | Places and routes (Phase 6); journeys, events, progress, history (7); Socket.IO monitoring (8; the app has no GPS, `live_location` stays unused); alerts (9); offline (10) |
 | **Blocked by unresolved requirements** | Password recovery and production registration (need a real verification and delivery channel; `verification_tokens` not migrated); place requests (`place_requests` not migrated); help alerts outside a journey (`alerts.journey_id` NOT NULL); contact numbers for calling (D52); a sharing default (no column); routes (no verified data); SMS and push delivery (no channel or approval) |
@@ -367,7 +365,7 @@ BACKEND_CONTRACT_DECISIONS.md.
 | Password minimum: 8 in the app, 15 (≤ 72 bytes, blocklist) in the backend | Adopt the backend rule in the app, with passphrase guidance and the three error messages. Never lower it in the app alone. | S → F (A1) |
 | Email normalization | Same rule on both sides (trim, lower-case); `IdentifierNormalizer` matches the backend pattern. | F (done) |
 | International mobile format | Convert Nepali local mobiles to `+977…`; other countries need `+`. Registration sends `email` or `mobile`, never one shared field. | S → F (A2; normalizer done) |
-| Registration response | 201 returns tokens and `user`; start the session at once (no second sign-in). Never claim the contact is verified (`contactVerified: false`). | S → F (A3) |
+| Registration response | 201 returns tokens and `user`; approved UI revokes that new session and preserves the separate sign-in step. Never claim the contact is verified (`contactVerified: false`). | Implemented (A3) |
 | Access and refresh token responses | `AuthTokens` parses the common token response strictly; `AuthSessionManager` handles rotation (§7). | F (done, not wired) |
 | Auth error codes | `AUTHENTICATION_FAILED` → rejected; `ACCOUNT_IDENTIFIER_EXISTS` → duplicate; `PASSWORD_*` and `VALIDATION_ERROR` → field messages; `LOGIN_RATE_LIMITED` → wait message; `REGISTRATION_VERIFICATION_REQUIRED` → registration unavailable; `ACCESS_TOKEN_INVALID` / `REFRESH_TOKEN_INVALID` → session ends. | F (3I.2C) |
 | Role identifiers | `traveller`/`caretaker` equal `UserRole.name`. Login has no role: if `user.role` differs from the chosen role, revoke that new session (`/logout`) and show the existing wrong-account message. | F (3I.2C) |

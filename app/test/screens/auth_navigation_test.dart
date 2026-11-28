@@ -63,7 +63,10 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('sign-in-create-account')));
     await tester.enterText(field('register-name'), 'Test Person');
     await tester.enterText(field('register-identifier'), 'me@example.com');
-    await tester.enterText(field('register-password'), 'long enough');
+    await tester.enterText(
+      field('register-password'),
+      'long enough passphrase',
+    );
     await tapVisible(tester, find.byKey(const Key('register-continue')));
     expect(find.byType(RegisterReviewScreen), findsOneWidget);
 
@@ -85,7 +88,10 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('sign-in-create-account')));
     await tester.enterText(field('register-name'), 'Test Person');
     await tester.enterText(field('register-identifier'), '9800001111');
-    await tester.enterText(field('register-password'), 'long enough');
+    await tester.enterText(
+      field('register-password'),
+      'long enough passphrase',
+    );
     await tapVisible(tester, find.byKey(const Key('register-continue')));
     await tapVisible(tester, find.byKey(const Key('register-create')));
     expect(find.text('Your account is ready'), findsOneWidget);
@@ -120,7 +126,7 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('reset-send')));
     await tester.enterText(field('reset-code'), '1');
     await tapVisible(tester, find.byKey(const Key('reset-code-continue')));
-    await tester.enterText(field('new-password'), 'a new password');
+    await tester.enterText(field('new-password'), 'a new secure password');
     await tapVisible(tester, find.byKey(const Key('new-password-continue')));
     expect(find.text('Password changed'), findsOneWidget);
 
@@ -228,7 +234,10 @@ void main() {
     await tester.pumpAndSettle();
     await tester.enterText(field('register-name'), 'Test Person');
     await tester.enterText(field('register-identifier'), 'me@example.com');
-    await tester.enterText(field('register-password'), 'long enough');
+    await tester.enterText(
+      field('register-password'),
+      'long enough passphrase',
+    );
     final next = find.byKey(const Key('register-continue'));
     await tester.ensureVisible(next);
     await tester.pumpAndSettle();

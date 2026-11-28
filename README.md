@@ -72,12 +72,12 @@ the evidence and documentation gate on 27/11/2026 without repeating the final
 regressions already recorded in 1F.2. Phase 2 is Completed on `main`: Phase 2.1
 approved the schema, Phase 2.2 implemented migrations, Phase 2.3 established
 development seeds and data access, and Phase 2.4 finalized the architecture
-contract. Phase 4 backend implementation now provides registration, login,
-refresh rotation, logout, all-session logout and authenticated-user APIs. The
+contract. Phase 4 is Completed: backend and Flutter authentication now provide
+registration, separate sign-in, refresh rotation, `/me` restoration and logout. The
 Phase 5 backend now provides authenticated self-profile/preferences and
 traveller–caretaker linking APIs. Phase 6 now provides scoped saved-destination
 management, targeted caretaker place requests and read-only verified-route
-discovery. Phases 4–6 remain pending automated verification and Flutter
+discovery. Phases 5–6 remain pending automated verification and Flutter
 integration and are therefore not marked Completed. The
 local `sarthi` database contains the 13 approved essential tables, the new
 authentication refresh-session and targeted place-request tables, its 17-entry
@@ -85,10 +85,9 @@ migration ledger and 47
 clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
 The completed frontend implementation from `feature/frontend` is now combined
-with this backend on the isolated `integration/sarthi` branch. Its 570 Flutter
-tests, analysis, formatting check and debug APK build pass in the combined
-worktree. The app still uses mock feature services: actual endpoint wiring has
-not started, and the combined build has not yet been launched on a physical
+with this backend on the isolated `integration/sarthi` branch. Authentication
+uses the actual API in backend mode while unfinished services fail explicitly;
+prototype mode retains its mocks. The build has not yet been launched on a physical
 device. Historical frontend records remain under `docs/frontend/`; the
 controlled merge baseline is recorded under `docs/integration/`.
 The local Express process exposes separate liveness and database-readiness
@@ -143,7 +142,7 @@ The detailed phase scope and verification gates are in
 | 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Completed |
 | 3 | Flutter UI foundation | Implementation combined on `integration/sarthi`; physical-device and API integration checks pending |
-| 4 | Authentication and registration | Implemented (automated verification and Flutter integration pending) |
+| 4 | Authentication and registration | Completed (28/11/2026) |
 | 5 | Profiles and account linking | Implemented (automated verification and Flutter integration pending) |
 | 6 | Destinations and route management | Implemented (automated verification and Flutter integration pending) |
 | 7 | Step-by-step journey navigation | Pending |
@@ -745,7 +744,7 @@ repeated in 2.4, and no source, dependency, schema, database state, Flutter file
 or frontend worktree changed. Phase 2 and 2.4 are **Completed**; Phase 4 was not
 started.
 
-### Phase 4 authentication and registration backend (27/11/2026)
+### Phase 4 authentication and registration (Completed 28/11/2026)
 
 Phase 4 now implements the approved backend boundary at `/api/auth`: unified
 traveller/caretaker registration, normalized email or E.164 mobile login,
@@ -781,11 +780,14 @@ them out of logs, analytics and caches. Server responses carry `no-store`.
 `JWT_ACCESS_SECRET` must be an ignored base64url secret decoding to at least 32
 random bytes; rotation requires revoking all refresh sessions.
 
-Only essential migration execution and non-test syntax/module-load checks were
-performed, as requested. Automated authentication tests and Flutter integration
-were not run or implemented. Consequently the Phase 4 backend is
-**Implemented**, but Phase 4 remains open until its acceptance tests and client
-integration pass. Phase 5 was not started.
+Phase 4 is **Completed**. The isolated MySQL/Supertest gate passes 17/17 auth
+acceptance tests and the existing backend regression remains 73/73. Flutter now
+uses the real API for registration, separate sign-in, `/me`-validated session
+restoration, refresh rotation and logout in backend-connected mode. An actual
+HTTP check against `sarthi_auth_test` passed those operations, including token
+rotation; prototype mode remains mock-only. The defect where a refresh response
+returned the refresh-session row ID as `user.id` was corrected. Other real
+services remain explicitly unavailable and Phase 5 integration has not begun.
 
 ### Phase 5 profiles and account linking backend (27/11/2026)
 

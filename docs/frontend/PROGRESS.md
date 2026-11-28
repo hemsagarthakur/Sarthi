@@ -16,7 +16,7 @@ The plan is in [PHASE_3_PLAN.md](PHASE_3_PLAN.md).
 | 3F | Account linking and consent | Implementation complete (27/11/2026) — FD37 approved; phone check of linking/unlinking, Nepali review and backend linking API outstanding (see 3F.2) |
 | 3G | Routes and journey navigation | Implementation complete (27/11/2026) — FD40 approved; device milestone 4, Nepali review and verified route data outstanding (see 3G.3) |
 | 3H | Safety, settings and accessibility | Implementation complete (27/11/2026) — 3H.1 HELP and assistance; 3H.2 text-to-speech and calling; 3H.3 settings and preferences (FD43 approved). Outstanding: phone checks (help, settings, TalkBack, largest font, native speech and dialler) and backend dependencies (SMS and remote notification delivery, server-side preferences) |
-| 3I | Final frontend verification | In Progress — 3I.1 audit and 3I.2A UI refinement done (27/11/2026; FD44 approved). The planned frontend UI is implemented, subject to physical-device testing, TalkBack, artwork approval, native Nepali review, human safety validation and corrections found during backend integration (all pending). 3I.2B contract alignment and integration foundation done (27/11/2026, FD45 approved; open contract conditions in BACKEND_CONTRACT_DECISIONS.md §0). No API connected; 3I.2C not started |
+| 3I | Final frontend verification | In Progress — 3I.2C.1 authentication integration completed and verified 28/11/2026: real backend registration/sign-in/me/refresh/logout, secure restoration, no backend-mode mock fallback, prototype preserved. Broader services and physical-device/human accessibility checks remain pending. |
 
 ## Built screens
 

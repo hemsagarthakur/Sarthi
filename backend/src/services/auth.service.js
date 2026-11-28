@@ -37,7 +37,9 @@ function dateToIso(value) {
 
 function publicUser(row) {
   return {
-    id: String(row.id),
+    // Refresh joins expose both the session row id and the owning user id.
+    // Other auth queries expose the user id directly as `id`.
+    id: String(row.user_id ?? row.id),
     role: row.role,
     displayName: row.display_name,
     email: row.email,

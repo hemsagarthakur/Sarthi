@@ -907,3 +907,22 @@ the debug probe also referenced an API helper removed by the frontend branch.
 Effect on users: Prototype behavior and mock services remain unchanged. The
 combined code passes automated checks, but real API use and physical-device
 verification remain explicit later checkpoints.
+
+### D62 — Complete Phase 4 through an isolated authentication gate
+Date: 28/11/2026
+Decision: Approve A1–A4 as requested: retain the 15-character security rule;
+normalize supported Nepali 96/97/98 mobile forms to +977; keep registration
+followed by sign-in; and restore secure sessions only after `/me` validation,
+refreshing when possible. Backend-connected mode uses real authentication and
+explicit unavailable adapters for every other service. Prototype mode remains
+isolated. Verify through a fixed `_test` database, revoke its temporary runtime
+grant afterward, and mark Phase 4 Completed only after backend, mocked-client
+and actual HTTP gates pass.
+Options considered: Lowering the password rule, automatically signing in,
+trusting stored account data, silently using mocks, or testing against the
+development database.
+Reason: This preserves the approved accessible flow without weakening the
+backend security/session contract or exposing fictional data to real accounts.
+Effect on users: Real accounts can register and sign in safely; unfinished
+features fail honestly. Passphrase usability and physical-device behavior still
+require human verification.

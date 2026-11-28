@@ -19,7 +19,7 @@ Future<void> fillRegistration(
   WidgetTester tester, {
   String name = 'Test Person',
   String identifier = '9800005678',
-  String password = 'long enough',
+  String password = 'long enough passphrase',
 }) async {
   await tester.enterText(field('register-name'), name);
   await tester.enterText(field('register-identifier'), identifier);
@@ -66,7 +66,7 @@ void main() {
 
     await fillRegistration(tester, password: 'short');
     await tapVisible(tester, find.byKey(const Key('register-continue')));
-    expect(find.text('Please use at least 8 characters.'), findsOneWidget);
+    expect(find.text('Please use at least 15 characters.'), findsOneWidget);
     expect(find.byType(RegisterScreen), findsOneWidget);
   });
 
@@ -83,7 +83,7 @@ void main() {
     expect(find.text('Name: Test Person'), findsOneWidget);
     expect(find.text('Email or mobile: 98••••5678'), findsOneWidget);
     expect(find.text('Password: ••••••••'), findsOneWidget);
-    expect(find.textContaining('long enough'), findsNothing);
+    expect(find.textContaining('long enough passphrase'), findsNothing);
 
     await tapVisible(tester, find.byKey(const Key('register-edit')));
     expect(find.byType(RegisterScreen), findsOneWidget);
@@ -96,7 +96,7 @@ void main() {
     await tapVisible(tester, find.byKey(const Key('registered-sign-in')));
     expect(find.text('Traveller sign in'), findsOneWidget);
     await tester.enterText(field('sign-in-identifier'), '980-000-5678');
-    await tester.enterText(field('sign-in-password'), 'long enough');
+    await tester.enterText(field('sign-in-password'), 'long enough passphrase');
     await tapVisible(tester, find.byKey(const Key('sign-in-submit')));
     // D01 greets the traveller by the name given at registration.
     expect(find.byType(TravellerHomeScreen), findsOneWidget);

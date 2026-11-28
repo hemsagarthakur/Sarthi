@@ -8,6 +8,7 @@ import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../providers/speech_controller.dart';
 import '../../../routes/app_route_names.dart';
+import '../../../services/backend_session_service.dart';
 import '../../../widgets/sarthi_button.dart';
 import '../../../widgets/status_message_layout.dart';
 
@@ -54,6 +55,7 @@ class SignOutScreen extends StatelessWidget {
           variant: SarthiButtonVariant.secondary,
           onPressed: () {
             context.read<SpeechController>().stop().ignore();
+            context.read<BackendSessionService>().signOut().ignore();
             context.read<SessionState>().signOut();
             context.go(
               role == UserRole.traveller

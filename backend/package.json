@@ -14,6 +14,9 @@
     "seed": "node scripts/seed-database.js apply",
     "seed:verify": "node scripts/seed-database.js verify",
     "test": "jest",
+    "test:auth": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.auth.config.cjs --runInBand",
+    "test:auth:setup": "node scripts/setup-auth-test-database.js",
+    "test:auth:revoke": "node scripts/setup-auth-test-database.js revoke",
     "test:db": "node scripts/verify-database.js",
     "test:watch": "jest --watch",
     "test:coverage": "jest --coverage"

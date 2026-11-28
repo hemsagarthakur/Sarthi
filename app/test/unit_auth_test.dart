@@ -67,16 +67,20 @@ void main() {
     );
   });
 
-  test('new passwords need at least 8 characters', () {
+  test('new passwords need at least 15 characters', () {
     expect(
       CredentialValidator.checkNewPassword(''),
       CredentialIssue.passwordMissing,
     );
     expect(
-      CredentialValidator.checkNewPassword('1234567'),
+      CredentialValidator.checkNewPassword('12345678901234'),
       CredentialIssue.passwordTooShort,
     );
-    expect(CredentialValidator.checkNewPassword('12345678'), isNull);
+    expect(CredentialValidator.checkNewPassword('123456789012345'), isNull);
+    expect(
+      CredentialValidator.checkNewPassword('😀😀😀😀😀😀😀😀'),
+      CredentialIssue.passwordTooShort,
+    );
     expect(CredentialValidator.checkName('  '), CredentialIssue.nameMissing);
     expect(CredentialValidator.checkCode(' '), CredentialIssue.codeMissing);
   });

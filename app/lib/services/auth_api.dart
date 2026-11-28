@@ -12,6 +12,20 @@ class AuthApi {
   final ApiClient _client;
   final DateTime Function() _clock;
 
+  Future<Map<String, dynamic>> register(Map<String, Object?> body) =>
+      _client.post('/api/auth/register', body: body, authenticated: false);
+
+  Future<Map<String, dynamic>> login({
+    required String identifier,
+    required String password,
+  }) => _client.post(
+    '/api/auth/login',
+    body: {'identifier': identifier, 'password': password},
+    authenticated: false,
+  );
+
+  Future<Map<String, dynamic>> me() => _client.get('/api/auth/me');
+
   /// `POST /api/auth/refresh`: rotates the pair. 401
   /// `REFRESH_TOKEN_INVALID` ends the session (see [AuthSessionManager]).
   Future<AuthTokens> refresh(String refreshToken) async {

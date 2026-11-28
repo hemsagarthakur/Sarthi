@@ -578,6 +578,24 @@ abstract class AppLocalizations {
   /// **'Sign in is not working right now. Please try again later.'**
   String get signInUnavailable;
 
+  /// No description provided for @signInRateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'There have been too many sign-in tries. Please wait a while, then try again.'**
+  String get signInRateLimited;
+
+  /// No description provided for @signInUseTraveller.
+  ///
+  /// In en, this message translates to:
+  /// **'These details belong to a traveller account. Go back and choose Traveller.'**
+  String get signInUseTraveller;
+
+  /// No description provided for @signInUseCaretaker.
+  ///
+  /// In en, this message translates to:
+  /// **'These details belong to a caretaker account. Go back and choose Caretaker.'**
+  String get signInUseCaretaker;
+
   /// Debug-only button that opens the welcome screen.
   ///
   /// In en, this message translates to:
@@ -641,7 +659,7 @@ abstract class AppLocalizations {
   /// Hint under a new password field.
   ///
   /// In en, this message translates to:
-  /// **'Use at least {count} characters.'**
+  /// **'Use a memorable passphrase with at least {count} characters. A few unrelated words can be easier to remember.'**
   String passwordRule(String count);
 
   /// Moves to the next step.
@@ -661,6 +679,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please use at least {count} characters.'**
   String passwordTooShort(String count);
+
+  /// No description provided for @passwordTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is too long. Use a passphrase that is no more than 72 bytes.'**
+  String get passwordTooLong;
+
+  /// No description provided for @passwordCompromised.
+  ///
+  /// In en, this message translates to:
+  /// **'This password is widely known and is not safe. Please choose a different passphrase.'**
+  String get passwordCompromised;
 
   /// Title of T05.
   ///
@@ -3337,6 +3367,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sarthi is not available right now. Please try again later.'**
   String get apiErrorServiceUnavailable;
+
+  /// No description provided for @sessionRestoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your secure sign-in. Please wait.'**
+  String get sessionRestoring;
 }
 
 class _AppLocalizationsDelegate

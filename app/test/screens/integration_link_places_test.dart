@@ -14,7 +14,7 @@ import '../helpers/pump_app.dart';
 
 const travellerEmail = 'asha.test@example.com';
 const caretakerEmail = 'carer.test@example.com';
-const password = 'pass word 12';
+const password = 'pass word twelve secure';
 
 Finder field(String key) =>
     find.descendant(of: find.byKey(Key(key)), matching: find.byType(TextField));

@@ -558,8 +558,12 @@ refresh tokens in JSON, store both token types only in Flutter Secure Storage
 and exclude them from logs/caches. Production registration additionally
 requires real contact verification; password recovery/delivery, persistent
 distributed throttling and secret-rotation operations remain prerequisites.
-Phase 4 is therefore recorded as **Implemented — automated verification and
-Flutter integration pending**, not Completed. Phase 5 was not started.
+On 28/11/2026 Phase 4 passed 17 isolated MySQL/Supertest acceptance tests, the
+73-test backend regression, mocked Flutter adapter/session tests and an actual
+HTTP Flutter registration/sign-in/me/refresh/logout check. The refresh response
+user-ID defect was corrected. Phase 4 is therefore **Completed**. Production
+verification/recovery/shared throttling and physical-device authentication
+remain later release gates; Phase 5 integration was not started.
 
 Phase 5 backend implementation was authorized and completed on 27/11/2026,
 but the phase remains open against its verification gate. The approved profile

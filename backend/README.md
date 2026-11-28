@@ -253,8 +253,11 @@ a persistent shared limiter before multi-instance or public deployment.
 Secret rotation requires changing `JWT_ACCESS_SECRET` and revoking every
 active row in `auth_refresh_sessions`; existing access tokens then fail
 signature validation and existing refresh tokens fail session validation.
-Automated authentication verification was explicitly deferred for this
-implementation checkpoint, so Phase 4 is not yet marked Completed.
+Phase 4 is Completed as of 28/11/2026. The dedicated isolated-database gate is
+`npm run test:auth:setup`, `npm run test:auth`, then
+`npm run test:auth:revoke`; it passes 17 endpoint acceptance tests. The final
+command removes the temporary test-schema grant from the normal restricted
+runtime account without deleting the isolated evidence database.
 
 Independent student verification may use the following sequence after placing
 valid restricted database credentials and the generated JWT secret in ignored

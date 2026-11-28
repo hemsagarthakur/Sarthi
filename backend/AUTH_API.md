@@ -1,7 +1,12 @@
 # Authentication API contract
 
-Status: **Phase 4 backend implemented; automated verification and Flutter
-integration pending**
+Status: **Phase 4 Completed and connected to Flutter authentication
+(28/11/2026)**
+
+The isolated MySQL/Supertest acceptance gate passes 17/17 tests. The complete
+backend regression passes 73/73 tests, and an actual HTTP Flutter check passes
+registration, separate sign-in, `/me`, refresh rotation and logout. See
+[`../docs/integration/AUTHENTICATION_VERIFICATION.md`](../docs/integration/AUTHENTICATION_VERIFICATION.md).
 
 Base path: `/api/auth`
 

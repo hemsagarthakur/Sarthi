@@ -63,6 +63,13 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
     final draft = widget.draft;
     final failure = switch (_failure) {
       RegisterDuplicate() => l10n.registerDuplicate,
+      RegisterPasswordRejected(:final problem) => switch (problem) {
+        RegistrationPasswordProblem.tooShort => l10n.passwordTooShort(
+          '${CredentialValidator.minimumPasswordLength}',
+        ),
+        RegistrationPasswordProblem.tooLong => l10n.passwordTooLong,
+        RegistrationPasswordProblem.compromised => l10n.passwordCompromised,
+      },
       RegisterUnavailable() => l10n.registerUnavailable,
       _ => null,
     };
