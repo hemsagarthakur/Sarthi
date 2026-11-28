@@ -12,13 +12,16 @@ linking APIs, now verified and connected to Flutter backend mode.
 Phase 6 adds authenticated destination management, targeted place requests
 and read-only discovery of approved active route versions, now verified and
 connected to Flutter backend mode.
+Phase 7 adds transactional journey progress, ordered bilingual instructions,
+per-journey sharing consent and authorized history, connected to Flutter.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
 controllers, services, repositories, responses, errors, ownership, pagination,
 transactions, privacy and Phase 4 authentication prerequisites. It documents
 the conventions followed by the implemented authentication, linking and
-destination/route features. Journey execution remains future work.
+destination/route and journey features. GPS and realtime execution remain
+future work. See [JOURNEY_API.md](JOURNEY_API.md) for the Phase 7 contract.
 
 ## Requirements and conventions
 
@@ -421,6 +424,22 @@ The setup applies all tracked migrations; the final command removes the
 temporary test-schema grant from `sarthi_app`. The Flutter live-HTTP workflow
 is recorded in `docs/integration/FEATURE_INTEGRATION_VERIFICATION.md`.
 
+## Journey API
+
+Phase 7 implements `/api/journeys` lifecycle, current-progress, consent and
+history endpoints. The state machine, authorization rules and payloads are in
+[JOURNEY_API.md](JOURNEY_API.md). Its isolated gate uses only a fictional
+verified route fixture:
+
+```bash
+npm run test:auth:setup
+npm run test:journeys
+npm run test:auth:revoke
+```
+
+The Flutter actual-HTTP gate is `app/test/journey_live_integration_test.dart`.
+No Phase 7 fixture is inserted into the development database.
+
 ## API response and error convention
 
 Successful responses use `{ "success": true, "message": "..." }` plus only
@@ -432,7 +451,8 @@ Foundation errors include 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
 statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md); profile and
 linking codes are defined in [PROFILE_LINKING_API.md](PROFILE_LINKING_API.md);
 destination and route codes are defined in
-[DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md). Handlers can
+[DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md), and journey codes and
+transitions are defined in [JOURNEY_API.md](JOURNEY_API.md). Handlers can
 throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
 arguments normalize to a generic 500. Unexpected exceptions never send their
 message or stack to the client. The server logs only a generic marker for

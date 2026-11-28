@@ -628,4 +628,14 @@ On 28/11/2026 the isolated acceptance and actual HTTP gates passed destination
 persistence, active-link authorization, cancellation, transactional concurrent
 fulfilment, unlink cleanup and verified-route filtering. Flutter backend mode
 uses these APIs and shows an honest empty state when no verified route exists.
-Phase 6 is **Completed**. Phase 7 was not started.
+Phase 6 is **Completed**.
+
+Phase 7 was completed on 28/11/2026. Existing migrations 009–011 already
+provided the approved journey, idempotent event and append-only consent schema,
+so no new migration was needed. Express enforces verified-route ownership, one
+unfinished journey, exact confirmed-step progression, valid lifecycle
+transitions, consent on every caretaker read and authorized terminal history.
+Flutter backend mode starts, restores and updates these journeys through the
+API; prototype mode remains separate. Isolated MySQL acceptance, actual Flutter
+HTTP, regression, analysis and debug APK gates passed. Phase 7 is **Completed**;
+Phase 8 was not started.

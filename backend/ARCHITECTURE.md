@@ -1,7 +1,7 @@
 # Backend architecture and API conventions
 
 Status: **Phase 2 foundation finalized; Phase 4 authentication, Phase 5
-profiles/linking and Phase 6 destinations/routes implemented**
+profiles/linking, Phase 6 destinations/routes and Phase 7 journeys implemented**
 
 This document defines the required boundary for Sarthi backend features. It
 describes how code fits the existing Express, mysql2 and MySQL foundation; the

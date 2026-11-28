@@ -124,6 +124,10 @@ and requests are verified by `npm run seed:verify` without displaying hashes.
 The `migrations/` directory contains the 13 original forward-only table
 migrations, three approved Phase 4 authentication migrations and the approved
 Phase 6 targeted-place-request migration.
+
+Phase 7 required no new migration. Migrations 009–011 already implement the
+approved journey state, globally idempotent event ledger and append-only
+per-link consent intervals used by the journey API.
 From `backend/`, use:
 
 ```bash

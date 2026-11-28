@@ -1,9 +1,12 @@
+import 'dart:math';
+
 import 'package:flutter/foundation.dart';
 
 import '../models/journey_snapshot.dart';
 import '../models/travel_route.dart';
 import '../models/trip_record.dart';
 import '../services/journey_reporter.dart';
+import '../services/journey_lifecycle_service.dart';
 import 'session_state.dart';
 
 /// What happens after the traveller confirms ending a trip.
@@ -34,19 +37,20 @@ enum JourneyPhase {
   bool get isOver => this == arrived || this == ended;
 }
 
-/// The journey in progress on this phone, in memory only.
+/// The journey in progress on this phone.
 ///
 /// Every change comes from a tap: the traveller confirms the step shown
 /// ([advance] ignores a second tap on the same step), pauses, resumes, says
 /// the bus is late, ends or arrives. Nothing moves on a timer or by
 /// location. For a real journey each change is reported through
-/// [JourneyReporter]: journey updates and delay alerts only while [sharing]
-/// is on, and one trip record when the journey ends or arrives. Practice
-/// journeys report nothing.
+/// [JourneyLifecycleService] persists backend-connected journeys and restores
+/// one after sign-in. Prototype journeys use [JourneyReporter] and stay in
+/// memory. Practice journeys report nothing.
 class JourneyState extends ChangeNotifier {
   JourneyState(
     this._session, {
     this.reporter,
+    this.lifecycle,
     DateTime Function()? clock,
     this.sharingDefault,
   }) : _clock = clock ?? DateTime.now {
@@ -57,6 +61,7 @@ class JourneyState extends ChangeNotifier {
 
   /// Where real journey events go; none in some tests.
   final JourneyReporter? reporter;
+  final JourneyLifecycleService? lifecycle;
   final DateTime Function() _clock;
 
   /// The traveller's saved choice for new journeys (3H.3); on when unset.
@@ -65,6 +70,7 @@ class JourneyState extends ChangeNotifier {
   JourneyPlan? _plan;
   String? _travellerId;
   String? _journeyId;
+  String? _backendJourneyId;
   DateTime? _startedAt;
   int _step = 0;
   JourneyPhase _phase = JourneyPhase.active;
@@ -73,6 +79,10 @@ class JourneyState extends ChangeNotifier {
   bool _recorded = false;
   bool _arrivalShared = false;
   int _count = 0;
+  Future<void> _pending = Future<void>.value();
+  Object? _syncError;
+  bool _restoring = false;
+  bool _disposed = false;
 
   JourneyPlan? get plan => _plan;
   int get step => _step;
@@ -99,9 +109,92 @@ class JourneyState extends ChangeNotifier {
   bool get _reports => _plan != null && !_plan!.isPractice;
 
   void _onAccountChange() {
-    // Screens confirm before signing out; this only clears what is left.
-    if (inProgress) endJourney();
-    finish();
+    final account = _session.account;
+    if (account == null) {
+      if (lifecycle == null && inProgress) endJourney();
+      finish();
+      return;
+    }
+    if (lifecycle != null) _restore(account.id);
+  }
+
+  Future<void> _restore(String travellerId) async {
+    _restoring = true;
+    try {
+      final restored = await lifecycle!.restoreCurrent();
+      if (_disposed ||
+          _session.account?.id != travellerId ||
+          restored == null) {
+        return;
+      }
+      _plan = restored.plan;
+      _travellerId = travellerId;
+      _journeyId = restored.id;
+      _backendJourneyId = restored.id;
+      _startedAt = restored.startedAt;
+      _step = restored.currentStep;
+      _phase = switch (restored.status) {
+        JourneyLifecycleStatus.active => JourneyPhase.active,
+        JourneyLifecycleStatus.paused => JourneyPhase.paused,
+        JourneyLifecycleStatus.delayed => JourneyPhase.delayed,
+        JourneyLifecycleStatus.completed => JourneyPhase.arrived,
+        JourneyLifecycleStatus.ended => JourneyPhase.ended,
+      };
+      _sharing = restored.sharing;
+      _sharingWasOff = !restored.sharing;
+      _recorded =
+          restored.status == JourneyLifecycleStatus.completed ||
+          restored.status == JourneyLifecycleStatus.ended;
+      notifyListeners();
+    } on Exception catch (error) {
+      _syncError = error;
+    } finally {
+      _restoring = false;
+    }
+  }
+
+  bool get _usesLifecycle => lifecycle != null && _reports;
+
+  String _idempotencyKey() {
+    final random = Random.secure();
+    final bytes = List<int>.generate(16, (_) => random.nextInt(256));
+    bytes[6] = (bytes[6] & 0x0f) | 0x40;
+    bytes[8] = (bytes[8] & 0x3f) | 0x80;
+    String hex(int value) => value.toRadixString(16).padLeft(2, '0');
+    final value = bytes.map(hex).join();
+    return '${value.substring(0, 8)}-${value.substring(8, 12)}-'
+        '${value.substring(12, 16)}-${value.substring(16, 20)}-'
+        '${value.substring(20)}';
+  }
+
+  void _enqueue(Future<void> Function() operation) {
+    final next = _pending.then((_) => operation());
+    _pending = next.catchError((Object error) {
+      _syncError = error;
+    });
+  }
+
+  void _event(String type, {int? stepIndex, VoidCallback? onSuccess}) {
+    if (!_usesLifecycle) return;
+    final key = _idempotencyKey();
+    _enqueue(() async {
+      await lifecycle!.recordEvent(
+        journeyId: _backendJourneyId!,
+        eventType: type,
+        stepIndex: stepIndex,
+        idempotencyKey: key,
+      );
+      onSuccess?.call();
+    });
+  }
+
+  /// Waits until queued backend writes finish. Primarily useful for
+  /// lifecycle boundaries and integration verification.
+  Future<void> synchronize() async {
+    await _pending;
+    final error = _syncError;
+    _syncError = null;
+    if (error != null) throw error;
   }
 
   JourneySnapshot _snapshot(JourneyStatus status) {
@@ -149,11 +242,14 @@ class JourneyState extends ChangeNotifier {
   /// still in progress.
   bool start(JourneyPlan plan) {
     final account = _session.account;
-    if (account == null || !plan.route.isComplete || inProgress) return false;
+    if (account == null || !plan.route.isComplete || inProgress || _restoring) {
+      return false;
+    }
     _plan = plan;
     _travellerId = account.id;
     _startedAt = _clock();
     _journeyId = 'journey-${_startedAt!.microsecondsSinceEpoch}-${_count++}';
+    _backendJourneyId = null;
     _step = 0;
     _phase = JourneyPhase.active;
     // Start as the traveller chose in Settings; never turned on against it.
@@ -161,7 +257,21 @@ class JourneyState extends ChangeNotifier {
     _sharingWasOff = !_sharing;
     _recorded = false;
     _arrivalShared = false;
-    _publish(JourneyStatus.active);
+    _syncError = null;
+    if (_usesLifecycle) {
+      final key = _idempotencyKey();
+      _enqueue(() async {
+        final started = await lifecycle!.start(
+          plan: plan,
+          sharing: _sharing,
+          idempotencyKey: key,
+        );
+        _journeyId = started.id;
+        _backendJourneyId = started.id;
+      });
+    } else {
+      _publish(JourneyStatus.active);
+    }
     notifyListeners();
     return true;
   }
@@ -178,17 +288,34 @@ class JourneyState extends ChangeNotifier {
     if (!_isTraveller()) return false;
     if (_step == plan.route.steps.length - 1) {
       _phase = JourneyPhase.arrived;
-      final journeyId = _journeyId;
-      _publish(JourneyStatus.arrived)?.then((ok) {
-        if (ok && _journeyId == journeyId && _phase == JourneyPhase.arrived) {
-          _arrivalShared = true;
-          notifyListeners();
-        }
-      });
+      if (_usesLifecycle) {
+        _event(
+          'arrived',
+          onSuccess: () {
+            if (!_disposed && _phase == JourneyPhase.arrived && _sharing) {
+              _arrivalShared = true;
+              notifyListeners();
+            }
+          },
+        );
+      } else {
+        final journeyId = _journeyId;
+        _publish(JourneyStatus.arrived)?.then((ok) {
+          if (ok && _journeyId == journeyId && _phase == JourneyPhase.arrived) {
+            _arrivalShared = true;
+            notifyListeners();
+          }
+        });
+      }
       _record(TripOutcome.arrived);
     } else {
+      final completed = _step;
       _step++;
-      _publish(JourneyStatus.active);
+      if (_usesLifecycle) {
+        _event('step_completed', stepIndex: completed);
+      } else {
+        _publish(JourneyStatus.active);
+      }
     }
     notifyListeners();
     return true;
@@ -196,6 +323,7 @@ class JourneyState extends ChangeNotifier {
 
   /// Goes back one step (system Back); the shared step follows.
   bool back() {
+    if (_usesLifecycle) return false;
     if (_plan == null || _phase != JourneyPhase.active || _step == 0) {
       return false;
     }
@@ -209,7 +337,11 @@ class JourneyState extends ChangeNotifier {
   bool pause() {
     if (!inProgress || _phase == JourneyPhase.paused) return false;
     _phase = JourneyPhase.paused;
-    _publish(JourneyStatus.paused);
+    if (_usesLifecycle) {
+      _event('paused');
+    } else {
+      _publish(JourneyStatus.paused);
+    }
     notifyListeners();
     return true;
   }
@@ -218,7 +350,11 @@ class JourneyState extends ChangeNotifier {
   bool resume() {
     if (_phase != JourneyPhase.paused || _plan == null) return false;
     _phase = JourneyPhase.active;
-    _publish(JourneyStatus.active);
+    if (_usesLifecycle) {
+      _event('resumed');
+    } else {
+      _publish(JourneyStatus.active);
+    }
     notifyListeners();
     return true;
   }
@@ -233,7 +369,11 @@ class JourneyState extends ChangeNotifier {
       return false;
     }
     _phase = JourneyPhase.delayed;
-    _publish(JourneyStatus.delayed);
+    if (_usesLifecycle) {
+      _event('delay_reported');
+    } else {
+      _publish(JourneyStatus.delayed);
+    }
     if (_reports && _sharing) {
       reporter?.raiseDelay(_travellerId!, step.instruction);
     }
@@ -255,7 +395,11 @@ class JourneyState extends ChangeNotifier {
       return false;
     }
     _phase = JourneyPhase.active;
-    _publish(JourneyStatus.active);
+    if (_usesLifecycle) {
+      _event('resumed');
+    } else {
+      _publish(JourneyStatus.active);
+    }
     notifyListeners();
     return true;
   }
@@ -264,7 +408,11 @@ class JourneyState extends ChangeNotifier {
   bool endJourney() {
     if (!inProgress) return false;
     _phase = JourneyPhase.ended;
-    _publish(JourneyStatus.ended);
+    if (_usesLifecycle) {
+      _event('ended');
+    } else {
+      _publish(JourneyStatus.ended);
+    }
     _record(TripOutcome.endedEarly);
     notifyListeners();
     return true;
@@ -278,13 +426,21 @@ class JourneyState extends ChangeNotifier {
     if (!value) {
       _arrivalShared = false;
       _sharingWasOff = true;
-      if (_reports) reporter?.withdraw(_travellerId!);
+      if (_usesLifecycle) {
+        _enqueue(() => lifecycle!.setSharing(_backendJourneyId!, false));
+      } else if (_reports) {
+        reporter?.withdraw(_travellerId!);
+      }
     } else if (!_phase.isOver) {
-      _publish(switch (_phase) {
-        JourneyPhase.paused => JourneyStatus.paused,
-        JourneyPhase.delayed || JourneyPhase.waiting => JourneyStatus.delayed,
-        _ => JourneyStatus.active,
-      });
+      if (_usesLifecycle) {
+        _enqueue(() => lifecycle!.setSharing(_backendJourneyId!, true));
+      } else {
+        _publish(switch (_phase) {
+          JourneyPhase.paused => JourneyStatus.paused,
+          JourneyPhase.delayed || JourneyPhase.waiting => JourneyStatus.delayed,
+          _ => JourneyStatus.active,
+        });
+      }
     }
     notifyListeners();
   }
@@ -306,6 +462,7 @@ class JourneyState extends ChangeNotifier {
 
   @override
   void dispose() {
+    _disposed = true;
     _session.authChanges.removeListener(_onAccountChange);
     super.dispose();
   }

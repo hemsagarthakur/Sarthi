@@ -2,7 +2,7 @@
 
 Status date: 28/11/2026
 
-## Completed and verified through Phase 6
+## Completed and verified through Phase 7
 
 - The complete frontend and backend remain combined on the isolated
   `integration/sarthi` branch with original history preserved.
@@ -14,18 +14,21 @@ Status date: 28/11/2026
 - Phase 6 is connected: scoped destination management, selected-caretaker
   place requests, atomic fulfilment/cancellation and verified-route discovery
   use the backend. No verified route produces an honest empty state.
+- Phase 7 is connected: verified-route start, bilingual confirmed steps,
+  pause/resume/delay/arrival/early ending, restoration, per-journey consent,
+  caretaker progress and authorized history use MySQL-backed APIs.
 - Prototype mode remains entirely mock based. Backend-connected mode never
-  falls back to mock data; Phase 7+ services remain explicitly unavailable.
+  falls back to mock data; Phase 8+ services remain explicitly unavailable.
 
 ## Verification evidence
 
-- Flutter: formatting, clean analysis, 573 ordinary tests and two separately
-  enabled live HTTP tests passed.
-- Backend: 73 regression, 17 auth acceptance and 10 Phase 5/6 acceptance tests
-  passed. The high-severity npm audit reported zero vulnerabilities.
-- Live integration: a Flutter → Express → isolated MySQL workflow passed for
-  two accounts, profile/preferences, linking, destination changes, atomic
-  request fulfilment, session restoration, access rejection and unlinking.
+- Flutter: formatting, clean analysis, 575 ordinary tests and the separately
+  enabled Phase 7 live HTTP test passed; the backend-connected debug APK built.
+- Backend: 73 regression, 17 auth acceptance, 10 Phase 5/6 acceptance and two
+  Phase 7 lifecycle tests passed.
+- Live integration: Flutter → Express → isolated MySQL passed for journey start,
+  bilingual steps, confirmed progress, restore, pause, consent revoke/regrant,
+  caretaker visibility, early ending and authorized history.
 - Database: all 17 migrations, file/live checksums, 161 columns, 82 indexes,
   36 foreign keys, 36 checks and restricted runtime privileges passed.
 - Runtime: health and readiness passed. The backend-connected debug APK built,
@@ -34,9 +37,8 @@ Status date: 28/11/2026
 
 ## Remaining development and limitations
 
-- Journey execution/progress/history and per-journey consent are Phase 7;
-  GPS/realtime, alerts, offline behavior, notification delivery and deployment
-  remain later phases.
+- GPS/realtime location, emergency alerts, offline behavior, notification
+  delivery and deployment remain later phases.
 - Password recovery, production contact verification, consent-based contact
   lookup, real SMS/push delivery and production shared rate limiting remain
   unavailable.
@@ -52,6 +54,5 @@ Status date: 28/11/2026
 
 ## Next checkpoint
 
-Phase 7 is the next backend boundary. Do not connect journey, consent, history,
-GPS, realtime or alerts without their own verified contracts and authorization
-gates.
+Phase 8 is the next backend boundary. Do not connect GPS, realtime location or
+alerts without their own verified contracts and authorization gates.

@@ -30,6 +30,7 @@ import 'services/api_account_profile_service.dart';
 import 'services/api_place_request_service.dart';
 import 'services/api_places_service.dart';
 import 'services/api_route_service.dart';
+import 'services/api_journey_service.dart';
 import 'services/account_profile_service.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
@@ -39,6 +40,7 @@ import 'services/call_service.dart';
 import 'services/caretaker_link_service.dart';
 import 'services/flutter_tts_speech_service.dart';
 import 'services/journey_monitor_service.dart';
+import 'services/journey_lifecycle_service.dart';
 import 'services/journey_reporter.dart';
 import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
@@ -64,6 +66,7 @@ class SarthiApp extends StatefulWidget {
     this.tripHistoryService,
     this.accountLinkService,
     this.journeyMonitorService,
+    this.journeyLifecycleService,
     this.alertService,
     this.routeService,
     this.speechService,
@@ -98,6 +101,7 @@ class SarthiApp extends StatefulWidget {
 
   /// Default mocks: no journeys (3G) and no alerts (3G/3H) are invented.
   final JourneyMonitorService? journeyMonitorService;
+  final JourneyLifecycleService? journeyLifecycleService;
   final AlertService? alertService;
 
   /// Default mock: no routes until verified route data exists (3G).
@@ -118,6 +122,9 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AppState _appState = widget.appState ?? AppState();
   late final AppConfig _config = widget.config ?? AppConfig.fromEnvironment();
   late final ApiClient _apiClient = ApiClient(_config);
+  late final ApiJourneyService? _apiJourneyService = _config.mode.usesBackend
+      ? ApiJourneyService(_apiClient, () => _appState.languageCode)
+      : null;
   late final SecureTokenStore _tokenStore =
       widget.tokenStore ?? SecureTokenStore();
   late final AuthService _authService =
@@ -145,7 +152,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final TripHistoryService _tripHistoryService = _service(
     widget.tripHistoryService,
     () => MockTripHistoryService(links: _links),
-    BackendUnavailableTrips.new,
+    () => _apiJourneyService!,
   );
   late final AccountLinkService _links = _service(
     widget.accountLinkService,
@@ -155,8 +162,10 @@ class _SarthiAppState extends State<SarthiApp> {
   late final JourneyMonitorService _journeyMonitorService = _service(
     widget.journeyMonitorService,
     () => MockJourneyMonitorService(links: _links),
-    BackendUnavailableJourneys.new,
+    () => _apiJourneyService!,
   );
+  late final JourneyLifecycleService? _journeyLifecycleService =
+      widget.journeyLifecycleService ?? _apiJourneyService;
   late final AlertService _alertService = _service(
     widget.alertService,
     () => MockAlertService(links: _links),
@@ -184,6 +193,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final JourneyState _journey = JourneyState(
     _session,
     sharingDefault: _appState.journeySharingDefault,
+    lifecycle: _journeyLifecycleService,
     reporter: JourneyReporter(
       journeys: _journeyMonitorService,
       alerts: _alertService,

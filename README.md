@@ -78,7 +78,10 @@ Phase 5 now provides verified, Flutter-connected self-profile/preferences and
 traveller–caretaker linking. Phase 6 now provides verified, Flutter-connected
 saved destinations, targeted place requests and read-only verified-route
 discovery. Both phases passed their acceptance and actual-HTTP integration
-gates and are Completed. The
+gates and are Completed. Phase 7 now connects verified-route journey start,
+ordered bilingual progress, pause/resume/delay/arrival/early ending,
+restoration, per-journey consent, caretaker progress and authorized history.
+Its isolated lifecycle and actual Flutter HTTP gates passed. The
 local `sarthi` database contains the 13 approved essential tables, the new
 authentication refresh-session and targeted place-request tables, its 17-entry
 migration ledger and 47
@@ -86,7 +89,7 @@ clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
 The completed frontend implementation from `feature/frontend` is now combined
 with this backend on the isolated `integration/sarthi` branch. Authentication
-uses the actual Phase 4–6 APIs in backend mode while later services fail
+uses the actual Phase 4–7 APIs in backend mode while later services fail
 explicitly; prototype mode retains its mocks. The backend-connected build was
 installed and launched on a physical Android 14 device through ADB reverse.
 Historical frontend records remain under `docs/frontend/`; the
@@ -98,8 +101,8 @@ to `SAR-` plus six digits; automated checks passed, device testing is pending.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
-No merged Figma screen, live route data, journey/GPS API or realtime feature is
-claimed. Phase 6 never exposes the draft demonstration routes or fabricates
+No live route data, GPS API or realtime feature is claimed. Phase 6 never
+exposes the draft demonstration routes or fabricates
 transport information. Future backend features must follow
 [`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md).
 The detailed phase scope and verification gates are in
@@ -146,11 +149,11 @@ The detailed phase scope and verification gates are in
 | 2.2 | Migration infrastructure and schema implementation | Completed |
 | 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Completed |
-| 3 | Flutter UI foundation | Combined on `integration/sarthi`; Phase 4–6 API and Android launch checks passed |
+| 3 | Flutter UI foundation | Combined on `integration/sarthi`; Phase 4–7 API checks passed |
 | 4 | Authentication and registration | Completed (28/11/2026) |
 | 5 | Profiles and account linking | Completed (28/11/2026) |
 | 6 | Destinations and route management | Completed (28/11/2026) |
-| 7 | Step-by-step journey navigation | Pending |
+| 7 | Step-by-step journey navigation | Completed (28/11/2026) |
 | 8 | GPS and real-time caretaker monitoring | Pending |
 | 9 | Safety and emergency assistance | Pending |
 | 10 | Accessibility and offline functionality | Pending |
@@ -863,7 +866,13 @@ Migration 017 was applied through the isolated administrative runner, leaving
 destination persistence, authorization, search/update/removal, cancellation,
 transactional fulfilment, concurrency, unlink cleanup and route filtering.
 Flutter uses a saved `home` as its current honest origin; otherwise it shows
-the empty route state. Phase 7 was not started.
+the empty route state.
+
+Phase 7 reuses the approved migrations 009–011, so the migration ledger stays
+at 17. It persists one unfinished journey, confirmed idempotent step events,
+terminal history and append-only consent intervals. Flutter backend mode uses
+the real API while prototype journeys remain isolated in memory. No GPS,
+realtime location, emergency alert delivery or offline navigation was added.
 
 ## Local backend-connected Android development
 

@@ -967,3 +967,21 @@ generation retries up to ten times on a rare clash. The text keyboard was kept
 so the shown `SAR-` prefix can be typed; the digits alone are also accepted.
 Effect on users: Easier sign-up and code sharing; no HELP button before sign-in
 (general guidance is still reachable from the failed sign-in screen).
+
+### D65 — Persist confirmed journey events and consent intervals
+Date: 28/11/2026
+Decision: Use approved migrations 009–011 without a redundant migration. Start
+only owned verified routes; serialize traveller-confirmed changes as idempotent
+events; keep one active/paused journey; restore it from the API; and authorize
+caretaker progress through both an active link and active `journey_progress`
+consent on every read. Caretaker history requires consent through journey end.
+Practice mode stays local.
+Options considered: Client-only progress, overwriting consent history, sharing
+automatically from linking, adding GPS/realtime fields, or promoting prototype
+route data to verified storage.
+Reason: Existing constraints already model the lifecycle and audit trail.
+Explicit intervals preserve revocation evidence and prevent linking from
+silently granting visibility.
+Effect on users: Travellers can resume and control each trip's sharing;
+caretakers see only deliberately authorized progress and history. Location,
+realtime monitoring and emergency behavior remain Phase 8+ work.
