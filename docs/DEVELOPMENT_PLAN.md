@@ -673,3 +673,10 @@ shared Caretaker read and journey ending passed through Express and local
 MySQL. Verification removed only its temporary journey and sessions, and the
 fixture remains ready for two-emulator GPS testing. No schema, GPS, application
 feature, dependency, production route or Phase 9 behavior changed.
+Phase 8.4 was completed on 29/11/2026. Flutter route discovery now trims and
+lowercases a saved origin name before comparing it with `home`, matching the
+case-insensitive fixture reuse rule. Focused service and J01 regressions cover
+`Home`, `home`, `HOME`, surrounding whitespace, the exact fixture-shaped route
+and all six bilingual steps. Genuine missing origins, empty route responses and
+API failures retain their prior honest empty or retryable behavior. No backend,
+database, fixture, dependency, GPS, unrelated UI or Phase 9 behavior changed.

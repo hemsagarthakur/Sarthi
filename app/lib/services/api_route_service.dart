@@ -25,7 +25,10 @@ class ApiRouteService implements RouteService {
       if (items is! List) throw const ApiFailure(ApiErrorKind.serviceFailed);
       Map? home;
       for (final value in items) {
-        if (value is Map && value['name'] == 'home' && value['id'] != placeId) {
+        if (value is Map &&
+            value['name'] is String &&
+            (value['name'] as String).trim().toLowerCase() == 'home' &&
+            value['id'] != placeId) {
           home = value;
           break;
         }

@@ -942,6 +942,15 @@ fixture remains in the local development database. Physical two-emulator
 GPS/background testing remains manual. Commands and coordinates are in
 [`docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md`](docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md).
 
+### Phase 8.4 Flutter route-discovery correction (29/11/2026)
+
+Flutter now recognizes the saved `home` origin after trimming whitespace and
+normalizing case. Existing `Home`, `home`, `HOME`, and whitespace-padded names
+therefore use the same authenticated route request. Focused adapter and J01
+regressions confirm that the Phase 8.3 route is discovered, its six bilingual
+steps are parsed, and `Easiest · 8 min` is displayed, while genuine empty
+results and API failures keep their existing empty and retryable states.
+
 ## Local backend-connected Android development
 
 Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,

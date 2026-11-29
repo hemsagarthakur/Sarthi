@@ -1052,3 +1052,20 @@ make accidental use outside local development fail visibly.
 Effect on users: Existing emulator accounts can test discovery, bilingual
 navigation, sharing and simulated GPS without registration or relinking. The
 fixture makes no claim about a real stop, road, vehicle, schedule or service.
+
+### D70 — Normalize the canonical home name at route discovery
+Date: 29/11/2026
+Decision: Trim and lowercase saved-place names before Flutter compares them
+with the canonical `home` origin during route discovery. Keep authenticated
+Traveller scoping, endpoint parameters, response parsing and route-screen
+empty/error behavior unchanged.
+Options considered: renaming the existing database place, modifying the
+fixture, changing backend matching, introducing a new origin-selection flow,
+or treating every route failure as an empty result.
+Reason: Existing place ID 7 is `Home`, while Flutter required the byte-exact
+lowercase value `home` and therefore returned an empty list before requesting
+the verified route. Normalization is the smallest correction and matches
+case-insensitive place handling elsewhere without changing stored user data.
+Effect on users: Valid routes attached to an existing home are shown despite
+capitalization or surrounding whitespace; genuine absence and service errors
+remain distinguishable.
