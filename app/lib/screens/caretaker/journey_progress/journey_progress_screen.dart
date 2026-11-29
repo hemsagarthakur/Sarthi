@@ -1,13 +1,20 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/journey_snapshot.dart';
+import '../../../models/live_location.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/journey_monitor_service.dart';
+import '../../../services/live_location_service.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -171,6 +178,8 @@ class _Progress extends StatelessWidget {
         ),
         const SizedBox(height: AppSpacing.small),
         JourneyUpdateLine(journey: journey),
+        const SizedBox(height: AppSpacing.section),
+        _LiveLocationPanel(name: name),
         const SizedBox(height: AppSpacing.small),
         Text(
           l10n.journeyConfirmedNote(name),
@@ -184,6 +193,147 @@ class _Progress extends StatelessWidget {
             state: stepState(i, current),
             text: journey.steps[i],
           ),
+      ],
+    );
+  }
+}
+
+class _LiveLocationPanel extends StatefulWidget {
+  const _LiveLocationPanel({required this.name});
+
+  final String name;
+
+  @override
+  State<_LiveLocationPanel> createState() => _LiveLocationPanelState();
+}
+
+class _LiveLocationPanelState extends State<_LiveLocationPanel> {
+  StreamSubscription<LiveLocation?>? _subscription;
+  Timer? _staleTimer;
+  LiveLocation? _location;
+  bool _started = false;
+  late LiveLocationService _service;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_started) return;
+    _started = true;
+    final service = _service = context.read<LiveLocationService>();
+    final travellerId = context.read<SessionState>().selectedTraveller?.id;
+    if (travellerId == null) return;
+    _subscription = service.locations.listen((location) {
+      if (mounted) setState(() => _location = location);
+    });
+    service.watchTraveller(travellerId).ignore();
+    _staleTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+      if (mounted && _location != null) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _staleTimer?.cancel();
+    _subscription?.cancel();
+    _service.stopWatching().ignore();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final status = context.watch<LiveLocationService>().status;
+    final location = _location;
+    final statusText = switch (status) {
+      TrackingStatus.starting => l10n.trackingStarting,
+      TrackingStatus.active => l10n.trackingActive,
+      TrackingStatus.disconnected => l10n.trackingDisconnected,
+      TrackingStatus.permissionDenied ||
+      TrackingStatus.gpsUnavailable ||
+      TrackingStatus.unavailable => l10n.trackingUnavailable,
+      TrackingStatus.off => l10n.trackingOff,
+    };
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l10n.liveLocationTitle, style: AppTypography.sectionHeading),
+        const SizedBox(height: AppSpacing.small),
+        MergeSemantics(
+          child: Row(
+            children: [
+              const Icon(Icons.location_on_outlined, color: AppColors.brand),
+              const SizedBox(width: AppSpacing.small),
+              Expanded(
+                child: Text(statusText, style: AppTypography.fieldValue),
+              ),
+            ],
+          ),
+        ),
+        if (location == null) ...[
+          const SizedBox(height: AppSpacing.small),
+          InlineNotice(message: l10n.noLiveLocation),
+        ] else ...[
+          const SizedBox(height: AppSpacing.small),
+          Text(
+            l10n.liveLocationUpdated(
+              TimeOfDay.fromDateTime(location.receivedAt.toLocal())
+                  .format(context),
+            ),
+            style: AppTypography.fieldValue,
+          ),
+          if (location.isStale(DateTime.now())) ...[
+            const SizedBox(height: AppSpacing.small),
+            InlineNotice(message: l10n.liveLocationStale),
+          ],
+          const SizedBox(height: AppSpacing.small),
+          SizedBox(
+            height: 320,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(16),
+              child: FlutterMap(
+                options: MapOptions(
+                  initialCenter: LatLng(location.latitude, location.longitude),
+                  initialZoom: 16,
+                ),
+                children: [
+                  TileLayer(
+                    urlTemplate:
+                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+                    userAgentPackageName: 'com.sarthi.sarthi',
+                    maxZoom: 19,
+                  ),
+                  MarkerLayer(
+                    markers: [
+                      Marker(
+                        point: LatLng(location.latitude, location.longitude),
+                        width: 56,
+                        height: 56,
+                        child: Semantics(
+                          label: l10n.mapMarkerLabel(widget.name),
+                          child: const Icon(
+                            Icons.person_pin_circle,
+                            color: AppColors.brand,
+                            size: 52,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                  RichAttributionWidget(
+                    attributions: [
+                      TextSourceAttribution(
+                        l10n.openStreetMapAttribution,
+                        onTap: () => launchUrl(
+                          Uri.parse('https://www.openstreetmap.org/copyright'),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ],
     );
   }

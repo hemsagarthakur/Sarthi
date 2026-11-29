@@ -218,7 +218,7 @@ void main() {
     for (final line in [
       'see and change your saved places',
       'see your finished trips',
-      'see your journey steps while you travel',
+      'see your journey steps and live GPS location while you travel',
       'get your help alerts',
     ]) {
       expect(find.text(line), findsOneWidget, reason: line);

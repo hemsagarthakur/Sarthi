@@ -143,13 +143,15 @@ async function grantToActiveLinks(journeyId, travellerId, connection) {
     `INSERT INTO journey_sharing_consents
        (journey_id, traveller_id, traveller_caretaker_link_id,
         granted_by_traveller_id, permission_type, granted_at)
-     SELECT ?, ?, l.id, ?, 'journey_progress', UTC_TIMESTAMP(6)
+     SELECT ?, ?, l.id, ?, permissions.permission_type, UTC_TIMESTAMP(6)
        FROM traveller_caretaker_links l
+       JOIN (SELECT 'journey_progress' AS permission_type
+             UNION ALL SELECT 'live_location') permissions
       WHERE l.traveller_id = ? AND l.active = TRUE
         AND NOT EXISTS (
           SELECT 1 FROM journey_sharing_consents c
            WHERE c.journey_id = ? AND c.traveller_caretaker_link_id = l.id
-             AND c.permission_type = 'journey_progress' AND c.revoked_at IS NULL
+             AND c.permission_type = permissions.permission_type AND c.revoked_at IS NULL
         )`,
     [journeyId, travellerId, travellerId, travellerId, journeyId], connection,
   );
@@ -159,7 +161,7 @@ function revokeConsents(journeyId, reason, actorId, connection) {
   return query(
     `UPDATE journey_sharing_consents
         SET revoked_at = UTC_TIMESTAMP(6), revoked_by_user_id = ?, revocation_reason = ?
-      WHERE journey_id = ? AND permission_type = 'journey_progress' AND revoked_at IS NULL`,
+      WHERE journey_id = ? AND revoked_at IS NULL`,
     [actorId, reason, journeyId], connection,
   );
 }

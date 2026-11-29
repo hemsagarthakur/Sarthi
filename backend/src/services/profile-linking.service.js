@@ -2,6 +2,7 @@ const crypto = require('node:crypto');
 const { loadLinkingConfig } = require('../config/linking');
 const { DatabaseAccessError, withTransaction } = require('../database');
 const repository = require('../repositories/profile-linking.repository');
+const locationRepository = require('../repositories/location.repository');
 const AppError = require('../utils/app-error');
 
 function dateToIso(value) {
@@ -403,6 +404,7 @@ async function unlink(linkId, userId) {
       userId,
       connection,
     );
+    await locationRepository.deleteWithoutConsentForLink(linkId, connection);
     const placeRequests = await repository.cancelPendingPlaceRequestsForLink(
       linkId,
       connection,

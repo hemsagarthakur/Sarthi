@@ -2081,7 +2081,7 @@ abstract class AppLocalizations {
   /// T10 list item.
   ///
   /// In en, this message translates to:
-  /// **'see your journey steps while you travel'**
+  /// **'see your journey steps and live GPS location while you travel'**
   String get shareJourney;
 
   /// T10 list item.
@@ -2093,7 +2093,7 @@ abstract class AppLocalizations {
   /// T10: what is not shared.
   ///
   /// In en, this message translates to:
-  /// **'{name} cannot see your password. Your exact location is not shared.'**
+  /// **'{name} cannot see your password. Location is shared only during journeys you choose to share.'**
   String shareNot(String name);
 
   /// T10: unlinking is not built yet.
@@ -2705,13 +2705,13 @@ abstract class AppLocalizations {
   /// Sharing screen explanation.
   ///
   /// In en, this message translates to:
-  /// **'While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.'**
+  /// **'While sharing is on, your linked caretakers can see your live GPS location, confirmed step, and when you pause, report a delay, end or arrive. Turn sharing off at any time to stop location updates.'**
   String get sharingExplain;
 
   /// Sharing on (Figma 1:1760).
   ///
   /// In en, this message translates to:
-  /// **'Sharing is on. Your caretakers can see your journey steps.'**
+  /// **'Sharing is on. Your caretakers can see your journey steps and live GPS location.'**
   String get sharingOnStatus;
 
   /// Sharing off (Figma 1:1796).
@@ -2795,13 +2795,13 @@ abstract class AppLocalizations {
   /// C08: progress is traveller-confirmed.
   ///
   /// In en, this message translates to:
-  /// **'Steps are marked when {name} taps them. Sarthi does not track location.'**
+  /// **'Steps are marked only when {name} taps them. GPS location never advances a step.'**
   String journeyConfirmedNote(String name);
 
   /// J02: sharing status before starting (FD40).
   ///
   /// In en, this message translates to:
-  /// **'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.'**
+  /// **'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.'**
   String get sharingBeforeStartOn;
 
   /// H02 title (Figma 1:1269).
@@ -3191,7 +3191,7 @@ abstract class AppLocalizations {
   /// Sharing setting explanation.
   ///
   /// In en, this message translates to:
-  /// **'Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.'**
+  /// **'Linking makes someone your caretaker. This setting decides whether new trips share confirmed steps, journey status and live GPS location. You can stop sharing at any time during a trip. Practice trips are never shared.'**
   String get sharingDefaultExplain;
 
   /// Sharing setting on.
@@ -3475,6 +3475,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The traveller will no longer see this request. You can ask again with a new code.'**
   String get cancelLinkRequestMessage;
+
+  /// No description provided for @liveLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location'**
+  String get liveLocationTitle;
+
+  /// No description provided for @trackingActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live tracking is connected'**
+  String get trackingActive;
+
+  /// No description provided for @trackingStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting to live tracking'**
+  String get trackingStarting;
+
+  /// No description provided for @trackingDisconnected.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection lost. Trying again.'**
+  String get trackingDisconnected;
+
+  /// No description provided for @trackingUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'GPS location is unavailable'**
+  String get trackingUnavailable;
+
+  /// No description provided for @trackingOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Live location sharing is off'**
+  String get trackingOff;
+
+  /// No description provided for @noLiveLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'No GPS location has been received yet.'**
+  String get noLiveLocation;
+
+  /// No description provided for @liveLocationStale.
+  ///
+  /// In en, this message translates to:
+  /// **'This location is old. The traveller may be offline.'**
+  String get liveLocationStale;
+
+  /// No description provided for @liveLocationUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last location update: {time}'**
+  String liveLocationUpdated(String time);
+
+  /// No description provided for @mapMarkerLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}\'s latest GPS location'**
+  String mapMarkerLabel(String name);
+
+  /// No description provided for @openStreetMapAttribution.
+  ///
+  /// In en, this message translates to:
+  /// **'OpenStreetMap contributors'**
+  String get openStreetMapAttribution;
+
+  /// No description provided for @trackingNotificationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'SARTHI journey sharing'**
+  String get trackingNotificationTitle;
+
+  /// No description provided for @trackingNotificationText.
+  ///
+  /// In en, this message translates to:
+  /// **'Your live location is shared with linked caretakers.'**
+  String get trackingNotificationText;
+
+  /// No description provided for @trackingNotificationChannel.
+  ///
+  /// In en, this message translates to:
+  /// **'Journey location sharing'**
+  String get trackingNotificationChannel;
 }
 
 class _AppLocalizationsDelegate

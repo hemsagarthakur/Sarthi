@@ -105,6 +105,7 @@ class JourneyState extends ChangeNotifier {
 
   /// A journey that has not ended or arrived yet; another cannot start.
   bool get inProgress => _plan != null && !_phase.isOver;
+  String? get backendJourneyId => _backendJourneyId;
 
   bool get _reports => _plan != null && !_plan!.isPractice;
 
@@ -268,6 +269,7 @@ class JourneyState extends ChangeNotifier {
         );
         _journeyId = started.id;
         _backendJourneyId = started.id;
+        if (!_disposed) notifyListeners();
       });
     } else {
       _publish(JourneyStatus.active);

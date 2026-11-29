@@ -638,4 +638,13 @@ transitions, consent on every caretaker read and authorized terminal history.
 Flutter backend mode starts, restores and updates these journeys through the
 API; prototype mode remains separate. Isolated MySQL acceptance, actual Flutter
 HTTP, regression, analysis and debug APK gates passed. Phase 7 is **Completed**;
-Phase 8 was not started.
+Phase 8 was completed in code on 29/11/2026. Geolocator collects Traveller
+coordinates during an active explicitly shared journey using an Android
+foreground notification; authenticated Socket.IO distributes the latest
+authorized location to linked caretakers; C08 shows the moving marker with
+OpenStreetMap attribution, connection state, last-update time and stale state.
+Migration 018 retains only one latest coordinate per journey and deletes it on
+journey end or final consent loss. Existing progress-only consents do not grant
+location. Isolated realtime and actual Flutter–Express–Socket.IO–MySQL gates,
+regressions, analysis and debug APK passed. The Phase 8 code is **Completed**;
+two-device physical background/live movement verification remains pending.

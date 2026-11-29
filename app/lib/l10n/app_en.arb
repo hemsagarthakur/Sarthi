@@ -1650,7 +1650,7 @@
   "@shareTrips": {
     "description": "T10 list item."
   },
-  "shareJourney": "see your journey steps while you travel",
+  "shareJourney": "see your journey steps and live GPS location while you travel",
   "@shareJourney": {
     "description": "T10 list item."
   },
@@ -1658,7 +1658,7 @@
   "@shareAlerts": {
     "description": "T10 list item."
   },
-  "shareNot": "{name} cannot see your password. Your exact location is not shared.",
+  "shareNot": "{name} cannot see your password. Location is shared only during journeys you choose to share.",
   "@shareNot": {
     "description": "T10: what is not shared.",
     "placeholders": {
@@ -2226,11 +2226,11 @@
   "@sharingTitle": {
     "description": "Sharing screen (Figma 1:1720)."
   },
-  "sharingExplain": "While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.",
+  "sharingExplain": "While sharing is on, your linked caretakers can see your live GPS location, confirmed step, and when you pause, report a delay, end or arrive. Turn sharing off at any time to stop location updates.",
   "@sharingExplain": {
     "description": "Sharing screen explanation."
   },
-  "sharingOnStatus": "Sharing is on. Your caretakers can see your journey steps.",
+  "sharingOnStatus": "Sharing is on. Your caretakers can see your journey steps and live GPS location.",
   "@sharingOnStatus": {
     "description": "Sharing on (Figma 1:1760)."
   },
@@ -2309,7 +2309,7 @@
       }
     }
   },
-  "journeyConfirmedNote": "Steps are marked when {name} taps them. Sarthi does not track location.",
+  "journeyConfirmedNote": "Steps are marked only when {name} taps them. GPS location never advances a step.",
   "@journeyConfirmedNote": {
     "description": "C08: progress is traveller-confirmed.",
     "placeholders": {
@@ -2318,7 +2318,7 @@
       }
     }
   },
-  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.",
+  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.",
   "@sharingBeforeStartOn": {
     "description": "J02: sharing status before starting (FD40)."
   },
@@ -2618,7 +2618,7 @@
   "@settingSaveFailed": {
     "description": "A preference could not be saved."
   },
-  "sharingDefaultExplain": "Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.",
+  "sharingDefaultExplain": "Linking makes someone your caretaker. This setting decides whether new trips share confirmed steps, journey status and live GPS location. You can stop sharing at any time during a trip. Practice trips are never shared.",
   "@sharingDefaultExplain": {
     "description": "Sharing setting explanation."
   },
@@ -2788,5 +2788,25 @@
   "editDisplayNameAction": "Edit name",
   "editDisplayNameTitle": "Change your name",
   "cancelLinkRequestTitle": "Cancel this link request?",
-  "cancelLinkRequestMessage": "The traveller will no longer see this request. You can ask again with a new code."
+  "cancelLinkRequestMessage": "The traveller will no longer see this request. You can ask again with a new code.",
+  "liveLocationTitle": "Live location",
+  "trackingActive": "Live tracking is connected",
+  "trackingStarting": "Connecting to live tracking",
+  "trackingDisconnected": "Connection lost. Trying again.",
+  "trackingUnavailable": "GPS location is unavailable",
+  "trackingOff": "Live location sharing is off",
+  "noLiveLocation": "No GPS location has been received yet.",
+  "liveLocationStale": "This location is old. The traveller may be offline.",
+  "liveLocationUpdated": "Last location update: {time}",
+  "@liveLocationUpdated": {
+    "placeholders": { "time": { "type": "String" } }
+  },
+  "mapMarkerLabel": "{name}'s latest GPS location",
+  "@mapMarkerLabel": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "openStreetMapAttribution": "OpenStreetMap contributors",
+  "trackingNotificationTitle": "SARTHI journey sharing",
+  "trackingNotificationText": "Your live location is shared with linked caretakers.",
+  "trackingNotificationChannel": "Journey location sharing"
 }

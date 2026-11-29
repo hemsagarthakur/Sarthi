@@ -14,6 +14,7 @@ import 'mock/mock_place_request_service.dart';
 import 'mock/mock_route_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
+import 'models/user_role.dart';
 import 'providers/app_state.dart';
 import 'providers/journey_state.dart';
 import 'providers/speech_controller.dart';
@@ -31,6 +32,7 @@ import 'services/api_place_request_service.dart';
 import 'services/api_places_service.dart';
 import 'services/api_route_service.dart';
 import 'services/api_journey_service.dart';
+import 'services/api_live_location_service.dart';
 import 'services/account_profile_service.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
@@ -42,6 +44,7 @@ import 'services/flutter_tts_speech_service.dart';
 import 'services/journey_monitor_service.dart';
 import 'services/journey_lifecycle_service.dart';
 import 'services/journey_reporter.dart';
+import 'services/live_location_service.dart';
 import 'services/linked_traveller_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
@@ -125,6 +128,13 @@ class _SarthiAppState extends State<SarthiApp> {
   late final ApiJourneyService? _apiJourneyService = _config.mode.usesBackend
       ? ApiJourneyService(_apiClient, () => _appState.languageCode)
       : null;
+  late final LiveLocationService _liveLocations = _config.mode.usesBackend
+      ? ApiLiveLocationService(
+          _apiClient,
+          _config,
+          () => _appState.languageCode,
+        )
+      : LocalLiveLocationService();
   late final SecureTokenStore _tokenStore =
       widget.tokenStore ?? SecureTokenStore();
   late final AuthService _authService =
@@ -232,6 +242,7 @@ class _SarthiAppState extends State<SarthiApp> {
     // journey step (or pause, delay, end) stops speech about the old one.
     _appState.addListener(_stopSpeech);
     _journey.addListener(_stopSpeech);
+    _journey.addListener(_syncLocationTracking);
     // Leaving Sarthi (home button, incoming call, notification shade,
     // another app) stops speech; it never restarts by itself (3I.2A).
     _lifecycle = AppLifecycleListener(
@@ -257,14 +268,28 @@ class _SarthiAppState extends State<SarthiApp> {
     if (_speech.speaking) _speech.stop();
   }
 
+  void _syncLocationTracking() {
+    final journeyId = _journey.backendJourneyId;
+    if (_session.role == UserRole.traveller &&
+        _journey.inProgress &&
+        _journey.sharing &&
+        journeyId != null) {
+      unawaited(_liveLocations.startTracking(journeyId));
+    } else {
+      unawaited(_liveLocations.stopTracking());
+    }
+  }
+
   @override
   void dispose() {
     _appState.removeListener(_stopSpeech);
     _journey.removeListener(_stopSpeech);
+    _journey.removeListener(_syncLocationTracking);
     _lifecycle.dispose();
     _router.dispose();
     _speech.dispose();
     _journey.dispose();
+    _liveLocations.dispose();
     _session.dispose();
     _apiClient.dispose();
     _appState.dispose();
@@ -309,6 +334,9 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<CaretakerLinkService>.value(value: _links),
         Provider<LinkedTravellerService>.value(value: _links),
         Provider<JourneyMonitorService>.value(value: _journeyMonitorService),
+        ChangeNotifierProvider<LiveLocationService>.value(
+          value: _liveLocations,
+        ),
         Provider<AlertService>.value(value: _alertService),
         Provider<RouteService>.value(value: _routeService),
         ChangeNotifierProvider<SessionState>.value(value: _session),

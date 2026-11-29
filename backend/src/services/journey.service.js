@@ -1,5 +1,6 @@
 const { withTransaction } = require('../database');
 const repository = require('../repositories/journey.repository');
+const locationRepository = require('../repositories/location.repository');
 const AppError = require('../utils/app-error');
 
 function iso(value) {
@@ -147,12 +148,14 @@ async function event(travellerId, journeyId, input) {
       }
       await repository.setStatus(journeyId, 'completed', connection);
       await repository.revokeConsents(journeyId, 'journey_ended', null, connection);
+      await locationRepository.deleteJourney(journeyId, connection);
     } else if (input.eventType === 'ended') {
       if (!['active', 'paused'].includes(journey.status)) {
         throw new AppError(409, 'Journey has already ended', 'INVALID_JOURNEY_TRANSITION');
       }
       await repository.setStatus(journeyId, 'ended', connection);
       await repository.revokeConsents(journeyId, 'journey_ended', null, connection);
+      await locationRepository.deleteJourney(journeyId, connection);
     }
     await repository.insertEvent(
       journeyId, travellerId, eventStepId, input.eventType, input.idempotencyKey, connection,
@@ -172,7 +175,10 @@ async function sharing(travellerId, journeyId, enabled) {
       throw new AppError(409, 'Sharing can only change during a journey', 'INVALID_JOURNEY_TRANSITION');
     }
     if (enabled) await repository.grantToActiveLinks(journeyId, travellerId, connection);
-    else await repository.revokeConsents(journeyId, 'traveller_revoked', travellerId, connection);
+    else {
+      await repository.revokeConsents(journeyId, 'traveller_revoked', travellerId, connection);
+      await locationRepository.deleteJourney(journeyId, connection);
+    }
     const updated = await repository.findJourney(journeyId, connection);
     return response(updated, connection);
   });

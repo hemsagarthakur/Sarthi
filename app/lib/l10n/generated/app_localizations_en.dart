@@ -1158,14 +1158,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareTrips => 'see your finished trips';
 
   @override
-  String get shareJourney => 'see your journey steps while you travel';
+  String get shareJourney =>
+      'see your journey steps and live GPS location while you travel';
 
   @override
   String get shareAlerts => 'get your help alerts';
 
   @override
   String shareNot(String name) {
-    return '$name cannot see your password. Your exact location is not shared.';
+    return '$name cannot see your password. Location is shared only during journeys you choose to share.';
   }
 
   @override
@@ -1540,11 +1541,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingExplain =>
-      'While sharing is on, your linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are.';
+      'While sharing is on, your linked caretakers can see your live GPS location, confirmed step, and when you pause, report a delay, end or arrive. Turn sharing off at any time to stop location updates.';
 
   @override
   String get sharingOnStatus =>
-      'Sharing is on. Your caretakers can see your journey steps.';
+      'Sharing is on. Your caretakers can see your journey steps and live GPS location.';
 
   @override
   String get sharingOffStatus =>
@@ -1598,12 +1599,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String journeyConfirmedNote(String name) {
-    return 'Steps are marked when $name taps them. Sarthi does not track location.';
+    return 'Steps are marked only when $name taps them. GPS location never advances a step.';
   }
 
   @override
   String get sharingBeforeStartOn =>
-      'Journey sharing will be on: your caretaker will see your journey steps in Sarthi. You can turn it off during the trip.';
+      'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.';
 
   @override
   String get helpTitle => 'Help is here';
@@ -1830,7 +1831,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingDefaultExplain =>
-      'Linking makes someone your caretaker. This setting decides whether they see your trips. When it is on, linked caretakers can see in Sarthi which step you confirmed, and when you pause, say the bus is late, end or arrive. They cannot see where you are. Practice trips are never shared.';
+      'Linking makes someone your caretaker. This setting decides whether new trips share confirmed steps, journey status and live GPS location. You can stop sharing at any time during a trip. Practice trips are never shared.';
 
   @override
   String get sharingDefaultOn =>
@@ -1992,4 +1993,52 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cancelLinkRequestMessage =>
       'The traveller will no longer see this request. You can ask again with a new code.';
+
+  @override
+  String get liveLocationTitle => 'Live location';
+
+  @override
+  String get trackingActive => 'Live tracking is connected';
+
+  @override
+  String get trackingStarting => 'Connecting to live tracking';
+
+  @override
+  String get trackingDisconnected => 'Connection lost. Trying again.';
+
+  @override
+  String get trackingUnavailable => 'GPS location is unavailable';
+
+  @override
+  String get trackingOff => 'Live location sharing is off';
+
+  @override
+  String get noLiveLocation => 'No GPS location has been received yet.';
+
+  @override
+  String get liveLocationStale =>
+      'This location is old. The traveller may be offline.';
+
+  @override
+  String liveLocationUpdated(String time) {
+    return 'Last location update: $time';
+  }
+
+  @override
+  String mapMarkerLabel(String name) {
+    return '$name\'s latest GPS location';
+  }
+
+  @override
+  String get openStreetMapAttribution => 'OpenStreetMap contributors';
+
+  @override
+  String get trackingNotificationTitle => 'SARTHI journey sharing';
+
+  @override
+  String get trackingNotificationText =>
+      'Your live location is shared with linked caretakers.';
+
+  @override
+  String get trackingNotificationChannel => 'Journey location sharing';
 }

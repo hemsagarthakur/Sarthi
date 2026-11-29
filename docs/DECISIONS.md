@@ -985,3 +985,19 @@ silently granting visibility.
 Effect on users: Travellers can resume and control each trip's sharing;
 caretakers see only deliberately authorized progress and history. Location,
 realtime monitoring and emergency behavior remain Phase 8+ work.
+
+### D66 — Retain only the latest authorized GPS fix
+Date: 29/11/2026
+Decision: Store one latest coordinate per active journey, transmit it through
+authenticated Socket.IO, and require an active link plus a separate active
+`live_location` consent on submission, subscription, REST read and every
+realtime delivery. New explicitly shared journeys grant progress and location
+to their current links; historical progress-only consent is never upgraded.
+Delete the fix when sharing or the journey ends, or unlinking removes the final
+location consent. Keep step completion entirely Traveller-confirmed.
+Options considered: retaining a coordinate trail, treating account linking or
+old progress consent as GPS permission, and advancing steps by proximity.
+Reason: Latest-only storage supports caretaker monitoring while minimizing
+sensitive retention and preserves the approved explicit-consent boundary.
+Effect on users: Travellers can stop GPS sharing at any time; authorized
+caretakers see current status and staleness without receiving location history.

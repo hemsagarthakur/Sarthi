@@ -82,8 +82,12 @@ gates and are Completed. Phase 7 now connects verified-route journey start,
 ordered bilingual progress, pause/resume/delay/arrival/early ending,
 restoration, per-journey consent, caretaker progress and authorized history.
 Its isolated lifecycle and actual Flutter HTTP gates passed. The
-local `sarthi` database contains the 13 approved essential tables, the new
-authentication refresh-session and targeted place-request tables, its 17-entry
+Phase 8 implementation adds foreground Traveller GPS, authenticated Socket.IO
+updates and an authorized caretaker OpenStreetMap view. Its isolated realtime
+and actual Flutter–Express–Socket.IO–MySQL gates passed; physical two-device
+tracking remains pending. The local `sarthi` database contains the 13 approved
+essential tables, the authentication refresh-session, targeted place-request
+and latest-location tables, its 18-entry
 migration ledger and 47
 clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
@@ -154,7 +158,7 @@ The detailed phase scope and verification gates are in
 | 5 | Profiles and account linking | Completed (28/11/2026) |
 | 6 | Destinations and route management | Completed (28/11/2026) |
 | 7 | Step-by-step journey navigation | Completed (28/11/2026) |
-| 8 | GPS and real-time caretaker monitoring | Pending |
+| 8 | GPS and real-time caretaker monitoring | Completed (29/11/2026; two-device manual verification pending) |
 | 9 | Safety and emergency assistance | Pending |
 | 10 | Accessibility and offline functionality | Pending |
 | 11 | Integration and comprehensive testing | Pending |
@@ -873,6 +877,27 @@ at 17. It persists one unfinished journey, confirmed idempotent step events,
 terminal history and append-only consent intervals. Flutter backend mode uses
 the real API while prototype journeys remain isolated in memory. No GPS,
 realtime location, emergency alert delivery or offline navigation was added.
+
+### Phase 8 GPS and real-time caretaker monitoring (29/11/2026)
+
+Phase 8 adds Android foreground Traveller location collection through
+Geolocator, authenticated Socket.IO delivery and a Flutter Map/OpenStreetMap
+view on C08. Updates use a seven-second interval plus a ten-metre movement
+filter. Caretakers see tracking state, last-update time and a stale warning;
+journey progress remains Traveller-confirmed and is never GPS-driven.
+
+Migration 018 stores only the latest coordinate per active journey. Every
+submission, REST read and realtime delivery rechecks account role, journey,
+active link and exact `live_location` consent. Existing progress-only consent
+does not gain GPS access. Disabling sharing or ending a journey deletes the
+coordinate; unlinking immediately revokes that caretaker and deletes it when
+no authorized consent remains. Prototype mode remains local and GPS-free.
+
+The contract and two-device commands are in
+[`backend/LOCATION_TRACKING_API.md`](backend/LOCATION_TRACKING_API.md). Focused
+realtime and live Flutter integration, regression, analysis and debug APK gates
+passed. Physical two-device tracking with screen-off/background behavior is
+still pending and must not be claimed as completed evidence.
 
 ## Local backend-connected Android development
 

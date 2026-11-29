@@ -1160,14 +1160,14 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get shareJourney =>
-      'यात्रा गर्दा तपाईंका यात्राका चरणहरू हेर्न सक्नुहुन्छ';
+      'यात्रा गर्दा तपाईंका चरण र प्रत्यक्ष GPS स्थान हेर्न सक्नुहुन्छ';
 
   @override
   String get shareAlerts => 'तपाईंका सहयोग सूचनाहरू पाउन सक्नुहुन्छ';
 
   @override
   String shareNot(String name) {
-    return '$nameले तपाईंको पासवर्ड देख्न सक्नुहुन्न। तपाईंको ठ्याक्कै स्थान साझा गरिँदैन।';
+    return '$nameले तपाईंको पासवर्ड देख्न सक्नुहुन्न। तपाईंले साझा रोजेको यात्रामा मात्र स्थान साझा हुन्छ।';
   }
 
   @override
@@ -1544,11 +1544,11 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sharingExplain =>
-      'साझेदारी खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न।';
+      'साझेदारी खुला हुँदा, जोडिएका हेरचाहकर्ताले तपाईंको प्रत्यक्ष GPS स्थान, पुष्टि गरेको चरण, रोकिएको, ढिलो भएको, अन्त्य वा पुगेको जानकारी देख्न सक्छन्। स्थान रोक्न कुनै पनि बेला साझेदारी बन्द गर्नुहोस्।';
 
   @override
   String get sharingOnStatus =>
-      'साझेदारी खुला छ। हेरचाहकर्ताले तपाईंका यात्राका चरण देख्न सक्नुहुन्छ।';
+      'साझेदारी खुला छ। हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्न सक्छन्।';
 
   @override
   String get sharingOffStatus =>
@@ -1602,12 +1602,12 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String journeyConfirmedNote(String name) {
-    return '$nameले थिचेपछि चरणहरू चिन्ह लगाइन्छ। सार्थीले स्थान ट्र्याक गर्दैन।';
+    return '$nameले थिचेपछि मात्र चरण चिन्ह लगाइन्छ। GPS स्थानले चरण अगाडि बढाउँदैन।';
   }
 
   @override
   String get sharingBeforeStartOn =>
-      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले सार्थीमा तपाईंका यात्राका चरण देख्नुहुनेछ। यात्राका बेला तपाईं यसलाई बन्द गर्न सक्नुहुन्छ।';
+      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्नुहुनेछ। यात्राका बेला यसलाई बन्द गर्न सक्नुहुन्छ।';
 
   @override
   String get helpTitle => 'सहयोग यहाँ छ';
@@ -1835,7 +1835,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sharingDefaultExplain =>
-      'जोड्नाले कसैलाई तपाईंको हेरचाहकर्ता बनाउँछ। यो सेटिङले उहाँले तपाईंका यात्रा देख्ने कि नदेख्ने तय गर्छ। खुला हुँदा, जोडिएका हेरचाहकर्ताले सार्थीमा तपाईंले पुष्टि गरेको चरण, र तपाईंले रोक्दा, बस ढिलो भन्दा, अन्त्य गर्दा वा पुग्दा देख्न सक्नुहुन्छ। तपाईं कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्न। अभ्यास यात्रा कहिल्यै साझा हुँदैन।';
+      'जोड्नाले कसैलाई तपाईंको हेरचाहकर्ता बनाउँछ। यो सेटिङले नयाँ यात्राका पुष्टि चरण, यात्रा अवस्था र प्रत्यक्ष GPS स्थान साझा गर्ने कि नगर्ने तय गर्छ। यात्राका बेला कुनै पनि समय साझेदारी रोक्न सक्नुहुन्छ। अभ्यास यात्रा कहिल्यै साझा हुँदैन।';
 
   @override
   String get sharingDefaultOn =>
@@ -1999,4 +1999,52 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get cancelLinkRequestMessage =>
       'यात्रीले अब यो अनुरोध देख्नुहुने छैन। नयाँ कोड लिएर फेरि अनुरोध गर्न सक्नुहुन्छ।';
+
+  @override
+  String get liveLocationTitle => 'प्रत्यक्ष स्थान';
+
+  @override
+  String get trackingActive => 'प्रत्यक्ष ट्र्याकिङ जोडिएको छ';
+
+  @override
+  String get trackingStarting => 'प्रत्यक्ष ट्र्याकिङ जोडिँदै छ';
+
+  @override
+  String get trackingDisconnected => 'जडान टुट्यो। फेरि प्रयास हुँदै छ।';
+
+  @override
+  String get trackingUnavailable => 'GPS स्थान उपलब्ध छैन';
+
+  @override
+  String get trackingOff => 'प्रत्यक्ष स्थान साझेदारी बन्द छ';
+
+  @override
+  String get noLiveLocation => 'अहिलेसम्म GPS स्थान प्राप्त भएको छैन।';
+
+  @override
+  String get liveLocationStale =>
+      'यो स्थान पुरानो हो। यात्री अफलाइन हुन सक्नुहुन्छ।';
+
+  @override
+  String liveLocationUpdated(String time) {
+    return 'अन्तिम स्थान अपडेट: $time';
+  }
+
+  @override
+  String mapMarkerLabel(String name) {
+    return '$nameको पछिल्लो GPS स्थान';
+  }
+
+  @override
+  String get openStreetMapAttribution => 'OpenStreetMap योगदानकर्ता';
+
+  @override
+  String get trackingNotificationTitle => 'सार्थी यात्रा साझेदारी';
+
+  @override
+  String get trackingNotificationText =>
+      'तपाईंको प्रत्यक्ष स्थान जोडिएका हेरचाहकर्तासँग साझा हुँदै छ।';
+
+  @override
+  String get trackingNotificationChannel => 'यात्रा स्थान साझेदारी';
 }

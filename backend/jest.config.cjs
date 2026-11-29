@@ -5,6 +5,7 @@ module.exports = {
     '/auth\.acceptance\.test\.js$',
     '/features\.acceptance\.test\.js$',
     '/journeys\.acceptance\.test\.js$',
+    '/locations\.acceptance\.test\.js$',
   ],
   clearMocks: true,
   collectCoverageFrom: ['src/**/*.js', '!src/server.js'],
