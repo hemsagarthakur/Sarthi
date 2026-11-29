@@ -10,6 +10,7 @@ import '../../../models/linked_traveller.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/alert_service.dart';
+import '../../../services/alert_updates.dart';
 import '../../../services/journey_monitor_service.dart';
 import '../../../services/linked_traveller_service.dart';
 import '../../../services/traveller_selection.dart';
@@ -257,12 +258,19 @@ class _JourneyStatus extends StatefulWidget {
 class _JourneyStatusState extends State<_JourneyStatus> {
   Future<JourneySnapshot?>? _journey;
   Future<List<CaretakerAlert>>? _alerts;
+  int? _alertRevision;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _journey ??= _loadJourney();
-    _alerts ??= _loadAlerts();
+    final revision = context.watch<AlertUpdates>().revisionFor(
+      widget.traveller.id,
+    );
+    if (_alertRevision != revision) {
+      _alertRevision = revision;
+      _alerts = _loadAlerts();
+    }
   }
 
   Future<JourneySnapshot?> _loadJourney() {

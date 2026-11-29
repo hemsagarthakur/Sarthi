@@ -2936,6 +2936,12 @@ abstract class AppLocalizations {
   /// **'Your current step will be included.'**
   String get stepIncludedNote;
 
+  /// Explicit, time-limited contact consent for an assistance alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending lets linked caretakers use your saved mobile number to call you about this request for 24 hours. If you have no saved number, they cannot call.'**
+  String get alertContactConsentNote;
+
   /// Help request failed.
   ///
   /// In en, this message translates to:
@@ -3079,6 +3085,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{name} has no phone number in Sarthi, so they cannot be called from here.'**
   String callNoNumber(String name);
+
+  /// Honest call-screen state when alert-scoped contact lookup fails.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact information could not be checked. Please try again.'**
+  String get callContactUnavailable;
 
   /// Call screen in practice mode.
   ///

@@ -217,9 +217,12 @@ where state changes span multiple rows.
 7. **GPS:** location access additionally requires an unrevoked `live_location`
    consent interval, the journey to be `active` or `paused`, and the link to
    remain active. Account linking or progress sharing alone is insufficient.
-8. **Alerts:** the traveller creates journey alerts. Only a caretaker represented
-   by that alert's recipient row may acknowledge it. Acknowledgement does not
-   imply successful phone contact or emergency-service response.
+8. **Alerts:** the traveller creates journey alerts and appropriate standalone
+   assistance alerts. Only a caretaker represented by that alert's recipient
+   row, through a still-active link, may read or acknowledge it or use its
+   time-limited contact access. Realtime delivery requires a client
+   acknowledgement. Alert acknowledgement does not imply successful phone
+   contact or emergency-service response and never grants location access.
 9. **Unlinking and revocation:** revoke affected consent and live subscriptions
    in the same transaction as the state change. Socket authorization must be
    rechecked server-side; a previously joined room is not continuing authority.

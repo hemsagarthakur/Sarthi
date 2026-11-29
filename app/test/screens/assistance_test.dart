@@ -43,6 +43,7 @@ class ControlledAlerts extends MockAlertService {
     required String travellerId,
     required AlertKind kind,
     String? lastStep,
+    bool shareContact = false,
   }) async {
     raises++;
     await hold?.future;
@@ -51,6 +52,7 @@ class ControlledAlerts extends MockAlertService {
       travellerId: travellerId,
       kind: kind,
       lastStep: lastStep,
+      shareContact: shareContact,
     );
   }
 }
@@ -196,6 +198,14 @@ void main() {
     await tap(tester, 'help-button');
     await tap(tester, 'help-send');
     expect(find.text('Ask for help'), findsOneWidget);
+    expect(
+      find.text(
+        'Sending lets linked caretakers use your saved mobile number to call '
+        'you about this request for 24 hours. If you have no saved number, '
+        'they cannot call.',
+      ),
+      findsOneWidget,
+    );
     w.alerts.hold = Completer<void>();
     await tester.tap(find.byKey(const Key('assist-send')));
     await tester.pump();

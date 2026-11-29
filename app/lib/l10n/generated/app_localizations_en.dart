@@ -1682,6 +1682,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get stepIncludedNote => 'Your current step will be included.';
 
   @override
+  String get alertContactConsentNote =>
+      'Sending lets linked caretakers use your saved mobile number to call you about this request for 24 hours. If you have no saved number, they cannot call.';
+
+  @override
   String get helpSendFailed =>
       'The help request could not be sent. Please try again.';
 
@@ -1770,6 +1774,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String callNoNumber(String name) {
     return '$name has no phone number in Sarthi, so they cannot be called from here.';
   }
+
+  @override
+  String get callContactUnavailable =>
+      'Contact information could not be checked. Please try again.';
 
   @override
   String get practiceCallNote =>

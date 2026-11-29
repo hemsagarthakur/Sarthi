@@ -19,6 +19,7 @@
     "test:features": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.features.config.cjs --runInBand",
     "test:journeys": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.journeys.config.cjs --runInBand",
     "test:locations": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.locations.config.cjs --runInBand",
+    "test:alerts": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.alerts.config.cjs --runInBand",
     "test:auth:setup": "node scripts/setup-auth-test-database.js",
     "test:auth:revoke": "node scripts/setup-auth-test-database.js revoke",
     "test:db": "node scripts/verify-database.js",

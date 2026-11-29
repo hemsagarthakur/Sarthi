@@ -1069,3 +1069,25 @@ case-insensitive place handling elsewhere without changing stored user data.
 Effect on users: Valid routes attached to an existing home are shown despite
 capitalization or surrounding whitespace; genuine absence and service errors
 remain distinguishable.
+
+### D71 — Make assistance recipient-scoped and truthfully delivered
+Date: 29/11/2026
+Decision: Allow HELP, lost and cannot-find-destination alerts without a journey;
+keep delay and missed-stop journey-bound. Snapshot all active links as alert
+recipients, deduplicate by Traveller UUID plus a 30-second same-context retry
+window, and mark realtime delivery only after an authorized socket client
+acknowledges the event. Grant each recipient alert-scoped contact-number access
+for 24 hours only when the request carries explicit `shareContact` after the
+Traveller sees the consent notice and submits; recheck the active link and
+recipient on every access. The bus-delay shortcut grants none. Do not alter
+journey or location consent.
+Options considered: requiring a journey for every HELP request, treating an
+active link as permanent contact consent, marking alerts delivered on insert,
+or automatically enabling location sharing.
+Reason: Assistance must work before or outside travel while delivery, contact
+privacy and location permission remain separate facts. Durable recipient rows
+support offline history without making a false realtime claim.
+Effect on users: Linked Caretakers can receive and acknowledge real in-app
+alerts and, for a limited period, open the existing dialler. Sarthi still does
+not contact emergency services, guarantee a response or claim a call was
+answered.

@@ -1,5 +1,4 @@
 import '../models/account_link.dart';
-import '../models/caretaker_alert.dart';
 import '../models/journey_snapshot.dart';
 import '../models/linked_caretaker.dart';
 import '../models/linked_traveller.dart';
@@ -8,7 +7,6 @@ import '../models/signed_in_account.dart';
 import '../models/travel_route.dart';
 import '../models/trip_record.dart';
 import 'account_link_service.dart';
-import 'alert_service.dart';
 import 'caretaker_link_service.dart';
 import 'journey_monitor_service.dart';
 import 'linked_traveller_service.dart';
@@ -207,29 +205,6 @@ class BackendUnavailableJourneys implements JourneyMonitorService {
   @override
   Future<void> withdraw(String travellerId) =>
       Future.error(const JourneyUnavailableException());
-}
-
-class BackendUnavailableAlerts implements AlertService {
-  const BackendUnavailableAlerts();
-
-  @override
-  Future<List<CaretakerAlert>> alerts({
-    required String caretakerId,
-    required String travellerId,
-  }) => Future.error(const AlertsUnavailableException());
-
-  @override
-  Future<AlertAckResult> acknowledge({
-    required String caretakerId,
-    required String alertId,
-  }) async => const AlertAckUnavailable();
-
-  @override
-  Future<CaretakerAlert> raise({
-    required String travellerId,
-    required AlertKind kind,
-    String? lastStep,
-  }) => Future.error(const AlertsUnavailableException());
 }
 
 class BackendUnavailableRoutes implements RouteService {

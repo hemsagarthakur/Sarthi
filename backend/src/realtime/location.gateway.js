@@ -1,7 +1,10 @@
 const { Server } = require('socket.io');
 const authRepository = require('../repositories/auth.repository');
+const alertService = require('../services/alert.service');
 const locationService = require('../services/location.service');
 const { verifyAccessToken } = require('../services/token.service');
+
+let activeServer;
 
 function authenticate(socket, next) {
   Promise.resolve().then(async () => {
@@ -62,13 +65,62 @@ async function revalidateSubscriptions(io) {
       socket.disconnect(true);
       return;
     }
-    if (socket.data.auth?.role !== 'caretaker' || !socket.data.travellerId) return;
-    const scope = await locationService.authorized(socket.data.auth, socket.data.travellerId);
-    if (!scope) {
-      socket.data.travellerId = null;
-      socket.emit('location:revoked');
+    if (socket.data.auth?.role !== 'caretaker') return;
+    if (socket.data.travellerId) {
+      const scope = await locationService.authorized(
+        socket.data.auth,
+        socket.data.travellerId,
+      );
+      if (!scope) {
+        socket.data.travellerId = null;
+        socket.emit('location:revoked');
+      }
+    }
+    const alertTravellers = socket.data.alertTravellers;
+    if (!(alertTravellers instanceof Set)) return;
+    for (const travellerId of [...alertTravellers]) {
+      if (!await alertService.authorizeSubscription(socket.data.auth, travellerId)) {
+        alertTravellers.delete(travellerId);
+        socket.emit('alerts:revoked', { travellerId });
+      }
     }
   }));
+}
+
+async function deliverToSocket(socket, alert, recipient) {
+  return new Promise((resolve) => {
+    socket.timeout(1500).emit('alert:new', alert, async (error, result) => {
+      if (!error && result?.success === true) {
+        try {
+          await alertService.markNotified(alert.id, recipient.link_id);
+          resolve(true);
+          return;
+        } catch {}
+      }
+      resolve(false);
+    });
+  });
+}
+
+async function deliverAlert(alert) {
+  const io = activeServer;
+  if (!io) return false;
+  const sockets = await io.fetchSockets();
+  const results = await Promise.all(sockets.map(async (socket) => {
+    if (!await sessionIsActive(socket) || socket.data.auth?.role !== 'caretaker') {
+      return false;
+    }
+    if (!socket.data.alertTravellers?.has(alert.travellerId)) return false;
+    const recipient = await alertService.authorizedRecipient(
+      alert.id,
+      socket.data.auth.userId,
+    );
+    if (!recipient || String(recipient.traveller_id) !== alert.travellerId) {
+      return false;
+    }
+    return deliverToSocket(socket, alert, recipient);
+  }));
+  return results.some(Boolean);
 }
 
 function attachRealtime(httpServer, corsOrigins = []) {
@@ -83,6 +135,21 @@ function attachRealtime(httpServer, corsOrigins = []) {
   authorizationTimer.unref();
   io.engine.once('close', () => clearInterval(authorizationTimer));
   io.on('connection', (socket) => {
+    socket.data.alertTravellers = new Set();
+    socket.on('alerts:subscribe', async (value, acknowledge = () => {}) => {
+      try {
+        if (!await sessionIsActive(socket)) throw new Error('unauthorized');
+        const travellerId = value?.travellerId;
+        if (typeof travellerId !== 'string' || !/^[1-9]\d*$/.test(travellerId) ||
+            !await alertService.authorizeSubscription(socket.data.auth, travellerId)) {
+          throw new Error('forbidden');
+        }
+        socket.data.alertTravellers.add(travellerId);
+        acknowledge({ success: true });
+      } catch {
+        acknowledge({ success: false, code: 'ALERT_ACCESS_FORBIDDEN' });
+      }
+    });
     socket.on('location:subscribe', async (value, acknowledge = () => {}) => {
       try {
         if (!await sessionIsActive(socket)) throw new Error('unauthorized');
@@ -106,7 +173,11 @@ function attachRealtime(httpServer, corsOrigins = []) {
       } catch { acknowledge({ success: false, code: 'LOCATION_UPDATE_REJECTED' }); }
     });
   });
+  activeServer = io;
+  io.engine.once('close', () => {
+    if (activeServer === io) activeServer = null;
+  });
   return io;
 }
 
-module.exports = { attachRealtime };
+module.exports = { attachRealtime, deliverAlert };

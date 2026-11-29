@@ -87,4 +87,5 @@ not evidence of a verified stop, road, bus route, schedule, or service.
 7. End or complete the journey in the Traveller app. Confirm the Caretaker no
    longer receives a live location, then run the cleanup command.
 
-Phase 9 alerts remain unavailable by design and are not part of this fixture.
+Alerts were unavailable at the Phase 8.3 fixture checkpoint. Phase 9 is now
+implemented separately; this fixture still creates or modifies no alert data.

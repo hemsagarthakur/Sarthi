@@ -177,6 +177,13 @@ class _AssistScreenState extends State<AssistScreen> {
                   message: l10n.helpNoCaretaker,
                 ),
               ],
+              if (canSend && !practice) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(
+                  key: const Key('alert-contact-consent'),
+                  message: l10n.alertContactConsentNote,
+                ),
+              ],
               if (canSend && journey.inProgress && !practice) ...[
                 const SizedBox(height: AppSpacing.medium),
                 if (journey.sharing)

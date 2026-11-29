@@ -680,3 +680,13 @@ case-insensitive fixture reuse rule. Focused service and J01 regressions cover
 and all six bilingual steps. Genuine missing origins, empty route responses and
 API failures retain their prior honest empty or retryable behavior. No backend,
 database, fixture, dependency, GPS, unrelated UI or Phase 9 behavior changed.
+Phase 9 was completed on 29/11/2026. Existing assistance and Caretaker alert
+screens now use authenticated REST and Socket.IO services for all five alert
+types. Migrations 019–020 allow appropriate standalone assistance, enforce
+per-Traveller idempotency, and record recipient-scoped 24-hour contact access.
+Active-link and recipient authorization are rechecked for history, realtime
+delivery, acknowledgement and contact retrieval. Delivery is marked notified
+only after a client event acknowledgement; alert acknowledgement does not imply
+resolution, phone contact or emergency response. Alert creation does not alter
+journey/location consent. Focused backend and Flutter tests plus an isolated
+Flutter–Express–Socket.IO–MySQL gate passed. Phase 10 was not started.

@@ -2415,6 +2415,10 @@
   "@stepIncludedNote": {
     "description": "Sharing on: the step goes with the request."
   },
+  "alertContactConsentNote": "Sending lets linked caretakers use your saved mobile number to call you about this request for 24 hours. If you have no saved number, they cannot call.",
+  "@alertContactConsentNote": {
+    "description": "Explicit, time-limited contact consent for an assistance alert."
+  },
   "helpSendFailed": "The help request could not be sent. Please try again.",
   "@helpSendFailed": {
     "description": "Help request failed."
@@ -2545,6 +2549,10 @@
         "type": "String"
       }
     }
+  },
+  "callContactUnavailable": "Contact information could not be checked. Please try again.",
+  "@callContactUnavailable": {
+    "description": "Honest call-screen state when alert-scoped contact lookup fails."
   },
   "practiceCallNote": "Practice: no call is made and the phone app does not open.",
   "@practiceCallNote": {

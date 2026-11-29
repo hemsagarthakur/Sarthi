@@ -14,14 +14,18 @@ and read-only discovery of approved active route versions, now verified and
 connected to Flutter backend mode.
 Phase 7 adds transactional journey progress, ordered bilingual instructions,
 per-journey sharing consent and authorized history, connected to Flutter.
+Phase 8 adds authenticated Socket.IO location tracking with explicit consent.
+Phase 9 adds persisted assistance alerts, recipient-scoped realtime delivery,
+acknowledgement/history and time-limited contact access, connected to Flutter.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
 controllers, services, repositories, responses, errors, ownership, pagination,
 transactions, privacy and Phase 4 authentication prerequisites. It documents
 the conventions followed by the implemented authentication, linking and
-destination/route and journey features. GPS and realtime execution remain
-future work. See [JOURNEY_API.md](JOURNEY_API.md) for the Phase 7 contract.
+destination/route, journey, location and alert features. Offline behavior and
+external notification delivery remain future work. See
+[ALERT_API.md](ALERT_API.md) for the Phase 9 contract.
 
 ## Requirements and conventions
 
@@ -166,10 +170,10 @@ npm run migrate:verify
 `migrate:status` is read-only and stops on unknown tables, unknown/duplicate
 migration records, checksum changes, missing tracked tables, untracked partial
 tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
-the `_schema_migrations` ledger when the database is empty, and applies the 17
+the `_schema_migrations` ledger when the database is empty, and applies the 20
 ordered files in `database/migrations/`. Re-running it skips all recorded
 versions. The runner now supports ordered `ALTER TABLE` migrations and more
-than one migration per target table. `migrate:verify` requires all 17 versions,
+than one migration per target table. `migrate:verify` requires all 20 versions,
 verifies file and current live-schema checksums, inspects structural counts and
 checks that `sarthi_app@127.0.0.1` still has only DML privileges. Existing
 application data is permitted; use `seed:verify` separately for the expected
@@ -195,7 +199,7 @@ npm run seed:verify
 
 Both commands load only ignored `backend/.env` and therefore must authenticate
 as `sarthi_app` against `sarthi`. They refuse non-development environments and
-require the exact 17-file migration ledger. `seed` inserts the fixture in one
+require the exact 20-file migration ledger. `seed` inserts the fixture in one
 transaction; `seed:verify` performs the same stable-key and field checks without
 inserting. A normal rerun reports 47 existing and zero inserted records.
 
@@ -459,6 +463,23 @@ npm run test:auth:revoke
 The Flutter actual-HTTP gate is `app/test/journey_live_integration_test.dart`.
 No Phase 7 fixture is inserted into the development database.
 
+## Safety assistance and alert API
+
+Phase 9 implements `/api/alerts` creation/history, recipient acknowledgement,
+alert-scoped contact retrieval and authenticated Socket.IO delivery. The five
+types, standalone journey rules, idempotency, authorization, delivery evidence
+and privacy boundaries are in [ALERT_API.md](ALERT_API.md). Its isolated gate is:
+
+```bash
+npm run test:auth:setup
+npm run test:alerts
+npm run test:auth:revoke
+```
+
+The actual Flutter REST/Socket.IO gate is
+`app/test/alerts_live_integration_test.dart`. It uses isolated accounts in the
+test schema and never changes development accounts, routes or location consent.
+
 ## API response and error convention
 
 Successful responses use `{ "success": true, "message": "..." }` plus only
@@ -471,7 +492,8 @@ statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md); profile and
 linking codes are defined in [PROFILE_LINKING_API.md](PROFILE_LINKING_API.md);
 destination and route codes are defined in
 [DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md), and journey codes and
-transitions are defined in [JOURNEY_API.md](JOURNEY_API.md). Handlers can
+transitions are defined in [JOURNEY_API.md](JOURNEY_API.md); assistance alert
+contracts are defined in [ALERT_API.md](ALERT_API.md). Handlers can
 throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
 arguments normalize to a generic 500. Unexpected exceptions never send their
 message or stack to the client. The server logs only a generic marker for

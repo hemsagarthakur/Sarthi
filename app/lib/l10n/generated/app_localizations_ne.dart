@@ -1687,6 +1687,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String get stepIncludedNote => 'तपाईंको अहिलेको चरण पनि समावेश हुनेछ।';
 
   @override
+  String get alertContactConsentNote =>
+      'यो अनुरोध पठाउँदा जोडिएका हेरचाहकर्ताले यसबारे तपाईंलाई फोन गर्न २४ घण्टासम्म तपाईंको सुरक्षित मोबाइल नम्बर प्रयोग गर्न सक्छन्। मोबाइल नम्बर सुरक्षित छैन भने उनीहरूले फोन गर्न सक्दैनन्।';
+
+  @override
   String get helpSendFailed =>
       'सहयोग अनुरोध पठाउन सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
 
@@ -1775,6 +1779,10 @@ class AppLocalizationsNe extends AppLocalizations {
   String callNoNumber(String name) {
     return '$nameको फोन नम्बर सार्थीमा छैन, त्यसैले यहाँबाट फोन गर्न सकिँदैन।';
   }
+
+  @override
+  String get callContactUnavailable =>
+      'सम्पर्क जानकारी जाँच गर्न सकिएन। कृपया फेरि प्रयास गर्नुहोस्।';
 
   @override
   String get practiceCallNote => 'अभ्यास: फोन गरिँदैन र फोन एप खुल्दैन।';

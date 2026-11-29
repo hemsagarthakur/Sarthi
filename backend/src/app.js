@@ -1,6 +1,7 @@
 const express = require('express');
 const { applySecurity } = require('./middleware/security.middleware');
 const authRoutes = require('./routes/auth.routes');
+const alertRoutes = require('./routes/alert.routes');
 const destinationRouteRoutes = require('./routes/destination-route.routes');
 const profileLinkingRoutes = require('./routes/profile-linking.routes');
 const healthRoutes = require('./routes/health.routes');
@@ -15,6 +16,7 @@ const app = express();
 applySecurity(app);
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/auth', authRoutes);
+app.use('/api', alertRoutes);
 app.use('/api', profileLinkingRoutes);
 app.use('/api', destinationRouteRoutes);
 app.use('/api', journeyRoutes);

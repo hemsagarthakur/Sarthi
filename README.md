@@ -91,9 +91,14 @@ result. Phase 8.2 verifies Flutter 3.50.1/Dart 3.14.0 with AGP 9.1.1,
 Gradle 9.3.1 and the development Android APK. Phase 8.3 adds an isolated,
 reversible fictional route fixture for the existing linked emulator accounts;
 its real route-discovery and journey-start API checks passed. The local
+Phase 9 implementation now connects HELP and all five assistance types to
+persisted, recipient-scoped alerts, authenticated Socket.IO delivery,
+Caretaker history/acknowledgement and time-limited contact access. It supports
+appropriate assistance outside a journey without changing location consent.
+The local
 `sarthi` database contains the 13 approved
 essential tables, the authentication refresh-session, targeted place-request
-and latest-location tables, its 18-entry
+and latest-location tables, its 20-entry
 migration ledger and 47
 clearly namespaced fictional demonstration records. The four demonstration
 routes are inactive drafts and are not verified live transport information.
@@ -167,7 +172,7 @@ The detailed phase scope and verification gates are in
 | 8 | GPS and real-time caretaker monitoring | Completed (29/11/2026; two-device manual verification pending) |
 | 8.1 | Integration bug fix: independent C06 journey and alert status | Completed (29/11/2026) |
 | 8.2 | Environment verification and stabilization | Completed (29/11/2026) |
-| 9 | Safety and emergency assistance | Pending |
+| 9 | Safety and emergency assistance | Completed (29/11/2026) |
 | 10 | Accessibility and offline functionality | Pending |
 | 11 | Integration and comprehensive testing | Pending |
 | 12 | Deployment and APK generation | Pending |
@@ -910,8 +915,9 @@ still pending and must not be claimed as completed evidence.
 ### Phase 8.1 integration bug fix (29/11/2026)
 
 C06 now loads, renders and retries journey status and alert status independently.
-A valid journey response, including no active journey, remains visible when the
-Phase 9 alert service is unavailable. Alert unavailability is stated explicitly
+A valid journey response, including no active journey, remained visible when
+the Phase 9 alert service was unavailable at that checkpoint. Alert
+unavailability is stated explicitly
 in English and Nepali and is never represented as an empty alert list. Focused
 C06 accessibility/responsive tests and all 580 non-live Flutter tests passed.
 Flutter 3.50.1 analysis reported no errors or warnings, but its new project-wide
@@ -950,6 +956,26 @@ therefore use the same authenticated route request. Focused adapter and J01
 regressions confirm that the Phase 8.3 route is discovered, its six bilingual
 steps are parsed, and `Easiest · 8 min` is displayed, while genuine empty
 results and API failures keep their existing empty and retryable states.
+
+### Phase 9 safety assistance and realtime alerts (29/11/2026)
+
+Traveller HELP, lost, bus-delay, missed-stop and cannot-find-destination flows
+now create real MySQL alerts for active linked Caretakers. HELP, lost and
+cannot-find requests work without an active journey; journey-specific types
+retain their journey requirement. UUID and short retry deduplication prevent
+repeat inserts. C06 and the Caretaker alert screens load real REST history and
+refresh on authorized Socket.IO events; acknowledgement is recipient-specific.
+
+Alert creation never grants location access. Assistance screens tell the
+Traveller before submission that the request permits its authorized recipients
+to retrieve the account contact number for 24 hours; every lookup rechecks
+recipient ownership and the active link. The bus-delay shortcut does not show
+that notice and therefore grants no contact access.
+Calling opens the existing phone dialler and never claims an answer or emergency
+service contact. Offline recipients retain a pending alert for later REST
+history; only an acknowledged socket event is marked notified. The API and
+safety boundaries are documented in
+[`backend/ALERT_API.md`](backend/ALERT_API.md).
 
 ## Local backend-connected Android development
 

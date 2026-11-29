@@ -24,6 +24,8 @@ import 'routes/app_router.dart';
 import 'routes/help_launcher.dart';
 import 'routes/speech_route_observer.dart';
 import 'services/alert_service.dart';
+import 'services/alert_updates.dart';
+import 'services/api_alert_service.dart';
 import 'services/api_client.dart';
 import 'services/api_auth_service.dart';
 import 'services/api_account_link_service.dart';
@@ -37,7 +39,6 @@ import 'services/account_profile_service.dart';
 import 'services/auth_service.dart';
 import 'services/account_link_service.dart';
 import 'services/backend_session_service.dart';
-import 'services/backend_unavailable_services.dart';
 import 'services/call_service.dart';
 import 'services/caretaker_link_service.dart';
 import 'services/flutter_tts_speech_service.dart';
@@ -179,8 +180,14 @@ class _SarthiAppState extends State<SarthiApp> {
   late final AlertService _alertService = _service(
     widget.alertService,
     () => MockAlertService(links: _links),
-    BackendUnavailableAlerts.new,
+    () => ApiAlertService(
+      _apiClient,
+      _config,
+      () => _appState.languageCode,
+      _alertUpdates,
+    ),
   );
+  late final AlertUpdates _alertUpdates = AlertUpdates();
   late final RouteService _routeService = _service(
     widget.routeService,
     MockRouteService.new,
@@ -290,6 +297,10 @@ class _SarthiAppState extends State<SarthiApp> {
     _speech.dispose();
     _journey.dispose();
     _liveLocations.dispose();
+    if (_alertService case final ApiAlertService service) {
+      service.dispose();
+    }
+    _alertUpdates.dispose();
     _session.dispose();
     _apiClient.dispose();
     _appState.dispose();
@@ -338,6 +349,7 @@ class _SarthiAppState extends State<SarthiApp> {
           value: _liveLocations,
         ),
         Provider<AlertService>.value(value: _alertService),
+        ChangeNotifierProvider<AlertUpdates>.value(value: _alertUpdates),
         Provider<RouteService>.value(value: _routeService),
         ChangeNotifierProvider<SessionState>.value(value: _session),
         ChangeNotifierProvider<JourneyState>.value(value: _journey),
