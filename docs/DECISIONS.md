@@ -1032,3 +1032,23 @@ UI imports, localization delegates and plugin build logic and exceed an
 environment stabilization checkpoint.
 Effect on users: Android development remains reproducible on the new SDK with
 no application behavior change; future toolchain migrations remain visible.
+
+### D69 — Isolate emulator journey data behind a guarded fixture
+Date: 29/11/2026
+Decision: Prepare the Phase 8.3 test journey only through an explicit
+development command targeting an existing linked Traveller. Reuse one exact
+active `home` without editing it; namespace every created place/route, label
+the route as fictional emulator data, and expose it through the existing
+verified-route contract solely so normal app flows can exercise it. Cleanup
+retires the route and deactivates only marker-owned places instead of deleting
+rows that a manual journey may reference.
+Options considered: editing the Phase 2.3 demonstration routes, adding a
+migration or permanent test account, manually inserting SQL, using genuine
+transport data, or deleting fixture history on cleanup.
+Reason: A repeatable manual path needs the production-shaped authorization and
+journey rules, while account links, historical integrity and genuine transport
+claims must remain untouched. Exact environment/database guards and provenance
+make accidental use outside local development fail visibly.
+Effect on users: Existing emulator accounts can test discovery, bilingual
+navigation, sharing and simulated GPS without registration or relinking. The
+fixture makes no claim about a real stop, road, vehicle, schedule or service.

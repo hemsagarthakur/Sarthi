@@ -207,6 +207,25 @@ transport information. No journey, consent, alert or GPS location data is
 seeded. The runner never updates, deletes or resets existing data; a matching
 stable key with different fields fails and rolls the transaction back.
 
+## Controlled emulator journey fixture
+
+Phase 8.3 provides a separate, development-only route for manual two-emulator
+journey and GPS checks. It targets an existing linked Traveller rather than
+creating accounts or changing relationships:
+
+```bash
+npm run fixture:journey -- setup --traveller-id <traveller-id>
+npm run fixture:journey -- verify --traveller-id <traveller-id>
+npm run fixture:journey -- cleanup --traveller-id <traveller-id>
+```
+
+The command is restricted to `NODE_ENV=development`, database `sarthi`, and
+the `sarthi_app` account. The fixture is visibly fictional, setup and cleanup
+are repeat-safe, and API verification removes its temporary journey and auth
+sessions. Full safety rules, route details, emulator coordinates and the
+manual sequence are in
+[`../docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md`](../docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md).
+
 ## Database access boundary
 
 `src/database/index.js` exports `executeQuery`, `withDatabaseConnection`,

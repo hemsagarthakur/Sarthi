@@ -663,3 +663,13 @@ offline resolution reproduced the SDK-driven lockfile and the development APK
 built for compile/target SDK 36. Existing Phase 8.1 full-test results were
 reused. Material, built-in Kotlin and future Flutter minimum-version warnings
 are documented as separate compatibility work rather than hidden or expanded.
+Phase 8.3 was completed on 29/11/2026. A guarded development-only fixture now
+creates one visibly fictional verified route for an existing active linked
+Traveller, reusing an unambiguous `home` place without editing it. Setup and
+soft cleanup are idempotent and refuse non-development/database/account
+targets; cleanup never removes historical journeys. Actual authenticated
+Traveller/Caretaker route discovery, six exact bilingual steps, journey start,
+shared Caretaker read and journey ending passed through Express and local
+MySQL. Verification removed only its temporary journey and sessions, and the
+fixture remains ready for two-emulator GPS testing. No schema, GPS, application
+feature, dependency, production route or Phase 9 behavior changed.

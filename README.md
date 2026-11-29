@@ -88,7 +88,10 @@ and actual Flutter–Express–Socket.IO–MySQL gates passed; physical two-devi
 tracking remains pending. Phase 8.1 independently loads C06 journey and alert
 status, so the pending alerts backend cannot hide a valid journey or no-journey
 result. Phase 8.2 verifies Flutter 3.50.1/Dart 3.14.0 with AGP 9.1.1,
-Gradle 9.3.1 and the development Android APK. The local `sarthi` database contains the 13 approved
+Gradle 9.3.1 and the development Android APK. Phase 8.3 adds an isolated,
+reversible fictional route fixture for the existing linked emulator accounts;
+its real route-discovery and journey-start API checks passed. The local
+`sarthi` database contains the 13 approved
 essential tables, the authentication refresh-session, targeted place-request
 and latest-location tables, its 18-entry
 migration ledger and 47
@@ -925,6 +928,19 @@ with compile/target SDK 36 and minimum SDK 24. Direct dependencies did not
 change. The full evidence, analyzer assessment and forward-compatibility
 warnings are in
 [`docs/integration/ENVIRONMENT_VERIFICATION.md`](docs/integration/ENVIRONMENT_VERIFICATION.md).
+
+### Phase 8.3 controlled test route preparation (29/11/2026)
+
+The development database can now prepare one clearly labelled fictional route
+for an existing linked Traveller/Caretaker pair without creating users,
+changing links, or touching genuine route data. Guarded setup, actual Express
+API verification and soft cleanup are repeat-safe. Traveller and Caretaker
+route discovery, six exact English/Nepali steps, journey initiation, consented
+Caretaker visibility and journey ending passed against local MySQL; temporary
+verification journeys and auth sessions were removed. A fresh selectable
+fixture remains in the local development database. Physical two-emulator
+GPS/background testing remains manual. Commands and coordinates are in
+[`docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md`](docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md).
 
 ## Local backend-connected Android development
 
