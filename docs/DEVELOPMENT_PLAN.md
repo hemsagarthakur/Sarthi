@@ -54,6 +54,7 @@ reference, not evidence that a feature works.
 | 7 — Step-by-step journey navigation | Present one instruction per screen, audio, progress and completion. | Real-device journey walkthrough and accessibility checks pass. |
 | 8 — GPS and real-time caretaker monitoring | Add location permissions, map views and Socket.IO progress updates. | Consent, connection loss and location update paths tested on a real device. |
 | 8.1 — Integration bug fix | Decouple C06 journey status from the pending alert service. | Journey/null and alert loading, errors and retries are independently rendered and regression tested in both languages. |
+| 8.2 — Environment verification and stabilization | Verify the replaced Flutter/Dart SDK, AGP patch, dependency resolution and Android build without feature or dependency expansion. | Tool versions and warnings are documented; dependency resolution is reproducible; the development APK builds. |
 | 9 — Safety and emergency assistance | Add help contact, alerts and safe fallback flows. | Help actions, confirmation and failure states tested without misleading success messages. |
 | 10 — Accessibility and offline functionality | Polish English/Nepali, text scaling, semantics, audio and SQLite fallback. | Accessibility review and offline/reconnect scenarios pass on a real device. |
 | 11 — Integration and comprehensive testing | Run frontend, backend, database and end-to-end checks together. | Automated checks pass and observed defects are resolved or documented. |
@@ -656,3 +657,9 @@ retry states without converting unavailability into an empty alert list.
 Focused and full Flutter tests passed. Flutter 3.50.1 analysis has no errors or
 warnings but reports 148 project-wide Material deprecation infos introduced by
 the local SDK replacement; resolving that toolchain migration is outside 8.1.
+Phase 8.2 was completed on 29/11/2026. Flutter 3.50.1/Dart 3.14.0, AGP 9.1.1,
+Gradle 9.3.1, Android SDK/Build Tools 36, NDK 28.2 and Java 25 were inspected;
+offline resolution reproduced the SDK-driven lockfile and the development APK
+built for compile/target SDK 36. Existing Phase 8.1 full-test results were
+reused. Material, built-in Kotlin and future Flutter minimum-version warnings
+are documented as separate compatibility work rather than hidden or expanded.

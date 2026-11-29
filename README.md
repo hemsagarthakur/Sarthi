@@ -87,7 +87,8 @@ updates and an authorized caretaker OpenStreetMap view. Its isolated realtime
 and actual Flutter–Express–Socket.IO–MySQL gates passed; physical two-device
 tracking remains pending. Phase 8.1 independently loads C06 journey and alert
 status, so the pending alerts backend cannot hide a valid journey or no-journey
-result. The local `sarthi` database contains the 13 approved
+result. Phase 8.2 verifies Flutter 3.50.1/Dart 3.14.0 with AGP 9.1.1,
+Gradle 9.3.1 and the development Android APK. The local `sarthi` database contains the 13 approved
 essential tables, the authentication refresh-session, targeted place-request
 and latest-location tables, its 18-entry
 migration ledger and 47
@@ -162,6 +163,7 @@ The detailed phase scope and verification gates are in
 | 7 | Step-by-step journey navigation | Completed (28/11/2026) |
 | 8 | GPS and real-time caretaker monitoring | Completed (29/11/2026; two-device manual verification pending) |
 | 8.1 | Integration bug fix: independent C06 journey and alert status | Completed (29/11/2026) |
+| 8.2 | Environment verification and stabilization | Completed (29/11/2026) |
 | 9 | Safety and emergency assistance | Pending |
 | 10 | Accessibility and offline functionality | Pending |
 | 11 | Integration and comprehensive testing | Pending |
@@ -913,13 +915,29 @@ Flutter 3.50.1 analysis reported no errors or warnings, but its new project-wide
 Material deprecation rule produced 148 pre-existing info diagnostics; the
 separate SDK/toolchain follow-up remains outside this integration fix.
 
+### Phase 8.2 environment verification (29/11/2026)
+
+The local Android environment is verified with Flutter 3.50.1, Dart 3.14.0,
+AGP 9.1.1, Gradle 9.3.1, Android Build Tools 36.0.0, NDK 28.2.13676358 and
+Java 25 while compiling application bytecode for Java 17. Offline dependency
+resolution reproduces the SDK-driven lockfile, and the development APK builds
+with compile/target SDK 36 and minimum SDK 24. Direct dependencies did not
+change. The full evidence, analyzer assessment and forward-compatibility
+warnings are in
+[`docs/integration/ENVIRONMENT_VERIFICATION.md`](docs/integration/ENVIRONMENT_VERIFICATION.md).
+
 ## Local backend-connected Android development
 
-Prerequisites are Flutter 3.47+, Node 24+, local MySQL, the ignored credential
+Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,
+Node 24+, local MySQL, the ignored credential
 files described in `backend/README.md` and an Android phone with USB debugging.
-From the repository root:
+Put the repository-compatible SDKs first on `PATH` in each terminal. From the
+repository root:
 
 ```bash
+export SARTHI_FLUTTER="${HOME}/development/flutter"
+export SARTHI_ANDROID="${HOME}/Library/Android/sdk"
+export PATH="${SARTHI_FLUTTER}/bin:${SARTHI_ANDROID}/platform-tools:${PATH}"
 brew services start mysql
 cd backend
 npm ci
@@ -930,6 +948,9 @@ npm start
 In a second terminal:
 
 ```bash
+export SARTHI_FLUTTER="${HOME}/development/flutter"
+export SARTHI_ANDROID="${HOME}/Library/Android/sdk"
+export PATH="${SARTHI_FLUTTER}/bin:${SARTHI_ANDROID}/platform-tools:${PATH}"
 curl --fail http://localhost:3000/api/health
 curl --fail http://localhost:3000/api/ready
 adb devices

@@ -1015,3 +1015,20 @@ journey monitoring is already implemented and must not be masked by that later
 dependency. An empty list would make an unsupported capability look successful.
 Effect on users: Caretakers can see truthful journey state on C06 and separately
 understand and retry alert loading without a misleading no-alerts claim.
+
+### D68 — Stabilize the replaced SDK without broad migration
+Date: 29/11/2026
+Decision: Accept AGP 9.1.1 with its exact Gradle 9.3.1 baseline and commit the
+Flutter 3.50.1-produced transitive lockfile. Keep direct dependencies, Gradle,
+application features and schema unchanged. Record the 148 Material deprecation
+infos and legacy-Kotlin warnings, but defer both broad migrations to separately
+reviewed work rather than suppressing or automatically rewriting the project.
+Options considered: reverting the SDK-generated lockfile, keeping AGP 9.1.0,
+upgrading Gradle/AGP/Kotlin and plugins further, globally ignoring analyzer
+infos, or immediately applying the Material standalone-package migration.
+Reason: Offline resolution, official compatibility matrices and a real debug
+APK build confirm the current patch set. The alternative migrations affect most
+UI imports, localization delegates and plugin build logic and exceed an
+environment stabilization checkpoint.
+Effect on users: Android development remains reproducible on the new SDK with
+no application behavior change; future toolchain migrations remain visible.

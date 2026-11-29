@@ -7,23 +7,36 @@ CIS099-2 Mobile Application Development · University of Bedfordshire (PCPS Coll
 
 ## Requirements
 
-- Flutter 3.47 or newer
+- Verified: Flutter 3.50.1 / Dart 3.14.0 at `~/development/flutter`
+- AGP 9.1.1 / Gradle 9.3.1 / Android Build Tools 36.0.0
 - A real Android or iOS phone with developer mode / USB debugging on
 
 ## Run
 
 ```bash
+export SARTHI_FLUTTER="${HOME}/development/flutter"
+export SARTHI_ANDROID="${HOME}/Library/Android/sdk"
+export PATH="${SARTHI_FLUTTER}/bin:${SARTHI_ANDROID}/platform-tools:${PATH}"
 flutter pub get
 flutter devices
-flutter run
+adb -s <device-id> reverse tcp:3000 tcp:3000
+flutter run -d <device-id> \
+  --dart-define=SARTHI_MODE=development \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
 ```
 
 ## Check
 
 ```bash
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
 ```
+
+Flutter 3.50.1 currently reports 148 project-wide Material migration info
+diagnostics but no warnings or errors. Use `flutter analyze --no-fatal-infos`
+for the verified pre-migration gate; do not suppress or bulk-refactor them
+without the separate `material_ui` migration review. See the root
+environment-verification record for details.
 
 ## Phase 3 frontend development
 
