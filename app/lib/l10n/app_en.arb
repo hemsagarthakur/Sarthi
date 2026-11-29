@@ -2824,5 +2824,13 @@
   "openStreetMapAttribution": "OpenStreetMap contributors",
   "trackingNotificationTitle": "SARTHI journey sharing",
   "trackingNotificationText": "Your live location is shared with linked caretakers.",
-  "trackingNotificationChannel": "Journey location sharing"
+  "trackingNotificationChannel": "Journey location sharing",
+  "journeySyncOnline": "Online. Your journey progress is saved.",
+  "journeySyncOffline": "You are offline. You can keep following the saved steps. Progress will send later, but HELP alerts and live location cannot reach your caretakers now.",
+  "journeySyncing": "Back online. Sending your saved journey progress in order.",
+  "journeySyncFailed": "Your progress is safe on this phone, but it could not be sent. Try again when the connection is ready.",
+  "journeySyncConflict": "Your progress is safe on this phone, but it does not match the journey on the server. Do not start another trip; try again or ask a trusted person for help.",
+  "journeySyncSessionExpired": "Your progress is safe on this phone, but your session ended. Sign in again before it can be sent.",
+  "retrySyncAction": "Try sending progress again",
+  "offlineHelpUnavailable": "You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available."
 }

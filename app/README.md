@@ -587,6 +587,8 @@ implementing them. `assets/data/` can be added when route data is needed.
 | shared_preferences | 2.5.6 | Non-sensitive preferences |
 | flutter_localizations | Flutter SDK | English/Nepali localization support |
 | intl | 0.20.3 | Locale-aware formatting; matches Flutter SDK constraint |
+| connectivity_plus | 6.1.5 | Reconnection signal for pending journey progress |
+| sqflite | 2.4.6 | Account-scoped active-journey cache and durable event queue |
 
 The lockfile holds `shared_preferences_android` at 2.4.28 and
 `path_provider_android` at 2.2.23. These stable pre-JNI implementations use
@@ -595,7 +597,6 @@ may select JNI-based releases that require Android CMake; review this before
 upgrading. A build attempt also installed Android Platform 34 automatically
 before it could be stopped; the final successful build did not use CMake.
 
-Flutter Map, Geolocator, sqflite, Flutter TTS, Audioplayers and Flutter Local
-Notifications remain planned for later phases. Permissions will be configured
-when those features are implemented. Backend, database and real-time features
-are not connected to this scaffold.
+Later integration phases now use Flutter Map, Geolocator, sqflite, Flutter TTS
+and Socket.IO. Audioplayers and Flutter Local Notifications remain deferred;
+do not infer delivery from a local network signal or a queued journey event.

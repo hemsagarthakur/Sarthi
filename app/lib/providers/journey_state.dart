@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/foundation.dart';
@@ -5,8 +6,10 @@ import 'package:flutter/foundation.dart';
 import '../models/journey_snapshot.dart';
 import '../models/travel_route.dart';
 import '../models/trip_record.dart';
+import '../models/user_role.dart';
 import '../services/journey_reporter.dart';
 import '../services/journey_lifecycle_service.dart';
+import '../services/offline_journey_service.dart';
 import 'session_state.dart';
 
 /// What happens after the traveller confirms ending a trip.
@@ -55,6 +58,9 @@ class JourneyState extends ChangeNotifier {
     this.sharingDefault,
   }) : _clock = clock ?? DateTime.now {
     _session.authChanges.addListener(_onAccountChange);
+    if (lifecycle case final OfflineJourneyService service) {
+      service.addListener(_offlineChanged);
+    }
   }
 
   final SessionState _session;
@@ -106,17 +112,47 @@ class JourneyState extends ChangeNotifier {
   /// A journey that has not ended or arrived yet; another cannot start.
   bool get inProgress => _plan != null && !_phase.isOver;
   String? get backendJourneyId => _backendJourneyId;
+  JourneySyncStatus get syncStatus => lifecycle is OfflineJourneyService
+      ? (lifecycle! as OfflineJourneyService).status
+      : JourneySyncStatus.online;
+
+  Future<void> retrySynchronization() async {
+    if (lifecycle case final OfflineJourneyService service) {
+      await service.synchronize();
+    }
+  }
 
   bool get _reports => _plan != null && !_plan!.isPractice;
 
   void _onAccountChange() {
     final account = _session.account;
     if (account == null) {
+      if (lifecycle case final OfflineJourneyService service) {
+        unawaited(service.clearAccount(_travellerId));
+      }
       if (lifecycle == null && inProgress) endJourney();
       finish();
       return;
     }
-    if (lifecycle != null) _restore(account.id);
+    if (lifecycle != null && account.role == UserRole.traveller) {
+      _restore(account.id);
+    }
+  }
+
+  void _offlineChanged() {
+    if (lifecycle case final OfflineJourneyService service) {
+      final serverId = service.serverJourneyId;
+      if (serverId != null && _backendJourneyId != serverId) {
+        _backendJourneyId = serverId;
+        _journeyId = serverId;
+      }
+    }
+    if (syncStatus == JourneySyncStatus.online &&
+        _phase == JourneyPhase.arrived &&
+        _sharing) {
+      _arrivalShared = true;
+    }
+    if (!_disposed) notifyListeners();
   }
 
   Future<void> _restore(String travellerId) async {
@@ -185,7 +221,10 @@ class JourneyState extends ChangeNotifier {
         stepIndex: stepIndex,
         idempotencyKey: key,
       );
-      onSuccess?.call();
+      if (lifecycle is! OfflineJourneyService ||
+          syncStatus == JourneySyncStatus.online) {
+        onSuccess?.call();
+      }
     });
   }
 
@@ -243,7 +282,14 @@ class JourneyState extends ChangeNotifier {
   /// still in progress.
   bool start(JourneyPlan plan) {
     final account = _session.account;
-    if (account == null || !plan.route.isComplete || inProgress || _restoring) {
+    final offlineCanStart =
+        lifecycle is! OfflineJourneyService ||
+        (lifecycle! as OfflineJourneyService).canStartJourney;
+    if (account == null ||
+        !plan.route.isComplete ||
+        inProgress ||
+        _restoring ||
+        !offlineCanStart) {
       return false;
     }
     _plan = plan;
@@ -450,9 +496,13 @@ class JourneyState extends ChangeNotifier {
   /// Leaves the ended or arrived journey (Finish trip, Back home).
   void finish() {
     if (_plan == null) return;
+    if (lifecycle case final OfflineJourneyService service) {
+      unawaited(service.dismissCurrent());
+    }
     _plan = null;
     _travellerId = null;
     _journeyId = null;
+    _backendJourneyId = null;
     _startedAt = null;
     _step = 0;
     _phase = JourneyPhase.active;
@@ -466,6 +516,9 @@ class JourneyState extends ChangeNotifier {
   void dispose() {
     _disposed = true;
     _session.authChanges.removeListener(_onAccountChange);
+    if (lifecycle case final OfflineJourneyService service) {
+      service.removeListener(_offlineChanged);
+    }
     super.dispose();
   }
 }

@@ -2062,4 +2062,34 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get trackingNotificationChannel => 'यात्रा स्थान साझेदारी';
+
+  @override
+  String get journeySyncOnline => 'अनलाइन। तपाईंको यात्राको प्रगति सुरक्षित छ।';
+
+  @override
+  String get journeySyncOffline =>
+      'तपाईं अफलाइन हुनुहुन्छ। सुरक्षित चरणहरू हेर्दै यात्रा जारी राख्न सक्नुहुन्छ। प्रगति पछि पठाइनेछ, तर अहिले सहयोग अनुरोध र प्रत्यक्ष स्थान हेरचाहकर्तासम्म पुग्दैन।';
+
+  @override
+  String get journeySyncing =>
+      'फेरि अनलाइन। सुरक्षित यात्राको प्रगति क्रमसँग पठाइँदै छ।';
+
+  @override
+  String get journeySyncFailed =>
+      'तपाईंको प्रगति यस फोनमा सुरक्षित छ, तर पठाउन सकिएन। जडान तयार भएपछि फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get journeySyncConflict =>
+      'तपाईंको प्रगति यस फोनमा सुरक्षित छ, तर सर्भरको यात्रासँग मिलेन। अर्को यात्रा सुरु नगर्नुहोस्; फेरि प्रयास गर्नुहोस् वा भरोसायोग्य व्यक्तिसँग सहयोग माग्नुहोस्।';
+
+  @override
+  String get journeySyncSessionExpired =>
+      'तपाईंको प्रगति यस फोनमा सुरक्षित छ, तर सत्र सकियो। पठाउनुअघि फेरि साइन इन गर्नुहोस्।';
+
+  @override
+  String get retrySyncAction => 'प्रगति फेरि पठाउने प्रयास गर्नुहोस्';
+
+  @override
+  String get offlineHelpUnavailable =>
+      'तपाईं अफलाइन हुनुहुन्छ। सहयोग अनुरोध र प्रत्यक्ष स्थान हेरचाहकर्तासम्म पुग्दैन। नम्बर उपलब्ध भए फोन एपबाट कल गर्न सक्नुहुन्छ।';
 }

@@ -14,6 +14,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
   ApiAuthService(ApiClient client, SecureTokenStore store)
     : _client = client,
       _api = AuthApi(client),
+      _store = store,
       _session = AuthSessionManager(
         store: store,
         refresh: AuthApi(client).refresh,
@@ -23,7 +24,12 @@ class ApiAuthService implements AuthService, BackendSessionService {
 
   final ApiClient _client;
   final AuthApi _api;
+  final SecureTokenStore _store;
   final AuthSessionManager _session;
+
+  set onSessionEnded(void Function(SessionEndReason reason)? callback) =>
+      _session.onEnded = callback;
+  String? get lastEndedUserId => _session.lastEndedUserId;
 
   @override
   Future<SignInResult> signIn({
@@ -45,6 +51,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
         return SignInWrongRole(account.role);
       }
       await _session.start(tokens);
+      await _store.saveAccount(account);
       return SignInSuccess(account);
     } on ApiFailure catch (failure) {
       if (failure.code == 'AUTHENTICATION_FAILED' ||
@@ -115,11 +122,18 @@ class ApiAuthService implements AuthService, BackendSessionService {
         await _session.sessionRejected();
         return const NoStoredSession();
       }
+      await _store.saveAccount(account);
       return SessionRestored(account);
     } on ApiFailure catch (failure) {
       if (failure.kind == ApiErrorKind.unauthorized) {
         await _session.sessionRejected();
         return const NoStoredSession();
+      }
+      final cached = await _store.readAccount();
+      if (cached != null &&
+          cached.id == stored.userId &&
+          cached.role == stored.role) {
+        return SessionRestored(cached);
       }
       return const SessionRestoreUnavailable();
     }

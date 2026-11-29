@@ -47,6 +47,7 @@ import 'services/journey_lifecycle_service.dart';
 import 'services/journey_reporter.dart';
 import 'services/live_location_service.dart';
 import 'services/linked_traveller_service.dart';
+import 'services/offline_journey_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
 import 'services/route_service.dart';
@@ -129,6 +130,14 @@ class _SarthiAppState extends State<SarthiApp> {
   late final ApiJourneyService? _apiJourneyService = _config.mode.usesBackend
       ? ApiJourneyService(_apiClient, () => _appState.languageCode)
       : null;
+  late final OfflineJourneyService? _offlineJourneyService =
+      _config.mode.usesBackend && widget.journeyLifecycleService == null
+      ? OfflineJourneyService(
+          _apiJourneyService!,
+          SqliteOfflineJourneyStore(),
+          () => _session.account?.id,
+        )
+      : null;
   late final LiveLocationService _liveLocations = _config.mode.usesBackend
       ? ApiLiveLocationService(
           _apiClient,
@@ -176,7 +185,9 @@ class _SarthiAppState extends State<SarthiApp> {
     () => _apiJourneyService!,
   );
   late final JourneyLifecycleService? _journeyLifecycleService =
-      widget.journeyLifecycleService ?? _apiJourneyService;
+      widget.journeyLifecycleService ??
+      _offlineJourneyService ??
+      _apiJourneyService;
   late final AlertService _alertService = _service(
     widget.alertService,
     () => MockAlertService(links: _links),
@@ -245,6 +256,14 @@ class _SarthiAppState extends State<SarthiApp> {
     ]) {}
     _restoringSession = _config.mode.usesBackend;
     if (_restoringSession) unawaited(_restoreSession());
+    if (_authService case final ApiAuthService service) {
+      service.onSessionEnded = (_) {
+        unawaited(
+          _offlineJourneyService?.clearAccount(service.lastEndedUserId),
+        );
+        _session.signOut();
+      };
+    }
     // Changing the language stops speech in the old language, and a new
     // journey step (or pause, delay, end) stops speech about the old one.
     _appState.addListener(_stopSpeech);
@@ -280,6 +299,8 @@ class _SarthiAppState extends State<SarthiApp> {
     if (_session.role == UserRole.traveller &&
         _journey.inProgress &&
         _journey.sharing &&
+        (_journey.syncStatus == JourneySyncStatus.online ||
+            _journey.syncStatus == JourneySyncStatus.syncing) &&
         journeyId != null) {
       unawaited(_liveLocations.startTracking(journeyId));
     } else {
@@ -296,6 +317,7 @@ class _SarthiAppState extends State<SarthiApp> {
     _router.dispose();
     _speech.dispose();
     _journey.dispose();
+    _offlineJourneyService?.dispose();
     _liveLocations.dispose();
     if (_alertService case final ApiAlertService service) {
       service.dispose();

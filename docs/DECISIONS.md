@@ -1091,3 +1091,24 @@ Effect on users: Linked Caretakers can receive and acknowledge real in-app
 alerts and, for a limited period, open the existing dialler. Sarthi still does
 not contact emergency services, guarantee a response or claim a call was
 answered.
+
+### D72 — Queue offline journey progress under the authenticated account
+Date: 29/11/2026
+Decision: Cache only the active verified journey and its ordered pending
+operations in an app-private SQLite row keyed by account ID. Keep every event's
+original UUID until the server accepts it, retry on connectivity return, and
+preserve rather than overwrite local progress on an authorization or state
+conflict. Store the minimum safe account profile beside the existing session in
+Keystore-backed secure storage so an unexpired session can reopen its matching
+offline cache; clear both on sign-out, expiry or revocation. Stop HELP and GPS
+transmission offline and say that they did not reach a Caretaker.
+Options considered: memory-only retries, SharedPreferences, replaying with new
+UUIDs, treating a network interface as proof of delivery, showing all local
+accounts, or resolving conflicts by silently replacing either side.
+Reason: Navigation must survive process death and weak networks without double
+progress, cross-account disclosure or false safety claims. The server remains
+authoritative once ordered writes are accepted, while unresolved conflicts stay
+visible for safe recovery.
+Effect on users: Travellers can continue saved instructions and confirm steps
+offline, then see their progress synchronize in order. They are clearly told
+that live location and HELP cannot be delivered until connectivity returns.

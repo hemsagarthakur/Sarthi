@@ -7,6 +7,7 @@ import 'package:sarthi/services/alert_service.dart';
 import 'package:sarthi/services/auth_service.dart';
 import 'package:sarthi/services/account_link_service.dart';
 import 'package:sarthi/services/journey_monitor_service.dart';
+import 'package:sarthi/services/journey_lifecycle_service.dart';
 import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
 import 'package:sarthi/services/call_service.dart';
@@ -35,6 +36,7 @@ Future<AppState> pumpApp(
   TripHistoryService? tripHistoryService,
   AccountLinkService? accountLinkService,
   JourneyMonitorService? journeyMonitorService,
+  JourneyLifecycleService? journeyLifecycleService,
   AlertService? alertService,
   RouteService? routeService,
   SpeechService? speechService,
@@ -65,6 +67,7 @@ Future<AppState> pumpApp(
         tripHistoryService: tripHistoryService,
         accountLinkService: accountLinkService,
         journeyMonitorService: journeyMonitorService,
+        journeyLifecycleService: journeyLifecycleService,
         alertService: alertService,
         routeService: routeService,
         // Fakes by default: tests never reach the native plugins.

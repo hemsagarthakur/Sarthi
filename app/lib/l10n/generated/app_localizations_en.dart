@@ -2056,4 +2056,34 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get trackingNotificationChannel => 'Journey location sharing';
+
+  @override
+  String get journeySyncOnline => 'Online. Your journey progress is saved.';
+
+  @override
+  String get journeySyncOffline =>
+      'You are offline. You can keep following the saved steps. Progress will send later, but HELP alerts and live location cannot reach your caretakers now.';
+
+  @override
+  String get journeySyncing =>
+      'Back online. Sending your saved journey progress in order.';
+
+  @override
+  String get journeySyncFailed =>
+      'Your progress is safe on this phone, but it could not be sent. Try again when the connection is ready.';
+
+  @override
+  String get journeySyncConflict =>
+      'Your progress is safe on this phone, but it does not match the journey on the server. Do not start another trip; try again or ask a trusted person for help.';
+
+  @override
+  String get journeySyncSessionExpired =>
+      'Your progress is safe on this phone, but your session ended. Sign in again before it can be sent.';
+
+  @override
+  String get retrySyncAction => 'Try sending progress again';
+
+  @override
+  String get offlineHelpUnavailable =>
+      'You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.';
 }

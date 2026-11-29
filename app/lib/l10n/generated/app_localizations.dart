@@ -3583,6 +3583,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Journey location sharing'**
   String get trackingNotificationChannel;
+
+  /// No description provided for @journeySyncOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online. Your journey progress is saved.'**
+  String get journeySyncOnline;
+
+  /// No description provided for @journeySyncOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. You can keep following the saved steps. Progress will send later, but HELP alerts and live location cannot reach your caretakers now.'**
+  String get journeySyncOffline;
+
+  /// No description provided for @journeySyncing.
+  ///
+  /// In en, this message translates to:
+  /// **'Back online. Sending your saved journey progress in order.'**
+  String get journeySyncing;
+
+  /// No description provided for @journeySyncFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe on this phone, but it could not be sent. Try again when the connection is ready.'**
+  String get journeySyncFailed;
+
+  /// No description provided for @journeySyncConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe on this phone, but it does not match the journey on the server. Do not start another trip; try again or ask a trusted person for help.'**
+  String get journeySyncConflict;
+
+  /// No description provided for @journeySyncSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Your progress is safe on this phone, but your session ended. Sign in again before it can be sent.'**
+  String get journeySyncSessionExpired;
+
+  /// No description provided for @retrySyncAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Try sending progress again'**
+  String get retrySyncAction;
+
+  /// No description provided for @offlineHelpUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.'**
+  String get offlineHelpUnavailable;
 }
 
 class _AppLocalizationsDelegate

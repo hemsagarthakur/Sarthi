@@ -95,6 +95,11 @@ Phase 9 implementation now connects HELP and all five assistance types to
 persisted, recipient-scoped alerts, authenticated Socket.IO delivery,
 Caretaker history/acknowledgement and time-limited contact access. It supports
 appropriate assistance outside a journey without changing location consent.
+Phase 10 now keeps the active verified journey and ordered progress events in
+account-scoped SQLite storage, restores them after restart, and synchronizes
+with the existing idempotent journey API when connectivity returns. Traveller
+screens state online/offline/synchronizing/conflict conditions, never claim
+offline HELP or GPS delivery, and use only installed Android TTS voices.
 The local
 `sarthi` database contains the 13 approved
 essential tables, the authentication refresh-session, targeted place-request
@@ -173,7 +178,7 @@ The detailed phase scope and verification gates are in
 | 8.1 | Integration bug fix: independent C06 journey and alert status | Completed (29/11/2026) |
 | 8.2 | Environment verification and stabilization | Completed (29/11/2026) |
 | 9 | Safety and emergency assistance | Completed (29/11/2026) |
-| 10 | Accessibility and offline functionality | Pending |
+| 10 | Accessibility and offline functionality | Completed (29/11/2026; device voice/reconnection review remains in final testing) |
 | 11 | Integration and comprehensive testing | Pending |
 | 12 | Deployment and APK generation | Pending |
 | 13 | User evaluation and documentation | Pending |
@@ -976,6 +981,29 @@ service contact. Offline recipients retain a pending alert for later REST
 history; only an acknowledged socket event is marked notified. The API and
 safety boundaries are documented in
 [`backend/ALERT_API.md`](backend/ALERT_API.md).
+
+### Phase 10 accessibility and offline functionality (29/11/2026)
+
+Backend-connected Traveller journeys now cache the verified destination,
+route instructions, confirmed step, journey state and sharing choice in an
+app-private, account-keyed SQLite row. Every pending event retains its original
+UUID and order until the Phase 7 API accepts it; ambiguous failures therefore
+retry safely without advancing twice. Reopening with an unexpired secure
+session restores the matching account and cached journey even when `/me` is
+temporarily unreachable. Expired, revoked and explicit sign-out paths clear
+the secure profile and matching journey cache.
+
+Localized live-region notices distinguish online, offline, synchronizing,
+failed, conflict and ended-session states. Offline navigation remains usable,
+while HELP submission and live GPS transmission stop and are described as not
+reaching Caretakers. Android speech now accepts only a locally installed voice.
+Focused persistence, ordering, retry, isolation, session, TTS and accessibility
+tests pass; native voice availability and OS-level reconnection/background
+behavior remain part of final physical-device testing. The full Flutter pass
+completed with 603 tests passing and five opt-in live tests skipped; the final
+focused offline/session pass added 42 passing checks. All 73 backend regressions,
+the 148-info/no-warning analyzer gate and the development debug APK build also
+passed.
 
 ## Local backend-connected Android development
 

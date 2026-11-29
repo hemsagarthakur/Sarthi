@@ -468,6 +468,49 @@ void main() {
         }
       },
     );
+
+    test(
+      'a valid stored session reopens its matching account offline',
+      () async {
+        final storage = FakeSecureStorage();
+        final store = SecureTokenStore(backend: storage);
+        final online = ApiAuthService(
+          ApiClient(
+            devConfig(),
+            adapter: FakeTransport((request) {
+              expect(request.path, '/api/auth/login');
+              return reply(200, authReply('access-1', 'refresh-1'));
+            }),
+          ),
+          store,
+        );
+        expect(
+          await online.signIn(
+            role: UserRole.traveller,
+            identifier: 'test@example.com',
+            password: 'a safe test passphrase',
+          ),
+          isA<SignInSuccess>(),
+        );
+
+        final offline = ApiAuthService(
+          ApiClient(
+            devConfig(),
+            adapter: FakeTransport(
+              (request) => throw DioException.connectionError(
+                requestOptions: request,
+                reason: 'offline',
+              ),
+            ),
+          ),
+          store,
+        );
+        final restored = await offline.restoreSession();
+        expect(restored, isA<SessionRestored>());
+        expect((restored as SessionRestored).account.id, '42');
+        expect(restored.account.name, 'Test Traveller');
+      },
+    );
   });
 
   group('session', () {
@@ -611,16 +654,21 @@ void main() {
     test('restore uses a stored session and drops an expired one', () async {
       final storage = FakeSecureStorage();
       final store = SecureTokenStore(backend: storage);
+      final ended = <SessionEndReason>[];
       AuthSessionManager manager(DateTime at) => AuthSessionManager(
         store: store,
         refresh: (_) => throw UnimplementedError(),
         clock: () => at,
+        onEnded: ended.add,
       );
       expect(await manager(now).restore(), isNull);
       await store.saveSession(tokens('access-1', 'refresh-1'));
       expect((await manager(now).restore())!.userId, '42');
       final later = now.add(const Duration(days: 31));
-      expect(await manager(later).restore(), isNull);
+      final expired = manager(later);
+      expect(await expired.restore(), isNull);
+      expect(ended, [SessionEndReason.expired]);
+      expect(expired.lastEndedUserId, '42');
       expect(storage.values, isEmpty);
     });
 

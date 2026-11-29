@@ -689,4 +689,16 @@ delivery, acknowledgement and contact retrieval. Delivery is marked notified
 only after a client event acknowledgement; alert acknowledgement does not imply
 resolution, phone contact or emergency response. Alert creation does not alter
 journey/location consent. Focused backend and Flutter tests plus an isolated
-Flutter–Express–Socket.IO–MySQL gate passed. Phase 10 was not started.
+Flutter–Express–Socket.IO–MySQL gate passed.
+Phase 10 was completed in code on 29/11/2026. Active verified instructions and
+progress now persist in account-scoped SQLite storage; ordered, UUID-backed
+events retry automatically after reconnection without duplicate advancement.
+An unexpired secure session can restore its matching cached account and journey
+while `/me` is unreachable, while sign-out, expiry and revocation clear local
+account data. Localized accessible states distinguish online, offline,
+synchronizing, failure and conflict; offline HELP and live location are never
+reported as delivered, and Android TTS uses only an installed voice. Focused
+offline/restart/retry/isolation/accessibility checks, the existing regression
+suites, analysis and a development debug APK passed. Physical-device voice,
+background and network-transition scenarios remain for the final testing
+phase; Phase 11 was not started.
