@@ -1001,3 +1001,17 @@ Reason: Latest-only storage supports caretaker monitoring while minimizing
 sensitive retention and preserves the approved explicit-consent boundary.
 Effect on users: Travellers can stop GPS sharing at any time; authorized
 caretakers see current status and staleness without receiving location history.
+
+### D67 — Keep C06 journey and alert availability independent
+Date: 29/11/2026
+Decision: Load, render and retry the C06 journey snapshot and alert indicator
+independently. Preserve a valid journey or no-active-journey result when alerts
+are unavailable, and show a localized alert-specific failure with its own retry.
+Never translate an unavailable alert service into an empty alert list.
+Options considered: keeping one combined status future, hiding the alert error,
+returning an empty list in backend mode, or implementing the Phase 9 API early.
+Reason: Alerts remain intentionally unavailable before Phase 9, while Phase 7
+journey monitoring is already implemented and must not be masked by that later
+dependency. An empty list would make an unsupported capability look successful.
+Effect on users: Caretakers can see truthful journey state on C06 and separately
+understand and retry alert loading without a misleading no-alerts claim.

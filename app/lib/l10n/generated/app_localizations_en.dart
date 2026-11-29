@@ -938,6 +938,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get newAlertNotice => 'There is a new alert.';
 
   @override
+  String get alertsLoading => 'Checking alerts…';
+
+  @override
+  String get alertsUnavailableJourneyStillShown =>
+      'Alerts are not available right now. Journey information is still shown.';
+
+  @override
   String notLinkedCannotShow(String name) {
     return 'You are no longer linked to $name, so this cannot be shown.';
   }

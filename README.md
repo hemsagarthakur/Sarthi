@@ -85,7 +85,9 @@ Its isolated lifecycle and actual Flutter HTTP gates passed. The
 Phase 8 implementation adds foreground Traveller GPS, authenticated Socket.IO
 updates and an authorized caretaker OpenStreetMap view. Its isolated realtime
 and actual Flutter–Express–Socket.IO–MySQL gates passed; physical two-device
-tracking remains pending. The local `sarthi` database contains the 13 approved
+tracking remains pending. Phase 8.1 independently loads C06 journey and alert
+status, so the pending alerts backend cannot hide a valid journey or no-journey
+result. The local `sarthi` database contains the 13 approved
 essential tables, the authentication refresh-session, targeted place-request
 and latest-location tables, its 18-entry
 migration ledger and 47
@@ -159,6 +161,7 @@ The detailed phase scope and verification gates are in
 | 6 | Destinations and route management | Completed (28/11/2026) |
 | 7 | Step-by-step journey navigation | Completed (28/11/2026) |
 | 8 | GPS and real-time caretaker monitoring | Completed (29/11/2026; two-device manual verification pending) |
+| 8.1 | Integration bug fix: independent C06 journey and alert status | Completed (29/11/2026) |
 | 9 | Safety and emergency assistance | Pending |
 | 10 | Accessibility and offline functionality | Pending |
 | 11 | Integration and comprehensive testing | Pending |
@@ -898,6 +901,17 @@ The contract and two-device commands are in
 realtime and live Flutter integration, regression, analysis and debug APK gates
 passed. Physical two-device tracking with screen-off/background behavior is
 still pending and must not be claimed as completed evidence.
+
+### Phase 8.1 integration bug fix (29/11/2026)
+
+C06 now loads, renders and retries journey status and alert status independently.
+A valid journey response, including no active journey, remains visible when the
+Phase 9 alert service is unavailable. Alert unavailability is stated explicitly
+in English and Nepali and is never represented as an empty alert list. Focused
+C06 accessibility/responsive tests and all 580 non-live Flutter tests passed.
+Flutter 3.50.1 analysis reported no errors or warnings, but its new project-wide
+Material deprecation rule produced 148 pre-existing info diagnostics; the
+separate SDK/toolchain follow-up remains outside this integration fix.
 
 ## Local backend-connected Android development
 

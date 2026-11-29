@@ -1718,6 +1718,18 @@ abstract class AppLocalizations {
   /// **'There is a new alert.'**
   String get newAlertNotice;
 
+  /// C06 status-card progress message while alerts load independently.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking alerts…'**
+  String get alertsLoading;
+
+  /// C06 notice when alerts fail but journey status remains available.
+  ///
+  /// In en, this message translates to:
+  /// **'Alerts are not available right now. Journey information is still shown.'**
+  String get alertsUnavailableJourneyStillShown;
+
   /// Journey, alerts or history after the link was removed.
   ///
   /// In en, this message translates to:

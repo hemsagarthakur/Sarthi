@@ -1319,6 +1319,14 @@
   "@newAlertNotice": {
     "description": "C06: at least one alert is not yet seen."
   },
+  "alertsLoading": "Checking alerts…",
+  "@alertsLoading": {
+    "description": "C06 status-card progress message while alerts load independently."
+  },
+  "alertsUnavailableJourneyStillShown": "Alerts are not available right now. Journey information is still shown.",
+  "@alertsUnavailableJourneyStillShown": {
+    "description": "C06 notice when alerts fail but journey status remains available."
+  },
   "notLinkedCannotShow": "You are no longer linked to {name}, so this cannot be shown.",
   "@notLinkedCannotShow": {
     "description": "Journey, alerts or history after the link was removed.",

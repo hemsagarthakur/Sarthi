@@ -53,6 +53,7 @@ reference, not evidence that a feature works.
 | 6 — Destinations and route management | Manage familiar places and easy/fast route choices. | Verified route data provenance, route choice and place permissions tested. |
 | 7 — Step-by-step journey navigation | Present one instruction per screen, audio, progress and completion. | Real-device journey walkthrough and accessibility checks pass. |
 | 8 — GPS and real-time caretaker monitoring | Add location permissions, map views and Socket.IO progress updates. | Consent, connection loss and location update paths tested on a real device. |
+| 8.1 — Integration bug fix | Decouple C06 journey status from the pending alert service. | Journey/null and alert loading, errors and retries are independently rendered and regression tested in both languages. |
 | 9 — Safety and emergency assistance | Add help contact, alerts and safe fallback flows. | Help actions, confirmation and failure states tested without misleading success messages. |
 | 10 — Accessibility and offline functionality | Polish English/Nepali, text scaling, semantics, audio and SQLite fallback. | Accessibility review and offline/reconnect scenarios pass on a real device. |
 | 11 — Integration and comprehensive testing | Run frontend, backend, database and end-to-end checks together. | Automated checks pass and observed defects are resolved or documented. |
@@ -648,3 +649,10 @@ journey end or final consent loss. Existing progress-only consents do not grant
 location. Isolated realtime and actual Flutter–Express–Socket.IO–MySQL gates,
 regressions, analysis and debug APK passed. The Phase 8 code is **Completed**;
 two-device physical background/live movement verification remains pending.
+Phase 8.1 was completed on 29/11/2026. C06 now keeps a successful journey or
+no-active-journey result visible when the deliberately unavailable Phase 9
+alert service fails, and exposes independent localized loading, failure and
+retry states without converting unavailability into an empty alert list.
+Focused and full Flutter tests passed. Flutter 3.50.1 analysis has no errors or
+warnings but reports 148 project-wide Material deprecation infos introduced by
+the local SDK replacement; resolving that toolchain migration is outside 8.1.

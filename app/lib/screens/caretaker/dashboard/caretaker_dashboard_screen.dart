@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 
 import '../../../constants/app_artwork.dart';
 import '../../../l10n/generated/app_localizations.dart';
+import '../../../models/caretaker_alert.dart';
 import '../../../models/journey_snapshot.dart';
 import '../../../models/linked_traveller.dart';
 import '../../../providers/session_state.dart';
@@ -242,8 +243,6 @@ class _TravellerChoices extends StatelessWidget {
   }
 }
 
-typedef _Status = ({JourneySnapshot? journey, bool newAlert});
-
 /// The chosen traveller's journey status and whether a new alert exists,
 /// read from the journey and alert services (each checks the link).
 class _JourneyStatus extends StatefulWidget {
@@ -256,33 +255,43 @@ class _JourneyStatus extends StatefulWidget {
 }
 
 class _JourneyStatusState extends State<_JourneyStatus> {
-  Future<_Status>? _status;
+  Future<JourneySnapshot?>? _journey;
+  Future<List<CaretakerAlert>>? _alerts;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _status ??= _load();
+    _journey ??= _loadJourney();
+    _alerts ??= _loadAlerts();
   }
 
-  Future<_Status> _load() async {
+  Future<JourneySnapshot?> _loadJourney() {
     final caretakerId = context.read<SessionState>().account?.id ?? '';
-    final journeys = context.read<JourneyMonitorService>();
-    final alerts = context.read<AlertService>();
-    final journey = await journeys.currentJourney(
+    return context.read<JourneyMonitorService>().currentJourney(
       caretakerId: caretakerId,
       travellerId: widget.traveller.id,
     );
-    final list = await alerts.alerts(
-      caretakerId: caretakerId,
-      travellerId: widget.traveller.id,
-    );
-    return (journey: journey, newAlert: list.any((a) => a.isOpen));
   }
 
-  void _retry() {
-    final status = _load()..ignore();
+  Future<List<CaretakerAlert>> _loadAlerts() {
+    final caretakerId = context.read<SessionState>().account?.id ?? '';
+    return context.read<AlertService>().alerts(
+      caretakerId: caretakerId,
+      travellerId: widget.traveller.id,
+    );
+  }
+
+  void _retryJourney() {
+    final journey = _loadJourney()..ignore();
     setState(() {
-      _status = status;
+      _journey = journey;
+    });
+  }
+
+  void _retryAlerts() {
+    final alerts = _loadAlerts()..ignore();
+    setState(() {
+      _alerts = alerts;
     });
   }
 
@@ -300,8 +309,8 @@ class _JourneyStatusState extends State<_JourneyStatus> {
           decorative: true,
         ),
         const SizedBox(height: AppSpacing.medium),
-        FutureBuilder<_Status>(
-          future: _status,
+        FutureBuilder<JourneySnapshot?>(
+          future: _journey,
           builder: (context, snapshot) {
             if (snapshot.connectionState != ConnectionState.done) {
               return Semantics(
@@ -331,12 +340,12 @@ class _JourneyStatusState extends State<_JourneyStatus> {
                     label: l10n.tryAgainAction,
                     icon: Icons.replay,
                     variant: SarthiButtonVariant.secondary,
-                    onPressed: _retry,
+                    onPressed: _retryJourney,
                   ),
                 ],
               );
             }
-            final (:journey, :newAlert) = snapshot.data!;
+            final journey = snapshot.data;
             return Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
@@ -363,15 +372,58 @@ class _JourneyStatusState extends State<_JourneyStatus> {
                   const SizedBox(height: AppSpacing.small),
                   JourneyUpdateLine(journey: journey),
                 ],
-                if (newAlert) ...[
-                  const SizedBox(height: AppSpacing.medium),
-                  InlineNotice(
-                    key: const Key('new-alert'),
-                    message: l10n.newAlertNotice,
-                  ),
-                ],
               ],
             );
+          },
+        ),
+        const SizedBox(height: AppSpacing.medium),
+        FutureBuilder<List<CaretakerAlert>>(
+          future: _alerts,
+          builder: (context, snapshot) {
+            if (snapshot.connectionState != ConnectionState.done) {
+              return Semantics(
+                liveRegion: true,
+                child: Text(
+                  l10n.alertsLoading,
+                  key: const Key('alerts-status-loading'),
+                  style: AppTypography.fieldValue,
+                ),
+              );
+            }
+            if (snapshot.error is AlertsAccessDeniedException) {
+              return InlineNotice(
+                key: const Key('alerts-status-denied'),
+                message: l10n.notLinkedCannotShow(name),
+              );
+            }
+            if (snapshot.hasError) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  InlineNotice(
+                    key: const Key('alerts-status-failed'),
+                    message: l10n.alertsUnavailableJourneyStillShown,
+                  ),
+                  const SizedBox(height: AppSpacing.medium),
+                  SarthiButton(
+                    key: const Key('alerts-status-retry'),
+                    label: l10n.tryAgainAction,
+                    icon: Icons.replay,
+                    variant: SarthiButtonVariant.secondary,
+                    onPressed: _retryAlerts,
+                  ),
+                ],
+              );
+            }
+            final newAlert = (snapshot.data ?? const <CaretakerAlert>[]).any(
+              (alert) => alert.isOpen,
+            );
+            return newAlert
+                ? InlineNotice(
+                    key: const Key('new-alert'),
+                    message: l10n.newAlertNotice,
+                  )
+                : const SizedBox.shrink();
           },
         ),
       ],

@@ -200,6 +200,23 @@ class _ScriptedJourneys extends Fake implements JourneyMonitorService {
   }
 }
 
+/// Alert service whose answer the test can change between independent reads.
+class _ScriptedAlerts extends Fake implements AlertService {
+  _ScriptedAlerts(this.next);
+
+  FutureOr<List<CaretakerAlert>> Function() next;
+  int reads = 0;
+
+  @override
+  Future<List<CaretakerAlert>> alerts({
+    required String caretakerId,
+    required String travellerId,
+  }) async {
+    reads++;
+    return next();
+  }
+}
+
 class _AlertsThatFail extends MockAlertService {
   _AlertsThatFail(World w)
     : super(alerts: {'t-asha': alertFixtures('t-asha')}, links: w.links);
@@ -279,17 +296,106 @@ void main() {
       expect(find.byKey(const Key('new-alert')), findsNothing);
     });
 
-    testWidgets('a failed status can be retried', (tester) async {
+    testWidgets(
+      'a valid no-journey response remains visible when alerts are unavailable',
+      (tester) async {
+        final alerts = _ScriptedAlerts(
+          () => throw const AlertsUnavailableException(),
+        );
+        await start(tester, alerts: alerts);
+
+        expect(find.byKey(const Key('not-on-journey')), findsOneWidget);
+        expect(find.byKey(const Key('journey-status-failed')), findsNothing);
+        expect(find.byKey(const Key('alerts-status-failed')), findsOneWidget);
+        expect(
+          find.text(
+            'Alerts are not available right now. Journey information is still shown.',
+          ),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('new-alert')), findsNothing);
+        await expectAccessibleGuidelines(tester);
+      },
+    );
+
+    testWidgets('journey and alert loading complete independently', (
+      tester,
+    ) async {
+      final pendingAlerts = Completer<List<CaretakerAlert>>();
+      final alerts = _ScriptedAlerts(() => pendingAlerts.future);
+      await start(tester, alerts: alerts);
+
+      expect(find.byKey(const Key('not-on-journey')), findsOneWidget);
+      expect(find.byKey(const Key('alerts-status-loading')), findsOneWidget);
+      pendingAlerts.complete(const []);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('not-on-journey')), findsOneWidget);
+      expect(find.byKey(const Key('alerts-status-loading')), findsNothing);
+      expect(find.byKey(const Key('new-alert')), findsNothing);
+    });
+
+    testWidgets('alert retry does not reload or hide the journey', (
+      tester,
+    ) async {
+      final journeys = _ScriptedJourneys(journeyFixture);
+      var failAlerts = true;
+      final alerts = _ScriptedAlerts(() {
+        if (failAlerts) throw const AlertsUnavailableException();
+        return const [];
+      });
+      await start(tester, journeys: journeys, alerts: alerts);
+
+      expect(find.text('On the way to Centre'), findsOneWidget);
+      expect(find.byKey(const Key('alerts-status-failed')), findsOneWidget);
+      expect(journeys.reads, 1);
+      expect(alerts.reads, 1);
+
+      failAlerts = false;
+      await tapVisible(tester, find.byKey(const Key('alerts-status-retry')));
+      expect(find.text('On the way to Centre'), findsOneWidget);
+      expect(find.byKey(const Key('alerts-status-failed')), findsNothing);
+      expect(journeys.reads, 1);
+      expect(alerts.reads, 2);
+    });
+
+    testWidgets('a failed journey can be retried without reloading alerts', (
+      tester,
+    ) async {
       var fail = true;
       final journeys = _ScriptedJourneys(() {
         if (fail) throw const JourneyUnavailableException();
         return null;
       });
-      await start(tester, journeys: journeys);
+      final alerts = _ScriptedAlerts(() => const []);
+      await start(tester, journeys: journeys, alerts: alerts);
       expect(find.byKey(const Key('journey-status-failed')), findsOneWidget);
+      expect(alerts.reads, 1);
       fail = false;
       await tapVisible(tester, find.byKey(const Key('journey-status-retry')));
       expect(find.byKey(const Key('not-on-journey')), findsOneWidget);
+      expect(alerts.reads, 1);
+    });
+
+    testWidgets('alert-unavailable state is localized in Nepali', (
+      tester,
+    ) async {
+      final alerts = _ScriptedAlerts(
+        () => throw const AlertsUnavailableException(),
+      );
+      await start(
+        tester,
+        alerts: alerts,
+        language: 'ne',
+        size: const Size(320, 640),
+        textScale: 2,
+      );
+      expect(
+        find.text(
+          'सूचनाहरू अहिले उपलब्ध छैनन्। यात्राको जानकारी अझै देखाइएको छ।',
+        ),
+        findsOneWidget,
+      );
+      await expectAccessibleGuidelines(tester);
     });
   });
 

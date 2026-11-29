@@ -939,6 +939,13 @@ class AppLocalizationsNe extends AppLocalizations {
   String get newAlertNotice => 'नयाँ सूचना छ।';
 
   @override
+  String get alertsLoading => 'सूचनाहरू जाँचिँदै छन्…';
+
+  @override
+  String get alertsUnavailableJourneyStillShown =>
+      'सूचनाहरू अहिले उपलब्ध छैनन्। यात्राको जानकारी अझै देखाइएको छ।';
+
+  @override
   String notLinkedCannotShow(String name) {
     return 'तपाईं अब $nameसँग जोडिनुभएको छैन, त्यसैले यो देखाउन सकिँदैन।';
   }

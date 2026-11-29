@@ -445,6 +445,8 @@
   "lastUpdateAt": "पछिल्लो जानकारी: {time}",
   "journeyStale": "पछिल्लो जानकारी {time} मा आएको थियो। यो पुरानो हुन सक्छ।",
   "newAlertNotice": "नयाँ सूचना छ।",
+  "alertsLoading": "सूचनाहरू जाँचिँदै छन्…",
+  "alertsUnavailableJourneyStillShown": "सूचनाहरू अहिले उपलब्ध छैनन्। यात्राको जानकारी अझै देखाइएको छ।",
   "notLinkedCannotShow": "तपाईं अब {name}सँग जोडिनुभएको छैन, त्यसैले यो देखाउन सकिँदैन।",
   "journeyProgressTitle": "यात्राको प्रगति",
   "stepDone": "पूरा भयो",
