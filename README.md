@@ -102,11 +102,10 @@ screens state online/offline/synchronizing/conflict conditions, never claim
 offline HELP or GPS delivery, and use only installed Android TTS voices.
 The local
 `sarthi` database contains the 13 approved
-essential tables, the authentication refresh-session, targeted place-request
-and latest-location tables, its 20-entry
-migration ledger and 47
-clearly namespaced fictional demonstration records. The four demonstration
-routes are inactive drafts and are not verified live transport information.
+essential tables plus the later authentication, place-request, location,
+alert, navigation-configuration and simulation additions in its 24-entry
+migration ledger. Fictional development fixtures are clearly namespaced and
+kept separate from genuine verified transport information.
 The completed frontend implementation from `feature/frontend` is now combined
 with this backend on the isolated `integration/sarthi` branch. Authentication
 uses the actual Phase 4–7 APIs in backend mode while later services fail
@@ -1004,6 +1003,34 @@ completed with 603 tests passing and five opt-in live tests skipped; the final
 focused offline/session pass added 42 passing checks. All 73 backend regressions,
 the 148-info/no-warning analyzer gate and the development debug APK build also
 passed.
+
+### Journey navigation enhancement and simulation (30/11/2026)
+
+Caretakers can configure Home, Work, Market and custom places with map-selected
+coordinates, named origins or a Traveller-current-location origin. Work and
+Market default to Home when available. Walking and Walking + Bus previews use
+Valhalla pedestrian routing; the bus variant joins exact configured boarding
+and exit points and never invents a service or stop. Caretakers preview the
+generated bilingual cards before saving them.
+
+Journeys now persist a fixed Real GPS or Simulation mode. Current-location
+routes resolve only after the Traveller chooses Real GPS and grants permission.
+Simulation instead advances through stored route waypoints after confirmed
+cards, never starts Geolocator, and stores/sends its positions separately. C08
+renders the route, endpoints and progress immediately and labels the marker
+Live GPS or Simulation. Existing account/link/location-sharing authorization
+continues to gate every Caretaker update.
+
+The public FOSSGIS Valhalla endpoint is the development default and requires no
+key; set `PEDESTRIAN_ROUTING_URL` to a controlled or self-hosted endpoint for
+production. Demonstration fixtures are clearly labelled and development-only:
+
+```bash
+cd backend
+npm run fixture:navigation -- setup --traveller-id 5
+npm run fixture:navigation -- verify --traveller-id 5
+npm run fixture:navigation -- cleanup --traveller-id 5
+```
 
 ## Local backend-connected Android development
 

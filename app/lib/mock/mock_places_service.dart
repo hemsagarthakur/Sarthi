@@ -1,4 +1,5 @@
 import '../models/saved_place.dart';
+import '../models/travel_route.dart';
 import '../services/linked_traveller_service.dart';
 import '../services/places_service.dart';
 import '../utils/place_draft_validator.dart';
@@ -156,4 +157,25 @@ class MockPlacesService implements PlacesService {
     if (index < 0) return const PlaceNotFound();
     return PlaceRemoved(places.removeAt(index));
   });
+
+  @override
+  Future<List<JourneyStep>> previewRoute({
+    required String travellerId,
+    required PlaceDraft draft,
+  }) async => [
+    if (draft.routeConfiguration?.routeType == ConfiguredRouteType.walkingBus)
+      const JourneyStep(
+        kind: StepKind.board,
+        instruction: 'Board at the configured point.',
+      ),
+    if (draft.routeConfiguration?.routeType == ConfiguredRouteType.walkingBus)
+      const JourneyStep(
+        kind: StepKind.getOff,
+        instruction: 'Get off at the configured point.',
+      ),
+    JourneyStep(
+      kind: StepKind.walkToDestination,
+      instruction: 'Walk to ${draft.trimmedName ?? draft.kind.name}.',
+    ),
+  ];
 }

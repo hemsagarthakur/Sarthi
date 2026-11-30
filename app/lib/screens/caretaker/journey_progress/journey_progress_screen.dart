@@ -10,6 +10,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/journey_snapshot.dart';
 import '../../../models/live_location.dart';
+import '../../../models/travel_route.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
@@ -179,7 +180,7 @@ class _Progress extends StatelessWidget {
         const SizedBox(height: AppSpacing.small),
         JourneyUpdateLine(journey: journey),
         const SizedBox(height: AppSpacing.section),
-        _LiveLocationPanel(name: name),
+        _LiveLocationPanel(name: name, journey: journey),
         const SizedBox(height: AppSpacing.small),
         Text(
           l10n.journeyConfirmedNote(name),
@@ -199,9 +200,10 @@ class _Progress extends StatelessWidget {
 }
 
 class _LiveLocationPanel extends StatefulWidget {
-  const _LiveLocationPanel({required this.name});
+  const _LiveLocationPanel({required this.name, required this.journey});
 
   final String name;
+  final JourneySnapshot journey;
 
   @override
   State<_LiveLocationPanel> createState() => _LiveLocationPanelState();
@@ -244,6 +246,17 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
     final l10n = AppLocalizations.of(context);
     final status = context.watch<LiveLocationService>().status;
     final location = _location;
+    final isSimulation =
+        (location?.source == LocationSource.simulation) ||
+        widget.journey.navigationMode == JourneyNavigationMode.simulation;
+    final routePoints = widget.journey.geometry
+        .map((point) => LatLng(point.latitude, point.longitude))
+        .toList(growable: false);
+    final currentPoint = location == null
+        ? null
+        : LatLng(location.latitude, location.longitude);
+    final mapCenter =
+        currentPoint ?? (routePoints.isNotEmpty ? routePoints.first : null);
     final statusText = switch (status) {
       TrackingStatus.starting => l10n.trackingStarting,
       TrackingStatus.active => l10n.trackingActive,
@@ -257,6 +270,16 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Text(l10n.liveLocationTitle, style: AppTypography.sectionHeading),
+        const SizedBox(height: AppSpacing.small),
+        Text(
+          isSimulation ? l10n.simulationLabel : l10n.liveGpsLabel,
+          key: const Key('journey-location-mode'),
+          style: AppTypography.personName,
+        ),
+        if (isSimulation) ...[
+          const SizedBox(height: AppSpacing.small),
+          InlineNotice(message: l10n.simulationNotice),
+        ],
         const SizedBox(height: AppSpacing.small),
         MergeSemantics(
           child: Row(
@@ -285,38 +308,80 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
             const SizedBox(height: AppSpacing.small),
             InlineNotice(message: l10n.liveLocationStale),
           ],
+        ],
+        if (mapCenter != null) ...[
           const SizedBox(height: AppSpacing.small),
           SizedBox(
             height: 320,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
               child: FlutterMap(
-                options: MapOptions(
-                  initialCenter: LatLng(location.latitude, location.longitude),
-                  initialZoom: 16,
-                ),
+                options: MapOptions(initialCenter: mapCenter, initialZoom: 16),
                 children: [
                   TileLayer(
                     urlTemplate:
                         'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                     userAgentPackageName: 'com.sarthi.sarthi',
                     maxZoom: 19,
+                    tileProvider: NetworkTileProvider(
+                      cachingProvider: const DisabledMapCachingProvider(),
+                      silenceExceptions: true,
+                    ),
                   ),
+                  if (routePoints.length > 1)
+                    PolylineLayer(
+                      polylines: [
+                        Polyline(
+                          points: routePoints,
+                          strokeWidth: 6,
+                          color: AppColors.brand,
+                        ),
+                      ],
+                    ),
                   MarkerLayer(
                     markers: [
-                      Marker(
-                        point: LatLng(location.latitude, location.longitude),
-                        width: 56,
-                        height: 56,
-                        child: Semantics(
-                          label: l10n.mapMarkerLabel(widget.name),
+                      if (routePoints.isNotEmpty)
+                        Marker(
+                          point: routePoints.first,
+                          width: 44,
+                          height: 44,
                           child: const Icon(
-                            Icons.person_pin_circle,
-                            color: AppColors.brand,
-                            size: 52,
+                            Icons.trip_origin,
+                            color: AppColors.textPrimary,
+                            size: 36,
                           ),
                         ),
-                      ),
+                      if (routePoints.length > 1)
+                        Marker(
+                          point: routePoints.last,
+                          width: 44,
+                          height: 44,
+                          child: const Icon(
+                            Icons.flag,
+                            color: AppColors.listenText,
+                            size: 38,
+                          ),
+                        ),
+                      if (currentPoint != null)
+                        Marker(
+                          point: currentPoint,
+                          width: 56,
+                          height: 56,
+                          child: Semantics(
+                            label: isSimulation
+                                ? l10n.simulationLabel
+                                : l10n.mapMarkerLabel(widget.name),
+                            child: Icon(
+                              isSimulation
+                                  ? Icons.smart_toy_outlined
+                                  : Icons.person_pin_circle,
+                              color: isSimulation
+                                  ? AppColors.textPrimary
+                                  : AppColors.brand,
+                              size: 52,
+                            ),
+                          ),
+                        ),
                     ],
                   ),
                   RichAttributionWidget(

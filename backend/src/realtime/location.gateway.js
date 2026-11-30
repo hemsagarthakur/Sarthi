@@ -172,6 +172,17 @@ function attachRealtime(httpServer, corsOrigins = []) {
         await distribute(io, location);
       } catch { acknowledge({ success: false, code: 'LOCATION_UPDATE_REJECTED' }); }
     });
+    socket.on('simulation:update', async (value, acknowledge = () => {}) => {
+      try {
+        if (!await sessionIsActive(socket) || typeof value?.journeyId !== 'string' ||
+            !Number.isInteger(value?.stepIndex)) throw new Error('invalid');
+        const location = await locationService.submitSimulation(
+          socket.data.auth, value.journeyId, value.stepIndex,
+        );
+        acknowledge({ success: true });
+        await distribute(io, location);
+      } catch { acknowledge({ success: false, code: 'SIMULATION_UPDATE_REJECTED' }); }
+    });
   });
   activeServer = io;
   io.engine.once('close', () => {

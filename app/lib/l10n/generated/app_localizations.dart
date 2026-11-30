@@ -3637,6 +3637,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.'**
   String get offlineHelpUnavailable;
+
+  /// No description provided for @placeWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get placeWork;
+
+  /// No description provided for @routeKindWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking'**
+  String get routeKindWalking;
+
+  /// No description provided for @routeKindWalkingBus.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking + Bus'**
+  String get routeKindWalkingBus;
+
+  /// No description provided for @destinationLocationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Destination on map'**
+  String get destinationLocationTitle;
+
+  /// No description provided for @moveMapPinHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Move the map, then place the pin at the exact point.'**
+  String get moveMapPinHint;
+
+  /// No description provided for @placePinAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Place pin here'**
+  String get placePinAction;
+
+  /// No description provided for @startingPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting point'**
+  String get startingPointTitle;
+
+  /// No description provided for @savedStartingPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved place'**
+  String get savedStartingPoint;
+
+  /// No description provided for @travellerCurrentLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s current location'**
+  String get travellerCurrentLocation;
+
+  /// No description provided for @currentLocationExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'The Traveller\'s GPS position is resolved when navigation starts, after permission is granted.'**
+  String get currentLocationExplain;
+
+  /// No description provided for @routeTypeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Route type'**
+  String get routeTypeTitle;
+
+  /// No description provided for @boardingPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus boarding point'**
+  String get boardingPointTitle;
+
+  /// No description provided for @exitPointTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bus exit point'**
+  String get exitPointTitle;
+
+  /// No description provided for @routePreviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview instructions'**
+  String get routePreviewTitle;
+
+  /// No description provided for @routePreviewFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Walking directions could not be generated. Check the points and try again.'**
+  String get routePreviewFailed;
+
+  /// No description provided for @realGpsMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Real GPS navigation'**
+  String get realGpsMode;
+
+  /// No description provided for @simulationMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Navigation simulation'**
+  String get simulationMode;
+
+  /// No description provided for @chooseNavigationMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose navigation mode'**
+  String get chooseNavigationMode;
+
+  /// No description provided for @simulationNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation uses configured waypoints. It is not the Traveller\'s actual location.'**
+  String get simulationNotice;
+
+  /// No description provided for @liveGpsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS'**
+  String get liveGpsLabel;
+
+  /// No description provided for @simulationLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Simulation'**
+  String get simulationLabel;
 }
 
 class _AppLocalizationsDelegate

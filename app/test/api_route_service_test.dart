@@ -67,8 +67,8 @@ class _FixtureRouteClient extends ApiClient {
               'travellerId': '5',
               'origin': {'id': '7', 'name': 'Home'},
               'destination': {'id': '10', 'name': 'Phase 8.3 GPS Test Point'},
-              'routeType': 'easiest',
-              'displayName': 'Phase 8.3 Emulator Test Route',
+              'routeType': 'walking_bus',
+              'displayName': 'Navigation Demo Walking + Bus',
               'estimatedMinutes': 8,
               'transportSummary':
                   'Fictional emulator journey; no live transport service',
@@ -91,8 +91,8 @@ class _FixtureRouteClient extends ApiClient {
           'travellerId': '5',
           'origin': {'id': '7', 'name': 'Home'},
           'destination': {'id': '10', 'name': 'Phase 8.3 GPS Test Point'},
-          'routeType': 'easiest',
-          'displayName': 'Phase 8.3 Emulator Test Route',
+          'routeType': 'walking_bus',
+          'displayName': 'Navigation Demo Walking + Bus',
           'estimatedMinutes': 8,
           'transportSummary':
               'Fictional emulator journey; no live transport service',
@@ -171,7 +171,7 @@ void main() {
         expect(routes, hasLength(1));
         expect(routes.single.id, '6');
         expect(routes.single.placeId, '10');
-        expect(routes.single.kind, RouteKind.easiest);
+        expect(routes.single.kind, RouteKind.walkingBus);
         expect(routes.single.durationMinutes, 8);
         expect(routes.single.steps, hasLength(6));
         expect(routes.single.steps.first.instruction, 'Walk to the test stop.');
@@ -303,8 +303,8 @@ void main() {
     await tapVisible(tester, find.byKey(const ValueKey('place-10')));
 
     expect(find.text('Going to Phase 8.3 GPS Test Point'), findsOneWidget);
-    expect(find.text('Easiest · 8 min'), findsOneWidget);
-    expect(find.text('6 steps'), findsOneWidget);
+    expect(find.text('Walking + Bus · 8 min'), findsOneWidget);
+    expect(find.textContaining('6 steps'), findsOneWidget);
     expect(find.byKey(const Key('route-6')), findsOneWidget);
     expect(find.byKey(const Key('no-routes')), findsNothing);
     expect(find.byKey(const Key('routes-load-failed')), findsNothing);

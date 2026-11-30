@@ -2096,4 +2096,70 @@ class AppLocalizationsNe extends AppLocalizations {
   @override
   String get offlineHelpUnavailable =>
       'तपाईं अफलाइन हुनुहुन्छ। सहयोग अनुरोध र प्रत्यक्ष स्थान हेरचाहकर्तासम्म पुग्दैन। नम्बर उपलब्ध भए फोन एपबाट कल गर्न सक्नुहुन्छ।';
+
+  @override
+  String get placeWork => 'काम';
+
+  @override
+  String get routeKindWalking => 'हिँडेर';
+
+  @override
+  String get routeKindWalkingBus => 'हिँडेर + बस';
+
+  @override
+  String get destinationLocationTitle => 'नक्सामा गन्तव्य';
+
+  @override
+  String get moveMapPinHint => 'नक्सा सारेर ठीक ठाउँमा पिन राख्नुहोस्।';
+
+  @override
+  String get placePinAction => 'यहाँ पिन राख्नुहोस्';
+
+  @override
+  String get startingPointTitle => 'सुरु गर्ने ठाउँ';
+
+  @override
+  String get savedStartingPoint => 'सुरक्षित ठाउँ';
+
+  @override
+  String get travellerCurrentLocation => 'यात्रीको हालको स्थान';
+
+  @override
+  String get currentLocationExplain =>
+      'नेभिगेसन सुरु गर्दा अनुमति पाएपछि यात्रीको GPS स्थान लिइन्छ।';
+
+  @override
+  String get routeTypeTitle => 'मार्गको प्रकार';
+
+  @override
+  String get boardingPointTitle => 'बस चढ्ने ठाउँ';
+
+  @override
+  String get exitPointTitle => 'बस ओर्लने ठाउँ';
+
+  @override
+  String get routePreviewTitle => 'निर्देशन हेर्नुहोस्';
+
+  @override
+  String get routePreviewFailed =>
+      'हिँड्ने निर्देशन बनाउन सकिएन। ठाउँ जाँचेर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get realGpsMode => 'वास्तविक GPS नेभिगेसन';
+
+  @override
+  String get simulationMode => 'नेभिगेसन अभ्यास';
+
+  @override
+  String get chooseNavigationMode => 'नेभिगेसन प्रकार छान्नुहोस्';
+
+  @override
+  String get simulationNotice =>
+      'अभ्यासले तोकिएका बिन्दु प्रयोग गर्छ। यो यात्रीको वास्तविक स्थान होइन।';
+
+  @override
+  String get liveGpsLabel => 'प्रत्यक्ष GPS';
+
+  @override
+  String get simulationLabel => 'अभ्यास';
 }

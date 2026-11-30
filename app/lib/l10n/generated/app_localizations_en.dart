@@ -2090,4 +2090,71 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get offlineHelpUnavailable =>
       'You are offline. HELP requests and live location cannot reach your caretakers. You can still call with the phone app if a number is available.';
+
+  @override
+  String get placeWork => 'Work';
+
+  @override
+  String get routeKindWalking => 'Walking';
+
+  @override
+  String get routeKindWalkingBus => 'Walking + Bus';
+
+  @override
+  String get destinationLocationTitle => 'Destination on map';
+
+  @override
+  String get moveMapPinHint =>
+      'Move the map, then place the pin at the exact point.';
+
+  @override
+  String get placePinAction => 'Place pin here';
+
+  @override
+  String get startingPointTitle => 'Starting point';
+
+  @override
+  String get savedStartingPoint => 'Saved place';
+
+  @override
+  String get travellerCurrentLocation => 'Traveller\'s current location';
+
+  @override
+  String get currentLocationExplain =>
+      'The Traveller\'s GPS position is resolved when navigation starts, after permission is granted.';
+
+  @override
+  String get routeTypeTitle => 'Route type';
+
+  @override
+  String get boardingPointTitle => 'Bus boarding point';
+
+  @override
+  String get exitPointTitle => 'Bus exit point';
+
+  @override
+  String get routePreviewTitle => 'Preview instructions';
+
+  @override
+  String get routePreviewFailed =>
+      'Walking directions could not be generated. Check the points and try again.';
+
+  @override
+  String get realGpsMode => 'Real GPS navigation';
+
+  @override
+  String get simulationMode => 'Navigation simulation';
+
+  @override
+  String get chooseNavigationMode => 'Choose navigation mode';
+
+  @override
+  String get simulationNotice =>
+      'Simulation uses configured waypoints. It is not the Traveller\'s actual location.';
+
+  @override
+  String get liveGpsLabel => 'Live GPS';
+
+  @override
+  String get simulationLabel => 'Simulation';
 }

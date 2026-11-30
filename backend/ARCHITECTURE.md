@@ -194,3 +194,20 @@ and records notification only after the Flutter client acknowledges receipt.
 Exact feature contracts and verification boundaries are documented in the
 feature API files; a completed earlier phase is not authority to weaken a later
 feature's role, ownership, consent or evidence checks.
+
+## Navigation generation and simulation boundary
+
+Migrations 021–024 add route configuration, generated route geometry,
+immutable journey navigation mode and a separate latest simulated-position
+table. Caretaker configuration and route preview remain in the existing
+controller/service/repository layers. The routing service calls a configurable
+Valhalla pedestrian endpoint and stores the returned geometry plus generated
+bilingual instruction cards only after confirmation. Walking + Bus joins two
+pedestrian segments around explicitly configured boarding and exit points; it
+does not claim transit discovery or live service data.
+
+Current-location origins are resolved by the authenticated Traveller only when
+Real GPS navigation begins. Simulation accepts a step index, not arbitrary
+coordinates, and the realtime gateway resolves the stored waypoint before
+delivery. Existing journey ownership, active-link checks and `live_location`
+consent remain mandatory for both real and simulated updates.

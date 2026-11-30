@@ -4,11 +4,14 @@ import 'package:provider/provider.dart';
 
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/travel_route.dart';
+import '../../../models/saved_place.dart';
 import '../../../models/linked_caretaker.dart';
 import '../../../providers/app_state.dart';
 import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../services/caretaker_link_service.dart';
+import '../../../services/live_location_service.dart';
+import '../../../services/route_service.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -40,6 +43,55 @@ class RouteOverviewScreen extends StatefulWidget {
 
 class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
   Future<PlaceRoutes?>? _data;
+  var _navigationMode = JourneyNavigationMode.realGps;
+  var _starting = false;
+  String? _startError;
+
+  Future<void> _start(
+    SavedPlace place,
+    TravelRoute chosen,
+    AppLocalizations l10n,
+  ) async {
+    if (_starting) return;
+    setState(() {
+      _starting = true;
+      _startError = null;
+    });
+    var route = chosen;
+    try {
+      if (_navigationMode == JourneyNavigationMode.realGps &&
+          chosen.originMode == PlaceOriginMode.travellerCurrent) {
+        final position = await context
+            .read<LiveLocationService>()
+            .currentPosition();
+        if (position == null) {
+          if (mounted) setState(() => _startError = l10n.trackingUnavailable);
+          return;
+        }
+        route = await context.read<RouteService>().resolveCurrentOrigin(
+          routeId: chosen.id,
+          placeId: place.id,
+          position: position,
+        );
+      }
+      if (!mounted) return;
+      final started = context.read<JourneyState>().start(
+        JourneyPlan(
+          place: place,
+          route: route,
+          destinationName: placeLabel(l10n, place),
+          navigationMode: _navigationMode,
+        ),
+      );
+      if (started && mounted) {
+        context.push(AppRoutePaths.travellerJourney);
+      }
+    } on RoutesUnavailableException {
+      if (mounted) setState(() => _startError = l10n.loadFailed);
+    } finally {
+      if (mounted) setState(() => _starting = false);
+    }
+  }
 
   @override
   void didUpdateWidget(covariant RouteOverviewScreen oldWidget) {
@@ -165,6 +217,21 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
                     style: AppTypography.body,
                   ),
                 ),
+              const SizedBox(height: AppSpacing.section),
+              Text(l10n.chooseNavigationMode, style: AppTypography.personName),
+              RadioListTile<JourneyNavigationMode>(
+                value: JourneyNavigationMode.realGps,
+                groupValue: _navigationMode,
+                title: Text(l10n.realGpsMode),
+                onChanged: (value) => setState(() => _navigationMode = value!),
+              ),
+              RadioListTile<JourneyNavigationMode>(
+                value: JourneyNavigationMode.simulation,
+                groupValue: _navigationMode,
+                title: Text(l10n.simulationMode),
+                subtitle: Text(l10n.simulationNotice),
+                onChanged: (value) => setState(() => _navigationMode = value!),
+              ),
               if (!context.watch<JourneyState>().inProgress) ...[
                 const SizedBox(height: AppSpacing.medium),
                 const _SharingBeforeStart(),
@@ -183,6 +250,10 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
                   message: l10n.routeIncompleteNotice,
                 ),
               ],
+              if (_startError != null) ...[
+                const SizedBox(height: AppSpacing.medium),
+                InlineNotice(message: _startError!),
+              ],
             ],
           ),
           actions: [
@@ -199,19 +270,8 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
                 label: l10n.startTripAction,
                 icon: Icons.play_arrow,
                 // Only a complete route can be started.
-                onPressed: chosen.isComplete
-                    ? () {
-                        final started = context.read<JourneyState>().start(
-                          JourneyPlan(
-                            place: place,
-                            route: chosen,
-                            destinationName: placeLabel(l10n, place),
-                          ),
-                        );
-                        if (started) {
-                          context.push(AppRoutePaths.travellerJourney);
-                        }
-                      }
+                onPressed: chosen.isComplete && !_starting
+                    ? () => _start(place, chosen, l10n)
                     : null,
               ),
             change,

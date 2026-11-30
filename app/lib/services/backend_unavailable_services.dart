@@ -125,6 +125,12 @@ class BackendUnavailablePlaces implements PlacesService {
     required String travellerId,
     required String placeId,
   }) async => const PlaceChangeUnavailable();
+
+  @override
+  Future<List<JourneyStep>> previewRoute({
+    required String travellerId,
+    required PlaceDraft draft,
+  }) => Future.error(const PlacesUnavailableException());
 }
 
 class BackendUnavailablePlaceRequests implements PlaceRequestService {
@@ -214,5 +220,12 @@ class BackendUnavailableRoutes implements RouteService {
   Future<List<TravelRoute>> routesTo({
     required String travellerId,
     required String placeId,
+  }) => Future.error(const RoutesUnavailableException());
+
+  @override
+  Future<TravelRoute> resolveCurrentOrigin({
+    required String routeId,
+    required String placeId,
+    required GeoPoint position,
   }) => Future.error(const RoutesUnavailableException());
 }

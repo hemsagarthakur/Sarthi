@@ -1,6 +1,6 @@
 # Destination and transport-route API contract
 
-Status: **Phase 6 Completed and connected (28/11/2026)**
+Status: **Phase 6 Completed and connected; navigation configuration enhanced (30/11/2026)**
 
 All endpoints use JSON, require `Authorization: Bearer <accessToken>`, validate
 the referenced active authentication session, and return `Cache-Control:
@@ -311,3 +311,51 @@ External maps/routing/transit feeds, route verification/publishing, route
 authoring, journey execution, GPS, realtime tracking, notifications and safety
 features remain outside Phase 6. The isolated MySQL/Supertest feature suite
 verifies this contract, and Flutter backend mode uses it without mock fallback.
+
+## Navigation configuration enhancement
+
+The later navigation enhancement keeps the Phase 6 ownership and active-link
+rules while extending saved destinations with `placeKind` (`home`, `work`,
+`market`, or `custom`), destination coordinates, and a route configuration.
+The route configuration records either a named saved origin or
+`traveller_current_location`, plus `walking` or `walking_bus`. Walking + Bus
+requires exact boarding and exit coordinates; it does not infer a service,
+schedule, or stop. Hidden current-origin snapshots are never returned in the
+normal destination list.
+
+`POST /api/destinations` and `PATCH /api/destinations/:destinationId` accept
+the complete configuration. Existing name/address-only requests remain valid.
+A Home can be saved without a generated route; Work and Market default to the
+active Home in Flutter but may use another named origin.
+
+`POST /api/routes/preview` is restricted to an actively linked Caretaker. It
+generates a preview without publishing it. Confirming the Add/Edit Place form
+persists the selected configuration and generated verified route. Generated
+responses include route geometry, distance, duration estimate, waypoint
+coordinates, and ordered English/Nepali instruction cards.
+
+`POST /api/routes/:routeId/current-origin` is Traveller-only. It accepts the
+device coordinate obtained after the Traveller selects Real GPS navigation and
+grants permission. The service verifies ownership and that the destination is
+configured for a current-location origin, creates a hidden origin snapshot,
+and returns a newly generated route to the same destination. Saving the
+Caretaker configuration never reads or stores the Traveller's current GPS.
+
+Pedestrian geometry is generated with Valhalla pedestrian costing. The
+development default is the public FOSSGIS demo endpoint and can be replaced
+with `PEDESTRIAN_ROUTING_URL`; production should use a controlled endpoint.
+Network/routing failure is returned honestly and does not create a route.
+
+Development-only demonstration data is managed separately from genuine route
+records:
+
+```bash
+cd backend
+npm run fixture:navigation -- setup --traveller-id 5
+npm run fixture:navigation -- verify --traveller-id 5
+npm run fixture:navigation -- cleanup --traveller-id 5
+```
+
+The guarded fixture creates visibly labelled Demo Home, Demo Work and Demo
+Market configurations, one Walking route and one Walking + Bus route. It is
+refused outside development and cleanup does not delete journey history.

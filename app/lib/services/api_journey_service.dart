@@ -43,6 +43,10 @@ class ApiJourneyService
         'routeId': plan.route.id,
         'shareProgress': sharing,
         'idempotencyKey': idempotencyKey,
+        'navigationMode':
+            plan.navigationMode == JourneyNavigationMode.simulation
+            ? 'simulation'
+            : 'real_gps',
       },
     );
     return _restored(data['journey']);
@@ -152,6 +156,8 @@ class ApiJourneyService
       'easiest' => RouteKind.easiest,
       'fastest' => RouteKind.fastest,
       'less_walking' => RouteKind.lessWalking,
+      'walking' => RouteKind.walking,
+      'walking_bus' => RouteKind.walkingBus,
       _ => throw const ApiFailure(ApiErrorKind.serviceFailed),
     };
     final route = TravelRoute(
@@ -160,6 +166,7 @@ class ApiJourneyService
       kind: kind,
       steps: steps,
       durationMinutes: routeData['estimatedMinutes'] as int?,
+      geometry: _geometry(routeData['geometry']),
     );
     return RestoredJourney(
       id: map['id'] as String,
@@ -167,6 +174,9 @@ class ApiJourneyService
         place: SavedPlace(id: '', kind: PlaceKind.other, name: destination),
         route: route,
         destinationName: destination,
+        navigationMode: map['navigationMode'] == 'simulation'
+            ? JourneyNavigationMode.simulation
+            : JourneyNavigationMode.realGps,
       ),
       currentStep: map['currentStepIndex'] as int,
       status: switch (map['status']) {
@@ -200,6 +210,11 @@ class ApiJourneyService
         'ended' => JourneyStatus.ended,
         _ => JourneyStatus.active,
       },
+      geometry: _geometry(route['geometry']),
+      stepPositions: steps.map((step) => step.position).toList(),
+      navigationMode: map['navigationMode'] == 'simulation'
+          ? JourneyNavigationMode.simulation
+          : JourneyNavigationMode.realGps,
     );
   }
 
@@ -246,6 +261,12 @@ class ApiJourneyService
             _ => throw const ApiFailure(ApiErrorKind.serviceFailed),
           },
           instruction: text,
+          position: step['latitude'] is num && step['longitude'] is num
+              ? GeoPoint(
+                  (step['latitude'] as num).toDouble(),
+                  (step['longitude'] as num).toDouble(),
+                )
+              : null,
         ),
       );
     }
@@ -255,5 +276,18 @@ class ApiJourneyService
   Map _map(Object? value) {
     if (value is! Map) throw const ApiFailure(ApiErrorKind.serviceFailed);
     return value;
+  }
+
+  List<GeoPoint> _geometry(Object? value) {
+    if (value is! List) return const [];
+    return value
+        .whereType<Map>()
+        .map(
+          (point) => GeoPoint(
+            (point['latitude'] as num).toDouble(),
+            (point['longitude'] as num).toDouble(),
+          ),
+        )
+        .toList();
   }
 }

@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
 import 'package:sarthi/mock/mock_journey_monitor_service.dart';
@@ -9,6 +10,8 @@ import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_trip_history_service.dart';
 import 'package:sarthi/models/caretaker_alert.dart';
 import 'package:sarthi/models/journey_snapshot.dart';
+import 'package:sarthi/models/saved_place.dart';
+import 'package:sarthi/models/travel_route.dart';
 import 'package:sarthi/models/linked_traveller.dart';
 import 'package:sarthi/models/signed_in_account.dart';
 import 'package:sarthi/models/trip_record.dart';
@@ -48,6 +51,20 @@ JourneySnapshot journeyFixture({Duration age = const Duration(minutes: 2)}) =>
       currentStep: 1,
       updatedAt: now.subtract(age),
     );
+
+JourneySnapshot simulationJourneyFixture() => JourneySnapshot(
+  id: 'sim-1',
+  fromName: 'Demo Home',
+  toName: 'Demo Work',
+  steps: const ['Walk straight', 'You have arrived'],
+  currentStep: 0,
+  updatedAt: now,
+  navigationMode: JourneyNavigationMode.simulation,
+  geometry: const [
+    GeoPoint(27.717245, 85.323960),
+    GeoPoint(27.719000, 85.326000),
+  ],
+);
 
 List<CaretakerAlert> alertFixtures(String travellerId) => [
   CaretakerAlert(
@@ -400,6 +417,24 @@ void main() {
   });
 
   group('C08 journey progress', () {
+    testWidgets(
+      'shows a configured simulation route before a position arrives',
+      (tester) async {
+        await start(
+          tester,
+          journeys: _ScriptedJourneys(simulationJourneyFixture),
+        );
+        await tapVisible(tester, find.byKey(const Key('view-progress')));
+        expect(find.byType(FlutterMap), findsOneWidget);
+        expect(find.byKey(const Key('journey-location-mode')), findsOneWidget);
+        expect(find.text('Simulation'), findsOneWidget);
+        expect(
+          find.textContaining("not the Traveller's actual location"),
+          findsOneWidget,
+        );
+      },
+    );
+
     testWidgets('steps are labelled in words with icons', (tester) async {
       await start(tester, world: World(journey: true));
       await tapVisible(tester, find.byKey(const Key('view-progress')));

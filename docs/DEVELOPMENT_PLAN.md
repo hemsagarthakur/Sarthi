@@ -702,3 +702,16 @@ offline/restart/retry/isolation/accessibility checks, the existing regression
 suites, analysis and a development debug APK passed. Physical-device voice,
 background and network-transition scenarios remain for the final testing
 phase; Phase 11 was not started.
+
+The journey navigation enhancement was implemented as a focused post-Phase-10
+checkpoint on 30/11/2026 without beginning Phase 11. Caretaker place records
+now persist a place kind, map coordinates, named/current origin choice and a
+Walking or Walking + Bus configuration. Valhalla pedestrian routing generates
+geometry, distance and bilingual instruction cards for Caretaker preview and
+confirmation; bus points must be explicitly configured and no transit service
+is inferred. Current-location routes resolve only when the Traveller starts
+Real GPS mode and grants permission. Simulation mode advances a separate
+server-resolved waypoint record after confirmed cards and uses the existing
+authorized Socket.IO location channel. C08 renders route context immediately
+and visibly distinguishes Simulation from Live GPS. Migrations 021–024 and a
+guarded development-only demonstration fixture support these additions.

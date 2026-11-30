@@ -5,9 +5,10 @@ function query(sql, parameters = [], connection) {
 }
 
 const journeySelect = `
-  SELECT j.id, j.traveller_id, j.route_id, j.current_route_step_id, j.status,
+  SELECT j.id, j.traveller_id, j.route_id, j.current_route_step_id, j.status, j.navigation_mode,
          j.started_at, j.paused_at, j.ended_at, j.last_progress_at,
          r.display_name, r.route_type, r.estimated_minutes, r.transport_summary,
+         r.geometry_json,
          op.name AS origin_name, dp.name AS destination_name,
          rs.sequence_no AS current_sequence_no,
          (
@@ -50,7 +51,7 @@ async function lockTraveller(travellerId, connection) {
 async function listSteps(routeId, connection) {
   return query(
     `SELECT id, sequence_no, step_type, instruction_en, instruction_ne,
-            landmark_name, image_ref, audio_ref
+            landmark_name, image_ref, audio_ref, latitude, longitude
        FROM route_steps WHERE route_id = ? ORDER BY sequence_no`,
     [routeId], connection,
   );
@@ -65,12 +66,12 @@ async function findEventByKey(key, connection) {
   return rows[0] ?? null;
 }
 
-async function createJourney(travellerId, routeId, stepId, key, connection) {
+async function createJourney(travellerId, routeId, stepId, key, navigationMode, connection) {
   const result = await query(
     `INSERT INTO journeys
-       (traveller_id, route_id, current_route_step_id, status, started_at, last_progress_at)
-     VALUES (?, ?, ?, 'active', UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))`,
-    [travellerId, routeId, stepId], connection,
+       (traveller_id, route_id, current_route_step_id, status, navigation_mode, started_at, last_progress_at)
+     VALUES (?, ?, ?, 'active', ?, UTC_TIMESTAMP(6), UTC_TIMESTAMP(6))`,
+    [travellerId, routeId, stepId, navigationMode], connection,
   );
   await insertEvent(result.insertId, travellerId, stepId, 'started', key, connection);
   return result.insertId;

@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/live_location.dart';
+import '../models/saved_place.dart';
 
 enum TrackingStatus {
   off,
@@ -19,6 +20,8 @@ abstract class LiveLocationService extends ChangeNotifier {
   Future<void> stopTracking();
   Future<void> watchTraveller(String travellerId);
   Future<void> stopWatching();
+  Future<void> updateSimulation(String journeyId, int stepIndex);
+  Future<GeoPoint?> currentPosition();
 }
 
 class LocalLiveLocationService extends LiveLocationService {
@@ -34,4 +37,8 @@ class LocalLiveLocationService extends LiveLocationService {
   Future<void> watchTraveller(String travellerId) async {}
   @override
   Future<void> stopWatching() async {}
+  @override
+  Future<void> updateSimulation(String journeyId, int stepIndex) async {}
+  @override
+  Future<GeoPoint?> currentPosition() async => null;
 }

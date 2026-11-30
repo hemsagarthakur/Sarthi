@@ -15,6 +15,7 @@ import 'mock/mock_route_service.dart';
 import 'mock/mock_places_service.dart';
 import 'mock/mock_trip_history_service.dart';
 import 'models/user_role.dart';
+import 'models/travel_route.dart';
 import 'providers/app_state.dart';
 import 'providers/journey_state.dart';
 import 'providers/speech_controller.dart';
@@ -162,7 +163,7 @@ class _SarthiAppState extends State<SarthiApp> {
   late final PlacesService _placesService = _service(
     widget.placesService,
     () => MockPlacesService(links: _links),
-    () => ApiPlacesService(_apiClient),
+    () => ApiPlacesService(_apiClient, () => _appState.languageCode),
   );
   late final PlaceRequestService _placeRequestService = _service(
     widget.placeRequestService,
@@ -227,6 +228,7 @@ class _SarthiAppState extends State<SarthiApp> {
       alerts: _alertService,
       trips: _tripHistoryService,
     ),
+    simulationProgress: _liveLocations.updateSimulation,
   );
   late final SpeechController _speech = SpeechController(
     widget.speechService ?? FlutterTtsSpeechService(),
@@ -299,6 +301,7 @@ class _SarthiAppState extends State<SarthiApp> {
     if (_session.role == UserRole.traveller &&
         _journey.inProgress &&
         _journey.sharing &&
+        _journey.plan?.navigationMode == JourneyNavigationMode.realGps &&
         (_journey.syncStatus == JourneySyncStatus.online ||
             _journey.syncStatus == JourneySyncStatus.syncing) &&
         journeyId != null) {

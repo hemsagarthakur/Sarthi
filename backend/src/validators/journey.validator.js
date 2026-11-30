@@ -41,7 +41,7 @@ function middleware(validator, target = 'validatedBody') {
 }
 
 const validateStart = middleware((request) => {
-  body(request.body, ['routeId', 'shareProgress', 'idempotencyKey']);
+  body(request.body, ['routeId', 'shareProgress', 'idempotencyKey', 'navigationMode']);
   if (typeof request.body.shareProgress !== 'boolean') {
     throw invalid('shareProgress must be true or false');
   }
@@ -49,6 +49,7 @@ const validateStart = middleware((request) => {
     routeId: id(request.body.routeId, 'Route ID'),
     shareProgress: request.body.shareProgress,
     idempotencyKey: uuid(request.body.idempotencyKey),
+    navigationMode: request.body.navigationMode === 'simulation' ? 'simulation' : 'real_gps',
   };
 });
 

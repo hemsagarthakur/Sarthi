@@ -38,6 +38,23 @@ Use the backend base URL with websocket transport and pass a current JWT as
 The client treats a location older than 30 seconds as stale. It reconnects and
 resubscribes after transport loss. Socket events never advance journey steps.
 
+## Navigation simulation
+
+For a journey started with `navigationMode=simulation`, the Traveller may emit
+`simulation:update` with `{ journeyId, stepIndex }`. The server verifies journey
+ownership, mode, exact confirmed step and active sharing, then selects the
+stored waypoint for that step. Client-supplied coordinates are never accepted.
+The acknowledgement is idempotent for a repeated step and authorized
+Caretakers receive the normal `location:update` event with `source=simulation`.
+
+Simulation coordinates are stored in `journey_simulation_locations`, separate
+from real observations in `journey_live_locations`. A real-GPS journey rejects
+simulation updates, and the Flutter app does not start Geolocator or request
+location permission for simulation. REST location responses include `source`
+so C08 labels the marker as either Live GPS or Simulation and never presents a
+simulated waypoint as the Traveller's actual location. The same active-link,
+journey, consent, revocation and deletion rules apply to both sources.
+
 ## Local two-device manual test
 
 Both Android devices must reach the same backend. For two USB devices, reverse

@@ -18,6 +18,8 @@ function stepResponse(row) {
     landmarkName: row.landmark_name,
     imageRef: row.image_ref,
     audioRef: row.audio_ref,
+    latitude: row.latitude == null ? null : Number(row.latitude),
+    longitude: row.longitude == null ? null : Number(row.longitude),
   };
 }
 
@@ -32,6 +34,7 @@ async function response(row, connection) {
       : row.status,
     currentStepIndex: Number(row.current_sequence_no) - 1,
     sharingEnabled: Boolean(row.sharing_enabled),
+    navigationMode: row.navigation_mode,
     startedAt: iso(row.started_at),
     pausedAt: iso(row.paused_at),
     endedAt: iso(row.ended_at),
@@ -43,6 +46,8 @@ async function response(row, connection) {
       transportSummary: row.transport_summary,
       originName: row.origin_name,
       destinationName: row.destination_name,
+      geometry: row.geometry_json == null ? [] :
+        (typeof row.geometry_json === 'string' ? JSON.parse(row.geometry_json) : row.geometry_json),
     },
     steps: steps.map(stepResponse),
   };
@@ -84,7 +89,8 @@ async function start(travellerId, input) {
     const steps = await repository.listSteps(input.routeId, connection);
     if (steps.length === 0) throw new AppError(409, 'Verified route has no journey steps', 'ROUTE_STEPS_MISSING');
     const journeyId = await repository.createJourney(
-      travellerId, input.routeId, steps[0].id, input.idempotencyKey, connection,
+      travellerId, input.routeId, steps[0].id, input.idempotencyKey,
+      input.navigationMode, connection,
     );
     if (input.shareProgress) await repository.grantToActiveLinks(journeyId, travellerId, connection);
     const created = await repository.findJourney(journeyId, connection);

@@ -56,6 +56,7 @@ class JourneyState extends ChangeNotifier {
     this.lifecycle,
     DateTime Function()? clock,
     this.sharingDefault,
+    this.simulationProgress,
   }) : _clock = clock ?? DateTime.now {
     _session.authChanges.addListener(_onAccountChange);
     if (lifecycle case final OfflineJourneyService service) {
@@ -72,6 +73,11 @@ class JourneyState extends ChangeNotifier {
 
   /// The traveller's saved choice for new journeys (3H.3); on when unset.
   final bool Function(String travellerId)? sharingDefault;
+
+  /// Sends the server-selected waypoint for simulation journeys. This is
+  /// deliberately separate from real GPS collection.
+  final Future<void> Function(String journeyId, int stepIndex)?
+  simulationProgress;
 
   JourneyPlan? _plan;
   String? _travellerId;
@@ -152,6 +158,13 @@ class JourneyState extends ChangeNotifier {
         _sharing) {
       _arrivalShared = true;
     }
+    if (syncStatus == JourneySyncStatus.online &&
+        _plan?.navigationMode == JourneyNavigationMode.simulation &&
+        _sharing &&
+        _backendJourneyId != null &&
+        inProgress) {
+      unawaited(simulationProgress?.call(_backendJourneyId!, _step));
+    }
     if (!_disposed) notifyListeners();
   }
 
@@ -223,6 +236,12 @@ class JourneyState extends ChangeNotifier {
       );
       if (lifecycle is! OfflineJourneyService ||
           syncStatus == JourneySyncStatus.online) {
+        if (type == 'step_completed' &&
+            _plan?.navigationMode == JourneyNavigationMode.simulation &&
+            _sharing &&
+            stepIndex != null) {
+          await simulationProgress?.call(_backendJourneyId!, stepIndex + 1);
+        }
         onSuccess?.call();
       }
     });
@@ -315,6 +334,12 @@ class JourneyState extends ChangeNotifier {
         );
         _journeyId = started.id;
         _backendJourneyId = started.id;
+        if (plan.navigationMode == JourneyNavigationMode.simulation &&
+            _sharing &&
+            (lifecycle is! OfflineJourneyService ||
+                syncStatus == JourneySyncStatus.online)) {
+          await simulationProgress?.call(started.id, 0);
+        }
         if (!_disposed) notifyListeners();
       });
     } else {
@@ -481,7 +506,14 @@ class JourneyState extends ChangeNotifier {
       }
     } else if (!_phase.isOver) {
       if (_usesLifecycle) {
-        _enqueue(() => lifecycle!.setSharing(_backendJourneyId!, true));
+        _enqueue(() async {
+          await lifecycle!.setSharing(_backendJourneyId!, true);
+          if (_plan?.navigationMode == JourneyNavigationMode.simulation &&
+              (lifecycle is! OfflineJourneyService ||
+                  syncStatus == JourneySyncStatus.online)) {
+            await simulationProgress?.call(_backendJourneyId!, _step);
+          }
+        });
       } else {
         _publish(switch (_phase) {
           JourneyPhase.paused => JourneyStatus.paused,

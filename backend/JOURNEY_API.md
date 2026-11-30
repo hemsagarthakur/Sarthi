@@ -34,3 +34,18 @@ No new migration was needed: approved migrations 009–011 already provide
 `journeys`, idempotent `journey_events` and append-only
 `journey_sharing_consents`. Verification creates verified routes only as
 isolated test fixtures.
+
+## Navigation mode and route-map response
+
+Journey start additionally accepts `navigationMode` as `real_gps` or
+`simulation` and persists it for the lifetime of the journey. It defaults to
+`real_gps` for older clients. Journey responses include route geometry,
+origin/destination coordinates and each step's waypoint coordinate so both
+Traveller restoration and authorized Caretaker monitoring render the same
+confirmed route immediately.
+
+Simulation changes only the reported position source. Traveller-confirmed
+journey events, idempotency, lifecycle transitions and sharing consent remain
+the Phase 7 authority; simulated movement cannot advance a journey by itself.
+Real GPS and simulation records are stored separately and a journey cannot
+switch modes after it starts.

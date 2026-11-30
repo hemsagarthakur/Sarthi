@@ -1146,3 +1146,26 @@ violated the field lifecycle on both Cancel and Save and led to Flutter's
 Effect on users: Both roles can cancel or save a display-name edit without the
 debug error screen; saving still updates the authenticated account through the
 existing backend service.
+
+### D75 — Generate pedestrian routes while keeping simulation distinct from GPS
+Date: 30/11/2026
+Decision: Use configurable Valhalla pedestrian routing for Walking geometry and
+cards. Build Walking + Bus only from two pedestrian segments around Caretaker-
+configured boarding and exit points. Persist a journey's Real GPS or Simulation
+mode at start, store simulated positions separately, and let the server resolve
+simulation coordinates from the confirmed route step. Resolve a Traveller-
+current-location origin only after that Traveller chooses Real GPS and grants
+location permission. Use the public FOSSGIS endpoint only as the development
+default and require a controlled/self-hosted endpoint for production.
+Options considered: browser/client-side route generation, inventing transit
+stops or schedules, storing simulated fixes as live GPS, accepting arbitrary
+simulation coordinates, or resolving the Traveller's location when a
+Caretaker saves a place.
+Reason: Server-generated and persisted route data gives both devices the same
+instructions and geometry, while explicit bus points avoid false transport
+claims. Immutable modes and separate storage preserve privacy, consent and the
+meaning of actual GPS. Deferred current-origin resolution prevents a Caretaker
+configuration action from collecting the Traveller's location.
+Effect on users: Caretakers can preview configured bilingual routes, Travellers
+can demonstrate navigation without movement or GPS permission, and C08 clearly
+labels simulated progress rather than presenting it as a live position.

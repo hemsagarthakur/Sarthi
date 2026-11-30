@@ -8,6 +8,7 @@ import 'package:socket_io_client/socket_io_client.dart' as io;
 import '../config/app_config.dart';
 import '../l10n/generated/app_localizations.dart';
 import '../models/live_location.dart';
+import '../models/saved_place.dart';
 import 'api_client.dart';
 import 'live_location_service.dart';
 
@@ -140,6 +141,30 @@ class ApiLiveLocationService extends LiveLocationService {
   }
 
   @override
+  Future<GeoPoint?> currentPosition() async {
+    if (!await Geolocator.isLocationServiceEnabled()) return null;
+    var permission = await Geolocator.checkPermission();
+    if (permission == LocationPermission.denied) {
+      permission = await Geolocator.requestPermission();
+    }
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.deniedForever) {
+      return null;
+    }
+    try {
+      final value = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(
+          accuracy: LocationAccuracy.high,
+          timeLimit: Duration(seconds: 15),
+        ),
+      );
+      return GeoPoint(value.latitude, value.longitude);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  @override
   Future<void> stopTracking() async {
     _journeyId = null;
     await _positions?.cancel();
@@ -190,6 +215,19 @@ class ApiLiveLocationService extends LiveLocationService {
     _set(TrackingStatus.off);
   }
 
+  @override
+  Future<void> updateSimulation(String journeyId, int stepIndex) async {
+    try {
+      final socket = await _connectedSocket();
+      socket.emitWithAck('simulation:update', {
+        'journeyId': journeyId,
+        'stepIndex': stepIndex,
+      });
+    } catch (_) {
+      _set(TrackingStatus.disconnected);
+    }
+  }
+
   LiveLocation? _parse(Object? value) {
     if (value is! Map || value['journeyId'] is! String) return null;
     final latitude = value['latitude'];
@@ -209,6 +247,9 @@ class ApiLiveLocationService extends LiveLocationService {
       accuracyMetres: accuracy.toDouble(),
       observedAt: DateTime.parse(value['observedAt'] as String),
       receivedAt: DateTime.parse(value['receivedAt'] as String),
+      source: value['source'] == 'simulation'
+          ? LocationSource.simulation
+          : LocationSource.liveGps,
     );
   }
 

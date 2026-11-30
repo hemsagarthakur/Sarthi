@@ -1,5 +1,6 @@
 const request = require('supertest');
 const { closePool, getPool } = require('../../src/config/database-pool');
+const pedestrianRouting = require('../../src/services/pedestrian-routing.service');
 
 if (process.env.NODE_ENV !== 'test' || process.env.DB_NAME !== 'sarthi_auth_test') {
   throw new Error('Feature acceptance tests require sarthi_auth_test.');
@@ -293,6 +294,66 @@ test('destinations enforce owner/link scope and persist changes', async () => {
   );
   expect(denied.status).toBe(404);
   expect(denied.body.code).toBe('TRAVELLER_SCOPE_NOT_FOUND');
+});
+
+test('configured map route persists and current-location start is resolved only for the Traveller', async () => {
+  const generate = jest.spyOn(pedestrianRouting, 'generate').mockImplementation(async (input) => ({
+    geometry: [input.origin, input.destination],
+    distanceMetres: 250,
+    estimatedMinutes: 4,
+    steps: [
+      { sequence: 1, stepType: 'walk', instructionEn: 'Walk straight for 250 metres.',
+        instructionNe: '250 मिटर सीधा हिँड्नुहोस्।',
+        latitude: input.origin.latitude, longitude: input.origin.longitude },
+      { sequence: 2, stepType: 'arrive', instructionEn: 'You have arrived.',
+        instructionNe: 'तपाईं पुग्नुभयो।',
+        latitude: input.destination.latitude, longitude: input.destination.longitude },
+    ],
+  }));
+  try {
+    const home = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id, name: 'Configured Home',
+      placeKind: 'home', latitude: 27.717245, longitude: 85.323960,
+    });
+    expect(home.status).toBe(201);
+    const destination = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id, name: 'Configured Work',
+      placeKind: 'work', latitude: 27.719, longitude: 85.326,
+      originMode: 'traveller_current', originPlaceId: home.body.destination.id,
+      routeType: 'walking', developmentDemo: true,
+    });
+    expect(destination.status).toBe(201);
+    expect(destination.body.destination).toEqual(expect.objectContaining({
+      placeKind: 'work', originMode: 'traveller_current', routeType: 'walking',
+      latitude: 27.719, longitude: 85.326, developmentDemo: true,
+    }));
+
+    const [routes] = await getPool().execute(
+      `SELECT id FROM routes WHERE destination_place_id = ? AND active = TRUE
+        AND route_type = 'walking'`,
+      [destination.body.destination.id],
+    );
+    const resolved = await authenticated(
+      state.traveller.accessToken, 'post',
+      `/api/routes/${routes[0].id}/current-origin`,
+    ).send({ latitude: 27.7165, longitude: 85.3225 });
+    expect(resolved.status).toBe(201);
+    expect(resolved.body.route.origin.currentLocation).toBe(true);
+    expect(resolved.body.route.geometry[0]).toEqual({
+      latitude: 27.7165, longitude: 85.3225,
+    });
+    const list = await authenticated(
+      state.traveller.accessToken, 'get', '/api/destinations?limit=50',
+    );
+    expect(list.body.items.map((place) => place.name))
+      .not.toContain('Current location start');
+  } finally {
+    generate.mockRestore();
+  }
 });
 
 test('destination search, removal and traveller request cancellation persist', async () => {

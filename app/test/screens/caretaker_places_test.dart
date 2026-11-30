@@ -225,7 +225,10 @@ void main() {
       await openPlaces(tester);
       await tapVisible(tester, find.byKey(const Key('add-place')));
       expect(find.text('Add a place'), findsWidgets);
-      expect(find.byKey(const Key('place-map-later')), findsOneWidget);
+      expect(
+        find.byKey(const Key('destination-place-dropdown')),
+        findsOneWidget,
+      );
       // No sample-fill control from Figma.
       expect(find.textContaining('sample'), findsNothing);
 
@@ -363,6 +366,8 @@ void main() {
 
       await tester.enterText(field('place-name'), 'Grandma');
       await tapVisible(tester, find.byKey(const Key('save-changes')));
+      await tester.tap(find.byKey(const Key('confirm-route-preview')));
+      await tester.pumpAndSettle();
       expect(find.text('Place updated'), findsOneWidget);
       expect(find.text('Your changes are saved for Asha.'), findsOneWidget);
       final home = (await w.places.savedPlaces('t-asha'))

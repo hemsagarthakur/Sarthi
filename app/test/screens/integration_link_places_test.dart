@@ -149,6 +149,7 @@ void main() {
     await tapVisible(tester, find.text('Library'));
     await tester.enterText(field('place-name'), 'City Library');
     await tap(tester, 'save-changes');
+    await tap(tester, 'confirm-route-preview');
     expect(find.text('Place updated'), findsOneWidget);
     await signOut(tester, UserRole.caretaker);
     await signIn(tester, UserRole.traveller, travellerEmail);

@@ -83,13 +83,26 @@ Future<AppState> pumpApp(
 
 /// Scrolls the page until [finder] can be tapped, then taps it.
 Future<void> tapVisible(WidgetTester tester, Finder finder) async {
-  await tester.scrollUntilVisible(
-    finder,
-    300,
-    scrollable: find.byType(Scrollable).first,
-  );
-  await tester.ensureVisible(finder);
-  await tester.pumpAndSettle();
-  await tester.tap(finder);
+  // Action slivers on long map forms are built lazily. Scroll the page until
+  // the target exists before asking its scrollable ancestor to reveal it.
+  for (
+    var attempt = 0;
+    attempt < 12 && finder.hitTestable().evaluate().isEmpty;
+    attempt++
+  ) {
+    final page = find.byType(CustomScrollView);
+    if (page.evaluate().isEmpty) break;
+    final rect = tester.getRect(page.first);
+    await tester.dragFrom(
+      Offset(rect.left + 4, rect.center.dy),
+      const Offset(0, -500),
+    );
+    await tester.pumpAndSettle();
+  }
+  final target = finder.hitTestable();
+  if (target.evaluate().isEmpty) {
+    throw StateError('The requested widget was not reachable after scrolling.');
+  }
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }

@@ -74,6 +74,10 @@ beforeAll(async () => {
   state.linkOne = await link(state.traveller, state.caretakerOne);
   state.linkTwo = await link(state.traveller, state.caretakerTwo);
 
+  state.simTraveller = await register('traveller', 'simulation-traveller');
+  state.simCaretaker = await register('caretaker', 'simulation-caretaker');
+  await link(state.simTraveller, state.simCaretaker);
+
   const home = await api(state.traveller.accessToken, 'post', '/api/destinations')
     .send({ name: 'home' });
   const destination = await api(state.traveller.accessToken, 'post', '/api/destinations')
@@ -101,6 +105,84 @@ beforeAll(async () => {
   });
   expect(started.status).toBe(201);
   state.journeyId = started.body.journey.id;
+
+  const simHome = await api(state.simTraveller.accessToken, 'post', '/api/destinations')
+    .send({ name: 'home' });
+  const simDestination = await api(state.simTraveller.accessToken, 'post', '/api/destinations')
+    .send({ name: 'Simulation destination' });
+  const [simRoute] = await getPool().execute(
+    `INSERT INTO routes
+       (traveller_id, origin_place_id, destination_place_id, route_type,
+        display_name, verification_status, verification_source, verified_at,
+        created_by_user_id, active)
+     VALUES (?, ?, ?, 'walking', 'Simulation route', 'verified',
+             'Automated simulation fixture', UTC_TIMESTAMP(6), ?, TRUE)`,
+    [state.simTraveller.user.id, simHome.body.destination.id,
+      simDestination.body.destination.id, state.simTraveller.user.id],
+  );
+  await getPool().execute(
+    `INSERT INTO route_steps
+       (route_id, sequence_no, step_type, instruction_en, instruction_ne, latitude, longitude)
+     VALUES (?, 1, 'walk', 'Walk forward', 'अगाडि हिँड्नुहोस्', 27.717245, 85.323960),
+            (?, 2, 'arrive', 'Arrive', 'पुग्नुहोस्', 27.719000, 85.326000)`,
+    [simRoute.insertId, simRoute.insertId],
+  );
+  const simStarted = await api(state.simTraveller.accessToken, 'post', '/api/journeys').send({
+    routeId: String(simRoute.insertId),
+    shareProgress: true,
+    navigationMode: 'simulation',
+    idempotencyKey: '20000000-0000-4000-8000-000000000001',
+  });
+  expect(simStarted.status).toBe(201);
+  state.simJourneyId = simStarted.body.journey.id;
+});
+
+test('simulation waypoints remain separate from real GPS and follow accepted progress', async () => {
+  const caretaker = await openSocket(state.simCaretaker.accessToken);
+  const traveller = await openSocket(state.simTraveller.accessToken);
+  const scope = { travellerId: state.simTraveller.user.id };
+  expect(await acknowledge(caretaker, 'location:subscribe', scope))
+    .toEqual(expect.objectContaining({ success: true, location: null }));
+
+  const firstReceived = new Promise((resolve) => caretaker.once('location:update', resolve));
+  expect(await acknowledge(traveller, 'simulation:update', {
+    journeyId: state.simJourneyId, stepIndex: 0,
+  })).toEqual({ success: true });
+  await expect(firstReceived).resolves.toEqual(expect.objectContaining({
+    source: 'simulation', latitude: 27.717245, longitude: 85.32396,
+  }));
+
+  await api(
+    state.simTraveller.accessToken, 'post', `/api/journeys/${state.simJourneyId}/events`,
+  ).send({
+    eventType: 'step_completed', stepIndex: 0,
+    idempotencyKey: '20000000-0000-4000-8000-000000000002',
+  }).expect(200);
+  expect(await acknowledge(traveller, 'simulation:update', {
+    journeyId: state.simJourneyId, stepIndex: 1,
+  })).toEqual({ success: true });
+  expect(await acknowledge(traveller, 'simulation:update', {
+    journeyId: state.simJourneyId, stepIndex: 1,
+  })).toEqual({ success: true });
+
+  const realGps = await acknowledge(traveller, 'location:update', {
+    journeyId: state.simJourneyId, latitude: 27.7, longitude: 85.3,
+    accuracyMetres: 5, observedAt: new Date().toISOString(),
+  });
+  expect(realGps).toEqual({ success: false, code: 'LOCATION_UPDATE_REJECTED' });
+  const [simRows] = await getPool().execute(
+    'SELECT COUNT(*) AS count, MAX(latitude) AS latitude FROM journey_simulation_locations WHERE journey_id = ?',
+    [state.simJourneyId],
+  );
+  const [gpsRows] = await getPool().execute(
+    'SELECT COUNT(*) AS count FROM journey_locations WHERE journey_id = ?',
+    [state.simJourneyId],
+  );
+  expect(simRows[0].count).toBe(1);
+  expect(Number(simRows[0].latitude)).toBeCloseTo(27.719);
+  expect(gpsRows[0].count).toBe(0);
+  traveller.close();
+  caretaker.close();
 });
 
 afterAll(async () => {

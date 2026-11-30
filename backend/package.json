@@ -14,6 +14,7 @@
     "seed": "node scripts/seed-database.js apply",
     "seed:verify": "node scripts/seed-database.js verify",
     "fixture:journey": "NODE_ENV=development node scripts/manage-journey-test-fixture.js",
+    "fixture:navigation": "NODE_ENV=development node scripts/manage-navigation-demo-fixture.js",
     "test": "jest",
     "test:auth": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.auth.config.cjs --runInBand",
     "test:features": "NODE_ENV=test DB_NAME=sarthi_auth_test jest --config jest.features.config.cjs --runInBand",

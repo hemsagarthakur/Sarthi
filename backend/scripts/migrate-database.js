@@ -33,6 +33,10 @@ const EXPECTED_MIGRATIONS = [
   ['018', '018_create_journey_locations.sql', 'journey_locations', 'create'],
   ['019', '019_enable_standalone_idempotent_alerts.sql', 'alerts', 'alter'],
   ['020', '020_finalize_alert_recipient_contact_access.sql', 'alert_recipients', 'alter'],
+  ['021', '021_enhance_navigation_configuration.sql', 'places', 'alter'],
+  ['022', '022_enhance_route_configuration.sql', 'routes', 'alter'],
+  ['023', '023_add_journey_navigation_mode.sql', 'journeys', 'alter'],
+  ['024', '024_create_journey_simulation_locations.sql', 'journey_simulation_locations', 'create'],
 ];
 const DEFERRED_TABLES = new Set([
   'verification_tokens',

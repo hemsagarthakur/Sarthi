@@ -13,8 +13,20 @@ function response(row) {
     journeyId: String(row.journey_id),
     latitude: Number(row.latitude), longitude: Number(row.longitude),
     accuracyMetres: Number(row.accuracy_metres),
+    source: row.navigation_mode === 'simulation' ? 'simulation' : 'live_gps',
     observedAt: iso(row.observed_at), receivedAt: iso(row.received_at),
   };
+}
+
+async function submitSimulation(auth, journeyId, stepIndex) {
+  if (auth.role !== 'traveller') throw new AppError(403, 'Operation is not permitted', 'ROLE_FORBIDDEN');
+  return withTransaction(async (connection) => {
+    const row = await repository.simulationStep(journeyId, auth.userId, stepIndex, connection);
+    if (!row) throw new AppError(403, 'Simulation update is not permitted', 'SIMULATION_FORBIDDEN');
+    await repository.upsertSimulation(row, connection);
+    return response({ ...row, navigation_mode: 'simulation', accuracy_metres: 0,
+      observed_at: new Date(), received_at: new Date() });
+  });
 }
 
 async function submit(auth, journeyId, input) {
@@ -44,4 +56,4 @@ async function authorized(auth, travellerId) {
   try { return await current(auth, travellerId); } catch { return null; }
 }
 
-module.exports = { authorized, current, submit };
+module.exports = { authorized, current, submit, submitSimulation };
