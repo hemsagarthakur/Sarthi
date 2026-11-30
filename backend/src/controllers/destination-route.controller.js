@@ -85,6 +85,20 @@ async function getRouteDetails(request, response) {
   return sendSuccess(response, 200, 'Route details retrieved', { route });
 }
 
+async function previewRoute(request, response) {
+  const preview = await service.previewRoute(request.auth, request.validatedBody);
+  return sendSuccess(response, 200, 'Route preview generated', { preview });
+}
+
+async function resolveCurrentOrigin(request, response) {
+  const route = await service.resolveCurrentOrigin(
+    request.auth,
+    request.validatedParams.routeId,
+    request.validatedBody,
+  );
+  return sendSuccess(response, 201, 'Current-location route generated', { route });
+}
+
 module.exports = {
   cancelPlaceRequest,
   createDestination,
@@ -94,6 +108,8 @@ module.exports = {
   listDestinations,
   listPlaceRequests,
   listRouteOptions,
+  previewRoute,
+  resolveCurrentOrigin,
   removeDestination,
   searchDestinations,
   updateDestination,

@@ -6,21 +6,26 @@ localhost server and automated tests; Phase 1E adds restricted MySQL
 connectivity and separate readiness reporting. Phase 2.2 adds the approved
 application tables and a separate administrative migration command. Phase 2.3
 adds development-only demonstration seeds and a reusable data-access boundary.
-Phase 4 adds the authentication and registration backend. Its automated
-verification and Flutter integration remain pending.
+Phase 4 adds the completed authentication and registration backend.
 Phase 5 adds authenticated self-profile/preferences and traveller–caretaker
-linking APIs. Its automated verification and Flutter integration also remain
-pending.
+linking APIs, now verified and connected to Flutter backend mode.
 Phase 6 adds authenticated destination management, targeted place requests
-and read-only discovery of approved active route versions. Its automated
-verification and Flutter integration remain pending.
+and read-only discovery of approved active route versions, now verified and
+connected to Flutter backend mode.
+Phase 7 adds transactional journey progress, ordered bilingual instructions,
+per-journey sharing consent and authorized history, connected to Flutter.
+Phase 8 adds authenticated Socket.IO location tracking with explicit consent.
+Phase 9 adds persisted assistance alerts, recipient-scoped realtime delivery,
+acknowledgement/history and time-limited contact access, connected to Flutter.
 
 Phase 2.4 finalized the required feature layering and API conventions in
 [ARCHITECTURE.md](ARCHITECTURE.md). That contract covers routes, validators,
 controllers, services, repositories, responses, errors, ownership, pagination,
 transactions, privacy and Phase 4 authentication prerequisites. It documents
 the conventions followed by the implemented authentication, linking and
-destination/route features. Journey execution remains future work.
+destination/route, journey, location and alert features. Offline behavior and
+external notification delivery remain future work. See
+[ALERT_API.md](ALERT_API.md) for the Phase 9 contract.
 
 ## Requirements and conventions
 
@@ -165,10 +170,10 @@ npm run migrate:verify
 `migrate:status` is read-only and stops on unknown tables, unknown/duplicate
 migration records, checksum changes, missing tracked tables, untracked partial
 tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
-the `_schema_migrations` ledger when the database is empty, and applies the 17
+the `_schema_migrations` ledger when the database is empty, and applies the 20
 ordered files in `database/migrations/`. Re-running it skips all recorded
 versions. The runner now supports ordered `ALTER TABLE` migrations and more
-than one migration per target table. `migrate:verify` requires all 17 versions,
+than one migration per target table. `migrate:verify` requires all 20 versions,
 verifies file and current live-schema checksums, inspects structural counts and
 checks that `sarthi_app@127.0.0.1` still has only DML privileges. Existing
 application data is permitted; use `seed:verify` separately for the expected
@@ -194,7 +199,7 @@ npm run seed:verify
 
 Both commands load only ignored `backend/.env` and therefore must authenticate
 as `sarthi_app` against `sarthi`. They refuse non-development environments and
-require the exact 17-file migration ledger. `seed` inserts the fixture in one
+require the exact 20-file migration ledger. `seed` inserts the fixture in one
 transaction; `seed:verify` performs the same stable-key and field checks without
 inserting. A normal rerun reports 47 existing and zero inserted records.
 
@@ -205,6 +210,25 @@ whose provenance explicitly says they are fictional and not verified live
 transport information. No journey, consent, alert or GPS location data is
 seeded. The runner never updates, deletes or resets existing data; a matching
 stable key with different fields fails and rolls the transaction back.
+
+## Controlled emulator journey fixture
+
+Phase 8.3 provides a separate, development-only route for manual two-emulator
+journey and GPS checks. It targets an existing linked Traveller rather than
+creating accounts or changing relationships:
+
+```bash
+npm run fixture:journey -- setup --traveller-id <traveller-id>
+npm run fixture:journey -- verify --traveller-id <traveller-id>
+npm run fixture:journey -- cleanup --traveller-id <traveller-id>
+```
+
+The command is restricted to `NODE_ENV=development`, database `sarthi`, and
+the `sarthi_app` account. The fixture is visibly fictional, setup and cleanup
+are repeat-safe, and API verification removes its temporary journey and auth
+sessions. Full safety rules, route details, emulator coordinates and the
+manual sequence are in
+[`../docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md`](../docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md).
 
 ## Database access boundary
 
@@ -253,8 +277,11 @@ a persistent shared limiter before multi-instance or public deployment.
 Secret rotation requires changing `JWT_ACCESS_SECRET` and revoking every
 active row in `auth_refresh_sessions`; existing access tokens then fail
 signature validation and existing refresh tokens fail session validation.
-Automated authentication verification was explicitly deferred for this
-implementation checkpoint, so Phase 4 is not yet marked Completed.
+Phase 4 is Completed as of 28/11/2026. The dedicated isolated-database gate is
+`npm run test:auth:setup`, `npm run test:auth`, then
+`npm run test:auth:revoke`; it passes 17 endpoint acceptance tests. The final
+command removes the temporary test-schema grant from the normal restricted
+runtime account without deleting the isolated evidence database.
 
 Independent student verification may use the following sequence after placing
 valid restricted database credentials and the generated JWT secret in ignored
@@ -405,8 +432,53 @@ Also verify that another caretaker cannot see or fulfil the request, a
 cancelled request cannot be fulfilled, unlinking cancels pending requests,
 relinking does not reactivate them, destination removal hides affected routes
 without deleting their steps, and the route list is empty rather than
-fabricated when no verified version exists. These commands mutate local
-development data and were not run in this implementation checkpoint.
+fabricated when no verified version exists.
+
+Phase 5 and 6 are Completed as of 28/11/2026. Their isolated acceptance gate
+passes 10 tests and is run only against the fixed `_test` schema:
+
+```bash
+npm run test:auth:setup
+npm run test:features
+npm run test:auth:revoke
+```
+
+The setup applies all tracked migrations; the final command removes the
+temporary test-schema grant from `sarthi_app`. The Flutter live-HTTP workflow
+is recorded in `docs/integration/FEATURE_INTEGRATION_VERIFICATION.md`.
+
+## Journey API
+
+Phase 7 implements `/api/journeys` lifecycle, current-progress, consent and
+history endpoints. The state machine, authorization rules and payloads are in
+[JOURNEY_API.md](JOURNEY_API.md). Its isolated gate uses only a fictional
+verified route fixture:
+
+```bash
+npm run test:auth:setup
+npm run test:journeys
+npm run test:auth:revoke
+```
+
+The Flutter actual-HTTP gate is `app/test/journey_live_integration_test.dart`.
+No Phase 7 fixture is inserted into the development database.
+
+## Safety assistance and alert API
+
+Phase 9 implements `/api/alerts` creation/history, recipient acknowledgement,
+alert-scoped contact retrieval and authenticated Socket.IO delivery. The five
+types, standalone journey rules, idempotency, authorization, delivery evidence
+and privacy boundaries are in [ALERT_API.md](ALERT_API.md). Its isolated gate is:
+
+```bash
+npm run test:auth:setup
+npm run test:alerts
+npm run test:auth:revoke
+```
+
+The actual Flutter REST/Socket.IO gate is
+`app/test/alerts_live_integration_test.dart`. It uses isolated accounts in the
+test schema and never changes development accounts, routes or location consent.
 
 ## API response and error convention
 
@@ -419,7 +491,9 @@ Foundation errors include 400 `INVALID_JSON`, 404 `NOT_FOUND`, 413
 statuses and stable codes are defined in [AUTH_API.md](AUTH_API.md); profile and
 linking codes are defined in [PROFILE_LINKING_API.md](PROFILE_LINKING_API.md);
 destination and route codes are defined in
-[DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md). Handlers can
+[DESTINATION_ROUTE_API.md](DESTINATION_ROUTE_API.md), and journey codes and
+transitions are defined in [JOURNEY_API.md](JOURNEY_API.md); assistance alert
+contracts are defined in [ALERT_API.md](ALERT_API.md). Handlers can
 throw `AppError(statusCode, safeMessage, code)` for expected errors; invalid
 arguments normalize to a generic 500. Unexpected exceptions never send their
 message or stack to the client. The server logs only a generic marker for

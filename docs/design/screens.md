@@ -103,7 +103,7 @@ Folder hint for `app/lib/screens/`: `auth/`, `home/`, `journey/`, `help/`, `plac
 | C05 | Permission declined | "Anish's journey stays private." | Back | ☐ |
 | C06 | Anish's journey (dashboard) | "On the blue microbus · Kalanki → Ratnapark · 8:12" | View progress · Alerts (1 new) · Saved places · More | ☐ |
 | C07 | Caregiver tools | — | Call Anish · Journey history · Settings · Back | ☐ |
-| C08 | Journey progress | Completed: Left home · Now: On the microbus · Next: Get off at Ratnapark · Then: Walk to the Centre | Call Anish · Back | ☐ |
+| C08 | Journey progress | Completed: Left home · Now: On the microbus · live authorized map, tracking and stale status | Call Anish · Check again · Back | ☑ |
 | C09 | Anish needs help | "I missed my stop." Last step: Ratnapark | Call Anish · Acknowledge alert · Back | ☐ |
 | C10 | Anish knows you saw it | "Contact Anish to help." | Call Anish · Back | ☐ |
 | C11 | Calling Anish | "Demo call. No real call is made." | End call | ☐ |

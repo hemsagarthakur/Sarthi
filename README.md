@@ -72,32 +72,56 @@ the evidence and documentation gate on 27/11/2026 without repeating the final
 regressions already recorded in 1F.2. Phase 2 is Completed on `main`: Phase 2.1
 approved the schema, Phase 2.2 implemented migrations, Phase 2.3 established
 development seeds and data access, and Phase 2.4 finalized the architecture
-contract. Phase 4 backend implementation now provides registration, login,
-refresh rotation, logout, all-session logout and authenticated-user APIs. The
-Phase 5 backend now provides authenticated self-profile/preferences and
-traveller–caretaker linking APIs. Phase 6 now provides scoped saved-destination
-management, targeted caretaker place requests and read-only verified-route
-discovery. Phases 4–6 remain pending automated verification and Flutter
-integration and are therefore not marked Completed. The
-local `sarthi` database contains the 13 approved essential tables, the new
-authentication refresh-session and targeted place-request tables, its 17-entry
-migration ledger and 47
-clearly namespaced fictional demonstration records. The four demonstration
-routes are inactive drafts and are not verified live transport information.
-Phase 3
-frontend work continues independently on its unmerged branch.
-The Flutter app starts
-at a temporary themed Sarthi foundation screen with the original logo. GoRouter
-handles the navigation check and unknown paths; Provider now supplies stable
-app state and configuration services. English and Nepali resources cover these
-temporary views, and a temporary control switches the saved language. Tests
-and the debug build pass. The deferred physical Android checks passed on the
-Realme RMX3471 in 1F.2.
+contract. Phase 4 is Completed: backend and Flutter authentication now provide
+registration, separate sign-in, refresh rotation, `/me` restoration and logout. The
+Phase 5 now provides verified, Flutter-connected self-profile/preferences and
+traveller–caretaker linking. Phase 6 now provides verified, Flutter-connected
+saved destinations, targeted place requests and read-only verified-route
+discovery. Both phases passed their acceptance and actual-HTTP integration
+gates and are Completed. Phase 7 now connects verified-route journey start,
+ordered bilingual progress, pause/resume/delay/arrival/early ending,
+restoration, per-journey consent, caretaker progress and authorized history.
+Its isolated lifecycle and actual Flutter HTTP gates passed. The
+Phase 8 implementation adds foreground Traveller GPS, authenticated Socket.IO
+updates and an authorized caretaker OpenStreetMap view. Its isolated realtime
+and actual Flutter–Express–Socket.IO–MySQL gates passed; physical two-device
+tracking remains pending. Phase 8.1 independently loads C06 journey and alert
+status, so the pending alerts backend cannot hide a valid journey or no-journey
+result. Phase 8.2 verifies Flutter 3.50.1/Dart 3.14.0 with AGP 9.1.1,
+Gradle 9.3.1 and the development Android APK. Phase 8.3 adds an isolated,
+reversible fictional route fixture for the existing linked emulator accounts;
+its real route-discovery and journey-start API checks passed. The local
+Phase 9 implementation now connects HELP and all five assistance types to
+persisted, recipient-scoped alerts, authenticated Socket.IO delivery,
+Caretaker history/acknowledgement and time-limited contact access. It supports
+appropriate assistance outside a journey without changing location consent.
+Phase 10 now keeps the active verified journey and ordered progress events in
+account-scoped SQLite storage, restores them after restart, and synchronizes
+with the existing idempotent journey API when connectivity returns. Traveller
+screens state online/offline/synchronizing/conflict conditions, never claim
+offline HELP or GPS delivery, and use only installed Android TTS voices.
+The local
+`sarthi` database contains the 13 approved
+essential tables plus the later authentication, place-request, location,
+alert, navigation-configuration and simulation additions in its 24-entry
+migration ledger. Fictional development fixtures are clearly namespaced and
+kept separate from genuine verified transport information.
+The completed frontend implementation from `feature/frontend` is now combined
+with this backend on the isolated `integration/sarthi` branch. Authentication
+uses the actual Phase 4–7 APIs in backend mode while later services fail
+explicitly; prototype mode retains its mocks. The backend-connected build was
+installed and launched on a physical Android 14 device through ADB reverse.
+Historical frontend records remain under `docs/frontend/`; the
+controlled merge baseline is recorded under `docs/integration/`.
+On 28/11/2026 a student-requested change (D64) hid HELP before sign-in,
+split registration into separate email and mobile fields with a confirm
+password, lowered the password minimum to 8 characters and changed link codes
+to `SAR-` plus six digits; automated checks passed, device testing is pending.
 The local Express process exposes separate liveness and database-readiness
 checks. Its reusable pool and data-access helpers connect to local MySQL only as
 the restricted runtime account. Express never loads migration credentials.
-No merged Figma screen, live route data, journey/GPS API or realtime feature is
-claimed. Phase 6 never exposes the draft demonstration routes or fabricates
+No live route data, GPS API or realtime feature is claimed. Phase 6 never
+exposes the draft demonstration routes or fabricates
 transport information. Future backend features must follow
 [`backend/ARCHITECTURE.md`](backend/ARCHITECTURE.md).
 The detailed phase scope and verification gates are in
@@ -144,14 +168,16 @@ The detailed phase scope and verification gates are in
 | 2.2 | Migration infrastructure and schema implementation | Completed |
 | 2.3 | Seed data and database access layer | Completed |
 | 2.4 | Backend foundation finalization | Completed |
-| 3 | Flutter UI foundation | In Progress on `feature/frontend` (unmerged) |
-| 4 | Authentication and registration | Implemented (automated verification and Flutter integration pending) |
-| 5 | Profiles and account linking | Implemented (automated verification and Flutter integration pending) |
-| 6 | Destinations and route management | Implemented (automated verification and Flutter integration pending) |
-| 7 | Step-by-step journey navigation | Pending |
-| 8 | GPS and real-time caretaker monitoring | Pending |
-| 9 | Safety and emergency assistance | Pending |
-| 10 | Accessibility and offline functionality | Pending |
+| 3 | Flutter UI foundation | Combined on `integration/sarthi`; Phase 4–7 API checks passed |
+| 4 | Authentication and registration | Completed (28/11/2026) |
+| 5 | Profiles and account linking | Completed (28/11/2026) |
+| 6 | Destinations and route management | Completed (28/11/2026) |
+| 7 | Step-by-step journey navigation | Completed (28/11/2026) |
+| 8 | GPS and real-time caretaker monitoring | Completed (29/11/2026; two-device manual verification pending) |
+| 8.1 | Integration bug fix: independent C06 journey and alert status | Completed (29/11/2026) |
+| 8.2 | Environment verification and stabilization | Completed (29/11/2026) |
+| 9 | Safety and emergency assistance | Completed (29/11/2026) |
+| 10 | Accessibility and offline functionality | Completed (29/11/2026; device voice/reconnection review remains in final testing) |
 | 11 | Integration and comprehensive testing | Pending |
 | 12 | Deployment and APK generation | Pending |
 | 13 | User evaluation and documentation | Pending |
@@ -747,7 +773,7 @@ repeated in 2.4, and no source, dependency, schema, database state, Flutter file
 or frontend worktree changed. Phase 2 and 2.4 are **Completed**; Phase 4 was not
 started.
 
-### Phase 4 authentication and registration backend (27/11/2026)
+### Phase 4 authentication and registration (Completed 28/11/2026)
 
 Phase 4 now implements the approved backend boundary at `/api/auth`: unified
 traveller/caretaker registration, normalized email or E.164 mobile login,
@@ -783,11 +809,14 @@ them out of logs, analytics and caches. Server responses carry `no-store`.
 `JWT_ACCESS_SECRET` must be an ignored base64url secret decoding to at least 32
 random bytes; rotation requires revoking all refresh sessions.
 
-Only essential migration execution and non-test syntax/module-load checks were
-performed, as requested. Automated authentication tests and Flutter integration
-were not run or implemented. Consequently the Phase 4 backend is
-**Implemented**, but Phase 4 remains open until its acceptance tests and client
-integration pass. Phase 5 was not started.
+Phase 4 is **Completed**. The isolated MySQL/Supertest gate passes 17/17 auth
+acceptance tests and the existing backend regression remains 73/73. Flutter now
+uses the real API for registration, separate sign-in, `/me`-validated session
+restoration, refresh rotation and logout in backend-connected mode. An actual
+HTTP check against `sarthi_auth_test` passed those operations, including token
+rotation; prototype mode remains mock-only. The defect where a refresh response
+returned the refresh-session row ID as `user.id` was corrected. Phase 5 and 6
+services are now connected; later services remain explicitly unavailable.
 
 ### Phase 5 profiles and account linking backend (27/11/2026)
 
@@ -820,10 +849,11 @@ introduced.
 The complete Flutter-facing contract and independent verification commands are
 in [`backend/PROFILE_LINKING_API.md`](backend/PROFILE_LINKING_API.md). Link-code
 limits are in-memory for local development only; persistent distributed limits
-and trusted proxy handling are production prerequisites. No dependency or
-schema migration was added, no automated suite ran and no Flutter file changed.
-Phase 5 is **Implemented**, not Completed, until verification and frontend
-integration pass.
+and trusted proxy handling are production prerequisites. Phase 5 is
+**Completed** as of 28/11/2026. The isolated feature suite and actual Flutter
+HTTP workflow verify profile persistence, code expiry/single use, request
+decisions, multiple links, authorization and unlink revocation. Backend-mode
+Flutter screens use these APIs without changing prototype mode.
 
 ### Phase 6 destinations and route management backend (27/11/2026)
 
@@ -852,22 +882,206 @@ verified route is a successful empty result.
 The complete Flutter-facing contract and independent verification commands are
 in [`backend/DESTINATION_ROUTE_API.md`](backend/DESTINATION_ROUTE_API.md).
 Migration 017 was applied through the isolated administrative runner, leaving
-17 ledger entries and the restricted runtime privileges unchanged. No external
-service, dependency, automated suite or Flutter file was added or run. Phase 6
-is **Implemented**, not Completed, until automated verification and frontend
-integration pass. Phase 7 was not started.
+17 ledger entries and restricted runtime privileges unchanged. Phase 6 is
+**Completed** as of 28/11/2026. Acceptance and actual-HTTP tests verify
+destination persistence, authorization, search/update/removal, cancellation,
+transactional fulfilment, concurrency, unlink cleanup and route filtering.
+Flutter uses a saved `home` as its current honest origin; otherwise it shows
+the empty route state.
 
-## Basic development instructions
+Phase 7 reuses the approved migrations 009–011, so the migration ledger stays
+at 17. It persists one unfinished journey, confirmed idempotent step events,
+terminal history and append-only consent intervals. Flutter backend mode uses
+the real API while prototype journeys remain isolated in memory. No GPS,
+realtime location, emergency alert delivery or offline navigation was added.
 
-Prerequisites for the existing app are Flutter 3.47 or newer, Dart, an Android
-or iOS toolchain, and a physical phone for assessment. From `app/`, run:
+### Phase 8 GPS and real-time caretaker monitoring (29/11/2026)
+
+Phase 8 adds Android foreground Traveller location collection through
+Geolocator, authenticated Socket.IO delivery and a Flutter Map/OpenStreetMap
+view on C08. Updates use a seven-second interval plus a ten-metre movement
+filter. Caretakers see tracking state, last-update time and a stale warning;
+journey progress remains Traveller-confirmed and is never GPS-driven.
+
+Migration 018 stores only the latest coordinate per active journey. Every
+submission, REST read and realtime delivery rechecks account role, journey,
+active link and exact `live_location` consent. Existing progress-only consent
+does not gain GPS access. Disabling sharing or ending a journey deletes the
+coordinate; unlinking immediately revokes that caretaker and deletes it when
+no authorized consent remains. Prototype mode remains local and GPS-free.
+
+The contract and two-device commands are in
+[`backend/LOCATION_TRACKING_API.md`](backend/LOCATION_TRACKING_API.md). Focused
+realtime and live Flutter integration, regression, analysis and debug APK gates
+passed. Physical two-device tracking with screen-off/background behavior is
+still pending and must not be claimed as completed evidence.
+
+### Phase 8.1 integration bug fix (29/11/2026)
+
+C06 now loads, renders and retries journey status and alert status independently.
+A valid journey response, including no active journey, remained visible when
+the Phase 9 alert service was unavailable at that checkpoint. Alert
+unavailability is stated explicitly
+in English and Nepali and is never represented as an empty alert list. Focused
+C06 accessibility/responsive tests and all 580 non-live Flutter tests passed.
+Flutter 3.50.1 analysis reported no errors or warnings, but its new project-wide
+Material deprecation rule produced 148 pre-existing info diagnostics; the
+separate SDK/toolchain follow-up remains outside this integration fix.
+
+### Phase 8.2 environment verification (29/11/2026)
+
+The local Android environment is verified with Flutter 3.50.1, Dart 3.14.0,
+AGP 9.1.1, Gradle 9.3.1, Android Build Tools 36.0.0, NDK 28.2.13676358 and
+Java 25 while compiling application bytecode for Java 17. Offline dependency
+resolution reproduces the SDK-driven lockfile, and the development APK builds
+with compile/target SDK 36 and minimum SDK 24. Direct dependencies did not
+change. The full evidence, analyzer assessment and forward-compatibility
+warnings are in
+[`docs/integration/ENVIRONMENT_VERIFICATION.md`](docs/integration/ENVIRONMENT_VERIFICATION.md).
+
+### Phase 8.3 controlled test route preparation (29/11/2026)
+
+The development database can now prepare one clearly labelled fictional route
+for an existing linked Traveller/Caretaker pair without creating users,
+changing links, or touching genuine route data. Guarded setup, actual Express
+API verification and soft cleanup are repeat-safe. Traveller and Caretaker
+route discovery, six exact English/Nepali steps, journey initiation, consented
+Caretaker visibility and journey ending passed against local MySQL; temporary
+verification journeys and auth sessions were removed. A fresh selectable
+fixture remains in the local development database. Physical two-emulator
+GPS/background testing remains manual. Commands and coordinates are in
+[`docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md`](docs/integration/PHASE_8_3_MANUAL_TEST_ROUTE.md).
+
+### Phase 8.4 Flutter route-discovery correction (29/11/2026)
+
+Flutter now recognizes the saved `home` origin after trimming whitespace and
+normalizing case. Existing `Home`, `home`, `HOME`, and whitespace-padded names
+therefore use the same authenticated route request. Focused adapter and J01
+regressions confirm that the Phase 8.3 route is discovered, its six bilingual
+steps are parsed, and `Easiest · 8 min` is displayed, while genuine empty
+results and API failures keep their existing empty and retryable states.
+
+### Phase 9 safety assistance and realtime alerts (29/11/2026)
+
+Traveller HELP, lost, bus-delay, missed-stop and cannot-find-destination flows
+now create real MySQL alerts for active linked Caretakers. HELP, lost and
+cannot-find requests work without an active journey; journey-specific types
+retain their journey requirement. UUID and short retry deduplication prevent
+repeat inserts. C06 and the Caretaker alert screens load real REST history and
+refresh on authorized Socket.IO events; acknowledgement is recipient-specific.
+
+Alert creation never grants location access. Assistance screens tell the
+Traveller before submission that the request permits its authorized recipients
+to retrieve the account contact number for 24 hours; every lookup rechecks
+recipient ownership and the active link. The bus-delay shortcut does not show
+that notice and therefore grants no contact access.
+Calling opens the existing phone dialler and never claims an answer or emergency
+service contact. Offline recipients retain a pending alert for later REST
+history; only an acknowledged socket event is marked notified. The API and
+safety boundaries are documented in
+[`backend/ALERT_API.md`](backend/ALERT_API.md).
+
+### Phase 10 accessibility and offline functionality (29/11/2026)
+
+Backend-connected Traveller journeys now cache the verified destination,
+route instructions, confirmed step, journey state and sharing choice in an
+app-private, account-keyed SQLite row. Every pending event retains its original
+UUID and order until the Phase 7 API accepts it; ambiguous failures therefore
+retry safely without advancing twice. Reopening with an unexpired secure
+session restores the matching account and cached journey even when `/me` is
+temporarily unreachable. Expired, revoked and explicit sign-out paths clear
+the secure profile and matching journey cache.
+
+Localized live-region notices distinguish online, offline, synchronizing,
+failed, conflict and ended-session states. Offline navigation remains usable,
+while HELP submission and live GPS transmission stop and are described as not
+reaching Caretakers. Android speech now accepts only a locally installed voice.
+Focused persistence, ordering, retry, isolation, session, TTS and accessibility
+tests pass; native voice availability and OS-level reconnection/background
+behavior remain part of final physical-device testing. The full Flutter pass
+completed with 603 tests passing and five opt-in live tests skipped; the final
+focused offline/session pass added 42 passing checks. All 73 backend regressions,
+the 148-info/no-warning analyzer gate and the development debug APK build also
+passed.
+
+### Journey navigation enhancement and simulation (30/11/2026)
+
+Caretakers can configure Home, Work, Market and custom places with map-selected
+coordinates, named origins or a Traveller-current-location origin. Work and
+Market default to Home when available. Walking and Walking + Bus previews use
+Valhalla pedestrian routing; the bus variant joins exact configured boarding
+and exit points and never invents a service or stop. Caretakers preview the
+generated bilingual cards before saving them.
+
+Journeys now persist a fixed Real GPS or Simulation mode. Current-location
+routes resolve only after the Traveller chooses Real GPS and grants permission.
+Simulation instead advances through stored route waypoints after confirmed
+cards, never starts Geolocator, and stores/sends its positions separately. C08
+renders the route, endpoints and progress immediately and labels the marker
+Live GPS or Simulation. Existing account/link/location-sharing authorization
+continues to gate every Caretaker update.
+
+The public FOSSGIS Valhalla endpoint is the development default and requires no
+key; set `PEDESTRIAN_ROUTING_URL` to a controlled or self-hosted endpoint for
+production. Demonstration fixtures are clearly labelled and development-only:
 
 ```bash
+cd backend
+npm run fixture:navigation -- setup --traveller-id 5
+npm run fixture:navigation -- verify --traveller-id 5
+npm run fixture:navigation -- cleanup --traveller-id 5
+```
+
+## Local backend-connected Android development
+
+Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,
+Node 24+, local MySQL, the ignored credential
+files described in `backend/README.md` and an Android phone with USB debugging.
+Put the repository-compatible SDKs first on `PATH` in each terminal. From the
+repository root:
+
+```bash
+export SARTHI_FLUTTER="${HOME}/development/flutter"
+export SARTHI_ANDROID="${HOME}/Library/Android/sdk"
+export PATH="${SARTHI_FLUTTER}/bin:${SARTHI_ANDROID}/platform-tools:${PATH}"
+brew services start mysql
+cd backend
+npm ci
+npm run migrate:status
+npm start
+```
+
+In a second terminal:
+
+```bash
+export SARTHI_FLUTTER="${HOME}/development/flutter"
+export SARTHI_ANDROID="${HOME}/Library/Android/sdk"
+export PATH="${SARTHI_FLUTTER}/bin:${SARTHI_ANDROID}/platform-tools:${PATH}"
+curl --fail http://localhost:3000/api/health
+curl --fail http://localhost:3000/api/ready
+adb devices
+adb reverse tcp:3000 tcp:3000
+cd app
 flutter pub get
-flutter devices
-flutter run
-flutter analyze
-flutter test
+flutter run -d <device-id> --dart-define=SARTHI_MODE=development \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
+```
+
+Build and install the same backend-connected APK:
+
+```bash
+cd app
+flutter build apk --debug --dart-define=SARTHI_MODE=development \
+  --dart-define=SARTHI_API_BASE_URL=http://localhost:3000
+adb -s <device-id> install -r build/app/outputs/flutter-apk/app-debug.apk
+adb -s <device-id> shell monkey -p com.sarthi.sarthi 1
+```
+
+Prototype mode is separate and never calls the API:
+
+```bash
+cd app
+flutter run -d <device-id> --dart-define=SARTHI_MODE=prototype
 ```
 
 The backend run and test commands are in `backend/README.md`; database setup

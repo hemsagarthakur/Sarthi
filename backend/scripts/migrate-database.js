@@ -30,10 +30,16 @@ const EXPECTED_MIGRATIONS = [
   ['015', '015_create_auth_refresh_sessions.sql', 'auth_refresh_sessions', 'create'],
   ['016', '016_require_refresh_session_created_at.sql', 'auth_refresh_sessions', 'alter'],
   ['017', '017_create_place_requests.sql', 'place_requests', 'create'],
+  ['018', '018_create_journey_locations.sql', 'journey_locations', 'create'],
+  ['019', '019_enable_standalone_idempotent_alerts.sql', 'alerts', 'alter'],
+  ['020', '020_finalize_alert_recipient_contact_access.sql', 'alert_recipients', 'alter'],
+  ['021', '021_enhance_navigation_configuration.sql', 'places', 'alter'],
+  ['022', '022_enhance_route_configuration.sql', 'routes', 'alter'],
+  ['023', '023_add_journey_navigation_mode.sql', 'journeys', 'alter'],
+  ['024', '024_create_journey_simulation_locations.sql', 'journey_simulation_locations', 'create'],
 ];
 const DEFERRED_TABLES = new Set([
   'verification_tokens',
-  'journey_locations',
 ]);
 
 function sha256(value) {
@@ -405,9 +411,12 @@ async function applyMigrations(connection, migrations) {
           `Migration ${migration.version} failed (${error.code || 'SQL_ERROR'}): ${error.message}`,
         );
       }
-      state = await inspectState(connection, migrations);
+      state = await inspectState(connection, migrations, {
+        allowPendingAlterDrift: true,
+      });
     }
 
+    await inspectState(connection, migrations);
     console.log('All approved migrations are applied.');
   } finally {
     await connection.execute('SELECT RELEASE_LOCK(?) AS released', [MIGRATION_LOCK]);
@@ -512,7 +521,9 @@ async function main() {
   const connection = await connectToTarget();
   try {
     if (command === 'status') {
-      const state = await inspectState(connection, migrations);
+      const state = await inspectState(connection, migrations, {
+        allowPendingAlterDrift: true,
+      });
       await printStatus(connection, migrations, state);
     } else if (command === 'apply') {
       await applyMigrations(connection, migrations);

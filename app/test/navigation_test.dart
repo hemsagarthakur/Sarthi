@@ -16,7 +16,9 @@ String currentPath(WidgetTester tester) {
 
 void main() {
   testWidgets('starts on the Sarthi foundation route', (tester) async {
-    await tester.pumpWidget(const SarthiApp());
+    await tester.pumpWidget(
+      const SarthiApp(initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     expect(currentPath(tester), AppRoutePaths.foundation);
@@ -27,7 +29,9 @@ void main() {
   testWidgets('path navigation opens the check view and Back returns', (
     tester,
   ) async {
-    await tester.pumpWidget(const SarthiApp());
+    await tester.pumpWidget(
+      const SarthiApp(initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('Next'));
@@ -46,7 +50,9 @@ void main() {
   });
 
   testWidgets('named navigation opens the check view', (tester) async {
-    await tester.pumpWidget(const SarthiApp());
+    await tester.pumpWidget(
+      const SarthiApp(initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     await tester.ensureVisible(find.text('By name'));
@@ -57,8 +63,12 @@ void main() {
     expect(find.text('Navigation check'), findsOneWidget);
   });
 
-  testWidgets('unknown path gives a safe return to foundation', (tester) async {
-    await tester.pumpWidget(const SarthiApp());
+  testWidgets('unknown path gives a safe return to the entry point', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const SarthiApp(initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     GoRouter.of(tester.element(find.byType(FoundationScreen)))
@@ -69,11 +79,14 @@ void main() {
     expect(find.text('Page unavailable'), findsOneWidget);
     expect(find.text('Home'), findsOneWidget);
 
+    // Since 3C.3 Home leads to the real entry point (Welcome), not the
+    // debug-only foundation view.
+    await tester.ensureVisible(find.text('Home'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Home'));
     await tester.pumpAndSettle();
 
-    expect(currentPath(tester), AppRoutePaths.foundation);
-    expect(find.byType(FoundationScreen), findsOneWidget);
+    expect(currentPath(tester), AppRoutePaths.welcome);
     expect(tester.takeException(), isNull);
   });
 }

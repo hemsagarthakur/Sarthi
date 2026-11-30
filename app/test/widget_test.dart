@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/app.dart';
+import 'package:sarthi/routes/app_route_names.dart';
 import 'package:sarthi/constants/app_assets.dart';
 import 'package:sarthi/screens/common/foundation_screen.dart';
 import 'package:sarthi/theme/app_colors.dart';
@@ -9,7 +10,9 @@ import 'package:sarthi/theme/app_spacing.dart';
 
 void main() {
   testWidgets('Sarthi foundation loads', (WidgetTester tester) async {
-    await tester.pumpWidget(const SarthiApp());
+    await tester.pumpWidget(
+      const SarthiApp(initialLocation: AppRoutePaths.foundation),
+    );
     await tester.pumpAndSettle();
 
     expect(
@@ -46,7 +49,7 @@ void main() {
     await tester.pumpWidget(
       MediaQuery(
         data: const MediaQueryData(textScaler: TextScaler.linear(2)),
-        child: const SarthiApp(),
+        child: const SarthiApp(initialLocation: AppRoutePaths.foundation),
       ),
     );
     await tester.pumpAndSettle();

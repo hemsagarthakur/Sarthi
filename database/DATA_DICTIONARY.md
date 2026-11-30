@@ -466,23 +466,26 @@ revocation creates a new interval row, preserving the prior minimal audit.
 
 ### `alerts`
 
-**Purpose:** Stores traveller-created safety or assistance alerts associated
-with a journey, without claiming delivery or emergency response.
+**Purpose:** Stores traveller-created safety or assistance alerts, including
+appropriate requests outside a journey, without claiming delivery or emergency
+response.
 
 | Column | Type | Null/default | Key or rule |
 |---|---|---|---|
 | `id` | `BIGINT UNSIGNED` | Not null | Primary key, auto increment. |
-| `journey_id` | `BIGINT UNSIGNED` | Not null | FK to `journeys.id`. |
+| `journey_id` | `BIGINT UNSIGNED` | Null | FK to `journeys.id`; required for delay and missed-stop. |
 | `created_by_traveller_id` | `BIGINT UNSIGNED` | Not null | FK to journey owner. |
 | `route_step_id` | `BIGINT UNSIGNED` | Null | FK to the relevant/last known route step, not GPS. |
 | `alert_type` | `ENUM('help_request','lost','missed_stop','delay','cannot_find_destination')` | Not null | Safety flow category. |
+| `idempotency_key` | `BINARY(16)` | Not null | UUID v4 supplied by the Traveller client. |
 | `status` | `ENUM('open','resolved','cancelled')` | `'open'` | Alert lifecycle; caretaker acknowledgement remains recipient-specific. |
 | `created_at` | `DATETIME(6)` | Not null | Alert creation. |
 | `resolved_at` | `DATETIME(6)` | Null | Resolution/cancellation time. |
 | `updated_at` | `DATETIME(6)` | Not null | Latest state change. |
 
-**Relationships and cardinality:** One journey has many alerts. One alert has
-zero or more caretaker recipient rows.
+**Relationships and cardinality:** One journey may have many alerts. A
+standalone alert has no journey. One alert has one or more caretaker recipient
+rows created from the active links at submission.
 
 **Constraints and indexes:**
 
@@ -490,6 +493,9 @@ zero or more caretaker recipient rows.
   `(journey_id, created_by_traveller_id) -> journeys (id, traveller_id)` to
   enforce journey ownership.
 - `UNIQUE (id, created_by_traveller_id)` supports recipient ownership FKs.
+- `UNIQUE (created_by_traveller_id, idempotency_key)` prevents retry inserts.
+- Context check permits a null journey only for `help_request`, `lost` and
+  `cannot_find_destination`, and requires their route step to be null.
 - State check: resolved/cancelled requires `resolved_at`; open has it null.
 - Index `idx_alerts_journey_status (journey_id, status, created_at)`.
 - Index `idx_alerts_journey_owner (journey_id, created_by_traveller_id)`
@@ -511,6 +517,8 @@ caretaker authorized through a relationship.
 | `delivery_status` | `ENUM('pending','notified','failed')` | `'pending'` | Delivery evidence, not assumed success. |
 | `notified_at` | `DATETIME(6)` | Null | Confirmed in-app/remote notification time when supported. |
 | `acknowledged_at` | `DATETIME(6)` | Null | Caretaker acknowledgement time. |
+| `contact_access_granted_at` | `DATETIME(6)` | Null | Time an explicitly consented alert submission granted this recipient contact access. |
+| `contact_access_expires_at` | `DATETIME(6)` | Null | Expiry of that alert-scoped access; Phase 9 uses 24 hours. |
 | `created_at` | `DATETIME(6)` | Not null | Recipient creation. |
 | `updated_at` | `DATETIME(6)` | Not null | Latest delivery/ack change. |
 
@@ -527,11 +535,15 @@ alerts and the approved links selected as recipients.
   belongs to the journey's traveller.
 - Delivery check: `notified` requires `notified_at`; `pending` has it null.
 - `acknowledged_at` may be set only by the caretaker on the referenced link.
+- Contact timestamps must both be null or form a positive interval. The API
+  also requires the recipient's link to remain active at lookup time.
 - Index `idx_alert_recipients_link_ack (traveller_caretaker_link_id,
   acknowledged_at, alert_id)`.
 - Composite FK indexes `idx_alert_recipients_alert_owner (alert_id,
   traveller_id)` and `idx_alert_recipients_link_owner
   (traveller_caretaker_link_id, traveller_id)`.
+- Index `idx_alert_recipients_contact_access` supports the recipient, expiry
+  and alert contact lookup.
 - Recipient rows are retained as non-location history after unlink, but an
   inactive link grants the former caretaker no further read or update access.
 

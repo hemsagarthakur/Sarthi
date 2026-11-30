@@ -1,11 +1,14 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:sarthi/config/app_config.dart';
 import 'package:sarthi/constants/preference_keys.dart';
+import 'package:sarthi/l10n/generated/app_localizations.dart';
 import 'package:sarthi/providers/app_state.dart';
 import 'package:sarthi/services/api_client.dart';
 import 'package:sarthi/services/preferences_service.dart';
 import 'package:sarthi/services/secure_token_store.dart';
+import 'package:sarthi/utils/api_error_labels.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class FakeSecureStorage implements SecureStorageBackend {
@@ -135,14 +138,31 @@ void main() {
     expect(client.dio.options.baseUrl, 'https://api.example.org');
     expect(client.dio.options.connectTimeout, const Duration(seconds: 10));
     expect(client.dio.options.receiveTimeout, const Duration(seconds: 15));
-    expect(
-      ApiClient.describeError(
-        DioException(
-          requestOptions: RequestOptions(path: '/'),
-          type: DioExceptionType.connectionTimeout,
-        ),
+    ApiErrorKind kindOf(DioExceptionType type) => ApiFailure.fromDio(
+      DioException(
+        requestOptions: RequestOptions(path: '/'),
+        type: type,
       ),
-      'The connection timed out. Please try again.',
-    );
+    ).kind;
+    expect(kindOf(DioExceptionType.connectionTimeout), ApiErrorKind.timeout);
+    expect(kindOf(DioExceptionType.receiveTimeout), ApiErrorKind.timeout);
+    expect(kindOf(DioExceptionType.connectionError), ApiErrorKind.noConnection);
+    expect(kindOf(DioExceptionType.cancel), ApiErrorKind.cancelled);
+    expect(kindOf(DioExceptionType.badCertificate), ApiErrorKind.serviceFailed);
+    expect(kindOf(DioExceptionType.unknown), ApiErrorKind.unknown);
+  });
+
+  test('network error wording follows the app language', () async {
+    final en = await AppLocalizations.delegate.load(const Locale('en'));
+    final ne = await AppLocalizations.delegate.load(const Locale('ne'));
+    for (final kind in ApiErrorKind.values) {
+      final english = apiErrorMessage(en, kind);
+      final nepali = apiErrorMessage(ne, kind);
+      expect(english, isNotEmpty);
+      expect(nepali, isNot(english), reason: '$kind has no Nepali text');
+      // No technical detail reaches the user.
+      expect(english, isNot(contains('http')));
+      expect(english, isNot(contains('Dio')));
+    }
   });
 }

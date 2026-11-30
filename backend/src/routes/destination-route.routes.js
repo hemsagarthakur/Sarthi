@@ -15,12 +15,19 @@ const {
   validatePlaceRequestList,
   validateRouteId,
   validateRouteList,
+  validateRoutePreview,
+  validateCurrentOrigin,
 } = require('../validators/destination-route.validator');
 
 const router = express.Router();
 
-router.use(noStore);
-router.use(authenticate);
+// Scope shared middleware so health, readiness and unknown /api paths are not
+// intercepted by this feature router.
+router.use(
+  ['/destinations', '/destination-requests', '/routes'],
+  noStore,
+  authenticate,
+);
 
 router.post('/destinations', validateDestinationCreate, controller.createDestination);
 router.get('/destinations', validateDestinationList, controller.listDestinations);
@@ -69,6 +76,14 @@ router.post(
 );
 
 router.get('/routes', validateRouteList, controller.listRouteOptions);
+router.post('/routes/preview', requireRole('caretaker'), validateRoutePreview, controller.previewRoute);
+router.post(
+  '/routes/:routeId/current-origin',
+  requireRole('traveller'),
+  validateRouteId,
+  validateCurrentOrigin,
+  controller.resolveCurrentOrigin,
+);
 router.get('/routes/:routeId', validateRouteId, controller.getRouteDetails);
 
 module.exports = router;

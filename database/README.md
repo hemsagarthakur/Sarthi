@@ -122,8 +122,18 @@ and requests are verified by `npm run seed:verify` without displaying hashes.
 ## Versioned migrations
 
 The `migrations/` directory contains the 13 original forward-only table
-migrations, three approved Phase 4 authentication migrations and the approved
-Phase 6 targeted-place-request migration.
+migrations, three approved Phase 4 authentication migrations, the Phase 6
+targeted-place-request migration, the Phase 8 latest-location migration and two
+Phase 9 alert-context/contact-access migrations.
+
+Phase 7 required no new migration. Migrations 009–011 already implement the
+approved journey state, globally idempotent event ledger and append-only
+per-link consent intervals used by the journey API.
+Migration 018 adds latest-only journey locations. Migration 019 permits only
+the approved standalone assistance types, adds per-Traveller idempotency and
+recipient contact-access timestamps. Because that file alters two tables,
+migration 020 records the final `alert_recipients` checksum for strict drift
+verification on both fresh and upgraded databases.
 From `backend/`, use:
 
 ```bash
@@ -141,12 +151,12 @@ untracked partial DDL. `migrate` uses an advisory lock and records version,
 filename, target table, file checksum, live `SHOW CREATE TABLE` checksum and
 execution time. A recorded version is skipped on every later run.
 
-`migrate:verify` requires all 17 recorded versions, checks migration-file and
+`migrate:verify` requires all 20 recorded versions, checks migration-file and
 current live-schema checksums and rechecks the runtime account's exact DML-only
 privileges. It permits existing rows; fixture consistency remains the separate
 responsibility of `npm run seed:verify`.
 
-MySQL DDL performs implicit commits. The 17-file sequence is not atomic and the
+MySQL DDL performs implicit commits. The 20-file sequence is not atomic and the
 project intentionally has no automatic down migration. If a file fails, stop:
 do not claim rollback. Record the runner's actual table and version output and
 inspect the state before a reviewed forward recovery. The first migration 014
@@ -191,7 +201,8 @@ SHOW GRANTS FOR 'sarthi_app'@'127.0.0.1';
 
 Expected inventory: `_schema_migrations`, the 13 Phase 2 names in
 [DATA_DICTIONARY.md](DATA_DICTIONARY.md), `auth_refresh_sessions` and
-`place_requests`, with 17 ordered ledger rows. No contact-verification/recovery
+`place_requests` and `journey_locations`, with 20 ordered ledger rows. No
+contact-verification/recovery
 table is expected.
 `SHOW GRANTS` may include global `USAGE`, which grants no
 capability; the only `sarthi.*` privileges must be `SELECT`, `INSERT`, `UPDATE`

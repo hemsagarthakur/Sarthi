@@ -1,7 +1,7 @@
 # Backend architecture and API conventions
 
 Status: **Phase 2 foundation finalized; Phase 4 authentication, Phase 5
-profiles/linking and Phase 6 destinations/routes implemented**
+profiles/linking, Phase 6 destinations/routes and Phase 7 journeys implemented**
 
 This document defines the required boundary for Sarthi backend features. It
 describes how code fits the existing Express, mysql2 and MySQL foundation; the
@@ -113,6 +113,9 @@ Authorization is feature-specific and deny-by-default:
 - journey progress additionally requires active journey-progress consent;
 - live location additionally requires active location consent and an
   active/paused journey;
+- alert reads, acknowledgement, realtime delivery and contact lookup require
+  the exact recipient row and a still-active link; contact also requires an
+  unexpired alert-scoped grant;
 - unlink, consent revocation and journey end must remove affected access in the
   same transaction; and
 - record IDs alone never prove ownership. Repository queries include the owner
@@ -147,9 +150,11 @@ small, immutable administrative list and must be documented with that feature.
   coordinates, raw driver errors or SQL parameters containing personal data.
 - Linking never implies journey or GPS sharing. Enforce active consent on every
   protected read and subscription, not only when a room/session is created.
-- Raw GPS remains unimplemented and must never become historical trail data.
-  Phase 8 must enforce the approved deletion policy across storage, logs,
-  analytics and backups.
+- Phase 8 GPS stores only the latest authorized journey location, never a
+  historical trail, and deletes it on journey end or final consent loss.
+- Alert creation never grants journey or location sharing. Contact access is
+  separate, explicit, recipient-scoped and time-limited; delivery and
+  acknowledgement are recorded only from their corresponding evidence.
 - Prototype and Phase 2.3 seed routes remain inactive drafts until real route
   provenance has been verified through a separately approved workflow.
 - Destination removal is soft. It may retire or deactivate route discovery but
@@ -181,13 +186,28 @@ connection release and transactional seed path. Phase 1 already verified the
 generic response/error middleware and readiness behavior. Per the Phase 2.4
 instruction, these checks were reviewed rather than repeated.
 
-Phase 4 implements the authentication-specific validator, repository, service,
-controllers, middleware and endpoints. Phase 5 applies the same layers to
-self-profile/preferences and transactional account linking, including
-role/participant scoping, row locks, bounded keyset lists and atomic unlink
-consent revocation. Phase 6 applies them to scoped destination CRUD, targeted
-place requests and read-only approved-route discovery; its queries never expose
-draft, inactive or retired versions or fabricate transport data. Journey
-execution and all later feature endpoints remain unimplemented. Automated
-verification and Flutter integration are pending for Phases 4–6 and must not
-be reported as passed from implementation alone.
+Phases 4–9 apply these layers to authentication, profile/linking,
+destinations/routes, journeys, latest-location tracking and assistance alerts.
+The Phase 9 service owns alert creation/history/acknowledgement transactions;
+the existing realtime gateway performs post-commit recipient reauthorization
+and records notification only after the Flutter client acknowledges receipt.
+Exact feature contracts and verification boundaries are documented in the
+feature API files; a completed earlier phase is not authority to weaken a later
+feature's role, ownership, consent or evidence checks.
+
+## Navigation generation and simulation boundary
+
+Migrations 021–024 add route configuration, generated route geometry,
+immutable journey navigation mode and a separate latest simulated-position
+table. Caretaker configuration and route preview remain in the existing
+controller/service/repository layers. The routing service calls a configurable
+Valhalla pedestrian endpoint and stores the returned geometry plus generated
+bilingual instruction cards only after confirmation. Walking + Bus joins two
+pedestrian segments around explicitly configured boarding and exit points; it
+does not claim transit discovery or live service data.
+
+Current-location origins are resolved by the authenticated Traveller only when
+Real GPS navigation begins. Simulation accepts a step index, not arbitrary
+coordinates, and the realtime gateway resolves the stored waypoint before
+delivery. Existing journey ownership, active-link checks and `live_location`
+consent remain mandatory for both real and simulated updates.

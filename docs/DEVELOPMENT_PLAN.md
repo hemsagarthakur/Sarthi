@@ -53,6 +53,8 @@ reference, not evidence that a feature works.
 | 6 — Destinations and route management | Manage familiar places and easy/fast route choices. | Verified route data provenance, route choice and place permissions tested. |
 | 7 — Step-by-step journey navigation | Present one instruction per screen, audio, progress and completion. | Real-device journey walkthrough and accessibility checks pass. |
 | 8 — GPS and real-time caretaker monitoring | Add location permissions, map views and Socket.IO progress updates. | Consent, connection loss and location update paths tested on a real device. |
+| 8.1 — Integration bug fix | Decouple C06 journey status from the pending alert service. | Journey/null and alert loading, errors and retries are independently rendered and regression tested in both languages. |
+| 8.2 — Environment verification and stabilization | Verify the replaced Flutter/Dart SDK, AGP patch, dependency resolution and Android build without feature or dependency expansion. | Tool versions and warnings are documented; dependency resolution is reproducible; the development APK builds. |
 | 9 — Safety and emergency assistance | Add help contact, alerts and safe fallback flows. | Help actions, confirmation and failure states tested without misleading success messages. |
 | 10 — Accessibility and offline functionality | Polish English/Nepali, text scaling, semantics, audio and SQLite fallback. | Accessibility review and offline/reconnect scenarios pass on a real device. |
 | 11 — Integration and comprehensive testing | Run frontend, backend, database and end-to-end checks together. | Automated checks pass and observed defects are resolved or documented. |
@@ -558,8 +560,13 @@ refresh tokens in JSON, store both token types only in Flutter Secure Storage
 and exclude them from logs/caches. Production registration additionally
 requires real contact verification; password recovery/delivery, persistent
 distributed throttling and secret-rotation operations remain prerequisites.
-Phase 4 is therefore recorded as **Implemented — automated verification and
-Flutter integration pending**, not Completed. Phase 5 was not started.
+On 28/11/2026 Phase 4 passed 17 isolated MySQL/Supertest acceptance tests, the
+73-test backend regression, mocked Flutter adapter/session tests and an actual
+HTTP Flutter registration/sign-in/me/refresh/logout check. The refresh response
+user-ID defect was corrected. Phase 4 is therefore **Completed**. Production
+verification/recovery/shared throttling remains a later release gate. The
+backend-connected app now launches on Android through ADB reverse; complete
+human authentication review remains part of manual testing.
 
 Phase 5 backend implementation was authorized and completed on 27/11/2026,
 but the phase remains open against its verification gate. The approved profile
@@ -587,10 +594,11 @@ transaction; no historical request, link or consent row is deleted or
 reactivated.
 
 The contracts and independent verification commands are recorded in
-`backend/PROFILE_LINKING_API.md`. No schema migration, dependency, automated
-test suite, Flutter file or frontend worktree change belongs to this checkpoint.
-Phase 5 is **Implemented — automated verification and Flutter integration
-pending**, not Completed.
+`backend/PROFILE_LINKING_API.md`. On 28/11/2026 the isolated Phase 5/6 suite,
+Flutter regression and actual HTTP workflow passed profile/preference
+persistence, link expiry/single use, request decisions, authorization and
+unlink revocation. Flutter backend mode now uses the real APIs with no mock
+fallback. Phase 5 is **Completed**.
 
 Phase 6 backend implementation was authorized and completed on 27/11/2026,
 but the phase remains open against its verification gate. Travellers can
@@ -617,9 +625,93 @@ verified route exists the list succeeds with an empty result; no live schedule,
 availability or transport claim is fabricated.
 
 The contract and independent verification sequence are recorded in
-`backend/DESTINATION_ROUTE_API.md`. The isolated migration runner applied 017,
-bringing the local ledger to 17 entries. Only non-test syntax/module-load and
-essential migration checks were performed. No external API, dependency,
-automated suite, Flutter file or frontend worktree changed. Phase 6 is
-**Implemented — automated verification and Flutter integration pending**, not
-Completed. Phase 7 was not started.
+`backend/DESTINATION_ROUTE_API.md`. The migration ledger remains at 17 entries.
+On 28/11/2026 the isolated acceptance and actual HTTP gates passed destination
+persistence, active-link authorization, cancellation, transactional concurrent
+fulfilment, unlink cleanup and verified-route filtering. Flutter backend mode
+uses these APIs and shows an honest empty state when no verified route exists.
+Phase 6 is **Completed**.
+
+Phase 7 was completed on 28/11/2026. Existing migrations 009–011 already
+provided the approved journey, idempotent event and append-only consent schema,
+so no new migration was needed. Express enforces verified-route ownership, one
+unfinished journey, exact confirmed-step progression, valid lifecycle
+transitions, consent on every caretaker read and authorized terminal history.
+Flutter backend mode starts, restores and updates these journeys through the
+API; prototype mode remains separate. Isolated MySQL acceptance, actual Flutter
+HTTP, regression, analysis and debug APK gates passed. Phase 7 is **Completed**;
+Phase 8 was completed in code on 29/11/2026. Geolocator collects Traveller
+coordinates during an active explicitly shared journey using an Android
+foreground notification; authenticated Socket.IO distributes the latest
+authorized location to linked caretakers; C08 shows the moving marker with
+OpenStreetMap attribution, connection state, last-update time and stale state.
+Migration 018 retains only one latest coordinate per journey and deletes it on
+journey end or final consent loss. Existing progress-only consents do not grant
+location. Isolated realtime and actual Flutter–Express–Socket.IO–MySQL gates,
+regressions, analysis and debug APK passed. The Phase 8 code is **Completed**;
+two-device physical background/live movement verification remains pending.
+Phase 8.1 was completed on 29/11/2026. C06 now keeps a successful journey or
+no-active-journey result visible when the deliberately unavailable Phase 9
+alert service fails, and exposes independent localized loading, failure and
+retry states without converting unavailability into an empty alert list.
+Focused and full Flutter tests passed. Flutter 3.50.1 analysis has no errors or
+warnings but reports 148 project-wide Material deprecation infos introduced by
+the local SDK replacement; resolving that toolchain migration is outside 8.1.
+Phase 8.2 was completed on 29/11/2026. Flutter 3.50.1/Dart 3.14.0, AGP 9.1.1,
+Gradle 9.3.1, Android SDK/Build Tools 36, NDK 28.2 and Java 25 were inspected;
+offline resolution reproduced the SDK-driven lockfile and the development APK
+built for compile/target SDK 36. Existing Phase 8.1 full-test results were
+reused. Material, built-in Kotlin and future Flutter minimum-version warnings
+are documented as separate compatibility work rather than hidden or expanded.
+Phase 8.3 was completed on 29/11/2026. A guarded development-only fixture now
+creates one visibly fictional verified route for an existing active linked
+Traveller, reusing an unambiguous `home` place without editing it. Setup and
+soft cleanup are idempotent and refuse non-development/database/account
+targets; cleanup never removes historical journeys. Actual authenticated
+Traveller/Caretaker route discovery, six exact bilingual steps, journey start,
+shared Caretaker read and journey ending passed through Express and local
+MySQL. Verification removed only its temporary journey and sessions, and the
+fixture remains ready for two-emulator GPS testing. No schema, GPS, application
+feature, dependency, production route or Phase 9 behavior changed.
+Phase 8.4 was completed on 29/11/2026. Flutter route discovery now trims and
+lowercases a saved origin name before comparing it with `home`, matching the
+case-insensitive fixture reuse rule. Focused service and J01 regressions cover
+`Home`, `home`, `HOME`, surrounding whitespace, the exact fixture-shaped route
+and all six bilingual steps. Genuine missing origins, empty route responses and
+API failures retain their prior honest empty or retryable behavior. No backend,
+database, fixture, dependency, GPS, unrelated UI or Phase 9 behavior changed.
+Phase 9 was completed on 29/11/2026. Existing assistance and Caretaker alert
+screens now use authenticated REST and Socket.IO services for all five alert
+types. Migrations 019–020 allow appropriate standalone assistance, enforce
+per-Traveller idempotency, and record recipient-scoped 24-hour contact access.
+Active-link and recipient authorization are rechecked for history, realtime
+delivery, acknowledgement and contact retrieval. Delivery is marked notified
+only after a client event acknowledgement; alert acknowledgement does not imply
+resolution, phone contact or emergency response. Alert creation does not alter
+journey/location consent. Focused backend and Flutter tests plus an isolated
+Flutter–Express–Socket.IO–MySQL gate passed.
+Phase 10 was completed in code on 29/11/2026. Active verified instructions and
+progress now persist in account-scoped SQLite storage; ordered, UUID-backed
+events retry automatically after reconnection without duplicate advancement.
+An unexpired secure session can restore its matching cached account and journey
+while `/me` is unreachable, while sign-out, expiry and revocation clear local
+account data. Localized accessible states distinguish online, offline,
+synchronizing, failure and conflict; offline HELP and live location are never
+reported as delivered, and Android TTS uses only an installed voice. Focused
+offline/restart/retry/isolation/accessibility checks, the existing regression
+suites, analysis and a development debug APK passed. Physical-device voice,
+background and network-transition scenarios remain for the final testing
+phase; Phase 11 was not started.
+
+The journey navigation enhancement was implemented as a focused post-Phase-10
+checkpoint on 30/11/2026 without beginning Phase 11. Caretaker place records
+now persist a place kind, map coordinates, named/current origin choice and a
+Walking or Walking + Bus configuration. Valhalla pedestrian routing generates
+geometry, distance and bilingual instruction cards for Caretaker preview and
+confirmation; bus points must be explicitly configured and no transit service
+is inferred. Current-location routes resolve only when the Traveller starts
+Real GPS mode and grants permission. Simulation mode advances a separate
+server-resolved waypoint record after confirmed cards and uses the existing
+authorized Socket.IO location channel. C08 renders route context immediately
+and visibly distinguishes Simulation from Live GPS. Migrations 021–024 and a
+guarded development-only demonstration fixture support these additions.

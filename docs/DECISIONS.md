@@ -889,3 +889,283 @@ Reason: The checkpoint explicitly separates implementation from later
 verification and frontend integration.
 Effect on users: Project records distinguish available backend code from
 verified end-to-end destination and route behavior.
+
+### D61 — Establish an isolated combined baseline before API integration
+Date: 28/11/2026
+Decision: Merge `feature/frontend` into a new `integration/sarthi` branch and
+separate worktree based on backend `main` at `2aac415`. Preserve both original
+branches and worktrees. Correct only integration regressions at this checkpoint:
+adapt the debug connectivity probe to the frontend API failure boundary and
+scope feature-router authentication middleware to the paths those routers own.
+Do not connect Flutter services to backend endpoints yet.
+Options considered: Merging directly into `main`, beginning API integration in
+the merge checkpoint, or accepting the analyzer and backend routing failures.
+Reason: A separately verified combined baseline protects the independent work,
+keeps history intact and makes later contract work reviewable. Global router
+middleware incorrectly intercepted health, readiness and unknown endpoints;
+the debug probe also referenced an API helper removed by the frontend branch.
+Effect on users: Prototype behavior and mock services remain unchanged. The
+combined code passes automated checks, but real API use and physical-device
+verification remain explicit later checkpoints.
+
+### D62 — Complete Phase 4 through an isolated authentication gate
+Date: 28/11/2026
+Decision: Approve A1–A4 as requested: retain the 15-character security rule;
+normalize supported Nepali 96/97/98 mobile forms to +977; keep registration
+followed by sign-in; and restore secure sessions only after `/me` validation,
+refreshing when possible. Backend-connected mode uses real authentication and
+explicit unavailable adapters for every other service. Prototype mode remains
+isolated. Verify through a fixed `_test` database, revoke its temporary runtime
+grant afterward, and mark Phase 4 Completed only after backend, mocked-client
+and actual HTTP gates pass.
+Options considered: Lowering the password rule, automatically signing in,
+trusting stored account data, silently using mocks, or testing against the
+development database.
+Reason: This preserves the approved accessible flow without weakening the
+backend security/session contract or exposing fictional data to real accounts.
+Effect on users: Real accounts can register and sign in safely; unfinished
+features fail honestly. Passphrase usability and physical-device behavior still
+require human verification.
+
+### D63 — Connect only truthful Phase 5/6 representations
+Date: 28/11/2026
+Decision: Connect profile/preferences, linking, destinations, targeted place
+requests and verified-route reads only after their isolated acceptance and live
+HTTP gates pass. Keep device language and text size as local settings while
+also persisting supported account values. Because Phase 6 has no place-kind
+column, encode exact enum names only for unnamed category cards and map custom
+names to neutral artwork. Because the UI has no origin selector, use an active
+saved `home` destination as route origin or show the honest empty state. Do not
+derive structured bus, transfer or walking counts from free text. Keep request
+fulfilment atomic in backend mode and retain the prototype's local two-step
+behavior only in prototype mode.
+Options considered: Inventing a kind or origin, parsing transport-summary text,
+showing draft routes, silently falling back to mocks, or splitting backend
+fulfilment into separate destination/request calls.
+Reason: These mappings use only persisted facts, preserve the approved UI and
+security boundary, and prevent demonstration data from appearing verified.
+Effect on users: Real accounts can use completed Phase 5/6 features without
+fictional transport claims; unsupported metrics and later-phase behavior stay
+visibly unavailable.
+
+### D64 — Simpler registration and short numeric link codes
+Date: 28/11/2026
+Decision: At the student's request: show the shared HELP button only after a
+traveller or caretaker signs in (Listen stays); collect email and mobile number
+in separate, both-required fields at registration; lower the new-password
+minimum from 15 to 8 characters in Flutter and the backend and add a "Confirm
+password" field; and change link codes to `SAR-` plus six random digits, still
+single-use and valid for ten minutes. Sign-in keeps one email-or-mobile field.
+The backend still accepts registration with only one of email or mobile.
+Options considered: Keeping the 15-character passphrase rule and 8-character
+Base32 codes; a number-only keyboard for code entry.
+Reason: Shorter rules are easier for the app's users to type and remember. The
+common-password block-list and 72-byte limit stay. Six digits give one million
+codes instead of about a trillion, which stays acceptable because each code is
+single-use, short-lived, needs traveller approval and is rate-limited; code
+generation retries up to ten times on a rare clash. The text keyboard was kept
+so the shown `SAR-` prefix can be typed; the digits alone are also accepted.
+Effect on users: Easier sign-up and code sharing; no HELP button before sign-in
+(general guidance is still reachable from the failed sign-in screen).
+
+### D65 — Persist confirmed journey events and consent intervals
+Date: 28/11/2026
+Decision: Use approved migrations 009–011 without a redundant migration. Start
+only owned verified routes; serialize traveller-confirmed changes as idempotent
+events; keep one active/paused journey; restore it from the API; and authorize
+caretaker progress through both an active link and active `journey_progress`
+consent on every read. Caretaker history requires consent through journey end.
+Practice mode stays local.
+Options considered: Client-only progress, overwriting consent history, sharing
+automatically from linking, adding GPS/realtime fields, or promoting prototype
+route data to verified storage.
+Reason: Existing constraints already model the lifecycle and audit trail.
+Explicit intervals preserve revocation evidence and prevent linking from
+silently granting visibility.
+Effect on users: Travellers can resume and control each trip's sharing;
+caretakers see only deliberately authorized progress and history. Location,
+realtime monitoring and emergency behavior remain Phase 8+ work.
+
+### D66 — Retain only the latest authorized GPS fix
+Date: 29/11/2026
+Decision: Store one latest coordinate per active journey, transmit it through
+authenticated Socket.IO, and require an active link plus a separate active
+`live_location` consent on submission, subscription, REST read and every
+realtime delivery. New explicitly shared journeys grant progress and location
+to their current links; historical progress-only consent is never upgraded.
+Delete the fix when sharing or the journey ends, or unlinking removes the final
+location consent. Keep step completion entirely Traveller-confirmed.
+Options considered: retaining a coordinate trail, treating account linking or
+old progress consent as GPS permission, and advancing steps by proximity.
+Reason: Latest-only storage supports caretaker monitoring while minimizing
+sensitive retention and preserves the approved explicit-consent boundary.
+Effect on users: Travellers can stop GPS sharing at any time; authorized
+caretakers see current status and staleness without receiving location history.
+
+### D67 — Keep C06 journey and alert availability independent
+Date: 29/11/2026
+Decision: Load, render and retry the C06 journey snapshot and alert indicator
+independently. Preserve a valid journey or no-active-journey result when alerts
+are unavailable, and show a localized alert-specific failure with its own retry.
+Never translate an unavailable alert service into an empty alert list.
+Options considered: keeping one combined status future, hiding the alert error,
+returning an empty list in backend mode, or implementing the Phase 9 API early.
+Reason: Alerts remain intentionally unavailable before Phase 9, while Phase 7
+journey monitoring is already implemented and must not be masked by that later
+dependency. An empty list would make an unsupported capability look successful.
+Effect on users: Caretakers can see truthful journey state on C06 and separately
+understand and retry alert loading without a misleading no-alerts claim.
+
+### D68 — Stabilize the replaced SDK without broad migration
+Date: 29/11/2026
+Decision: Accept AGP 9.1.1 with its exact Gradle 9.3.1 baseline and commit the
+Flutter 3.50.1-produced transitive lockfile. Keep direct dependencies, Gradle,
+application features and schema unchanged. Record the 148 Material deprecation
+infos and legacy-Kotlin warnings, but defer both broad migrations to separately
+reviewed work rather than suppressing or automatically rewriting the project.
+Options considered: reverting the SDK-generated lockfile, keeping AGP 9.1.0,
+upgrading Gradle/AGP/Kotlin and plugins further, globally ignoring analyzer
+infos, or immediately applying the Material standalone-package migration.
+Reason: Offline resolution, official compatibility matrices and a real debug
+APK build confirm the current patch set. The alternative migrations affect most
+UI imports, localization delegates and plugin build logic and exceed an
+environment stabilization checkpoint.
+Effect on users: Android development remains reproducible on the new SDK with
+no application behavior change; future toolchain migrations remain visible.
+
+### D69 — Isolate emulator journey data behind a guarded fixture
+Date: 29/11/2026
+Decision: Prepare the Phase 8.3 test journey only through an explicit
+development command targeting an existing linked Traveller. Reuse one exact
+active `home` without editing it; namespace every created place/route, label
+the route as fictional emulator data, and expose it through the existing
+verified-route contract solely so normal app flows can exercise it. Cleanup
+retires the route and deactivates only marker-owned places instead of deleting
+rows that a manual journey may reference.
+Options considered: editing the Phase 2.3 demonstration routes, adding a
+migration or permanent test account, manually inserting SQL, using genuine
+transport data, or deleting fixture history on cleanup.
+Reason: A repeatable manual path needs the production-shaped authorization and
+journey rules, while account links, historical integrity and genuine transport
+claims must remain untouched. Exact environment/database guards and provenance
+make accidental use outside local development fail visibly.
+Effect on users: Existing emulator accounts can test discovery, bilingual
+navigation, sharing and simulated GPS without registration or relinking. The
+fixture makes no claim about a real stop, road, vehicle, schedule or service.
+
+### D70 — Normalize the canonical home name at route discovery
+Date: 29/11/2026
+Decision: Trim and lowercase saved-place names before Flutter compares them
+with the canonical `home` origin during route discovery. Keep authenticated
+Traveller scoping, endpoint parameters, response parsing and route-screen
+empty/error behavior unchanged.
+Options considered: renaming the existing database place, modifying the
+fixture, changing backend matching, introducing a new origin-selection flow,
+or treating every route failure as an empty result.
+Reason: Existing place ID 7 is `Home`, while Flutter required the byte-exact
+lowercase value `home` and therefore returned an empty list before requesting
+the verified route. Normalization is the smallest correction and matches
+case-insensitive place handling elsewhere without changing stored user data.
+Effect on users: Valid routes attached to an existing home are shown despite
+capitalization or surrounding whitespace; genuine absence and service errors
+remain distinguishable.
+
+### D71 — Make assistance recipient-scoped and truthfully delivered
+Date: 29/11/2026
+Decision: Allow HELP, lost and cannot-find-destination alerts without a journey;
+keep delay and missed-stop journey-bound. Snapshot all active links as alert
+recipients, deduplicate by Traveller UUID plus a 30-second same-context retry
+window, and mark realtime delivery only after an authorized socket client
+acknowledges the event. Grant each recipient alert-scoped contact-number access
+for 24 hours only when the request carries explicit `shareContact` after the
+Traveller sees the consent notice and submits; recheck the active link and
+recipient on every access. The bus-delay shortcut grants none. Do not alter
+journey or location consent.
+Options considered: requiring a journey for every HELP request, treating an
+active link as permanent contact consent, marking alerts delivered on insert,
+or automatically enabling location sharing.
+Reason: Assistance must work before or outside travel while delivery, contact
+privacy and location permission remain separate facts. Durable recipient rows
+support offline history without making a false realtime claim.
+Effect on users: Linked Caretakers can receive and acknowledge real in-app
+alerts and, for a limited period, open the existing dialler. Sarthi still does
+not contact emergency services, guarantee a response or claim a call was
+answered.
+
+### D72 — Queue offline journey progress under the authenticated account
+Date: 29/11/2026
+Decision: Cache only the active verified journey and its ordered pending
+operations in an app-private SQLite row keyed by account ID. Keep every event's
+original UUID until the server accepts it, retry on connectivity return, and
+preserve rather than overwrite local progress on an authorization or state
+conflict. Store the minimum safe account profile beside the existing session in
+Keystore-backed secure storage so an unexpired session can reopen its matching
+offline cache; clear both on sign-out, expiry or revocation. Stop HELP and GPS
+transmission offline and say that they did not reach a Caretaker.
+Options considered: memory-only retries, SharedPreferences, replaying with new
+UUIDs, treating a network interface as proof of delivery, showing all local
+accounts, or resolving conflicts by silently replacing either side.
+Reason: Navigation must survive process death and weak networks without double
+progress, cross-account disclosure or false safety claims. The server remains
+authoritative once ordered writes are accepted, while unresolved conflicts stay
+visible for safe recovery.
+Effect on users: Travellers can continue saved instructions and confirm steps
+offline, then see their progress synchronize in order. They are clearly told
+that live location and HELP cannot be delivered until connectivity returns.
+
+### D73 — Keep registration validation failures distinct from downtime
+Date: 30/11/2026
+Decision: Match Flutter's Nepal mobile check to the backend libphonenumber
+allocations instead of accepting every number beginning 96, 97 or 98. Treat a
+backend `VALIDATION_ERROR` as rejected registration details with localized
+guidance to edit them; reserve the unavailable message for transport, database
+or service failures. Keep the approved both-required email/mobile form while
+the backend continues to accept at least one identifier.
+Options considered: allowing `989…` through, weakening backend validation,
+displaying server messages directly, or continuing to label every 422 response
+as downtime.
+Reason: `9898000000` passed the old broad Flutter regex but is not a valid Nepal
+mobile allocation in the backend metadata. The resulting honest 422 response
+was incorrectly presented as a temporary service failure.
+Effect on users: Traveller and Caretaker registration reject unsupported
+prefixes before submission and distinguish fixable field errors from a genuine
+service outage.
+
+### D74 — Let the edit-name dialog own its text controller
+Date: 30/11/2026
+Decision: Keep the profile edit-name field and its `TextEditingController` in a
+dedicated stateful dialog, and dispose the controller only when Flutter unmounts
+that dialog. Continue using the same shared edit button, profile service and UI
+for Traveller and Caretaker accounts.
+Options considered: delaying disposal after `showDialog`, omitting disposal, or
+maintaining separate edit flows for the two roles.
+Reason: A dialog result completes when dismissal starts, before its text field
+has necessarily left the widget tree. Disposing the controller at that point
+violated the field lifecycle on both Cancel and Save and led to Flutter's
+`_dependents.isEmpty` framework assertion.
+Effect on users: Both roles can cancel or save a display-name edit without the
+debug error screen; saving still updates the authenticated account through the
+existing backend service.
+
+### D75 — Generate pedestrian routes while keeping simulation distinct from GPS
+Date: 30/11/2026
+Decision: Use configurable Valhalla pedestrian routing for Walking geometry and
+cards. Build Walking + Bus only from two pedestrian segments around Caretaker-
+configured boarding and exit points. Persist a journey's Real GPS or Simulation
+mode at start, store simulated positions separately, and let the server resolve
+simulation coordinates from the confirmed route step. Resolve a Traveller-
+current-location origin only after that Traveller chooses Real GPS and grants
+location permission. Use the public FOSSGIS endpoint only as the development
+default and require a controlled/self-hosted endpoint for production.
+Options considered: browser/client-side route generation, inventing transit
+stops or schedules, storing simulated fixes as live GPS, accepting arbitrary
+simulation coordinates, or resolving the Traveller's location when a
+Caretaker saves a place.
+Reason: Server-generated and persisted route data gives both devices the same
+instructions and geometry, while explicit bus points avoid false transport
+claims. Immutable modes and separate storage preserve privacy, consent and the
+meaning of actual GPS. Deferred current-origin resolution prevents a Caretaker
+configuration action from collecting the Traveller's location.
+Effect on users: Caretakers can preview configured bilingual routes, Travellers
+can demonstrate navigation without movement or GPS permission, and C08 clearly
+labels simulated progress rather than presenting it as a live position.
