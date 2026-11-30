@@ -2122,6 +2122,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get savedStartingPoint => 'सुरक्षित ठाउँ';
 
   @override
+  String get mapStartingPoint => 'नक्सामा सुरु गर्ने ठाउँ छान्नुहोस्';
+
+  @override
   String get travellerCurrentLocation => 'यात्रीको हालको स्थान';
 
   @override
@@ -2162,4 +2165,15 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get simulationLabel => 'अभ्यास';
+
+  @override
+  String get routeProgressLegend =>
+      'हल्का मार्ग: पूरा भयो। गाढा मार्ग: बाँकी छ।';
+
+  @override
+  String get confirmedProgressMarker => 'पछिल्लो पुष्टि गरिएको यात्राको बिन्दु';
+
+  @override
+  String get currentLocationNeedsRealGps =>
+      'यात्रीको हालको स्थानका लागि वास्तविक GPS नेभिगेसन चाहिन्छ।';
 }

@@ -124,6 +124,9 @@ class MockPlacesService implements PlacesService {
       id: '$travellerId-place-${_nextId++}',
       kind: draft.kind,
       name: name,
+      address: draft.address,
+      coordinates: draft.coordinates,
+      routeConfiguration: draft.routeConfiguration,
     );
     places.add(place);
     return PlaceSaved(place);
@@ -142,7 +145,14 @@ class MockPlacesService implements PlacesService {
     if (_nameTaken(places, name, exceptId: placeId)) {
       return PlaceNameTaken(name!);
     }
-    final place = SavedPlace(id: placeId, kind: draft.kind, name: name);
+    final place = SavedPlace(
+      id: placeId,
+      kind: draft.kind,
+      name: name,
+      address: draft.address,
+      coordinates: draft.coordinates,
+      routeConfiguration: draft.routeConfiguration,
+    );
     places[index] = place;
     return PlaceSaved(place);
   });

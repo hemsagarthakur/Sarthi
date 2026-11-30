@@ -197,9 +197,9 @@ feature's role, ownership, consent or evidence checks.
 
 ## Navigation generation and simulation boundary
 
-Migrations 021–024 add route configuration, generated route geometry,
+Migrations 021–025 add route configuration, generated route geometry,
 immutable journey navigation mode and a separate latest simulated-position
-table. Caretaker configuration and route preview remain in the existing
+table, plus an explicit map-selected route origin. Caretaker configuration and route preview remain in the existing
 controller/service/repository layers. The routing service calls a configurable
 Valhalla pedestrian endpoint and stores the returned geometry plus generated
 bilingual instruction cards only after confirmation. Walking + Bus joins two
@@ -211,3 +211,10 @@ Real GPS navigation begins. Simulation accepts a step index, not arbitrary
 coordinates, and the realtime gateway resolves the stored waypoint before
 delivery. Existing journey ownership, active-link checks and `live_location`
 consent remain mandatory for both real and simulated updates.
+
+Destination and journey-progress Socket.IO messages are authorization-checked
+invalidation signals rather than alternate data stores. Flutter subscribes for
+the relevant Traveller, then reloads the authoritative REST resource after an
+event or reconnect. The gateway rechecks the authenticated session, active
+link and journey consent before emitting; losing consent never grants route or
+location data through the invalidation channel.

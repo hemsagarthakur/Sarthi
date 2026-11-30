@@ -187,8 +187,18 @@ class ApiPlacesService implements PlacesService {
           ? PlaceRouteConfiguration(
               originMode: value['originMode'] == 'traveller_current'
                   ? PlaceOriginMode.travellerCurrent
+                  : value['originMode'] == 'map_point'
+                  ? PlaceOriginMode.mapPoint
                   : PlaceOriginMode.savedPlace,
               originPlaceId: value['originPlaceId'] as String?,
+              originPoint:
+                  value['originLatitude'] is num &&
+                      value['originLongitude'] is num
+                  ? GeoPoint(
+                      (value['originLatitude'] as num).toDouble(),
+                      (value['originLongitude'] as num).toDouble(),
+                    )
+                  : null,
               routeType: value['routeType'] == 'walking_bus'
                   ? ConfiguredRouteType.walkingBus
                   : ConfiguredRouteType.walking,
@@ -216,7 +226,7 @@ class ApiPlacesService implements PlacesService {
   static Map<String, Object?> _body(PlaceDraft draft, [String? travellerId]) {
     final config = draft.routeConfiguration;
     return {
-      if (travellerId != null) 'travellerId': travellerId,
+      ?'travellerId': travellerId,
       'name': _apiName(draft),
       'address': draft.address,
       'placeKind':
@@ -226,10 +236,17 @@ class ApiPlacesService implements PlacesService {
       'latitude': draft.coordinates?.latitude,
       'longitude': draft.coordinates?.longitude,
       if (config != null) ...{
-        'originMode': config.originMode == PlaceOriginMode.travellerCurrent
-            ? 'traveller_current'
-            : 'saved_place',
+        'originMode': switch (config.originMode) {
+          PlaceOriginMode.travellerCurrent => 'traveller_current',
+          PlaceOriginMode.mapPoint => 'map_point',
+          PlaceOriginMode.savedPlace => 'saved_place',
+        },
         'originPlaceId': config.originPlaceId,
+        if (config.originPoint != null)
+          'originPoint': {
+            'latitude': config.originPoint!.latitude,
+            'longitude': config.originPoint!.longitude,
+          },
         'routeType': config.routeType == ConfiguredRouteType.walkingBus
             ? 'walking_bus'
             : 'walking',

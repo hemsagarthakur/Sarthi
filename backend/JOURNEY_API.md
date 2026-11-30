@@ -49,3 +49,11 @@ journey events, idempotency, lifecycle transitions and sharing consent remain
 the Phase 7 authority; simulated movement cannot advance a journey by itself.
 Real GPS and simulation records are stored separately and a journey cannot
 switch modes after it starts.
+
+Authorized Caretakers may emit `journey:subscribe` for an actively linked
+Traveller. Start, progress, lifecycle and sharing commits publish a
+`journey:changed` invalidation only when that Caretaker is still authorized for
+the affected journey. Flutter then reloads `GET /api/journeys/current`; it also
+refreshes after Socket.IO reconnection to reconcile missed events. The REST
+response remains authoritative and the existing Check Again action remains a
+manual fallback.

@@ -2117,6 +2117,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedStartingPoint => 'Saved place';
 
   @override
+  String get mapStartingPoint => 'Choose a starting point on the map';
+
+  @override
   String get travellerCurrentLocation => 'Traveller\'s current location';
 
   @override
@@ -2157,4 +2160,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simulationLabel => 'Simulation';
+
+  @override
+  String get routeProgressLegend =>
+      'Light route: completed. Dark route: remaining.';
+
+  @override
+  String get confirmedProgressMarker => 'Last confirmed journey waypoint';
+
+  @override
+  String get currentLocationNeedsRealGps =>
+      'Traveller\'s current location requires Real GPS navigation.';
 }

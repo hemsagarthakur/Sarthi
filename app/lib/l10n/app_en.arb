@@ -2845,6 +2845,7 @@
   "placePinAction": "Place pin here",
   "startingPointTitle": "Starting point",
   "savedStartingPoint": "Saved place",
+  "mapStartingPoint": "Choose a starting point on the map",
   "travellerCurrentLocation": "Traveller's current location",
   "currentLocationExplain": "The Traveller's GPS position is resolved when navigation starts, after permission is granted.",
   "routeTypeTitle": "Route type",
@@ -2857,5 +2858,8 @@
   "chooseNavigationMode": "Choose navigation mode",
   "simulationNotice": "Simulation uses configured waypoints. It is not the Traveller's actual location.",
   "liveGpsLabel": "Live GPS",
-  "simulationLabel": "Simulation"
+  "simulationLabel": "Simulation",
+  "routeProgressLegend": "Light route: completed. Dark route: remaining.",
+  "confirmedProgressMarker": "Last confirmed journey waypoint",
+  "currentLocationNeedsRealGps": "Traveller's current location requires Real GPS navigation."
 }

@@ -185,6 +185,69 @@ test('simulation waypoints remain separate from real GPS and follow accepted pro
   caretaker.close();
 });
 
+test('authorized destination and journey invalidations survive reconnect', async () => {
+  const traveller = await openSocket(state.simTraveller.accessToken);
+  const caretaker = await openSocket(state.simCaretaker.accessToken);
+  const outsider = await openSocket(state.outsider.accessToken);
+  const scope = { travellerId: state.simTraveller.user.id };
+  expect(await acknowledge(traveller, 'destinations:subscribe', scope))
+    .toEqual({ success: true });
+  expect(await acknowledge(caretaker, 'journey:subscribe', scope))
+    .toEqual({ success: true });
+  expect(await acknowledge(outsider, 'journey:subscribe', scope))
+    .toEqual({ success: false, code: 'JOURNEY_ACCESS_FORBIDDEN' });
+
+  const destinationChanged = new Promise((resolve) =>
+    traveller.once('destinations:changed', resolve));
+  const created = await api(
+    state.simCaretaker.accessToken, 'post', '/api/destinations',
+  ).send({ travellerId: state.simTraveller.user.id, name: 'Realtime Library' });
+  expect(created.status).toBe(201);
+  await expect(destinationChanged).resolves.toEqual({
+    travellerId: state.simTraveller.user.id,
+  });
+
+  const journeyChanged = new Promise((resolve) =>
+    caretaker.once('journey:changed', resolve));
+  await api(
+    state.simTraveller.accessToken, 'post',
+    `/api/journeys/${state.simJourneyId}/events`,
+  ).send({
+    eventType: 'paused',
+    idempotencyKey: '20000000-0000-4000-8000-000000000003',
+  }).expect(200);
+  await expect(journeyChanged).resolves.toEqual({
+    travellerId: state.simTraveller.user.id,
+    journeyId: state.simJourneyId,
+  });
+
+  traveller.disconnect();
+  traveller.connect();
+  await new Promise((resolve) => traveller.once('connect', resolve));
+  expect(await acknowledge(traveller, 'destinations:subscribe', scope))
+    .toEqual({ success: true });
+  const afterReconnect = new Promise((resolve) =>
+    traveller.once('destinations:changed', resolve));
+  await api(
+    state.simCaretaker.accessToken, 'patch',
+    `/api/destinations/${created.body.destination.id}`,
+  ).send({ name: 'Realtime Community Library' }).expect(200);
+  await expect(afterReconnect).resolves.toEqual({
+    travellerId: state.simTraveller.user.id,
+  });
+
+  await api(
+    state.simTraveller.accessToken, 'post',
+    `/api/journeys/${state.simJourneyId}/events`,
+  ).send({
+    eventType: 'resumed',
+    idempotencyKey: '20000000-0000-4000-8000-000000000004',
+  }).expect(200);
+  outsider.close();
+  caretaker.close();
+  traveller.close();
+});
+
 afterAll(async () => {
   realtime.close();
   await new Promise((resolve) => httpServer.close(resolve));

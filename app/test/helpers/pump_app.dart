@@ -12,6 +12,8 @@ import 'package:sarthi/services/place_request_service.dart';
 import 'package:sarthi/services/places_service.dart';
 import 'package:sarthi/services/call_service.dart';
 import 'package:sarthi/services/route_service.dart';
+import 'package:sarthi/services/realtime_sync_service.dart';
+import 'package:sarthi/services/live_location_service.dart';
 import 'package:sarthi/services/speech_service.dart';
 import 'package:sarthi/services/trip_history_service.dart';
 import 'package:sarthi/services/preferences_service.dart';
@@ -39,6 +41,8 @@ Future<AppState> pumpApp(
   JourneyLifecycleService? journeyLifecycleService,
   AlertService? alertService,
   RouteService? routeService,
+  RealtimeSyncService? realtimeSyncService,
+  LiveLocationService? liveLocationService,
   SpeechService? speechService,
   CallService? callService,
 }) async {
@@ -70,6 +74,8 @@ Future<AppState> pumpApp(
         journeyLifecycleService: journeyLifecycleService,
         alertService: alertService,
         routeService: routeService,
+        realtimeSyncService: realtimeSyncService,
+        liveLocationService: liveLocationService,
         // Fakes by default: tests never reach the native plugins.
         speechService: speechService ?? FakeSpeechService(),
         callService: callService ?? FakeCallService(),

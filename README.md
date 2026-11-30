@@ -103,7 +103,7 @@ offline HELP or GPS delivery, and use only installed Android TTS voices.
 The local
 `sarthi` database contains the 13 approved
 essential tables plus the later authentication, place-request, location,
-alert, navigation-configuration and simulation additions in its 24-entry
+alert, navigation-configuration and simulation additions in its 25-entry
 migration ledger. Fictional development fixtures are clearly namespaced and
 kept separate from genuine verified transport information.
 The completed frontend implementation from `feature/frontend` is now combined
@@ -1031,6 +1031,16 @@ npm run fixture:navigation -- setup --traveller-id 5
 npm run fixture:navigation -- verify --traveller-id 5
 npm run fixture:navigation -- cleanup --traveller-id 5
 ```
+
+### Navigation visualization and realtime synchronization (30/11/2026)
+
+The Traveller dashboard and Caretaker journey monitor now subscribe to
+authorized Socket.IO invalidations and refresh their REST-backed state after
+destination changes, confirmed progress and reconnection. C08 keeps the route
+visible, shades completed geometry lightly, keeps remaining geometry dark and
+shows separate confirmed-progress, Live GPS and Simulation markers. Home now
+supports a saved named origin, Traveller-current GPS origin or map-selected
+origin while retaining its configured coordinates as the destination.
 
 ## Local backend-connected Android development
 

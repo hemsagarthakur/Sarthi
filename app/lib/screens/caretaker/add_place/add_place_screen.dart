@@ -39,9 +39,11 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
   var _destination = const GeoPoint(27.717245, 85.323960);
   var _boarding = const GeoPoint(27.717600, 85.324400);
   var _exit = const GeoPoint(27.718000, 85.324900);
+  var _originPoint = const GeoPoint(27.716800, 85.323500);
   var _originMode = PlaceOriginMode.savedPlace;
   String? _originPlaceId;
   var _routeType = ConfiguredRouteType.walking;
+  List<SavedPlace> _allPlaces = const [];
 
   @override
   void didChangeDependencies() {
@@ -60,13 +62,31 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
       caretakerId: caretakerId,
       travellerId: travellerId,
     );
-    _originPlaceId ??= places
-        .where(
-          (place) => place.kind == PlaceKind.home && place.coordinates != null,
+    _allPlaces = places;
+    _selectDefaultOrigin(_kind);
+    return places;
+  }
+
+  void _selectDefaultOrigin(PlaceKind kind) {
+    if (_originMode != PlaceOriginMode.savedPlace) return;
+    final available = _allPlaces.where((place) => place.coordinates != null);
+    if (available.isEmpty) {
+      _originMode = PlaceOriginMode.mapPoint;
+      _originPlaceId = null;
+      return;
+    }
+    final preferred = kind == PlaceKind.home
+        ? [PlaceKind.work, PlaceKind.market]
+        : [PlaceKind.home];
+    _originPlaceId = preferred
+        .map(
+          (wanted) =>
+              available.where((place) => place.kind == wanted).firstOrNull,
         )
+        .whereType<SavedPlace>()
         .firstOrNull
         ?.id;
-    return places;
+    _originPlaceId ??= available.firstOrNull?.id;
   }
 
   @override
@@ -80,19 +100,20 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
       kind: _kind,
       name: _name.text,
       coordinates: _destination,
-      routeConfiguration: _kind == PlaceKind.home
-          ? null
-          : PlaceRouteConfiguration(
-              originMode: _originMode,
-              originPlaceId: _originPlaceId,
-              routeType: _routeType,
-              boardingPoint: _routeType == ConfiguredRouteType.walkingBus
-                  ? _boarding
-                  : null,
-              exitPoint: _routeType == ConfiguredRouteType.walkingBus
-                  ? _exit
-                  : null,
-            ),
+      routeConfiguration: PlaceRouteConfiguration(
+        originMode: _originMode,
+        originPlaceId: _originMode == PlaceOriginMode.savedPlace
+            ? _originPlaceId
+            : null,
+        originPoint: _originMode == PlaceOriginMode.mapPoint
+            ? _originPoint
+            : null,
+        routeType: _routeType,
+        boardingPoint: _routeType == ConfiguredRouteType.walkingBus
+            ? _boarding
+            : null,
+        exitPoint: _routeType == ConfiguredRouteType.walkingBus ? _exit : null,
+      ),
     );
     final issue = PlaceDraftValidator.check(draft);
     setState(() => _issue = issue);
@@ -117,6 +138,8 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
             kind: _kind,
             onKindChanged: (kind) => setState(() {
               _kind = kind;
+              _originPlaceId = null;
+              _selectDefaultOrigin(kind);
               _issue = null;
             }),
             nameController: _name,
@@ -137,13 +160,16 @@ class _AddPlaceScreenState extends State<AddPlaceScreen> {
                   setState(() => _originMode = value),
               onOriginChanged: (value) =>
                   setState(() => _originPlaceId = value),
+              originPoint: _originPoint,
+              onOriginPointChanged: (value) =>
+                  setState(() => _originPoint = value),
               routeType: _routeType,
               onRouteTypeChanged: (value) => setState(() => _routeType = value),
               boardingPoint: _boarding,
               exitPoint: _exit,
               onBoardingChanged: (value) => setState(() => _boarding = value),
               onExitChanged: (value) => setState(() => _exit = value),
-              configureRoute: _kind != PlaceKind.home,
+              configureRoute: true,
             ),
           ),
         ],

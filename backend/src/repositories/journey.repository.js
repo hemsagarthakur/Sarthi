@@ -113,6 +113,23 @@ async function findAuthorizedCurrent(travellerId, caretakerId, connection) {
   return rows[0] ?? null;
 }
 
+async function findProgressUpdateAccess(journeyId, travellerId, caretakerId, connection) {
+  const rows = await query(
+    `SELECT j.id
+       FROM journeys j
+       JOIN traveller_caretaker_links l
+         ON l.traveller_id = j.traveller_id AND l.caretaker_id = ? AND l.active = TRUE
+       JOIN journey_sharing_consents c
+         ON c.journey_id = j.id AND c.traveller_caretaker_link_id = l.id
+        AND c.permission_type = 'journey_progress'
+        AND (c.revoked_at IS NULL OR c.revocation_reason = 'journey_ended')
+      WHERE j.id = ? AND j.traveller_id = ?
+      LIMIT 1`,
+    [caretakerId, journeyId, travellerId], connection,
+  );
+  return rows[0] ?? null;
+}
+
 async function updateProgress(id, nextStepId, connection) {
   return query(
     `UPDATE journeys SET current_route_step_id = ?, last_progress_at = UTC_TIMESTAMP(6)
@@ -185,6 +202,7 @@ async function listHistory(travellerId, caretakerId, afterId, limit, connection)
 
 module.exports = {
   createJourney, findAuthorizedCurrent, findCurrentForTraveller, findEventByKey,
+  findProgressUpdateAccess,
   findJourney, findVerifiedRoute, grantToActiveLinks, insertEvent, listHistory,
   listSteps, lockTraveller, revokeConsents, setStatus, touch, updateProgress,
 };

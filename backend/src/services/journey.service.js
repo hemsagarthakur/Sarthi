@@ -205,4 +205,11 @@ async function history(auth, input) {
   });
 }
 
-module.exports = { current, event, history, sharing, start };
+async function authorizeUpdate(auth, travellerId, journeyId) {
+  if (auth.role !== 'caretaker') return false;
+  return Boolean(await repository.findProgressUpdateAccess(
+    journeyId, travellerId, auth.userId,
+  ));
+}
+
+module.exports = { authorizeUpdate, current, event, history, sharing, start };

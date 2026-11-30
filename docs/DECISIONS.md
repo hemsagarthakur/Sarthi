@@ -1169,3 +1169,24 @@ configuration action from collecting the Traveller's location.
 Effect on users: Caretakers can preview configured bilingual routes, Travellers
 can demonstrate navigation without movement or GPS permission, and C08 clearly
 labels simulated progress rather than presenting it as a live position.
+
+### D76 — Use authorized realtime invalidations with REST reconciliation
+Date: 30/11/2026
+Decision: Publish destination and journey-change signals through the existing
+authenticated Socket.IO gateway after successful commits, then reload the
+authoritative REST resource in Flutter. Reauthorize sessions, active links and
+journey consent for delivery, resubscribe after reconnect and retain manual
+retry. Derive confirmed map progress from accepted steps while rendering real
+GPS and simulation as separate labelled markers. Persist a direct-map origin
+explicitly instead of overloading a named saved place.
+Options considered: putting full mutable destination/journey payloads in
+Socket.IO, polling, treating GPS position as confirmed instruction progress,
+or storing a map pin as a fictional saved place selected by the user.
+Reason: One-shot screen futures caused stale dashboards, and a single route
+line/location marker obscured what the Traveller had actually confirmed.
+Invalidation plus REST reconciliation survives missed messages without adding
+a second state authority, while explicit origin and marker types preserve
+meaning, consent and simulation honesty.
+Effect on users: New or changed places appear without signing in again, and
+Caretakers see confirmed journey progress automatically with clear completed,
+remaining, actual-GPS and simulated states.

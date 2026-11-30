@@ -85,6 +85,12 @@ moves, background notification remains visible with the traveller screen off,
 stale/connection states appear when appropriate, and turning sharing off
 removes access immediately. Do not use fixture coordinates as real GPS data.
 
+C08 derives confirmed route progress from accepted journey steps, not from a
+location fix. Completed geometry is drawn in a lighter shade and remaining
+geometry keeps the dark route colour. Real GPS shows both the confirmed-step
+marker and a distinct actual-location marker; Simulation moves only its
+explicitly labelled simulated marker between server-resolved waypoints.
+
 ## Focused verification
 
 ```bash

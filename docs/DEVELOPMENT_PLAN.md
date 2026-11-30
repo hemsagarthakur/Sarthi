@@ -715,3 +715,11 @@ server-resolved waypoint record after confirmed cards and uses the existing
 authorized Socket.IO location channel. C08 renders route context immediately
 and visibly distinguishes Simulation from Live GPS. Migrations 021–024 and a
 guarded development-only demonstration fixture support these additions.
+
+The 30/11/2026 navigation synchronization checkpoint keeps REST as the source
+of truth while using authenticated Socket.IO invalidations for automatic
+destination and journey-progress refresh, including reconnection. C08 now
+separates confirmed progress from actual GPS and simulation positions and
+splits completed/remaining route geometry. Migration 025 adds a persisted
+map-selected origin so Home can use the same named, current-GPS or direct-map
+starting choices as other destinations without changing its destination.

@@ -3686,6 +3686,12 @@ abstract class AppLocalizations {
   /// **'Saved place'**
   String get savedStartingPoint;
 
+  /// No description provided for @mapStartingPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a starting point on the map'**
+  String get mapStartingPoint;
+
   /// No description provided for @travellerCurrentLocation.
   ///
   /// In en, this message translates to:
@@ -3763,6 +3769,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Simulation'**
   String get simulationLabel;
+
+  /// No description provided for @routeProgressLegend.
+  ///
+  /// In en, this message translates to:
+  /// **'Light route: completed. Dark route: remaining.'**
+  String get routeProgressLegend;
+
+  /// No description provided for @confirmedProgressMarker.
+  ///
+  /// In en, this message translates to:
+  /// **'Last confirmed journey waypoint'**
+  String get confirmedProgressMarker;
+
+  /// No description provided for @currentLocationNeedsRealGps.
+  ///
+  /// In en, this message translates to:
+  /// **'Traveller\'s current location requires Real GPS navigation.'**
+  String get currentLocationNeedsRealGps;
 }
 
 class _AppLocalizationsDelegate
