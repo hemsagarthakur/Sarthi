@@ -800,6 +800,12 @@ abstract class AppLocalizations {
   /// **'Your account could not be created right now. Please try again later.'**
   String get registerUnavailable;
 
+  /// The backend rejected registration fields rather than being unavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details were not accepted. Choose Edit details and check your email, mobile number and password.'**
+  String get registerInvalidDetails;
+
   /// Registration confirmation title.
   ///
   /// In en, this message translates to:

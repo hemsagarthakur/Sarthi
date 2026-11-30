@@ -391,6 +391,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account could not be created right now. Please try again later.';
 
   @override
+  String get registerInvalidDetails =>
+      'Some details were not accepted. Choose Edit details and check your email, mobile number and password.';
+
+  @override
   String get registeredTitle => 'Your account is ready';
 
   @override

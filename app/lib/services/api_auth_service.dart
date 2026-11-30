@@ -78,7 +78,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
     final normalizedMobile = IdentifierNormalizer.normalize(mobile);
     if (normalizedEmail is! EmailIdentifier ||
         normalizedMobile is! MobileIdentifier) {
-      return const RegisterUnavailable();
+      return const RegisterInvalidDetails();
     }
     final body = <String, Object?>{
       'role': role.name,
@@ -106,6 +106,7 @@ class ApiAuthService implements AuthService, BackendSessionService {
         'PASSWORD_COMPROMISED' => const RegisterPasswordRejected(
           RegistrationPasswordProblem.compromised,
         ),
+        'VALIDATION_ERROR' => const RegisterInvalidDetails(),
         _ => const RegisterUnavailable(),
       };
     }

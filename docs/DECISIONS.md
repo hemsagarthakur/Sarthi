@@ -1112,3 +1112,37 @@ visible for safe recovery.
 Effect on users: Travellers can continue saved instructions and confirm steps
 offline, then see their progress synchronize in order. They are clearly told
 that live location and HELP cannot be delivered until connectivity returns.
+
+### D73 — Keep registration validation failures distinct from downtime
+Date: 30/11/2026
+Decision: Match Flutter's Nepal mobile check to the backend libphonenumber
+allocations instead of accepting every number beginning 96, 97 or 98. Treat a
+backend `VALIDATION_ERROR` as rejected registration details with localized
+guidance to edit them; reserve the unavailable message for transport, database
+or service failures. Keep the approved both-required email/mobile form while
+the backend continues to accept at least one identifier.
+Options considered: allowing `989…` through, weakening backend validation,
+displaying server messages directly, or continuing to label every 422 response
+as downtime.
+Reason: `9898000000` passed the old broad Flutter regex but is not a valid Nepal
+mobile allocation in the backend metadata. The resulting honest 422 response
+was incorrectly presented as a temporary service failure.
+Effect on users: Traveller and Caretaker registration reject unsupported
+prefixes before submission and distinguish fixable field errors from a genuine
+service outage.
+
+### D74 — Let the edit-name dialog own its text controller
+Date: 30/11/2026
+Decision: Keep the profile edit-name field and its `TextEditingController` in a
+dedicated stateful dialog, and dispose the controller only when Flutter unmounts
+that dialog. Continue using the same shared edit button, profile service and UI
+for Traveller and Caretaker accounts.
+Options considered: delaying disposal after `showDialog`, omitting disposal, or
+maintaining separate edit flows for the two roles.
+Reason: A dialog result completes when dismissal starts, before its text field
+has necessarily left the widget tree. Disposing the controller at that point
+violated the field lifecycle on both Cancel and Save and led to Flutter's
+`_dependents.isEmpty` framework assertion.
+Effect on users: Both roles can cancel or save a display-name edit without the
+debug error screen; saving still updates the authenticated account through the
+existing backend service.

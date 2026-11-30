@@ -504,6 +504,10 @@
   "@registerUnavailable": {
     "description": "Registration unavailable message."
   },
+  "registerInvalidDetails": "Some details were not accepted. Choose Edit details and check your email, mobile number and password.",
+  "@registerInvalidDetails": {
+    "description": "The backend rejected registration fields rather than being unavailable."
+  },
   "registeredTitle": "Your account is ready",
   "@registeredTitle": {
     "description": "Registration confirmation title."

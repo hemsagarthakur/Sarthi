@@ -108,6 +108,28 @@ void main() {
       CredentialIssue.mobileInvalid,
     );
     expect(CredentialValidator.checkMobile('98 0000 1234'), isNull);
+    for (final valid in [
+      '9600000000',
+      '9720000000',
+      '9740000000',
+      '9820000000',
+      '9840000000',
+      '9880000000',
+    ]) {
+      expect(CredentialValidator.checkMobile(valid), isNull, reason: valid);
+    }
+    for (final invalid in [
+      '9300000000',
+      '9730000000',
+      '9830000000',
+      '9898000000',
+    ]) {
+      expect(
+        CredentialValidator.checkMobile(invalid),
+        CredentialIssue.mobileInvalid,
+        reason: invalid,
+      );
+    }
   });
 
   test('review hides the middle of a mobile number only', () {

@@ -87,6 +87,23 @@ void main() {
     expect(find.byType(RegisterScreen), findsOneWidget);
   });
 
+  testWidgets('Caretaker registration rejects unallocated Nepal prefixes', (
+    tester,
+  ) async {
+    await pumpApp(
+      tester,
+      AppRoutePaths.auth(UserRole.caretaker, AuthStep.register),
+    );
+    await fillRegistration(tester, mobile: '9898000000');
+    await tapVisible(tester, find.byKey(const Key('register-continue')));
+    expect(find.text('Please check your mobile number.'), findsOneWidget);
+    expect(find.text('Check your details'), findsNothing);
+
+    await tester.enterText(field('register-mobile'), '9800000000');
+    await tapVisible(tester, find.byKey(const Key('register-continue')));
+    expect(find.text('Check your details'), findsOneWidget);
+  });
+
   testWidgets('register, review, edit, create, then sign in with the mock', (
     tester,
   ) async {
@@ -170,6 +187,29 @@ void main() {
       findsOneWidget,
     );
   });
+
+  testWidgets(
+    'backend field rejection is distinct from an unavailable service',
+    (tester) async {
+      await pumpApp(
+        tester,
+        AppRoutePaths.auth(UserRole.caretaker, AuthStep.register),
+        authService: FakeAuthService()
+          ..registerResult = const RegisterInvalidDetails(),
+      );
+      await fillRegistration(tester, mobile: '9800000000');
+      await tapVisible(tester, find.byKey(const Key('register-continue')));
+      await tapVisible(tester, find.byKey(const Key('register-create')));
+      expect(
+        find.textContaining('Some details were not accepted.'),
+        findsOneWidget,
+      );
+      expect(
+        find.textContaining('could not be created right now'),
+        findsNothing,
+      );
+    },
+  );
 
   testWidgets('review opened without details returns to the form', (
     tester,

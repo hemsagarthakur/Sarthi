@@ -392,6 +392,10 @@ class AppLocalizationsNe extends AppLocalizations {
       'अहिले खाता बन्न सकेन। कृपया पछि फेरि प्रयास गर्नुहोस्।';
 
   @override
+  String get registerInvalidDetails =>
+      'केही विवरण स्वीकार भएनन्। विवरण सच्याउनुहोस् छानेर आफ्नो इमेल, मोबाइल नम्बर र पासवर्ड जाँच्नुहोस्।';
+
+  @override
   String get registeredTitle => 'तपाईंको खाता तयार छ';
 
   @override

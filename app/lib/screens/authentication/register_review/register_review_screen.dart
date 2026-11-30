@@ -71,6 +71,7 @@ class _RegisterReviewScreenState extends State<RegisterReviewScreen> {
         RegistrationPasswordProblem.tooLong => l10n.passwordTooLong,
         RegistrationPasswordProblem.compromised => l10n.passwordCompromised,
       },
+      RegisterInvalidDetails() => l10n.registerInvalidDetails,
       RegisterUnavailable() => l10n.registerUnavailable,
       _ => null,
     };

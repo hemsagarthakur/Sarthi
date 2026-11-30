@@ -403,6 +403,43 @@ void main() {
     );
 
     test(
+      'registration validation is not reported as service downtime',
+      () async {
+        final transport = FakeTransport(
+          (_) => failure(422, 'VALIDATION_ERROR'),
+        );
+        final service = ApiAuthService(
+          ApiClient(devConfig(), adapter: transport),
+          SecureTokenStore(backend: FakeSecureStorage()),
+        );
+
+        expect(
+          await service.register(
+            role: UserRole.caretaker,
+            name: 'Test Caretaker',
+            email: 'caretaker@example.com',
+            mobile: '9898000000',
+            password: 'a safe test passphrase',
+          ),
+          isA<RegisterInvalidDetails>(),
+        );
+        expect(transport.requests, isEmpty, reason: 'rejected on the phone');
+
+        expect(
+          await service.register(
+            role: UserRole.caretaker,
+            name: 'Test Caretaker',
+            email: 'caretaker@example.com',
+            mobile: '9800000000',
+            password: 'a safe test passphrase',
+          ),
+          isA<RegisterInvalidDetails>(),
+        );
+        expect(transport.requests.single.path, '/api/auth/register');
+      },
+    );
+
+    test(
       'sign-in stores tokens and restore validates the account with me',
       () async {
         final transport = FakeTransport((request) {
