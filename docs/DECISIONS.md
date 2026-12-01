@@ -1218,3 +1218,23 @@ Effect on users: Every accepted card advances confirmed progress, route shading
 and Simulation position automatically. Live GPS remains separate and reports
 delivery or permission failures honestly; missed realtime messages reconcile
 without making Check Again a normal requirement.
+
+### D78 — Release terminal monitoring only after ordered completion
+Date: 01/12/2026
+Decision: Show the exact terminal realtime journey briefly in C08, then return
+to the authoritative current-journey response instead of retaining that ID.
+Queue local cache dismissal behind the final arrived/ended event and permit a
+new trip to replace only a terminal cache whose ordered event queue is empty.
+When a new start is rejected because another server journey is active, discard
+only that unaccepted start and restore the authorized server journey.
+Options considered: retaining the last terminal ID indefinitely, clearing the
+cache immediately on Back home, overwriting any cached journey, or hiding the
+arrival update entirely.
+Reason: Retaining the exact ID made a completed trip look current forever,
+while immediate dismissal could remove the final event before it reached the
+server and cause the next trip to conflict with the still-active server state.
+Effect on users: Caretakers see the confirmed completion and then a truthful
+no-active-journey state; Travellers can start the next synchronized trip without
+losing pending offline progress or overwriting an active journey. Devices
+already in conflict recover to the real server journey so it can be completed
+or ended normally.

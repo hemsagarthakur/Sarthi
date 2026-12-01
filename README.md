@@ -1057,6 +1057,12 @@ also waits for the authenticated socket handshake and coalesces repeated start
 notifications so its first stationary GPS sample is not discarded. Authorized
 terminal-journey lookup preserves the arrival update, and backend timestamps
 are consistently interpreted as UTC before display in the device timezone.
+Completed journeys are now released from C08 after the confirmed terminal
+update is shown. Traveller cache dismissal is ordered behind the final event,
+and only a fully synchronized terminal cache may be replaced by the next trip;
+active or unsent journey data remains protected. If an already-affected device
+meets a different active server journey, synchronization restores that
+authoritative journey instead of leaving the unaccepted new route on screen.
 
 ## Local backend-connected Android development
 

@@ -45,6 +45,7 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
   StreamSubscription<JourneyRealtimeUpdate>? _journeyUpdates;
   StreamSubscription<bool>? _connectionUpdates;
   Timer? _fallbackTimer;
+  Timer? _terminalRefreshTimer;
   String? _watchedTravellerId;
   String? _lastJourneyId;
   RealtimeSyncService? _realtime;
@@ -83,6 +84,7 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
     _journeyUpdates?.cancel();
     _connectionUpdates?.cancel();
     _fallbackTimer?.cancel();
+    _terminalRefreshTimer?.cancel();
     final travellerId = _watchedTravellerId;
     if (travellerId != null) {
       unawaited(_realtime!.stopWatchingJourney(travellerId));
@@ -98,7 +100,20 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
       travellerId: scope.traveller.id,
       journeyId: journeyId,
     );
-    if (journey != null) _lastJourneyId = journey.id;
+    if (journey?.status.isFinal == true) {
+      // The exact-ID read makes the final realtime update visible even though
+      // completed journeys are no longer "current". Stop pinning that ID and
+      // reconcile once more so C08 does not retain an old trip indefinitely.
+      _lastJourneyId = null;
+      _terminalRefreshTimer?.cancel();
+      _terminalRefreshTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) _reload();
+      });
+    } else {
+      _terminalRefreshTimer?.cancel();
+      _terminalRefreshTimer = null;
+      _lastJourneyId = journey?.id;
+    }
     return journey;
   }
 

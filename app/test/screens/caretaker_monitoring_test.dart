@@ -221,6 +221,7 @@ class _ScriptedJourneys extends Fake implements JourneyMonitorService {
 
   FutureOr<JourneySnapshot?> Function() next;
   int reads = 0;
+  final requestedJourneyIds = <String?>[];
 
   @override
   Future<JourneySnapshot?> currentJourney({
@@ -229,6 +230,7 @@ class _ScriptedJourneys extends Fake implements JourneyMonitorService {
     String? journeyId,
   }) async {
     reads++;
+    requestedJourneyIds.add(journeyId);
     return next();
   }
 }
@@ -587,6 +589,44 @@ void main() {
         );
       }
     });
+
+    testWidgets(
+      'confirmed arrival is shown briefly then stops pinning the old journey',
+      (tester) async {
+        JourneySnapshot? latest = simulationJourneyFixture(currentStep: 1);
+        final journeys = _ScriptedJourneys(() => latest);
+        final realtime = FakeRealtimeSyncService();
+        addTearDown(realtime.close);
+        await start(tester, journeys: journeys, realtime: realtime);
+        await tapVisible(tester, find.byKey(const Key('view-progress')));
+
+        latest = JourneySnapshot(
+          id: 'sim-1',
+          fromName: 'Demo Home',
+          toName: 'Demo Work',
+          steps: const ['Walk straight', 'You have arrived'],
+          currentStep: 1,
+          updatedAt: now,
+          status: JourneyStatus.arrived,
+          navigationMode: JourneyNavigationMode.simulation,
+        );
+        realtime.journeyChanged('t-asha', journeyId: 'sim-1');
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Asha said they arrived at Demo Work'),
+          findsOneWidget,
+        );
+        expect(journeys.requestedJourneyIds, contains('sim-1'));
+
+        latest = null;
+        await tester.pump(const Duration(seconds: 4));
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const Key('journey-none')), findsOneWidget);
+        expect(journeys.requestedJourneyIds.last, isNull);
+      },
+    );
 
     testWidgets('disconnected realtime uses periodic REST refresh fallback', (
       tester,
