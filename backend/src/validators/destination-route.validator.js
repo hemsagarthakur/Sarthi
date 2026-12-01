@@ -58,8 +58,8 @@ function pagination(query, additionalFields = []) {
 }
 
 function destinationFields(body, requireName) {
-  assertBody(body, ['travellerId', 'name', 'address', 'placeKind', 'latitude', 'longitude', 'originMode', 'originPlaceId', 'routeType', 'boardingPoint', 'exitPoint', 'developmentDemo']);
-  const supplied = ['name', 'address', 'placeKind', 'latitude', 'longitude', 'originMode', 'originPlaceId', 'routeType', 'boardingPoint', 'exitPoint', 'developmentDemo'].filter((field) => body[field] !== undefined);
+  assertBody(body, ['travellerId', 'name', 'address', 'placeKind', 'latitude', 'longitude', 'originMode', 'originPlaceId', 'originPoint', 'routeType', 'boardingPoint', 'exitPoint', 'developmentDemo']);
+  const supplied = ['name', 'address', 'placeKind', 'latitude', 'longitude', 'originMode', 'originPlaceId', 'originPoint', 'routeType', 'boardingPoint', 'exitPoint', 'developmentDemo'].filter((field) => body[field] !== undefined);
   if ((requireName && body.name === undefined) || (!requireName && supplied.length === 0)) {
     throw validationError(requireName ? 'Destination name is required' : 'No update fields supplied');
   }
@@ -67,7 +67,7 @@ function destinationFields(body, requireName) {
   const latitude = coordinate(body.latitude, 'Latitude', -90, 90, routeType === undefined);
   const longitude = coordinate(body.longitude, 'Longitude', -180, 180, routeType === undefined);
   if ((latitude === undefined) !== (longitude === undefined)) throw validationError('Both coordinates are required');
-  const originMode = enumValue(body.originMode, ['saved_place', 'traveller_current'], 'Origin mode', routeType === undefined);
+  const originMode = enumValue(body.originMode, ['saved_place', 'traveller_current', 'map_point'], 'Origin mode', routeType === undefined);
   const boardingPoint = point(body.boardingPoint, 'Boarding point', !requireName || routeType !== 'walking_bus');
   const exitPoint = point(body.exitPoint, 'Exit point', !requireName || routeType !== 'walking_bus');
   return {
@@ -77,6 +77,7 @@ function destinationFields(body, requireName) {
     placeKind: enumValue(body.placeKind, ['home', 'work', 'market', 'custom'], 'Place kind', true),
     latitude, longitude, originMode,
     originPlaceId: positiveId(body.originPlaceId, 'Origin place ID', originMode !== 'saved_place'),
+    originPoint: point(body.originPoint, 'Origin point', originMode !== 'map_point'),
     routeType, boardingPoint, exitPoint,
     developmentDemo: body.developmentDemo === undefined
       ? (requireName ? false : undefined)

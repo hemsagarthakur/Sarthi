@@ -317,16 +317,19 @@ verifies this contract, and Flutter backend mode uses it without mock fallback.
 The later navigation enhancement keeps the Phase 6 ownership and active-link
 rules while extending saved destinations with `placeKind` (`home`, `work`,
 `market`, or `custom`), destination coordinates, and a route configuration.
-The route configuration records either a named saved origin or
-`traveller_current_location`, plus `walking` or `walking_bus`. Walking + Bus
+The route configuration records a named saved origin, `traveller_current`, or
+an explicit `map_point` with `originPoint`, plus `walking` or `walking_bus`. Walking + Bus
 requires exact boarding and exit coordinates; it does not infer a service,
 schedule, or stop. Hidden current-origin snapshots are never returned in the
 normal destination list.
 
 `POST /api/destinations` and `PATCH /api/destinations/:destinationId` accept
 the complete configuration. Existing name/address-only requests remain valid.
-A Home can be saved without a generated route; Work and Market default to the
-active Home in Flutter but may use another named origin.
+Home, Work, Market and custom places all use the same route configuration.
+Work and Market prefer active Home as their initial Flutter selection; Home
+prefers Work, Market or another named saved place and may instead use current
+GPS or a map-selected origin. The configured Home coordinates remain the
+destination.
 
 `POST /api/routes/preview` is restricted to an actively linked Caretaker. It
 generates a preview without publishing it. Confirming the Add/Edit Place form
@@ -359,3 +362,13 @@ npm run fixture:navigation -- cleanup --traveller-id 5
 The guarded fixture creates visibly labelled Demo Home, Demo Work and Demo
 Market configurations, one Walking route and one Walking + Bus route. It is
 refused outside development and cleanup does not delete journey history.
+
+## Realtime destination invalidation
+
+An authenticated Socket.IO client emits `destinations:subscribe` with a
+decimal-string `travellerId`. Travellers may subscribe only to themselves;
+Caretakers require an active link. Successful add, edit, remove and place-
+request fulfilment commits emit `destinations:changed` to currently authorized
+subscribers. The event contains only the Traveller ID and tells Flutter to
+reload the REST list. Clients resubscribe and perform the same refresh after
+reconnection so missed events do not leave stale dashboard state.

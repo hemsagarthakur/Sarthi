@@ -332,6 +332,31 @@ test('configured map route persists and current-location start is resolved only 
       latitude: 27.719, longitude: 85.326, developmentDemo: true,
     }));
 
+    const configuredHome = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id, name: 'Return Home',
+      placeKind: 'home', latitude: 27.717245, longitude: 85.323960,
+      originMode: 'map_point',
+      originPoint: { latitude: 27.7202, longitude: 85.3280 },
+      routeType: 'walking',
+    });
+    expect(configuredHome.status).toBe(201);
+    expect(configuredHome.body.destination).toEqual(expect.objectContaining({
+      placeKind: 'home', originMode: 'map_point',
+      originLatitude: 27.7202, originLongitude: 85.328,
+      routeType: 'walking', latitude: 27.717245, longitude: 85.32396,
+    }));
+    const [homeRoutes] = await getPool().execute(
+      `SELECT r.id, op.latitude, op.longitude
+         FROM routes r JOIN places op ON op.id = r.origin_place_id
+        WHERE r.destination_place_id = ? AND r.active = TRUE`,
+      [configuredHome.body.destination.id],
+    );
+    expect(homeRoutes).toHaveLength(1);
+    expect(Number(homeRoutes[0].latitude)).toBeCloseTo(27.7202);
+    expect(Number(homeRoutes[0].longitude)).toBeCloseTo(85.328);
+
     const [routes] = await getPool().execute(
       `SELECT id FROM routes WHERE destination_place_id = ? AND active = TRUE
         AND route_type = 'walking'`,

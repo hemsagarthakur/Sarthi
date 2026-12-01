@@ -202,6 +202,7 @@ class BackendUnavailableJourneys implements JourneyMonitorService {
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
+    String? journeyId,
   }) => Future.error(const JourneyUnavailableException());
 
   @override

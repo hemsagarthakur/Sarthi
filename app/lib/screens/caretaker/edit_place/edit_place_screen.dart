@@ -47,6 +47,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
   var _destination = const GeoPoint(27.717245, 85.323960);
   var _boarding = const GeoPoint(27.717600, 85.324400);
   var _exit = const GeoPoint(27.718000, 85.324900);
+  var _originPoint = const GeoPoint(27.716800, 85.323500);
   var _originMode = PlaceOriginMode.savedPlace;
   String? _originPlaceId;
   var _routeType = ConfiguredRouteType.walking;
@@ -90,14 +91,28 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
       _name.text = place.name ?? '';
       _destination = place.coordinates ?? _destination;
       _originMode = place.routeConfiguration?.originMode ?? _originMode;
+      _originPoint = place.routeConfiguration?.originPoint ?? _originPoint;
       _originPlaceId =
           place.routeConfiguration?.originPlaceId ??
           places
               .where(
-                (item) => item.kind == PlaceKind.home && item.id != loadedId,
+                (item) =>
+                    item.id != loadedId &&
+                    item.coordinates != null &&
+                    (_kind == PlaceKind.home
+                        ? item.kind == PlaceKind.work ||
+                              item.kind == PlaceKind.market
+                        : item.kind == PlaceKind.home),
               )
               .firstOrNull
+              ?.id ??
+          places
+              .where((item) => item.id != loadedId && item.coordinates != null)
+              .firstOrNull
               ?.id;
+      if (_originMode == PlaceOriginMode.savedPlace && _originPlaceId == null) {
+        _originMode = PlaceOriginMode.mapPoint;
+      }
       _routeType = place.routeConfiguration?.routeType ?? _routeType;
     }
     return place;
@@ -119,23 +134,25 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
     final l10n = AppLocalizations.of(context);
     final scope = context.read<SessionState>().caretakerScope;
     if (scope == null) return;
+    final places = context.read<PlacesService>();
     final draft = PlaceDraft(
       kind: _kind,
       name: _name.text,
       coordinates: _destination,
-      routeConfiguration: _kind == PlaceKind.home
-          ? null
-          : PlaceRouteConfiguration(
-              originMode: _originMode,
-              originPlaceId: _originPlaceId,
-              routeType: _routeType,
-              boardingPoint: _routeType == ConfiguredRouteType.walkingBus
-                  ? _boarding
-                  : null,
-              exitPoint: _routeType == ConfiguredRouteType.walkingBus
-                  ? _exit
-                  : null,
-            ),
+      routeConfiguration: PlaceRouteConfiguration(
+        originMode: _originMode,
+        originPlaceId: _originMode == PlaceOriginMode.savedPlace
+            ? _originPlaceId
+            : null,
+        originPoint: _originMode == PlaceOriginMode.mapPoint
+            ? _originPoint
+            : null,
+        routeType: _routeType,
+        boardingPoint: _routeType == ConfiguredRouteType.walkingBus
+            ? _boarding
+            : null,
+        exitPoint: _routeType == ConfiguredRouteType.walkingBus ? _exit : null,
+      ),
     );
     final issue = PlaceDraftValidator.check(draft);
     setState(() {
@@ -149,7 +166,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
     if (draft.routeConfiguration != null) {
       List<JourneyStep> preview;
       try {
-        preview = await context.read<PlacesService>().previewRoute(
+        preview = await places.previewRoute(
           travellerId: scope.traveller.id,
           draft: draft,
         );
@@ -195,7 +212,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
     if (!confirmed) return;
 
     setState(() => _saving = true);
-    final result = await context.read<PlacesService>().updatePlace(
+    final result = await places.updatePlace(
       caretakerId: scope.caretakerId,
       travellerId: scope.traveller.id,
       placeId: widget.placeId,
@@ -336,6 +353,9 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
                     setState(() => _originMode = value),
                 onOriginChanged: (value) =>
                     setState(() => _originPlaceId = value),
+                originPoint: _originPoint,
+                onOriginPointChanged: (value) =>
+                    setState(() => _originPoint = value),
                 routeType: _routeType,
                 onRouteTypeChanged: (value) =>
                     setState(() => _routeType = value),
@@ -343,7 +363,7 @@ class _EditPlaceScreenState extends State<EditPlaceScreen> {
                 exitPoint: _exit,
                 onBoardingChanged: (value) => setState(() => _boarding = value),
                 onExitChanged: (value) => setState(() => _exit = value),
-                configureRoute: _kind != PlaceKind.home,
+                configureRoute: true,
               ),
               if (_notice case final notice?) ...[
                 const SizedBox(height: AppSpacing.medium),

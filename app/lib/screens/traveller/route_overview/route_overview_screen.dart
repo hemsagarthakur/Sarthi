@@ -57,18 +57,25 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
       _starting = true;
       _startError = null;
     });
+    final liveLocations = context.read<LiveLocationService>();
+    final routes = context.read<RouteService>();
     var route = chosen;
     try {
+      if (_navigationMode == JourneyNavigationMode.simulation &&
+          chosen.originMode == PlaceOriginMode.travellerCurrent) {
+        if (mounted) {
+          setState(() => _startError = l10n.currentLocationNeedsRealGps);
+        }
+        return;
+      }
       if (_navigationMode == JourneyNavigationMode.realGps &&
           chosen.originMode == PlaceOriginMode.travellerCurrent) {
-        final position = await context
-            .read<LiveLocationService>()
-            .currentPosition();
+        final position = await liveLocations.currentPosition();
         if (position == null) {
           if (mounted) setState(() => _startError = l10n.trackingUnavailable);
           return;
         }
-        route = await context.read<RouteService>().resolveCurrentOrigin(
+        route = await routes.resolveCurrentOrigin(
           routeId: chosen.id,
           placeId: place.id,
           position: position,
@@ -225,12 +232,16 @@ class _RouteOverviewScreenState extends State<RouteOverviewScreen> {
                 title: Text(l10n.realGpsMode),
                 onChanged: (value) => setState(() => _navigationMode = value!),
               ),
+              if (chosen.originMode == PlaceOriginMode.travellerCurrent)
+                InlineNotice(message: l10n.currentLocationNeedsRealGps),
               RadioListTile<JourneyNavigationMode>(
                 value: JourneyNavigationMode.simulation,
                 groupValue: _navigationMode,
                 title: Text(l10n.simulationMode),
                 subtitle: Text(l10n.simulationNotice),
-                onChanged: (value) => setState(() => _navigationMode = value!),
+                onChanged: chosen.originMode == PlaceOriginMode.travellerCurrent
+                    ? null
+                    : (value) => setState(() => _navigationMode = value!),
               ),
               if (!context.watch<JourneyState>().inProgress) ...[
                 const SizedBox(height: AppSpacing.medium),

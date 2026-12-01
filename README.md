@@ -103,7 +103,7 @@ offline HELP or GPS delivery, and use only installed Android TTS voices.
 The local
 `sarthi` database contains the 13 approved
 essential tables plus the later authentication, place-request, location,
-alert, navigation-configuration and simulation additions in its 24-entry
+alert, navigation-configuration and simulation additions in its 25-entry
 migration ledger. Fictional development fixtures are clearly namespaced and
 kept separate from genuine verified transport information.
 The completed frontend implementation from `feature/frontend` is now combined
@@ -1031,6 +1031,38 @@ npm run fixture:navigation -- setup --traveller-id 5
 npm run fixture:navigation -- verify --traveller-id 5
 npm run fixture:navigation -- cleanup --traveller-id 5
 ```
+
+### Navigation visualization and realtime synchronization (30/11/2026)
+
+The Traveller dashboard and Caretaker journey monitor now subscribe to
+authorized Socket.IO invalidations and refresh their REST-backed state after
+destination changes, confirmed progress and reconnection. C08 keeps the route
+visible, shades completed geometry lightly, keeps remaining geometry dark and
+shows separate confirmed-progress, Live GPS and Simulation markers. Home now
+supports a saved named origin, Traveller-current GPS origin or map-selected
+origin while retaining its configured coordinates as the destination.
+
+### Navigation progress and realtime stabilization (01/12/2026)
+
+Journey, live-location and alert Socket.IO connections now use isolated
+clients, reconnect and resubscribe independently, and reconcile C08 through a
+lightweight REST refresh only while journey realtime is unavailable. Confirmed
+progress uses each navigation card's monotonic route boundary from the first
+card through arrival; completed and remaining geometry, marker position and the
+instruction list update together without remounting or recentering the map.
+Actual GPS remains distinct from confirmed progress and Simulation, and
+Traveller status now reports permission, connection and backend rejection
+states instead of claiming delivery before acknowledgement. Native tracking
+also waits for the authenticated socket handshake and coalesces repeated start
+notifications so its first stationary GPS sample is not discarded. Authorized
+terminal-journey lookup preserves the arrival update, and backend timestamps
+are consistently interpreted as UTC before display in the device timezone.
+Completed journeys are now released from C08 after the confirmed terminal
+update is shown. Traveller cache dismissal is ordered behind the final event,
+and only a fully synchronized terminal cache may be replaced by the next trip;
+active or unsent journey data remains protected. If an already-affected device
+meets a different active server journey, synchronization restores that
+authoritative journey instead of leaving the unaccepted new route on screen.
 
 ## Local backend-connected Android development
 

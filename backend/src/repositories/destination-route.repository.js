@@ -59,15 +59,17 @@ async function createDestination(travellerId, actorId, input, connection) {
   const result = await query(
     `INSERT INTO places
        (traveller_id, name, place_kind, address, latitude, longitude,
-        origin_mode, origin_place_id, configured_route_type,
+        origin_mode, origin_place_id, origin_latitude, origin_longitude,
+        configured_route_type,
         boarding_latitude, boarding_longitude, exit_latitude, exit_longitude,
         development_demo, image_ref, created_by_user_id,
         updated_by_user_id, active, created_at, updated_at)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, TRUE, UTC_TIMESTAMP(6),
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, TRUE, UTC_TIMESTAMP(6),
              UTC_TIMESTAMP(6))`,
     [travellerId, input.name, input.placeKind ?? 'custom', input.address ?? null,
       input.latitude ?? null, input.longitude ?? null, input.originMode ?? 'saved_place',
-      input.originPlaceId ?? null, input.routeType ?? null,
+      input.originPlaceId ?? null, input.originPoint?.latitude ?? null,
+      input.originPoint?.longitude ?? null, input.routeType ?? null,
       input.boardingPoint?.latitude ?? null, input.boardingPoint?.longitude ?? null,
       input.exitPoint?.latitude ?? null, input.exitPoint?.longitude ?? null,
       Boolean(input.developmentDemo), actorId, actorId],
@@ -79,7 +81,8 @@ async function createDestination(travellerId, actorId, input, connection) {
 async function findDestination(destinationId, connection) {
   const rows = await query(
     `SELECT id, traveller_id, name, place_kind, address, latitude, longitude,
-            origin_mode, origin_place_id, configured_route_type,
+            origin_mode, origin_place_id, origin_latitude, origin_longitude,
+            configured_route_type,
             boarding_latitude, boarding_longitude, exit_latitude, exit_longitude,
             development_demo, active,
             created_by_user_id, updated_by_user_id,
@@ -97,7 +100,8 @@ async function findDestination(destinationId, connection) {
 async function lockDestination(destinationId, connection) {
   const rows = await query(
     `SELECT id, traveller_id, name, place_kind, address, latitude, longitude,
-            origin_mode, origin_place_id, configured_route_type,
+            origin_mode, origin_place_id, origin_latitude, origin_longitude,
+            configured_route_type,
             boarding_latitude, boarding_longitude, exit_latitude, exit_longitude,
             development_demo, active
        FROM places
@@ -123,6 +127,8 @@ async function updateDestination(destinationId, actorId, input, connection) {
             longitude = CASE WHEN ? THEN ? ELSE longitude END,
             origin_mode = CASE WHEN ? THEN ? ELSE origin_mode END,
             origin_place_id = CASE WHEN ? THEN ? ELSE origin_place_id END,
+            origin_latitude = CASE WHEN ? THEN ? ELSE origin_latitude END,
+            origin_longitude = CASE WHEN ? THEN ? ELSE origin_longitude END,
             configured_route_type = CASE WHEN ? THEN ? ELSE configured_route_type END,
             boarding_latitude = CASE WHEN ? THEN ? ELSE boarding_latitude END,
             boarding_longitude = CASE WHEN ? THEN ? ELSE boarding_longitude END,
@@ -140,6 +146,8 @@ async function updateDestination(destinationId, actorId, input, connection) {
       configured, input.latitude ?? null, configured, input.longitude ?? null,
       input.originMode !== undefined, input.originMode ?? null,
       input.originMode !== undefined, input.originPlaceId ?? null,
+      input.originMode !== undefined, input.originPoint?.latitude ?? null,
+      input.originMode !== undefined, input.originPoint?.longitude ?? null,
       input.routeType !== undefined, input.routeType ?? null,
       input.routeType !== undefined, input.boardingPoint?.latitude ?? null,
       input.routeType !== undefined, input.boardingPoint?.longitude ?? null,
@@ -187,7 +195,8 @@ async function deactivateRoutesForDestination(
 async function listDestinations(travellerId, afterId, limit, connection) {
   return query(
     `SELECT id, traveller_id, name, place_kind, address, latitude, longitude,
-            origin_mode, origin_place_id, configured_route_type,
+            origin_mode, origin_place_id, origin_latitude, origin_longitude,
+            configured_route_type,
             boarding_latitude, boarding_longitude, exit_latitude, exit_longitude,
             development_demo,
             DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s.%f') AS created_at,
@@ -210,7 +219,8 @@ async function searchDestinations(
 ) {
   return query(
     `SELECT id, traveller_id, name, place_kind, address, latitude, longitude,
-            origin_mode, origin_place_id, configured_route_type,
+            origin_mode, origin_place_id, origin_latitude, origin_longitude,
+            configured_route_type,
             boarding_latitude, boarding_longitude, exit_latitude, exit_longitude,
             development_demo,
             DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s.%f') AS created_at,
@@ -329,14 +339,18 @@ async function replaceGeneratedRoute(travellerId, destinationId, actorId, input,
         development_demo, version, verification_status, verification_source,
         verified_at, created_by_user_id, active)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'verified',
-             'Caretaker confirmed OpenStreetMap pedestrian route', UTC_TIMESTAMP(6), ?, TRUE)`,
+             ?, UTC_TIMESTAMP(6), ?, TRUE)`,
     [travellerId, input.originPlaceId, destinationId, input.routeType,
       input.routeType === 'walking' ? 'Walking' : 'Walking + Bus', generated.estimatedMinutes,
       input.routeType === 'walking' ? 'Walking route' : 'Configured bus points with walking segments',
       JSON.stringify(generated.geometry), generated.distanceMetres,
       input.boardingPoint?.latitude ?? null, input.boardingPoint?.longitude ?? null,
       input.exitPoint?.latitude ?? null, input.exitPoint?.longitude ?? null,
-      input.developmentDemo, Number(versions[0].version) + 1, actorId], connection,
+      input.developmentDemo, Number(versions[0].version) + 1,
+      input.originMode === 'traveller_current'
+        ? 'Route generation deferred until Traveller grants GPS at journey start'
+        : 'Caretaker confirmed OpenStreetMap pedestrian route',
+      actorId], connection,
   );
   for (const step of generated.steps) {
     await query(

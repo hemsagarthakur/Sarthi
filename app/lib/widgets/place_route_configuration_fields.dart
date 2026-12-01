@@ -17,6 +17,8 @@ class PlaceRouteConfigurationFields extends StatelessWidget {
     required this.originPlaceId,
     required this.onOriginModeChanged,
     required this.onOriginChanged,
+    required this.originPoint,
+    required this.onOriginPointChanged,
     required this.routeType,
     required this.onRouteTypeChanged,
     required this.boardingPoint,
@@ -33,6 +35,8 @@ class PlaceRouteConfigurationFields extends StatelessWidget {
   final String? originPlaceId;
   final ValueChanged<PlaceOriginMode> onOriginModeChanged;
   final ValueChanged<String?> onOriginChanged;
+  final GeoPoint originPoint;
+  final ValueChanged<GeoPoint> onOriginPointChanged;
   final ConfiguredRouteType routeType;
   final ValueChanged<ConfiguredRouteType> onRouteTypeChanged;
   final GeoPoint boardingPoint;
@@ -90,22 +94,37 @@ class PlaceRouteConfigurationFields extends StatelessWidget {
             subtitle: Text(l10n.currentLocationExplain),
             onChanged: (value) => onOriginModeChanged(value!),
           ),
-          DropdownButtonFormField<String>(
-            key: const Key('origin-place-dropdown'),
-            initialValue: origins.any((place) => place.id == originPlaceId)
-                ? originPlaceId
-                : null,
-            decoration: InputDecoration(labelText: l10n.savedStartingPoint),
-            isExpanded: true,
-            items: [
-              for (final place in origins)
-                DropdownMenuItem(
-                  value: place.id,
-                  child: Text(placeLabel(l10n, place)),
-                ),
-            ],
-            onChanged: onOriginChanged,
+          RadioListTile<PlaceOriginMode>(
+            value: PlaceOriginMode.mapPoint,
+            groupValue: originMode,
+            title: Text(l10n.mapStartingPoint),
+            onChanged: (value) => onOriginModeChanged(value!),
           ),
+          if (originMode == PlaceOriginMode.savedPlace)
+            DropdownButtonFormField<String>(
+              key: const Key('origin-place-dropdown'),
+              initialValue: origins.any((place) => place.id == originPlaceId)
+                  ? originPlaceId
+                  : null,
+              decoration: InputDecoration(labelText: l10n.savedStartingPoint),
+              isExpanded: true,
+              items: [
+                for (final place in origins)
+                  DropdownMenuItem(
+                    value: place.id,
+                    child: Text(placeLabel(l10n, place)),
+                  ),
+              ],
+              onChanged: onOriginChanged,
+            ),
+          if (originMode == PlaceOriginMode.mapPoint) ...[
+            const SizedBox(height: AppSpacing.medium),
+            MapPinPicker(
+              title: l10n.startingPointTitle,
+              value: originPoint,
+              onChanged: onOriginPointChanged,
+            ),
+          ],
           const SizedBox(height: AppSpacing.section),
           Text(l10n.routeTypeTitle, style: AppTypography.personName),
           DropdownButtonFormField<ConfiguredRouteType>(

@@ -54,6 +54,7 @@ class _Remote implements JourneyLifecycleService {
   final acceptedKeys = <String>{};
   bool failAfterAcceptOnce = false;
   ApiFailure? failure;
+  RestoredJourney? restored;
 
   @override
   Future<RestoredJourney> start({
@@ -90,7 +91,7 @@ class _Remote implements JourneyLifecycleService {
   }
 
   @override
-  Future<RestoredJourney?> restoreCurrent() async => null;
+  Future<RestoredJourney?> restoreCurrent() async => restored;
 
   @override
   Future<void> setSharing(String journeyId, bool enabled) async {
@@ -306,4 +307,77 @@ void main() {
     expect(store.rows['5']!['localId'], 'offline-first-start');
     expect((store.rows['5']!['operations'] as List), hasLength(1));
   });
+
+  test(
+    'a synchronized completed trip can be replaced by the next trip',
+    () async {
+      final store = _MemoryStore();
+      final remote = _Remote();
+      final service = OfflineJourneyService(
+        remote,
+        store,
+        () => '5',
+        network: _Network(true),
+      );
+      final first = await service.start(
+        plan: _plan(),
+        sharing: true,
+        idempotencyKey: 'first-start',
+      );
+      await service.recordEvent(
+        journeyId: first.id,
+        eventType: 'arrived',
+        idempotencyKey: 'first-arrival',
+      );
+
+      final second = await service.start(
+        plan: _plan(),
+        sharing: true,
+        idempotencyKey: 'second-start',
+      );
+
+      expect(second.status, JourneyLifecycleStatus.active);
+      expect(remote.calls.where((call) => call.startsWith('start:')), [
+        'start:first-start',
+        'start:second-start',
+      ]);
+    },
+  );
+
+  test(
+    'a rejected new start restores the authoritative server journey',
+    () async {
+      final store = _MemoryStore();
+      final remote = _Remote()
+        ..failure = const ApiFailure(ApiErrorKind.conflict)
+        ..restored = RestoredJourney(
+          id: 'server-active',
+          plan: _plan(),
+          currentStep: 2,
+          status: JourneyLifecycleStatus.active,
+          sharing: true,
+          startedAt: DateTime.utc(2026, 12, 1),
+        );
+      final service = OfflineJourneyService(
+        remote,
+        store,
+        () => '5',
+        network: _Network(true),
+      );
+
+      await expectLater(
+        service.start(
+          plan: _plan(),
+          sharing: true,
+          idempotencyKey: 'rejected-start',
+        ),
+        throwsA(isA<ApiFailure>()),
+      );
+
+      expect(service.status, JourneySyncStatus.online);
+      final restored = await service.restoreCurrent();
+      expect(restored?.id, 'server-active');
+      expect(restored?.currentStep, 2);
+    },
+  );
 }

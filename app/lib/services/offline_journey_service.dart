@@ -198,8 +198,18 @@ class OfflineJourneyService extends ChangeNotifier
       // A dismissed journey may still contain unsent events. Never overwrite
       // that ordered queue with a new trip; surface a conflict until it is
       // accepted or the account is deliberately cleared on sign-out.
-      if (await _store.read(account) != null) {
-        _setStatus(JourneySyncStatus.conflict);
+      final previous = await _store.read(account);
+      if (previous != null && _replaceableTerminal(previous)) {
+        await _store.clear(account);
+        _serverJourneyId = null;
+        _hasStoredJourney = false;
+      } else if (previous != null) {
+        // A rejected local start may already have been replaced with the
+        // authoritative active server journey by _synchronize. Keep the
+        // online state so JourneyState can restore that journey immediately.
+        if (previous['startKey'] != null || previous['serverId'] == null) {
+          _setStatus(JourneySyncStatus.conflict);
+        }
         throw const ApiFailure(ApiErrorKind.conflict);
       }
     }
@@ -224,6 +234,12 @@ class OfflineJourneyService extends ChangeNotifier
     _hasStoredJourney = true;
     await synchronize();
     final saved = await _store.read(account);
+    if (saved != null && saved['startKey'] != idempotencyKey) {
+      // The attempted start was rejected and synchronization restored the
+      // pre-existing server journey. Do not represent that journey using the
+      // newly selected route; JourneyState will reload the restored snapshot.
+      throw const ApiFailure(ApiErrorKind.conflict);
+    }
     final id = saved?['serverId'] as String? ?? localId;
     _serverJourneyId = saved?['serverId'] as String?;
     return RestoredJourney(
@@ -234,6 +250,21 @@ class OfflineJourneyService extends ChangeNotifier
       sharing: journey.sharing,
       startedAt: journey.startedAt,
     );
+  }
+
+  bool _replaceableTerminal(Map<String, dynamic> data) {
+    final operations = data['operations'];
+    if (operations is! List || operations.isNotEmpty) return false;
+    try {
+      final journey = _decodeJourney(
+        data['journey'],
+        data['serverId'] as String? ?? data['localId'] as String?,
+      );
+      return journey.status == JourneyLifecycleStatus.completed ||
+          journey.status == JourneyLifecycleStatus.ended;
+    } on Object {
+      return false;
+    }
   }
 
   @override
@@ -401,9 +432,37 @@ class OfflineJourneyService extends ChangeNotifier
       }
       _setStatus(JourneySyncStatus.online);
     } on ApiFailure catch (failure) {
+      if (failure.kind == ApiErrorKind.conflict &&
+          data['serverId'] == null &&
+          (data['operations'] as List).isEmpty &&
+          await _restoreAuthoritativeJourney(account)) {
+        return;
+      }
       _handleFailure(failure);
     } on FormatException {
       _setStatus(JourneySyncStatus.failed);
+    }
+  }
+
+  Future<bool> _restoreAuthoritativeJourney(String account) async {
+    try {
+      final remote = await _remote.restoreCurrent();
+      if (remote == null) return false;
+      await _store.write(account, {
+        'version': 1,
+        'localId': remote.id,
+        'serverId': remote.id,
+        'startKey': null,
+        'dismissed': false,
+        'journey': _encodeJourney(remote),
+        'operations': <Object?>[],
+      });
+      _serverJourneyId = remote.id;
+      _hasStoredJourney = true;
+      _setStatus(JourneySyncStatus.online);
+      return true;
+    } on Object {
+      return false;
     }
   }
 

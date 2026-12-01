@@ -125,6 +125,10 @@ class JourneyState extends ChangeNotifier {
   Future<void> retrySynchronization() async {
     if (lifecycle case final OfflineJourneyService service) {
       await service.synchronize();
+      final travellerId = _session.account?.id;
+      if (travellerId != null && service.status == JourneySyncStatus.online) {
+        await _restore(travellerId);
+      }
     }
   }
 
@@ -327,11 +331,20 @@ class JourneyState extends ChangeNotifier {
     if (_usesLifecycle) {
       final key = _idempotencyKey();
       _enqueue(() async {
-        final started = await lifecycle!.start(
-          plan: plan,
-          sharing: _sharing,
-          idempotencyKey: key,
-        );
+        late final RestoredJourney started;
+        try {
+          started = await lifecycle!.start(
+            plan: plan,
+            sharing: _sharing,
+            idempotencyKey: key,
+          );
+        } on Object {
+          if (lifecycle case final OfflineJourneyService service
+              when service.status == JourneySyncStatus.online) {
+            await _restore(account.id);
+          }
+          rethrow;
+        }
         _journeyId = started.id;
         _backendJourneyId = started.id;
         if (plan.navigationMode == JourneyNavigationMode.simulation &&
@@ -528,8 +541,13 @@ class JourneyState extends ChangeNotifier {
   /// Leaves the ended or arrived journey (Finish trip, Back home).
   void finish() {
     if (_plan == null) return;
-    if (lifecycle case final OfflineJourneyService service) {
-      unawaited(service.dismissCurrent());
+    if (_reports && lifecycle is OfflineJourneyService) {
+      final service = lifecycle! as OfflineJourneyService;
+      // Arrival/ending is queued just before this action becomes available.
+      // Dismiss only after that terminal event has reached durable storage;
+      // otherwise a quick Back home can clear the cache first and leave the
+      // server journey active, making the next trip conflict with it.
+      _enqueue(service.dismissCurrent);
     }
     _plan = null;
     _travellerId = null;

@@ -2032,6 +2032,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get trackingOff => 'Live location sharing is off';
 
   @override
+  String get travellerGpsConnecting =>
+      'Connecting live GPS sharing. No location has been delivered yet.';
+
+  @override
+  String get travellerGpsSharingActive =>
+      'Live GPS location sharing is active.';
+
+  @override
+  String get travellerGpsPermissionDenied =>
+      'Live GPS cannot start because location permission was denied. Allow location access in your phone settings.';
+
+  @override
+  String get travellerGpsServiceUnavailable =>
+      'Live GPS cannot start because your phone\'s location service is unavailable.';
+
+  @override
+  String get travellerGpsConnectionLost =>
+      'Live GPS is not reaching your caretakers because its connection was lost. Reconnecting now.';
+
+  @override
+  String get travellerGpsUpdateRejected =>
+      'The latest GPS location was not accepted by the server. Live location is not being delivered.';
+
+  @override
   String get noLiveLocation => 'No GPS location has been received yet.';
 
   @override
@@ -2117,6 +2141,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get savedStartingPoint => 'Saved place';
 
   @override
+  String get mapStartingPoint => 'Choose a starting point on the map';
+
+  @override
   String get travellerCurrentLocation => 'Traveller\'s current location';
 
   @override
@@ -2157,4 +2184,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get simulationLabel => 'Simulation';
+
+  @override
+  String get routeProgressLegend =>
+      'Light route: completed. Dark route: remaining.';
+
+  @override
+  String get confirmedProgressMarker => 'Last confirmed journey waypoint';
+
+  @override
+  String get currentLocationNeedsRealGps =>
+      'Traveller\'s current location requires Real GPS navigation.';
 }

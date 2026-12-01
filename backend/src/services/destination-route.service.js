@@ -20,6 +20,8 @@ function destinationResponse(row) {
     longitude: row.longitude == null ? null : Number(row.longitude),
     originMode: row.origin_mode ?? 'saved_place',
     originPlaceId: row.origin_place_id == null ? null : String(row.origin_place_id),
+    originLatitude: row.origin_latitude == null ? null : Number(row.origin_latitude),
+    originLongitude: row.origin_longitude == null ? null : Number(row.origin_longitude),
     routeType: row.configured_route_type,
     boardingLatitude: row.boarding_latitude == null ? null : Number(row.boarding_latitude),
     boardingLongitude: row.boarding_longitude == null ? null : Number(row.boarding_longitude),
@@ -33,6 +35,17 @@ function destinationResponse(row) {
 
 async function routingInput(auth, input) {
   const travellerId = requestedTravellerId(auth, input.travellerId);
+  if (input.originMode === 'map_point') {
+    await withReadAccess(auth, travellerId, async () => undefined);
+    return {
+      routeType: input.routeType,
+      destinationName: input.name,
+      origin: input.originPoint,
+      destination: { latitude: input.latitude, longitude: input.longitude },
+      boarding: input.boardingPoint,
+      exit: input.exitPoint,
+    };
+  }
   if (!input.originPlaceId) {
     throw new AppError(422, 'A saved preview origin is required', 'VALIDATION_ERROR');
   }
@@ -52,8 +65,38 @@ async function routingInput(auth, input) {
 }
 
 async function previewRoute(auth, input) {
+  if (input.originMode === 'traveller_current') {
+    const travellerId = requestedTravellerId(auth, input.travellerId);
+    await withReadAccess(auth, travellerId, async () => undefined);
+    return {
+      routeType: input.routeType,
+      originMode: input.originMode,
+      geometry: [{ latitude: input.latitude, longitude: input.longitude }],
+      distanceMetres: 0,
+      estimatedMinutes: 1,
+      steps: [{
+        sequence: 1,
+        stepType: 'arrive',
+        instructionEn: 'Walking directions will be prepared from the Traveller’s GPS when navigation starts.',
+        instructionNe: 'यात्रा सुरु हुँदा यात्रुको GPS स्थानबाट हिँड्ने निर्देशन तयार हुनेछ।',
+        latitude: input.latitude,
+        longitude: input.longitude,
+      }],
+    };
+  }
   const generated = await pedestrianRouting.generate(await routingInput(auth, input));
   return { ...generated, routeType: input.routeType, originMode: input.originMode };
+}
+
+async function prepareStoredOrigin(travellerId, actorId, input, connection) {
+  if (!input.routeType || input.originMode === 'saved_place') return input;
+  const point = input.originMode === 'map_point'
+    ? input.originPoint
+    : { latitude: input.latitude, longitude: input.longitude };
+  const originPlaceId = await repository.createNavigationOrigin(
+    travellerId, actorId, point, connection,
+  );
+  return { ...input, originPlaceId: String(originPlaceId) };
 }
 
 function routeResponse(row) {
@@ -176,16 +219,19 @@ async function createDestination(auth, input) {
   const generated = input.routeType ? await previewRoute(auth, input) : null;
   return withTransaction(async (connection) => {
     await requireMutationAccess(auth, travellerId, connection);
+    const storedInput = await prepareStoredOrigin(
+      travellerId, auth.userId, input, connection,
+    );
     const destinationId = await repository.createDestination(
       travellerId,
       auth.userId,
-      input,
+      storedInput,
       connection,
     );
     const destination = await repository.findDestination(destinationId, connection);
     if (generated) {
       await repository.replaceGeneratedRoute(
-        travellerId, destinationId, auth.userId, input, generated, connection,
+        travellerId, destinationId, auth.userId, storedInput, generated, connection,
       );
     }
     return destinationResponse(destination);
@@ -243,12 +289,15 @@ async function updateDestination(auth, destinationId, input) {
       throw new AppError(404, 'Destination not found', 'DESTINATION_NOT_FOUND');
     }
     await requireMutationAccess(auth, destination.traveller_id, connection);
-    await repository.updateDestination(destinationId, auth.userId, input, connection);
+    const storedInput = await prepareStoredOrigin(
+      destination.traveller_id, auth.userId, completeInput, connection,
+    );
+    await repository.updateDestination(destinationId, auth.userId, storedInput, connection);
     const updated = await repository.findDestination(destinationId, connection);
     if (generated) {
       await repository.replaceGeneratedRoute(
         destination.traveller_id, destinationId, auth.userId,
-        completeInput, generated, connection,
+        storedInput, generated, connection,
       );
     }
     return destinationResponse(updated);
@@ -279,6 +328,7 @@ async function removeDestination(auth, destinationId) {
     );
     return {
       id: String(destinationId),
+      travellerId: String(destination.traveller_id),
       status: 'removed',
       retiredOrDeactivatedRouteCount: routes.affectedRows,
     };
@@ -496,7 +546,14 @@ async function resolveCurrentOrigin(auth, routeId, point) {
   return getRouteDetails(auth, String(resolvedId));
 }
 
+async function authorizeSubscription(auth, travellerId) {
+  if (auth.role === 'traveller') return String(auth.userId) === String(travellerId);
+  if (auth.role !== 'caretaker') return false;
+  return Boolean(await repository.findActiveLink(travellerId, auth.userId));
+}
+
 module.exports = {
+  authorizeSubscription,
   cancelPlaceRequest,
   createDestination,
   createPlaceRequest,

@@ -98,9 +98,18 @@ async function start(travellerId, input) {
   });
 }
 
-async function current(auth, suppliedTravellerId) {
-  const travellerId = scope(auth, suppliedTravellerId);
+async function current(auth, input) {
+  const travellerId = scope(auth, input.travellerId);
   return withTransaction(async (connection) => {
+    if (input.journeyId !== undefined) {
+      const exact = auth.role === 'traveller'
+        ? await repository.findJourney(input.journeyId, connection)
+        : await repository.findAuthorizedById(
+          input.journeyId, travellerId, auth.userId, connection,
+        );
+      if (!exact || String(exact.traveller_id) !== String(travellerId)) return null;
+      return response(exact, connection);
+    }
     const row = auth.role === 'traveller'
       ? await repository.findCurrentForTraveller(travellerId, connection)
       : await repository.findAuthorizedCurrent(travellerId, auth.userId, connection);
@@ -205,4 +214,11 @@ async function history(auth, input) {
   });
 }
 
-module.exports = { current, event, history, sharing, start };
+async function authorizeUpdate(auth, travellerId, journeyId) {
+  if (auth.role !== 'caretaker') return false;
+  return Boolean(await repository.findProgressUpdateAccess(
+    journeyId, travellerId, auth.userId,
+  ));
+}
+
+module.exports = { authorizeUpdate, current, event, history, sharing, start };

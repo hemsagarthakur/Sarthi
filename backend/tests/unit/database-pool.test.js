@@ -54,6 +54,7 @@ test('creates one lazy pool with the validated configuration', () => {
     queueLimit: 0,
     connectTimeout: 4500,
     charset: 'utf8mb4',
+    timezone: 'Z',
   });
 });
 

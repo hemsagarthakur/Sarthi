@@ -1,6 +1,8 @@
 const { Server } = require('socket.io');
 const authRepository = require('../repositories/auth.repository');
 const alertService = require('../services/alert.service');
+const destinationService = require('../services/destination-route.service');
+const journeyService = require('../services/journey.service');
 const locationService = require('../services/location.service');
 const { verifyAccessToken } = require('../services/token.service');
 
@@ -77,13 +79,56 @@ async function revalidateSubscriptions(io) {
       }
     }
     const alertTravellers = socket.data.alertTravellers;
-    if (!(alertTravellers instanceof Set)) return;
-    for (const travellerId of [...alertTravellers]) {
-      if (!await alertService.authorizeSubscription(socket.data.auth, travellerId)) {
-        alertTravellers.delete(travellerId);
-        socket.emit('alerts:revoked', { travellerId });
+    if (alertTravellers instanceof Set) {
+      for (const travellerId of [...alertTravellers]) {
+        if (!await alertService.authorizeSubscription(socket.data.auth, travellerId)) {
+          alertTravellers.delete(travellerId);
+          socket.emit('alerts:revoked', { travellerId });
+        }
       }
     }
+    for (const field of ['destinationTravellers', 'journeyTravellers']) {
+      const subscriptions = socket.data[field];
+      if (!(subscriptions instanceof Set)) continue;
+      for (const travellerId of [...subscriptions]) {
+        if (!await destinationService.authorizeSubscription(socket.data.auth, travellerId)) {
+          subscriptions.delete(travellerId);
+          socket.emit(
+            field === 'destinationTravellers' ? 'destinations:revoked' : 'journey:revoked',
+            { travellerId },
+          );
+        }
+      }
+    }
+  }));
+}
+
+async function notifyDestinationsChanged(travellerId) {
+  const io = activeServer;
+  if (!io) return;
+  const sockets = await io.fetchSockets();
+  await Promise.all(sockets.map(async (socket) => {
+    if (!socket.data.destinationTravellers?.has(String(travellerId))) return;
+    if (!await sessionIsActive(socket) ||
+        !await destinationService.authorizeSubscription(socket.data.auth, travellerId)) return;
+    socket.emit('destinations:changed', { travellerId: String(travellerId) });
+  }));
+}
+
+async function notifyJourneyChanged(journey) {
+  const io = activeServer;
+  if (!io || !journey) return;
+  const sockets = await io.fetchSockets();
+  await Promise.all(sockets.map(async (socket) => {
+    if (!socket.data.journeyTravellers?.has(String(journey.travellerId))) return;
+    if (!await sessionIsActive(socket) ||
+        !await journeyService.authorizeUpdate(
+          socket.data.auth, journey.travellerId, journey.id,
+        )) return;
+    socket.emit('journey:changed', {
+      travellerId: String(journey.travellerId),
+      journeyId: String(journey.id),
+    });
   }));
 }
 
@@ -136,6 +181,30 @@ function attachRealtime(httpServer, corsOrigins = []) {
   io.engine.once('close', () => clearInterval(authorizationTimer));
   io.on('connection', (socket) => {
     socket.data.alertTravellers = new Set();
+    socket.data.destinationTravellers = new Set();
+    socket.data.journeyTravellers = new Set();
+    const subscribeToTraveller = (field, failureCode) => async (
+      value, acknowledge = () => {},
+    ) => {
+      try {
+        if (!await sessionIsActive(socket)) throw new Error('unauthorized');
+        const travellerId = value?.travellerId;
+        if (typeof travellerId !== 'string' || !/^[1-9]\d*$/.test(travellerId) ||
+            !await destinationService.authorizeSubscription(socket.data.auth, travellerId)) {
+          throw new Error('forbidden');
+        }
+        socket.data[field].add(travellerId);
+        acknowledge({ success: true });
+      } catch {
+        acknowledge({ success: false, code: failureCode });
+      }
+    };
+    socket.on('destinations:subscribe', subscribeToTraveller(
+      'destinationTravellers', 'DESTINATION_ACCESS_FORBIDDEN',
+    ));
+    socket.on('journey:subscribe', subscribeToTraveller(
+      'journeyTravellers', 'JOURNEY_ACCESS_FORBIDDEN',
+    ));
     socket.on('alerts:subscribe', async (value, acknowledge = () => {}) => {
       try {
         if (!await sessionIsActive(socket)) throw new Error('unauthorized');
@@ -191,4 +260,9 @@ function attachRealtime(httpServer, corsOrigins = []) {
   return io;
 }
 
-module.exports = { attachRealtime, deliverAlert };
+module.exports = {
+  attachRealtime,
+  deliverAlert,
+  notifyDestinationsChanged,
+  notifyJourneyChanged,
+};

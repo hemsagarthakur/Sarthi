@@ -182,6 +182,18 @@ test('journey lifecycle persists, restores, deduplicates and enforces consent', 
   expect(arrived.body.journey.status).toBe('completed');
   expect((await api(state.traveller.accessToken, 'get', '/api/journeys/current')).body.journey)
     .toBeNull();
+  const terminalView = await api(
+    state.caretaker.accessToken, 'get',
+    `/api/journeys/current?travellerId=${state.traveller.user.id}&journeyId=${state.journeyId}`,
+  );
+  expect(terminalView.body.journey).toEqual(expect.objectContaining({
+    id: state.journeyId, status: 'completed', currentStepIndex: 3,
+  }));
+  const unauthorizedTerminalView = await api(
+    state.other.accessToken, 'get',
+    `/api/journeys/current?travellerId=${state.traveller.user.id}&journeyId=${state.journeyId}`,
+  );
+  expect(unauthorizedTerminalView.body.journey).toBeNull();
 
   const ownHistory = await api(state.traveller.accessToken, 'get', '/api/journeys/history');
   expect(ownHistory.body.items.map((item) => item.id)).toContain(state.journeyId);

@@ -25,6 +25,11 @@ or unlinking removes the final authorized location consent.
 Use the backend base URL with websocket transport and pass a current JWT as
 `auth.token`.
 
+The Flutter location client uses an independent Socket.IO manager rather than
+sharing the root manager with journey or alert subscriptions. This prevents a
+screen disposing one service from disconnecting another service on the same
+API host.
+
 - Caretaker emits `location:subscribe` with `{ travellerId }`; acknowledgement
   is `{ success, journeyId, location }` or
   `{ success: false, code: "LOCATION_ACCESS_FORBIDDEN" }`.
@@ -36,7 +41,10 @@ Use the backend base URL with websocket transport and pass a current JWT as
   before every delivery.
 
 The client treats a location older than 30 seconds as stale. It reconnects and
-resubscribes after transport loss. Socket events never advance journey steps.
+resubscribes after transport loss. The Traveller reports tracking as active
+only after the backend acknowledges a sample; permission, service, connection
+and rejected-update states remain distinct. Socket events never advance
+journey steps.
 
 ## Navigation simulation
 
@@ -84,6 +92,12 @@ device, then open Journey progress on the caretaker device. Confirm the marker
 moves, background notification remains visible with the traveller screen off,
 stale/connection states appear when appropriate, and turning sharing off
 removes access immediately. Do not use fixture coordinates as real GPS data.
+
+C08 derives confirmed route progress from accepted journey steps, not from a
+location fix. Completed geometry is drawn in a lighter shade and remaining
+geometry keeps the dark route colour. Real GPS shows both the confirmed-step
+marker and a distinct actual-location marker; Simulation moves only its
+explicitly labelled simulated marker between server-resolved waypoints.
 
 ## Focused verification
 

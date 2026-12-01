@@ -19,7 +19,7 @@ class GeoPoint {
   final double longitude;
 }
 
-enum PlaceOriginMode { savedPlace, travellerCurrent }
+enum PlaceOriginMode { savedPlace, travellerCurrent, mapPoint }
 
 enum ConfiguredRouteType { walking, walkingBus }
 
@@ -28,12 +28,14 @@ class PlaceRouteConfiguration {
     required this.originMode,
     required this.routeType,
     this.originPlaceId,
+    this.originPoint,
     this.boardingPoint,
     this.exitPoint,
     this.developmentDemo = false,
   });
   final PlaceOriginMode originMode;
   final String? originPlaceId;
+  final GeoPoint? originPoint;
   final ConfiguredRouteType routeType;
   final GeoPoint? boardingPoint;
   final GeoPoint? exitPoint;

@@ -4,12 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl/intl.dart';
 import 'package:sarthi/mock/mock_alert_service.dart';
 import 'package:sarthi/mock/mock_journey_monitor_service.dart';
 import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/mock/mock_trip_history_service.dart';
 import 'package:sarthi/models/caretaker_alert.dart';
 import 'package:sarthi/models/journey_snapshot.dart';
+import 'package:sarthi/models/live_location.dart';
 import 'package:sarthi/models/saved_place.dart';
 import 'package:sarthi/models/travel_route.dart';
 import 'package:sarthi/models/linked_traveller.dart';
@@ -23,9 +25,12 @@ import 'package:sarthi/screens/caretaker/journey_history/journey_history_screen.
 import 'package:sarthi/services/alert_service.dart';
 import 'package:sarthi/services/auth_service.dart';
 import 'package:sarthi/services/journey_monitor_service.dart';
+import 'package:sarthi/services/live_location_service.dart';
+import 'package:sarthi/services/realtime_sync_service.dart';
 import 'package:sarthi/services/trip_history_service.dart';
 
 import '../helpers/fake_auth_service.dart';
+import '../helpers/fake_realtime_sync_service.dart';
 import '../helpers/pump_app.dart';
 import '../helpers/pump_sarthi.dart';
 
@@ -52,19 +57,25 @@ JourneySnapshot journeyFixture({Duration age = const Duration(minutes: 2)}) =>
       updatedAt: now.subtract(age),
     );
 
-JourneySnapshot simulationJourneyFixture() => JourneySnapshot(
-  id: 'sim-1',
-  fromName: 'Demo Home',
-  toName: 'Demo Work',
-  steps: const ['Walk straight', 'You have arrived'],
-  currentStep: 0,
-  updatedAt: now,
-  navigationMode: JourneyNavigationMode.simulation,
-  geometry: const [
-    GeoPoint(27.717245, 85.323960),
-    GeoPoint(27.719000, 85.326000),
-  ],
-);
+JourneySnapshot simulationJourneyFixture({int currentStep = 0}) =>
+    JourneySnapshot(
+      id: 'sim-1',
+      fromName: 'Demo Home',
+      toName: 'Demo Work',
+      steps: const ['Walk straight', 'You have arrived'],
+      currentStep: currentStep,
+      updatedAt: now,
+      navigationMode: JourneyNavigationMode.simulation,
+      geometry: const [
+        GeoPoint(27.717245, 85.323960),
+        GeoPoint(27.718000, 85.325000),
+        GeoPoint(27.719000, 85.326000),
+      ],
+      stepPositions: const [
+        GeoPoint(27.717245, 85.323960),
+        GeoPoint(27.719000, 85.326000),
+      ],
+    );
 
 List<CaretakerAlert> alertFixtures(String travellerId) => [
   CaretakerAlert(
@@ -181,6 +192,8 @@ Future<World> start(
   String language = 'en',
   Size size = figmaPhone,
   double textScale = 1,
+  RealtimeSyncService? realtime,
+  LiveLocationService? liveLocations,
 }) async {
   final w = world ?? World();
   w.auth.signInResult = account(id, UserRole.caretaker);
@@ -195,6 +208,8 @@ Future<World> start(
     journeyMonitorService: journeys ?? w.journeys,
     alertService: alerts ?? w.alerts,
     tripHistoryService: trips ?? w.trips,
+    realtimeSyncService: realtime,
+    liveLocationService: liveLocations,
   );
   await signIn(tester);
   return w;
@@ -206,14 +221,47 @@ class _ScriptedJourneys extends Fake implements JourneyMonitorService {
 
   FutureOr<JourneySnapshot?> Function() next;
   int reads = 0;
+  final requestedJourneyIds = <String?>[];
 
   @override
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
+    String? journeyId,
   }) async {
     reads++;
+    requestedJourneyIds.add(journeyId);
     return next();
+  }
+}
+
+class _FakeLiveLocations extends LiveLocationService {
+  final _locations = StreamController<LiveLocation?>.broadcast();
+
+  @override
+  TrackingStatus get status => TrackingStatus.active;
+  @override
+  Stream<LiveLocation?> get locations => _locations.stream;
+
+  void emit(LiveLocation location) => _locations.add(location);
+
+  @override
+  Future<void> watchTraveller(String travellerId) async {}
+  @override
+  Future<void> stopWatching() async {}
+  @override
+  Future<void> startTracking(String journeyId) async {}
+  @override
+  Future<void> stopTracking() async {}
+  @override
+  Future<void> updateSimulation(String journeyId, int stepIndex) async {}
+  @override
+  Future<GeoPoint?> currentPosition() async => null;
+
+  @override
+  void dispose() {
+    _locations.close();
+    super.dispose();
   }
 }
 
@@ -290,6 +338,26 @@ void main() {
       expect(find.byKey(const Key('journey-stale')), findsOneWidget);
       expect(find.textContaining('This may be out of date.'), findsOneWidget);
       expect(find.byKey(const Key('journey-updated')), findsNothing);
+    });
+
+    testWidgets('UTC journey timestamps are displayed in device local time', (
+      tester,
+    ) async {
+      final updatedAt = DateTime.now().toUtc().subtract(
+        const Duration(minutes: 2),
+      );
+      final journey = JourneySnapshot(
+        id: 'utc-journey',
+        fromName: 'Home',
+        toName: 'Centre',
+        steps: const ['Walk to the Centre'],
+        currentStep: 0,
+        updatedAt: updatedAt,
+      );
+      await start(tester, journeys: _ScriptedJourneys(() => journey));
+
+      final expected = DateFormat.Hm('en').format(updatedAt.toLocal());
+      expect(find.textContaining(expected), findsOneWidget);
     });
 
     testWidgets('no journey and only seen alerts show nothing invented', (
@@ -434,6 +502,199 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'realtime progress updates route shading and simulation marker',
+      (tester) async {
+        var latest = simulationJourneyFixture();
+        final journeys = _ScriptedJourneys(() => latest);
+        final realtime = FakeRealtimeSyncService();
+        addTearDown(realtime.close);
+        await start(tester, journeys: journeys, realtime: realtime);
+        await tapVisible(tester, find.byKey(const Key('view-progress')));
+
+        expect(find.byKey(const Key('remaining-route-layer')), findsOneWidget);
+        expect(find.byKey(const Key('completed-route-layer')), findsNothing);
+        expect(
+          find.byKey(const Key('confirmed-progress-marker')),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('simulation-marker')), findsOneWidget);
+        expect(realtime.watchedJourneys, contains('t-asha'));
+
+        latest = simulationJourneyFixture(currentStep: 1);
+        realtime.journeyChanged('t-asha');
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const Key('completed-route-layer')), findsOneWidget);
+        expect(find.byKey(const Key('remaining-route-layer')), findsNothing);
+        expect(find.text('Completed · Walk straight'), findsOneWidget);
+        expect(find.text('Now · You have arrived'), findsOneWidget);
+        expect(find.byKey(const Key('simulation-marker')), findsOneWidget);
+      },
+    );
+
+    testWidgets('every accepted card advances monotonically along the route', (
+      tester,
+    ) async {
+      const geometry = [
+        GeoPoint(27.7000, 85.3000),
+        GeoPoint(27.7010, 85.3010),
+        GeoPoint(27.7020, 85.3020),
+        // Deliberately returns close to the first segment. Global nearest-
+        // point matching used to jump backwards here.
+        GeoPoint(27.7001, 85.3001),
+        GeoPoint(27.7030, 85.3030),
+      ];
+      JourneySnapshot snapshot(int currentStep) => JourneySnapshot(
+        id: 'looping-route',
+        fromName: 'Home',
+        toName: 'Market',
+        steps: const ['One', 'Two', 'Three', 'Four', 'Arrive'],
+        currentStep: currentStep,
+        updatedAt: now,
+        navigationMode: JourneyNavigationMode.simulation,
+        geometry: geometry,
+        stepPositions: geometry,
+      );
+
+      var latest = snapshot(0);
+      final journeys = _ScriptedJourneys(() => latest);
+      final realtime = FakeRealtimeSyncService();
+      addTearDown(realtime.close);
+      await start(tester, journeys: journeys, realtime: realtime);
+      await tapVisible(tester, find.byKey(const Key('view-progress')));
+
+      for (var step = 1; step < geometry.length; step++) {
+        latest = snapshot(step);
+        realtime.journeyChanged('t-asha', journeyId: 'looping-route');
+        await tester.pumpAndSettle();
+
+        final markerLayer = tester.widget<MarkerLayer>(
+          find.byType(MarkerLayer),
+        );
+        final marker = markerLayer.markers[2];
+        expect(marker.point.latitude, geometry[step].latitude);
+        expect(marker.point.longitude, geometry[step].longitude);
+        final completed = tester.widget<PolylineLayer>(
+          find.byKey(const Key('completed-route-layer')),
+        );
+        expect(
+          completed.polylines.single.points.last.latitude,
+          geometry[step].latitude,
+        );
+        expect(
+          completed.polylines.single.points.last.longitude,
+          geometry[step].longitude,
+        );
+      }
+    });
+
+    testWidgets(
+      'confirmed arrival is shown briefly then stops pinning the old journey',
+      (tester) async {
+        JourneySnapshot? latest = simulationJourneyFixture(currentStep: 1);
+        final journeys = _ScriptedJourneys(() => latest);
+        final realtime = FakeRealtimeSyncService();
+        addTearDown(realtime.close);
+        await start(tester, journeys: journeys, realtime: realtime);
+        await tapVisible(tester, find.byKey(const Key('view-progress')));
+
+        latest = JourneySnapshot(
+          id: 'sim-1',
+          fromName: 'Demo Home',
+          toName: 'Demo Work',
+          steps: const ['Walk straight', 'You have arrived'],
+          currentStep: 1,
+          updatedAt: now,
+          status: JourneyStatus.arrived,
+          navigationMode: JourneyNavigationMode.simulation,
+        );
+        realtime.journeyChanged('t-asha', journeyId: 'sim-1');
+        await tester.pumpAndSettle();
+
+        expect(
+          find.text('Asha said they arrived at Demo Work'),
+          findsOneWidget,
+        );
+        expect(journeys.requestedJourneyIds, contains('sim-1'));
+
+        latest = null;
+        await tester.pump(const Duration(seconds: 4));
+        await tester.pumpAndSettle();
+
+        expect(find.byKey(const Key('journey-none')), findsOneWidget);
+        expect(journeys.requestedJourneyIds.last, isNull);
+      },
+    );
+
+    testWidgets('disconnected realtime uses periodic REST refresh fallback', (
+      tester,
+    ) async {
+      var latest = simulationJourneyFixture();
+      final journeys = _ScriptedJourneys(() => latest);
+      final realtime = FakeRealtimeSyncService()..setConnected(false);
+      addTearDown(realtime.close);
+      await start(tester, journeys: journeys, realtime: realtime);
+      await tapVisible(tester, find.byKey(const Key('view-progress')));
+      final initialReads = journeys.reads;
+
+      latest = simulationJourneyFixture(currentStep: 1);
+      await tester.pump(const Duration(seconds: 10));
+      await tester.pumpAndSettle();
+
+      expect(journeys.reads, greaterThan(initialReads));
+      expect(find.text('Completed · Walk straight'), findsOneWidget);
+      expect(find.byKey(const Key('completed-route-layer')), findsOneWidget);
+    });
+
+    testWidgets('real GPS remains distinct from confirmed route progress', (
+      tester,
+    ) async {
+      final journey = JourneySnapshot(
+        id: 'gps-1',
+        fromName: 'Home',
+        toName: 'Work',
+        steps: const ['Walk straight', 'Arrive'],
+        currentStep: 1,
+        updatedAt: now,
+        geometry: const [
+          GeoPoint(27.717245, 85.323960),
+          GeoPoint(27.718000, 85.325000),
+          GeoPoint(27.719000, 85.326000),
+        ],
+        stepPositions: const [
+          GeoPoint(27.718000, 85.325000),
+          GeoPoint(27.719000, 85.326000),
+        ],
+      );
+      final live = _FakeLiveLocations();
+      await start(
+        tester,
+        journeys: _ScriptedJourneys(() => journey),
+        liveLocations: live,
+      );
+      await tapVisible(tester, find.byKey(const Key('view-progress')));
+      live.emit(
+        LiveLocation(
+          journeyId: 'gps-1',
+          latitude: 27.718400,
+          longitude: 85.325400,
+          accuracyMetres: 5,
+          observedAt: now,
+          receivedAt: now,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(
+        find.byKey(const Key('confirmed-progress-marker')),
+        findsOneWidget,
+      );
+      expect(find.byKey(const Key('live-gps-marker')), findsOneWidget);
+      expect(find.byKey(const Key('simulation-marker')), findsNothing);
+      expect(find.byType(FlutterMap), findsOneWidget);
+    });
 
     testWidgets('steps are labelled in words with icons', (tester) async {
       await start(tester, world: World(journey: true));

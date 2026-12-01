@@ -10,6 +10,7 @@ import '../../../providers/journey_state.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/caretaker_link_service.dart';
+import '../../../services/live_location_service.dart';
 import '../../../services/offline_journey_service.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -66,7 +67,7 @@ class JourneyStepScreen extends StatelessWidget {
       );
     }
 
-    final banner = plan.isPractice
+    final syncBanner = plan.isPractice
         ? InlineNotice(
             key: const Key('practice-banner'),
             message: l10n.practiceBanner,
@@ -75,6 +76,19 @@ class JourneyStepScreen extends StatelessWidget {
             status: journey.syncStatus,
             onRetry: journey.retrySynchronization,
           );
+    final banner = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        syncBanner,
+        if (!plan.isPractice &&
+            plan.navigationMode == JourneyNavigationMode.realGps) ...[
+          const SizedBox(height: AppSpacing.small),
+          _TravellerGpsNotice(
+            status: context.watch<LiveLocationService>().status,
+          ),
+        ],
+      ],
+    );
     final shared =
         !plan.isPractice &&
         journey.sharing &&
@@ -213,6 +227,30 @@ class JourneyStepScreen extends StatelessWidget {
         }
       },
       child: page,
+    );
+  }
+}
+
+class _TravellerGpsNotice extends StatelessWidget {
+  const _TravellerGpsNotice({required this.status});
+
+  final TrackingStatus status;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final message = switch (status) {
+      TrackingStatus.active => l10n.travellerGpsSharingActive,
+      TrackingStatus.permissionDenied => l10n.travellerGpsPermissionDenied,
+      TrackingStatus.gpsUnavailable => l10n.travellerGpsServiceUnavailable,
+      TrackingStatus.disconnected => l10n.travellerGpsConnectionLost,
+      TrackingStatus.unavailable => l10n.travellerGpsUpdateRejected,
+      TrackingStatus.off ||
+      TrackingStatus.starting => l10n.travellerGpsConnecting,
+    };
+    return InlineNotice(
+      key: Key('traveller-gps-${status.name}'),
+      message: message,
     );
   }
 }

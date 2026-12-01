@@ -749,6 +749,12 @@
   "trackingDisconnected": "जडान टुट्यो। फेरि प्रयास हुँदै छ।",
   "trackingUnavailable": "GPS स्थान उपलब्ध छैन",
   "trackingOff": "प्रत्यक्ष स्थान साझेदारी बन्द छ",
+  "travellerGpsConnecting": "प्रत्यक्ष GPS साझेदारी जोडिँदै छ। अहिलेसम्म कुनै स्थान पठाइएको छैन।",
+  "travellerGpsSharingActive": "प्रत्यक्ष GPS स्थान साझेदारी सक्रिय छ।",
+  "travellerGpsPermissionDenied": "स्थान अनुमति नदिएकाले प्रत्यक्ष GPS सुरु हुन सकेन। फोनको सेटिङमा स्थान अनुमति दिनुहोस्।",
+  "travellerGpsServiceUnavailable": "फोनको स्थान सेवा उपलब्ध नभएकाले प्रत्यक्ष GPS सुरु हुन सकेन।",
+  "travellerGpsConnectionLost": "जडान टुटेकाले प्रत्यक्ष GPS हेरचाहकर्तासम्म पुगेको छैन। फेरि जोडिँदै छ।",
+  "travellerGpsUpdateRejected": "पछिल्लो GPS स्थान सर्भरले स्वीकार गरेन। प्रत्यक्ष स्थान पठाइएको छैन।",
   "noLiveLocation": "अहिलेसम्म GPS स्थान प्राप्त भएको छैन।",
   "liveLocationStale": "यो स्थान पुरानो हो। यात्री अफलाइन हुन सक्नुहुन्छ।",
   "liveLocationUpdated": "अन्तिम स्थान अपडेट: {time}",
@@ -773,6 +779,7 @@
   "placePinAction": "यहाँ पिन राख्नुहोस्",
   "startingPointTitle": "सुरु गर्ने ठाउँ",
   "savedStartingPoint": "सुरक्षित ठाउँ",
+  "mapStartingPoint": "नक्सामा सुरु गर्ने ठाउँ छान्नुहोस्",
   "travellerCurrentLocation": "यात्रीको हालको स्थान",
   "currentLocationExplain": "नेभिगेसन सुरु गर्दा अनुमति पाएपछि यात्रीको GPS स्थान लिइन्छ।",
   "routeTypeTitle": "मार्गको प्रकार",
@@ -785,5 +792,8 @@
   "chooseNavigationMode": "नेभिगेसन प्रकार छान्नुहोस्",
   "simulationNotice": "अभ्यासले तोकिएका बिन्दु प्रयोग गर्छ। यो यात्रीको वास्तविक स्थान होइन।",
   "liveGpsLabel": "प्रत्यक्ष GPS",
-  "simulationLabel": "अभ्यास"
+  "simulationLabel": "अभ्यास",
+  "routeProgressLegend": "हल्का मार्ग: पूरा भयो। गाढा मार्ग: बाँकी छ।",
+  "confirmedProgressMarker": "पछिल्लो पुष्टि गरिएको यात्राको बिन्दु",
+  "currentLocationNeedsRealGps": "यात्रीको हालको स्थानका लागि वास्तविक GPS नेभिगेसन चाहिन्छ।"
 }

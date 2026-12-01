@@ -86,11 +86,12 @@ class ApiJourneyService
   Future<JourneySnapshot?> currentJourney({
     required String caretakerId,
     required String travellerId,
+    String? journeyId,
   }) async {
     try {
       final data = await _client.get(
         '/api/journeys/current',
-        query: {'travellerId': travellerId},
+        query: {'travellerId': travellerId, 'journeyId': ?journeyId},
       );
       final value = data['journey'];
       return value == null ? null : _snapshot(value);

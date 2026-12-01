@@ -354,6 +354,55 @@ void main() {
   });
 
   group('edit and remove (X01–X03, X10)', () {
+    testWidgets('Home supports saved, current GPS and map starting points', (
+      tester,
+    ) async {
+      final w = World();
+      final places = MockPlacesService(
+        links: w.links,
+        seedSamplePlaces: false,
+        places: const {
+          't-asha': [
+            SavedPlace(
+              id: 'home',
+              kind: PlaceKind.home,
+              coordinates: GeoPoint(27.7172, 85.3240),
+            ),
+            SavedPlace(
+              id: 'work',
+              kind: PlaceKind.work,
+              coordinates: GeoPoint(27.7190, 85.3260),
+            ),
+            SavedPlace(
+              id: 'market',
+              kind: PlaceKind.market,
+              coordinates: GeoPoint(27.7200, 85.3270),
+            ),
+          ],
+        },
+      );
+      await start(tester, world: w, places: places);
+      await openPlaces(tester);
+      await tapVisible(tester, find.byKey(const ValueKey('place-home')));
+
+      expect(find.text("Traveller's current location"), findsOneWidget);
+      expect(find.text('Choose a starting point on the map'), findsOneWidget);
+      expect(find.byKey(const Key('origin-place-dropdown')), findsOneWidget);
+      expect(find.text('Work'), findsWidgets);
+
+      await tapVisible(tester, find.text('Choose a starting point on the map'));
+      expect(find.byKey(const Key('origin-place-dropdown')), findsNothing);
+      expect(find.text('Starting point'), findsWidgets);
+      await tapVisible(tester, find.byKey(const Key('save-changes')));
+      await tester.tap(find.byKey(const Key('confirm-route-preview')));
+      await tester.pumpAndSettle();
+
+      final home = (await places.savedPlaces('t-asha'))
+          .firstWhere((place) => place.id == 'home');
+      expect(home.routeConfiguration?.originMode, PlaceOriginMode.mapPoint);
+      expect(home.routeConfiguration?.originPoint, isNotNull);
+    });
+
     testWidgets('editing saves the new picture and name', (tester) async {
       final w = await start(tester);
       await openPlaces(tester);
@@ -451,6 +500,7 @@ void main() {
       await tapVisible(tester, find.byKey(const ValueKey('place-t-asha-home')));
       w.links.removeLink('c1', 't-asha');
       await tapVisible(tester, find.byKey(const Key('save-changes')));
+      await tapVisible(tester, find.byKey(const Key('confirm-route-preview')));
       expect(find.byKey(const Key('edit-place-notice')), findsOneWidget);
       await tapVisible(tester, find.byKey(const Key('remove-place')));
       await tapVisible(tester, find.byKey(const Key('confirm-remove')));

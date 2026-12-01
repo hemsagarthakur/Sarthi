@@ -10,12 +10,14 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../../l10n/generated/app_localizations.dart';
 import '../../../models/journey_snapshot.dart';
 import '../../../models/live_location.dart';
+import '../../../models/saved_place.dart';
 import '../../../models/travel_route.dart';
 import '../../../models/user_role.dart';
 import '../../../providers/session_state.dart';
 import '../../../routes/app_route_names.dart';
 import '../../../services/journey_monitor_service.dart';
 import '../../../services/live_location_service.dart';
+import '../../../services/realtime_sync_service.dart';
 import '../../../theme/app_colors.dart';
 import '../../../theme/app_spacing.dart';
 import '../../../theme/app_typography.dart';
@@ -40,24 +42,83 @@ class JourneyProgressScreen extends StatefulWidget {
 
 class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
   Future<JourneySnapshot?>? _journey;
+  StreamSubscription<JourneyRealtimeUpdate>? _journeyUpdates;
+  StreamSubscription<bool>? _connectionUpdates;
+  Timer? _fallbackTimer;
+  Timer? _terminalRefreshTimer;
+  String? _watchedTravellerId;
+  String? _lastJourneyId;
+  RealtimeSyncService? _realtime;
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     _journey ??= _load();
+    final travellerId = context.read<SessionState>().selectedTraveller?.id;
+    if (travellerId != null && _watchedTravellerId != travellerId) {
+      _watchedTravellerId = travellerId;
+      final realtime = _realtime = context.read<RealtimeSyncService>();
+      _journeyUpdates?.cancel();
+      _journeyUpdates = realtime.journeyChanges.listen((update) {
+        if (mounted && update.travellerId == _watchedTravellerId) {
+          _lastJourneyId = update.journeyId ?? _lastJourneyId;
+          _reload(journeyId: update.journeyId);
+        }
+      });
+      _connectionUpdates?.cancel();
+      _connectionUpdates = realtime.connectionChanges.listen((connected) {
+        if (mounted && !connected) _reload(journeyId: _lastJourneyId);
+      });
+      _fallbackTimer?.cancel();
+      _fallbackTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+        if (!mounted || realtime.connected) return;
+        unawaited(realtime.watchJourney(travellerId));
+        _reload(journeyId: _lastJourneyId);
+      });
+      unawaited(realtime.watchJourney(travellerId));
+    }
   }
 
-  Future<JourneySnapshot?> _load() {
+  @override
+  void dispose() {
+    _journeyUpdates?.cancel();
+    _connectionUpdates?.cancel();
+    _fallbackTimer?.cancel();
+    _terminalRefreshTimer?.cancel();
+    final travellerId = _watchedTravellerId;
+    if (travellerId != null) {
+      unawaited(_realtime!.stopWatchingJourney(travellerId));
+    }
+    super.dispose();
+  }
+
+  Future<JourneySnapshot?> _load({String? journeyId}) async {
     final scope = context.read<SessionState>().caretakerScope;
-    if (scope == null) return Future.value();
-    return context.read<JourneyMonitorService>().currentJourney(
+    if (scope == null) return null;
+    final journey = await context.read<JourneyMonitorService>().currentJourney(
       caretakerId: scope.caretakerId,
       travellerId: scope.traveller.id,
+      journeyId: journeyId,
     );
+    if (journey?.status.isFinal == true) {
+      // The exact-ID read makes the final realtime update visible even though
+      // completed journeys are no longer "current". Stop pinning that ID and
+      // reconcile once more so C08 does not retain an old trip indefinitely.
+      _lastJourneyId = null;
+      _terminalRefreshTimer?.cancel();
+      _terminalRefreshTimer = Timer(const Duration(seconds: 4), () {
+        if (mounted) _reload();
+      });
+    } else {
+      _terminalRefreshTimer?.cancel();
+      _terminalRefreshTimer = null;
+      _lastJourneyId = journey?.id;
+    }
+    return journey;
   }
 
-  void _reload() {
-    final journey = _load()..ignore();
+  void _reload({String? journeyId}) {
+    final journey = _load(journeyId: journeyId)..ignore();
     setState(() {
       _journey = journey;
     });
@@ -97,12 +158,8 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
       builder: (context, snapshot) {
         final Widget content;
         var actions = <Widget>[call, back];
-        if (snapshot.connectionState != ConnectionState.done) {
-          content = Semantics(
-            liveRegion: true,
-            child: Text(l10n.loadingMessage, style: AppTypography.body),
-          );
-        } else if (snapshot.error is JourneyAccessDeniedException) {
+        if (snapshot.connectionState == ConnectionState.done &&
+            snapshot.error is JourneyAccessDeniedException) {
           content = InlineNotice(
             key: const Key('journey-denied'),
             message: l10n.notLinkedCannotShow(name),
@@ -115,6 +172,17 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
               onPressed: () => backToDashboardAfterLinkLost(context),
             ),
           ];
+        } else if (snapshot.data case final journey?) {
+          // FutureBuilder retains the last successful data while a refresh is
+          // waiting. Keep C08 and its MapController mounted so progress does
+          // not reset the user's zoom or centre on every realtime event.
+          content = _Progress(journey: journey, name: name);
+          actions = [call, checkAgain, back];
+        } else if (snapshot.connectionState != ConnectionState.done) {
+          content = Semantics(
+            liveRegion: true,
+            child: Text(l10n.loadingMessage, style: AppTypography.body),
+          );
         } else if (snapshot.hasError) {
           content = InlineNotice(
             key: const Key('journey-load-failed'),
@@ -129,9 +197,6 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
             ),
             back,
           ];
-        } else if (snapshot.data case final journey?) {
-          content = _Progress(journey: journey, name: name);
-          actions = [call, checkAgain, back];
         } else {
           content = Text(
             l10n.notOnJourney(name),
@@ -252,11 +317,81 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
     final routePoints = widget.journey.geometry
         .map((point) => LatLng(point.latitude, point.longitude))
         .toList(growable: false);
-    final currentPoint = location == null
+    final actualPoint = location == null
         ? null
         : LatLng(location.latitude, location.longitude);
+    GeoPoint? confirmedPosition;
+    if (widget.journey.status == JourneyStatus.arrived &&
+        routePoints.isNotEmpty) {
+      confirmedPosition = widget.journey.geometry.last;
+    } else if (widget.journey.stepPositions.isNotEmpty) {
+      final currentPosition = widget.journey.currentStep.clamp(
+        0,
+        widget.journey.stepPositions.length - 1,
+      );
+      for (var index = currentPosition; index >= 0; index--) {
+        if (index < widget.journey.stepPositions.length &&
+            widget.journey.stepPositions[index] != null) {
+          confirmedPosition = widget.journey.stepPositions[index];
+          break;
+        }
+      }
+    }
+    final confirmedPoint = confirmedPosition == null
+        ? (routePoints.isEmpty ? null : routePoints.first)
+        : LatLng(confirmedPosition.latitude, confirmedPosition.longitude);
+    LatLng? simulatedLatLng;
+    if (isSimulation) {
+      simulatedLatLng = actualPoint;
+      if (simulatedLatLng == null &&
+          widget.journey.currentStep < widget.journey.stepPositions.length) {
+        final position =
+            widget.journey.stepPositions[widget.journey.currentStep];
+        if (position != null) {
+          simulatedLatLng = LatLng(position.latitude, position.longitude);
+        }
+      }
+    }
+    var splitIndex = 0;
+    var searchFrom = 0;
+    final stepGeometryIndices = <int>[];
+    for (final position in widget.journey.stepPositions) {
+      if (position == null || routePoints.isEmpty) {
+        stepGeometryIndices.add(searchFrom);
+        continue;
+      }
+      var nearestIndex = searchFrom;
+      var nearestDistance = double.infinity;
+      for (var index = searchFrom; index < routePoints.length; index++) {
+        final latitude = routePoints[index].latitude - position.latitude;
+        final longitude = routePoints[index].longitude - position.longitude;
+        final distance = latitude * latitude + longitude * longitude;
+        if (distance < nearestDistance) {
+          nearestDistance = distance;
+          nearestIndex = index;
+        }
+      }
+      searchFrom = nearestIndex;
+      stepGeometryIndices.add(nearestIndex);
+    }
+    if (widget.journey.status == JourneyStatus.arrived &&
+        routePoints.isNotEmpty) {
+      splitIndex = routePoints.length - 1;
+    } else if (stepGeometryIndices.isNotEmpty) {
+      splitIndex =
+          stepGeometryIndices[widget.journey.currentStep.clamp(
+            0,
+            stepGeometryIndices.length - 1,
+          )];
+    }
+    final completedPoints = routePoints.isEmpty
+        ? const <LatLng>[]
+        : routePoints.sublist(0, splitIndex + 1);
+    final remainingPoints = routePoints.isEmpty
+        ? const <LatLng>[]
+        : routePoints.sublist(splitIndex);
     final mapCenter =
-        currentPoint ?? (routePoints.isNotEmpty ? routePoints.first : null);
+        (isSimulation ? simulatedLatLng : actualPoint) ?? confirmedPoint;
     final statusText = switch (status) {
       TrackingStatus.starting => l10n.trackingStarting,
       TrackingStatus.active => l10n.trackingActive,
@@ -311,6 +446,12 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
         ],
         if (mapCenter != null) ...[
           const SizedBox(height: AppSpacing.small),
+          Text(
+            l10n.routeProgressLegend,
+            key: const Key('route-progress-legend'),
+            style: AppTypography.fieldValue,
+          ),
+          const SizedBox(height: AppSpacing.small),
           SizedBox(
             height: 320,
             child: ClipRRect(
@@ -328,11 +469,23 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
                       silenceExceptions: true,
                     ),
                   ),
-                  if (routePoints.length > 1)
+                  if (completedPoints.length > 1)
                     PolylineLayer(
+                      key: const Key('completed-route-layer'),
                       polylines: [
                         Polyline(
-                          points: routePoints,
+                          points: completedPoints,
+                          strokeWidth: 6,
+                          color: AppColors.brand.withValues(alpha: 0.35),
+                        ),
+                      ],
+                    ),
+                  if (remainingPoints.length > 1)
+                    PolylineLayer(
+                      key: const Key('remaining-route-layer'),
+                      polylines: [
+                        Polyline(
+                          points: remainingPoints,
                           strokeWidth: 6,
                           color: AppColors.brand,
                         ),
@@ -362,22 +515,47 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
                             size: 38,
                           ),
                         ),
-                      if (currentPoint != null)
+                      if (confirmedPoint != null)
                         Marker(
-                          point: currentPoint,
+                          point: confirmedPoint,
+                          width: 48,
+                          height: 48,
+                          child: Semantics(
+                            label: l10n.confirmedProgressMarker,
+                            child: const Icon(
+                              key: Key('confirmed-progress-marker'),
+                              Icons.check_circle,
+                              color: AppColors.info,
+                              size: 42,
+                            ),
+                          ),
+                        ),
+                      if (!isSimulation && actualPoint != null)
+                        Marker(
+                          point: actualPoint,
                           width: 56,
                           height: 56,
                           child: Semantics(
-                            label: isSimulation
-                                ? l10n.simulationLabel
-                                : l10n.mapMarkerLabel(widget.name),
-                            child: Icon(
-                              isSimulation
-                                  ? Icons.smart_toy_outlined
-                                  : Icons.person_pin_circle,
-                              color: isSimulation
-                                  ? AppColors.textPrimary
-                                  : AppColors.brand,
+                            label: l10n.mapMarkerLabel(widget.name),
+                            child: const Icon(
+                              key: Key('live-gps-marker'),
+                              Icons.person_pin_circle,
+                              color: AppColors.brand,
+                              size: 52,
+                            ),
+                          ),
+                        ),
+                      if (isSimulation && simulatedLatLng != null)
+                        Marker(
+                          point: simulatedLatLng,
+                          width: 56,
+                          height: 56,
+                          child: Semantics(
+                            label: l10n.simulationLabel,
+                            child: const Icon(
+                              key: Key('simulation-marker'),
+                              Icons.smart_toy_outlined,
+                              color: AppColors.textPrimary,
                               size: 52,
                             ),
                           ),

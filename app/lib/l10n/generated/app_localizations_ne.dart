@@ -2038,6 +2038,30 @@ class AppLocalizationsNe extends AppLocalizations {
   String get trackingOff => 'प्रत्यक्ष स्थान साझेदारी बन्द छ';
 
   @override
+  String get travellerGpsConnecting =>
+      'प्रत्यक्ष GPS साझेदारी जोडिँदै छ। अहिलेसम्म कुनै स्थान पठाइएको छैन।';
+
+  @override
+  String get travellerGpsSharingActive =>
+      'प्रत्यक्ष GPS स्थान साझेदारी सक्रिय छ।';
+
+  @override
+  String get travellerGpsPermissionDenied =>
+      'स्थान अनुमति नदिएकाले प्रत्यक्ष GPS सुरु हुन सकेन। फोनको सेटिङमा स्थान अनुमति दिनुहोस्।';
+
+  @override
+  String get travellerGpsServiceUnavailable =>
+      'फोनको स्थान सेवा उपलब्ध नभएकाले प्रत्यक्ष GPS सुरु हुन सकेन।';
+
+  @override
+  String get travellerGpsConnectionLost =>
+      'जडान टुटेकाले प्रत्यक्ष GPS हेरचाहकर्तासम्म पुगेको छैन। फेरि जोडिँदै छ।';
+
+  @override
+  String get travellerGpsUpdateRejected =>
+      'पछिल्लो GPS स्थान सर्भरले स्वीकार गरेन। प्रत्यक्ष स्थान पठाइएको छैन।';
+
+  @override
   String get noLiveLocation => 'अहिलेसम्म GPS स्थान प्राप्त भएको छैन।';
 
   @override
@@ -2122,6 +2146,9 @@ class AppLocalizationsNe extends AppLocalizations {
   String get savedStartingPoint => 'सुरक्षित ठाउँ';
 
   @override
+  String get mapStartingPoint => 'नक्सामा सुरु गर्ने ठाउँ छान्नुहोस्';
+
+  @override
   String get travellerCurrentLocation => 'यात्रीको हालको स्थान';
 
   @override
@@ -2162,4 +2189,15 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get simulationLabel => 'अभ्यास';
+
+  @override
+  String get routeProgressLegend =>
+      'हल्का मार्ग: पूरा भयो। गाढा मार्ग: बाँकी छ।';
+
+  @override
+  String get confirmedProgressMarker => 'पछिल्लो पुष्टि गरिएको यात्राको बिन्दु';
+
+  @override
+  String get currentLocationNeedsRealGps =>
+      'यात्रीको हालको स्थानका लागि वास्तविक GPS नेभिगेसन चाहिन्छ।';
 }

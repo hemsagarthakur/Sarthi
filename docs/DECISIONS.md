@@ -1169,3 +1169,72 @@ configuration action from collecting the Traveller's location.
 Effect on users: Caretakers can preview configured bilingual routes, Travellers
 can demonstrate navigation without movement or GPS permission, and C08 clearly
 labels simulated progress rather than presenting it as a live position.
+
+### D76 — Use authorized realtime invalidations with REST reconciliation
+Date: 30/11/2026
+Decision: Publish destination and journey-change signals through the existing
+authenticated Socket.IO gateway after successful commits, then reload the
+authoritative REST resource in Flutter. Reauthorize sessions, active links and
+journey consent for delivery, resubscribe after reconnect and retain manual
+retry. Derive confirmed map progress from accepted steps while rendering real
+GPS and simulation as separate labelled markers. Persist a direct-map origin
+explicitly instead of overloading a named saved place.
+Options considered: putting full mutable destination/journey payloads in
+Socket.IO, polling, treating GPS position as confirmed instruction progress,
+or storing a map pin as a fictional saved place selected by the user.
+Reason: One-shot screen futures caused stale dashboards, and a single route
+line/location marker obscured what the Traveller had actually confirmed.
+Invalidation plus REST reconciliation survives missed messages without adding
+a second state authority, while explicit origin and marker types preserve
+meaning, consent and simulation honesty.
+Effect on users: New or changed places appear without signing in again, and
+Caretakers see confirmed journey progress automatically with clear completed,
+remaining, actual-GPS and simulated states.
+
+### D77 — Isolate realtime clients and reconcile confirmed route boundaries
+Date: 01/12/2026
+Decision: Give journey, location and alert Socket.IO services independent
+clients even though they share the root namespace; reconnect and resubscribe
+each client independently, and use a ten-second REST refresh only while journey
+realtime is unavailable. Treat a stored step coordinate as that card's route
+boundary, map successive boundaries monotonically along route geometry, and
+keep the mounted map/controller while refreshed data is loading. Preserve a
+just-ended journey by reloading its authorized ID from the terminal realtime
+event. Wait for the authenticated location socket handshake before subscribing
+to native GPS, and serialize repeated tracking-start notifications so the
+first stationary sample cannot be discarded. Configure the MySQL driver to
+interpret API timestamps as UTC and convert those instants to device-local time
+only at the display boundary.
+Options considered: sharing one cached Socket.IO manager, relying on Check
+Again, using globally nearest geometry points, moving progress from GPS fixes,
+recentring after every refresh, or keeping terminal journeys on the normal
+current-journey endpoint.
+Reason: `socket_io_client` reused the same root manager, so disposing one of the
+three services disconnected the others. C08 also rendered `currentStep - 1`
+and globally nearest points, leaving early cards one boundary behind and
+allowing loops to jump backwards. Replacing the FutureBuilder child remounted
+the map, while mysql2's host-local DATETIME interpretation shifted timestamps.
+Effect on users: Every accepted card advances confirmed progress, route shading
+and Simulation position automatically. Live GPS remains separate and reports
+delivery or permission failures honestly; missed realtime messages reconcile
+without making Check Again a normal requirement.
+
+### D78 — Release terminal monitoring only after ordered completion
+Date: 01/12/2026
+Decision: Show the exact terminal realtime journey briefly in C08, then return
+to the authoritative current-journey response instead of retaining that ID.
+Queue local cache dismissal behind the final arrived/ended event and permit a
+new trip to replace only a terminal cache whose ordered event queue is empty.
+When a new start is rejected because another server journey is active, discard
+only that unaccepted start and restore the authorized server journey.
+Options considered: retaining the last terminal ID indefinitely, clearing the
+cache immediately on Back home, overwriting any cached journey, or hiding the
+arrival update entirely.
+Reason: Retaining the exact ID made a completed trip look current forever,
+while immediate dismissal could remove the final event before it reached the
+server and cause the next trip to conflict with the still-active server state.
+Effect on users: Caretakers see the confirmed completion and then a truthful
+no-active-journey state; Travellers can start the next synchronized trip without
+losing pending offline progress or overwriting an active journey. Devices
+already in conflict recover to the real server journey so it can be completed
+or ended normally.

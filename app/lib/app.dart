@@ -52,6 +52,7 @@ import 'services/offline_journey_service.dart';
 import 'services/place_request_service.dart';
 import 'services/places_service.dart';
 import 'services/route_service.dart';
+import 'services/realtime_sync_service.dart';
 import 'services/speech_service.dart';
 import 'services/url_launcher_call_service.dart';
 import 'services/trip_history_service.dart';
@@ -75,6 +76,8 @@ class SarthiApp extends StatefulWidget {
     this.journeyLifecycleService,
     this.alertService,
     this.routeService,
+    this.realtimeSyncService,
+    this.liveLocationService,
     this.speechService,
     this.callService,
     this.initialLocation = AppRoutePaths.root,
@@ -112,6 +115,8 @@ class SarthiApp extends StatefulWidget {
 
   /// Default mock: no routes until verified route data exists (3G).
   final RouteService? routeService;
+  final RealtimeSyncService? realtimeSyncService;
+  final LiveLocationService? liveLocationService;
 
   /// Native text-to-speech and the phone's dialler (3H.2); tests pass fakes.
   final SpeechService? speechService;
@@ -139,13 +144,20 @@ class _SarthiAppState extends State<SarthiApp> {
           () => _session.account?.id,
         )
       : null;
-  late final LiveLocationService _liveLocations = _config.mode.usesBackend
-      ? ApiLiveLocationService(
-          _apiClient,
-          _config,
-          () => _appState.languageCode,
-        )
-      : LocalLiveLocationService();
+  late final LiveLocationService _liveLocations =
+      widget.liveLocationService ??
+      (_config.mode.usesBackend
+          ? ApiLiveLocationService(
+              _apiClient,
+              _config,
+              () => _appState.languageCode,
+            )
+          : LocalLiveLocationService());
+  late final RealtimeSyncService _realtimeSync =
+      widget.realtimeSyncService ??
+      (_config.mode.usesBackend
+          ? ApiRealtimeSyncService(_apiClient, _config)
+          : const LocalRealtimeSyncService());
   late final SecureTokenStore _tokenStore =
       widget.tokenStore ?? SecureTokenStore();
   late final AuthService _authService =
@@ -271,6 +283,7 @@ class _SarthiAppState extends State<SarthiApp> {
     _appState.addListener(_stopSpeech);
     _journey.addListener(_stopSpeech);
     _journey.addListener(_syncLocationTracking);
+    _session.addListener(_syncRealtimeSession);
     // Leaving Sarthi (home button, incoming call, notification shade,
     // another app) stops speech; it never restarts by itself (3I.2A).
     _lifecycle = AppLifecycleListener(
@@ -311,17 +324,25 @@ class _SarthiAppState extends State<SarthiApp> {
     }
   }
 
+  void _syncRealtimeSession() {
+    if (_session.account == null) unawaited(_realtimeSync.reset());
+  }
+
   @override
   void dispose() {
     _appState.removeListener(_stopSpeech);
     _journey.removeListener(_stopSpeech);
     _journey.removeListener(_syncLocationTracking);
+    _session.removeListener(_syncRealtimeSession);
     _lifecycle.dispose();
     _router.dispose();
     _speech.dispose();
     _journey.dispose();
     _offlineJourneyService?.dispose();
     _liveLocations.dispose();
+    if (_realtimeSync case final ApiRealtimeSyncService service) {
+      service.dispose();
+    }
     if (_alertService case final ApiAlertService service) {
       service.dispose();
     }
@@ -376,6 +397,7 @@ class _SarthiAppState extends State<SarthiApp> {
         Provider<AlertService>.value(value: _alertService),
         ChangeNotifierProvider<AlertUpdates>.value(value: _alertUpdates),
         Provider<RouteService>.value(value: _routeService),
+        Provider<RealtimeSyncService>.value(value: _realtimeSync),
         ChangeNotifierProvider<SessionState>.value(value: _session),
         ChangeNotifierProvider<JourneyState>.value(value: _journey),
         ChangeNotifierProvider<SpeechController>.value(value: _speech),

@@ -43,6 +43,7 @@ class ApiAlertService implements AlertService {
       io.OptionBuilder()
           .setTransports(['websocket'])
           .setAuth({'token': token})
+          .enableForceNew()
           .disableAutoConnect()
           .enableReconnection()
           .setReconnectionAttempts(20)
