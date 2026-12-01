@@ -42,8 +42,11 @@ class JourneyProgressScreen extends StatefulWidget {
 
 class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
   Future<JourneySnapshot?>? _journey;
-  StreamSubscription<String>? _journeyUpdates;
+  StreamSubscription<JourneyRealtimeUpdate>? _journeyUpdates;
+  StreamSubscription<bool>? _connectionUpdates;
+  Timer? _fallbackTimer;
   String? _watchedTravellerId;
+  String? _lastJourneyId;
   RealtimeSyncService? _realtime;
 
   @override
@@ -55,8 +58,21 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
       _watchedTravellerId = travellerId;
       final realtime = _realtime = context.read<RealtimeSyncService>();
       _journeyUpdates?.cancel();
-      _journeyUpdates = realtime.journeyChanges.listen((changedId) {
-        if (mounted && changedId == _watchedTravellerId) _reload();
+      _journeyUpdates = realtime.journeyChanges.listen((update) {
+        if (mounted && update.travellerId == _watchedTravellerId) {
+          _lastJourneyId = update.journeyId ?? _lastJourneyId;
+          _reload(journeyId: update.journeyId);
+        }
+      });
+      _connectionUpdates?.cancel();
+      _connectionUpdates = realtime.connectionChanges.listen((connected) {
+        if (mounted && !connected) _reload(journeyId: _lastJourneyId);
+      });
+      _fallbackTimer?.cancel();
+      _fallbackTimer = Timer.periodic(const Duration(seconds: 10), (_) {
+        if (!mounted || realtime.connected) return;
+        unawaited(realtime.watchJourney(travellerId));
+        _reload(journeyId: _lastJourneyId);
       });
       unawaited(realtime.watchJourney(travellerId));
     }
@@ -65,6 +81,8 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
   @override
   void dispose() {
     _journeyUpdates?.cancel();
+    _connectionUpdates?.cancel();
+    _fallbackTimer?.cancel();
     final travellerId = _watchedTravellerId;
     if (travellerId != null) {
       unawaited(_realtime!.stopWatchingJourney(travellerId));
@@ -72,17 +90,20 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
     super.dispose();
   }
 
-  Future<JourneySnapshot?> _load() {
+  Future<JourneySnapshot?> _load({String? journeyId}) async {
     final scope = context.read<SessionState>().caretakerScope;
-    if (scope == null) return Future.value();
-    return context.read<JourneyMonitorService>().currentJourney(
+    if (scope == null) return null;
+    final journey = await context.read<JourneyMonitorService>().currentJourney(
       caretakerId: scope.caretakerId,
       travellerId: scope.traveller.id,
+      journeyId: journeyId,
     );
+    if (journey != null) _lastJourneyId = journey.id;
+    return journey;
   }
 
-  void _reload() {
-    final journey = _load()..ignore();
+  void _reload({String? journeyId}) {
+    final journey = _load(journeyId: journeyId)..ignore();
     setState(() {
       _journey = journey;
     });
@@ -122,12 +143,8 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
       builder: (context, snapshot) {
         final Widget content;
         var actions = <Widget>[call, back];
-        if (snapshot.connectionState != ConnectionState.done) {
-          content = Semantics(
-            liveRegion: true,
-            child: Text(l10n.loadingMessage, style: AppTypography.body),
-          );
-        } else if (snapshot.error is JourneyAccessDeniedException) {
+        if (snapshot.connectionState == ConnectionState.done &&
+            snapshot.error is JourneyAccessDeniedException) {
           content = InlineNotice(
             key: const Key('journey-denied'),
             message: l10n.notLinkedCannotShow(name),
@@ -140,6 +157,17 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
               onPressed: () => backToDashboardAfterLinkLost(context),
             ),
           ];
+        } else if (snapshot.data case final journey?) {
+          // FutureBuilder retains the last successful data while a refresh is
+          // waiting. Keep C08 and its MapController mounted so progress does
+          // not reset the user's zoom or centre on every realtime event.
+          content = _Progress(journey: journey, name: name);
+          actions = [call, checkAgain, back];
+        } else if (snapshot.connectionState != ConnectionState.done) {
+          content = Semantics(
+            liveRegion: true,
+            child: Text(l10n.loadingMessage, style: AppTypography.body),
+          );
         } else if (snapshot.hasError) {
           content = InlineNotice(
             key: const Key('journey-load-failed'),
@@ -154,9 +182,6 @@ class _JourneyProgressScreenState extends State<JourneyProgressScreen> {
             ),
             back,
           ];
-        } else if (snapshot.data case final journey?) {
-          content = _Progress(journey: journey, name: name);
-          actions = [call, checkAgain, back];
         } else {
           content = Text(
             l10n.notOnJourney(name),
@@ -284,9 +309,12 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
     if (widget.journey.status == JourneyStatus.arrived &&
         routePoints.isNotEmpty) {
       confirmedPosition = widget.journey.geometry.last;
-    } else {
-      final lastCompleted = widget.journey.currentStep - 1;
-      for (var index = lastCompleted; index >= 0; index--) {
+    } else if (widget.journey.stepPositions.isNotEmpty) {
+      final currentPosition = widget.journey.currentStep.clamp(
+        0,
+        widget.journey.stepPositions.length - 1,
+      );
+      for (var index = currentPosition; index >= 0; index--) {
         if (index < widget.journey.stepPositions.length &&
             widget.journey.stepPositions[index] != null) {
           confirmedPosition = widget.journey.stepPositions[index];
@@ -310,18 +338,36 @@ class _LiveLocationPanelState extends State<_LiveLocationPanel> {
       }
     }
     var splitIndex = 0;
-    if (confirmedPoint != null && routePoints.isNotEmpty) {
+    var searchFrom = 0;
+    final stepGeometryIndices = <int>[];
+    for (final position in widget.journey.stepPositions) {
+      if (position == null || routePoints.isEmpty) {
+        stepGeometryIndices.add(searchFrom);
+        continue;
+      }
+      var nearestIndex = searchFrom;
       var nearestDistance = double.infinity;
-      for (var index = 0; index < routePoints.length; index++) {
-        final latitude = routePoints[index].latitude - confirmedPoint.latitude;
-        final longitude =
-            routePoints[index].longitude - confirmedPoint.longitude;
+      for (var index = searchFrom; index < routePoints.length; index++) {
+        final latitude = routePoints[index].latitude - position.latitude;
+        final longitude = routePoints[index].longitude - position.longitude;
         final distance = latitude * latitude + longitude * longitude;
         if (distance < nearestDistance) {
           nearestDistance = distance;
-          splitIndex = index;
+          nearestIndex = index;
         }
       }
+      searchFrom = nearestIndex;
+      stepGeometryIndices.add(nearestIndex);
+    }
+    if (widget.journey.status == JourneyStatus.arrived &&
+        routePoints.isNotEmpty) {
+      splitIndex = routePoints.length - 1;
+    } else if (stepGeometryIndices.isNotEmpty) {
+      splitIndex =
+          stepGeometryIndices[widget.journey.currentStep.clamp(
+            0,
+            stepGeometryIndices.length - 1,
+          )];
     }
     final completedPoints = routePoints.isEmpty
         ? const <LatLng>[]

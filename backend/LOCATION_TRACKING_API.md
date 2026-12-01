@@ -25,6 +25,11 @@ or unlinking removes the final authorized location consent.
 Use the backend base URL with websocket transport and pass a current JWT as
 `auth.token`.
 
+The Flutter location client uses an independent Socket.IO manager rather than
+sharing the root manager with journey or alert subscriptions. This prevents a
+screen disposing one service from disconnecting another service on the same
+API host.
+
 - Caretaker emits `location:subscribe` with `{ travellerId }`; acknowledgement
   is `{ success, journeyId, location }` or
   `{ success: false, code: "LOCATION_ACCESS_FORBIDDEN" }`.
@@ -36,7 +41,10 @@ Use the backend base URL with websocket transport and pass a current JWT as
   before every delivery.
 
 The client treats a location older than 30 seconds as stale. It reconnects and
-resubscribes after transport loss. Socket events never advance journey steps.
+resubscribes after transport loss. The Traveller reports tracking as active
+only after the backend acknowledges a sample; permission, service, connection
+and rejected-update states remain distinct. Socket events never advance
+journey steps.
 
 ## Navigation simulation
 

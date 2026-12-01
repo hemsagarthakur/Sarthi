@@ -19,6 +19,10 @@ function getPool() {
       queueLimit: 0,
       connectTimeout: config.connectTimeout,
       charset: 'utf8mb4',
+      // All schema timestamps are written with UTC_TIMESTAMP. Without an
+      // explicit driver timezone mysql2 interprets DATETIME values as the
+      // Node host's local time and shifts them again during ISO serialization.
+      timezone: 'Z',
     });
   } catch {
     throw new Error('Database pool initialization failed.');

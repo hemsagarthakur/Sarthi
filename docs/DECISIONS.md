@@ -1190,3 +1190,31 @@ meaning, consent and simulation honesty.
 Effect on users: New or changed places appear without signing in again, and
 Caretakers see confirmed journey progress automatically with clear completed,
 remaining, actual-GPS and simulated states.
+
+### D77 — Isolate realtime clients and reconcile confirmed route boundaries
+Date: 01/12/2026
+Decision: Give journey, location and alert Socket.IO services independent
+clients even though they share the root namespace; reconnect and resubscribe
+each client independently, and use a ten-second REST refresh only while journey
+realtime is unavailable. Treat a stored step coordinate as that card's route
+boundary, map successive boundaries monotonically along route geometry, and
+keep the mounted map/controller while refreshed data is loading. Preserve a
+just-ended journey by reloading its authorized ID from the terminal realtime
+event. Wait for the authenticated location socket handshake before subscribing
+to native GPS, and serialize repeated tracking-start notifications so the
+first stationary sample cannot be discarded. Configure the MySQL driver to
+interpret API timestamps as UTC and convert those instants to device-local time
+only at the display boundary.
+Options considered: sharing one cached Socket.IO manager, relying on Check
+Again, using globally nearest geometry points, moving progress from GPS fixes,
+recentring after every refresh, or keeping terminal journeys on the normal
+current-journey endpoint.
+Reason: `socket_io_client` reused the same root manager, so disposing one of the
+three services disconnected the others. C08 also rendered `currentStep - 1`
+and globally nearest points, leaving early cards one boundary behind and
+allowing loops to jump backwards. Replacing the FutureBuilder child remounted
+the map, while mysql2's host-local DATETIME interpretation shifted timestamps.
+Effect on users: Every accepted card advances confirmed progress, route shading
+and Simulation position automatically. Live GPS remains separate and reports
+delivery or permission failures honestly; missed realtime messages reconcile
+without making Check Again a normal requirement.

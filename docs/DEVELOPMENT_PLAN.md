@@ -723,3 +723,25 @@ separates confirmed progress from actual GPS and simulation positions and
 splits completed/remaining route geometry. Migration 025 adds a persisted
 map-selected origin so Home can use the same named, current-GPS or direct-map
 starting choices as other destinations without changing its destination.
+
+The 01/12/2026 navigation stabilization checkpoint corrected the remaining
+integration faults without beginning Phase 11. Journey, location and alert
+Socket.IO clients are isolated so one screen/service cannot disconnect another;
+C08 resubscribes after reconnect and falls back to a bounded ten-second REST
+refresh only while realtime is unavailable. Confirmed card boundaries now map
+monotonically from the first card through arrival, while the mounted map keeps
+its viewport and continues to distinguish confirmed progress, actual GPS and
+Simulation. Exact authorized terminal-journey retrieval preserves the arrival
+update, acknowledged GPS writes expose rejection instead of claiming tracking,
+and tracking waits for its authenticated socket handshake before accepting the
+first native sample. MySQL DATETIME values are interpreted as UTC before
+device-local display.
+Focused Flutter and backend suites and one development debug APK build passed.
+Full analysis reported no errors or warnings and 162 info diagnostics, primarily
+the SDK Material deprecations. A complete nine-card journey was then observed
+across the two emulators without Check Again: C08 advanced on every accepted
+card and retained all completed instructions after arrival. The pre-fix Real
+GPS run had foreground fine/coarse permission and location services enabled but
+dropped its initial sample before the socket handshake; the startup path is now
+serialized, while final physical/background GPS movement remains part of device
+testing.

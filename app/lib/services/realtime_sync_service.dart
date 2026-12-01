@@ -7,7 +7,9 @@ import 'api_client.dart';
 
 abstract interface class RealtimeSyncService {
   Stream<String> get destinationChanges;
-  Stream<String> get journeyChanges;
+  Stream<JourneyRealtimeUpdate> get journeyChanges;
+  Stream<bool> get connectionChanges;
+  bool get connected;
 
   Future<void> watchDestinations(String travellerId);
   Future<void> stopWatchingDestinations(String travellerId);
@@ -16,13 +18,24 @@ abstract interface class RealtimeSyncService {
   Future<void> reset();
 }
 
+class JourneyRealtimeUpdate {
+  const JourneyRealtimeUpdate({required this.travellerId, this.journeyId});
+
+  final String travellerId;
+  final String? journeyId;
+}
+
 class LocalRealtimeSyncService implements RealtimeSyncService {
   const LocalRealtimeSyncService();
 
   @override
   Stream<String> get destinationChanges => const Stream.empty();
   @override
-  Stream<String> get journeyChanges => const Stream.empty();
+  Stream<JourneyRealtimeUpdate> get journeyChanges => const Stream.empty();
+  @override
+  Stream<bool> get connectionChanges => const Stream.empty();
+  @override
+  bool get connected => true;
   @override
   Future<void> watchDestinations(String travellerId) async {}
   @override
@@ -41,19 +54,35 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
   final ApiClient _client;
   final AppConfig _config;
   final _destinationChanges = StreamController<String>.broadcast();
-  final _journeyChanges = StreamController<String>.broadcast();
+  final _journeyChanges = StreamController<JourneyRealtimeUpdate>.broadcast();
+  final _connectionChanges = StreamController<bool>.broadcast();
   final _destinationTravellers = <String>{};
   final _journeyTravellers = <String>{};
   io.Socket? _socket;
+  Timer? _reconnectTimer;
+  bool _connected = false;
 
   @override
   Stream<String> get destinationChanges => _destinationChanges.stream;
   @override
-  Stream<String> get journeyChanges => _journeyChanges.stream;
+  Stream<JourneyRealtimeUpdate> get journeyChanges => _journeyChanges.stream;
+  @override
+  Stream<bool> get connectionChanges => _connectionChanges.stream;
+  @override
+  bool get connected => _connected;
+
+  void _setConnected(bool value) {
+    if (_connected == value) return;
+    _connected = value;
+    _connectionChanges.add(value);
+  }
 
   Future<io.Socket> _connectedSocket() async {
     final existing = _socket;
-    if (existing != null) return existing;
+    if (existing != null) {
+      if (!existing.connected) existing.connect();
+      return existing;
+    }
     final token = await _client.session?.accessTokenForRequest();
     if (token == null) throw StateError('No authenticated session');
     final socket = io.io(
@@ -61,6 +90,7 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
       io.OptionBuilder()
           .setTransports(['websocket'])
           .setAuth({'token': token})
+          .enableForceNew()
           .disableAutoConnect()
           .enableReconnection()
           .setReconnectionAttempts(20)
@@ -68,11 +98,26 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
           .build(),
     );
     socket.onConnect((_) {
+      _reconnectTimer?.cancel();
+      _reconnectTimer = null;
+      _setConnected(true);
       for (final travellerId in _destinationTravellers) {
-        _subscribe(socket, 'destinations', travellerId, _destinationChanges);
+        _subscribe(
+          socket,
+          'destinations',
+          travellerId,
+          _destinationChanges,
+          (id) => id,
+        );
       }
       for (final travellerId in _journeyTravellers) {
-        _subscribe(socket, 'journey', travellerId, _journeyChanges);
+        _subscribe(
+          socket,
+          'journey',
+          travellerId,
+          _journeyChanges,
+          (id) => JourneyRealtimeUpdate(travellerId: id),
+        );
       }
     });
     socket.on('destinations:changed', (value) {
@@ -81,7 +126,16 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
     });
     socket.on('journey:changed', (value) {
       final travellerId = _travellerId(value);
-      if (travellerId != null) _journeyChanges.add(travellerId);
+      if (travellerId != null) {
+        _journeyChanges.add(
+          JourneyRealtimeUpdate(
+            travellerId: travellerId,
+            journeyId: value is Map && value['journeyId'] is String
+                ? value['journeyId'] as String
+                : null,
+          ),
+        );
+      }
     });
     socket.on('destinations:revoked', (value) {
       final travellerId = _travellerId(value);
@@ -92,6 +146,16 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
       if (travellerId != null) _journeyTravellers.remove(travellerId);
     });
     socket.on('session:expired', (_) => unawaited(_refreshSocket(socket)));
+    socket.onDisconnect((_) => _setConnected(false));
+    socket.onConnectError((_) => _setConnected(false));
+    socket.onReconnectFailed((_) {
+      _setConnected(false);
+      if (identical(_socket, socket)) {
+        socket.dispose();
+        _socket = null;
+        _scheduleReconnect();
+      }
+    });
     _socket = socket..connect();
     return socket;
   }
@@ -101,11 +165,27 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
       ? value['travellerId'] as String
       : null;
 
-  void _subscribe(
+  void _scheduleReconnect() {
+    if (_reconnectTimer != null ||
+        (_destinationTravellers.isEmpty && _journeyTravellers.isEmpty)) {
+      return;
+    }
+    _reconnectTimer = Timer(const Duration(seconds: 5), () async {
+      _reconnectTimer = null;
+      try {
+        await _connectedSocket();
+      } catch (_) {
+        _scheduleReconnect();
+      }
+    });
+  }
+
+  void _subscribe<T>(
     io.Socket socket,
     String channel,
     String travellerId,
-    StreamController<String> refreshes,
+    StreamController<T> refreshes,
+    T Function(String travellerId) refreshValue,
   ) {
     socket.emitWithAck(
       '$channel:subscribe',
@@ -114,7 +194,7 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
         if (value is Map && value['success'] == true) {
           // REST remains authoritative. Refresh after every initial or
           // reconnected subscription so missed changes are reconciled.
-          refreshes.add(travellerId);
+          refreshes.add(refreshValue(travellerId));
         }
       },
     );
@@ -124,6 +204,7 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
     if (!identical(_socket, expired)) return;
     expired.dispose();
     _socket = null;
+    _setConnected(false);
     try {
       await _connectedSocket();
     } catch (_) {}
@@ -131,11 +212,17 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
 
   @override
   Future<void> watchDestinations(String travellerId) async {
-    if (!_destinationTravellers.add(travellerId)) return;
+    _destinationTravellers.add(travellerId);
     try {
       final socket = await _connectedSocket();
       if (socket.connected) {
-        _subscribe(socket, 'destinations', travellerId, _destinationChanges);
+        _subscribe(
+          socket,
+          'destinations',
+          travellerId,
+          _destinationChanges,
+          (id) => id,
+        );
       }
     } catch (_) {}
   }
@@ -147,11 +234,17 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
 
   @override
   Future<void> watchJourney(String travellerId) async {
-    if (!_journeyTravellers.add(travellerId)) return;
+    _journeyTravellers.add(travellerId);
     try {
       final socket = await _connectedSocket();
       if (socket.connected) {
-        _subscribe(socket, 'journey', travellerId, _journeyChanges);
+        _subscribe(
+          socket,
+          'journey',
+          travellerId,
+          _journeyChanges,
+          (id) => JourneyRealtimeUpdate(travellerId: id),
+        );
       }
     } catch (_) {}
   }
@@ -163,15 +256,19 @@ class ApiRealtimeSyncService implements RealtimeSyncService {
 
   @override
   Future<void> reset() async {
+    _reconnectTimer?.cancel();
+    _reconnectTimer = null;
     _destinationTravellers.clear();
     _journeyTravellers.clear();
     _socket?.dispose();
     _socket = null;
+    _setConnected(false);
   }
 
   void dispose() {
     reset();
     _destinationChanges.close();
     _journeyChanges.close();
+    _connectionChanges.close();
   }
 }

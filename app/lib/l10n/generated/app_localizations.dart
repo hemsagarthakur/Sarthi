@@ -3542,6 +3542,42 @@ abstract class AppLocalizations {
   /// **'Live location sharing is off'**
   String get trackingOff;
 
+  /// No description provided for @travellerGpsConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting live GPS sharing. No location has been delivered yet.'**
+  String get travellerGpsConnecting;
+
+  /// No description provided for @travellerGpsSharingActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS location sharing is active.'**
+  String get travellerGpsSharingActive;
+
+  /// No description provided for @travellerGpsPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS cannot start because location permission was denied. Allow location access in your phone settings.'**
+  String get travellerGpsPermissionDenied;
+
+  /// No description provided for @travellerGpsServiceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS cannot start because your phone\'s location service is unavailable.'**
+  String get travellerGpsServiceUnavailable;
+
+  /// No description provided for @travellerGpsConnectionLost.
+  ///
+  /// In en, this message translates to:
+  /// **'Live GPS is not reaching your caretakers because its connection was lost. Reconnecting now.'**
+  String get travellerGpsConnectionLost;
+
+  /// No description provided for @travellerGpsUpdateRejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The latest GPS location was not accepted by the server. Live location is not being delivered.'**
+  String get travellerGpsUpdateRejected;
+
   /// No description provided for @noLiveLocation.
   ///
   /// In en, this message translates to:

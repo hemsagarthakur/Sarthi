@@ -8,7 +8,7 @@ async function start(request, response) {
   return sendSuccess(response, result.duplicate ? 200 : 201, 'Journey started', result);
 }
 async function current(request, response) {
-  const journey = await service.current(request.auth, request.validatedQuery.travellerId);
+  const journey = await service.current(request.auth, request.validatedQuery);
   return sendSuccess(response, 200, 'Current journey retrieved', { journey });
 }
 async function event(request, response) {

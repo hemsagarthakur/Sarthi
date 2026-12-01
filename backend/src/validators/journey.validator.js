@@ -85,10 +85,13 @@ const validateJourneyId = middleware(
 );
 
 const validateScope = middleware((request) => {
-  if (Object.keys(request.query).some((key) => !['travellerId'].includes(key))) {
+  if (Object.keys(request.query).some((key) => !['travellerId', 'journeyId'].includes(key))) {
     throw invalid('Query contains unsupported fields');
   }
-  return { travellerId: id(request.query.travellerId, 'Traveller ID', true) };
+  return {
+    travellerId: id(request.query.travellerId, 'Traveller ID', true),
+    journeyId: id(request.query.journeyId, 'Journey ID', true),
+  };
 }, 'validatedQuery');
 
 const validateHistory = middleware((request) => {

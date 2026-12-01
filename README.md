@@ -1042,6 +1042,22 @@ shows separate confirmed-progress, Live GPS and Simulation markers. Home now
 supports a saved named origin, Traveller-current GPS origin or map-selected
 origin while retaining its configured coordinates as the destination.
 
+### Navigation progress and realtime stabilization (01/12/2026)
+
+Journey, live-location and alert Socket.IO connections now use isolated
+clients, reconnect and resubscribe independently, and reconcile C08 through a
+lightweight REST refresh only while journey realtime is unavailable. Confirmed
+progress uses each navigation card's monotonic route boundary from the first
+card through arrival; completed and remaining geometry, marker position and the
+instruction list update together without remounting or recentering the map.
+Actual GPS remains distinct from confirmed progress and Simulation, and
+Traveller status now reports permission, connection and backend rejection
+states instead of claiming delivery before acknowledgement. Native tracking
+also waits for the authenticated socket handshake and coalesces repeated start
+notifications so its first stationary GPS sample is not discarded. Authorized
+terminal-journey lookup preserves the arrival update, and backend timestamps
+are consistently interpreted as UTC before display in the device timezone.
+
 ## Local backend-connected Android development
 
 Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,
