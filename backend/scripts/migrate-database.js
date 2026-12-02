@@ -38,6 +38,7 @@ const EXPECTED_MIGRATIONS = [
   ['023', '023_add_journey_navigation_mode.sql', 'journeys', 'alter'],
   ['024', '024_create_journey_simulation_locations.sql', 'journey_simulation_locations', 'create'],
   ['025', '025_add_map_route_origins.sql', 'places', 'alter'],
+  ['026', '026_create_password_reset_requests.sql', 'password_reset_requests', 'create'],
 ];
 const DEFERRED_TABLES = new Set([
   'verification_tokens',

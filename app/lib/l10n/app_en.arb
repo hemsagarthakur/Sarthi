@@ -524,7 +524,7 @@
   "@resetTitle": {
     "description": "Title of T06."
   },
-  "resetIntro": "Enter the email or mobile number for your account.",
+  "resetIntro": "Enter the registered email for your account.",
   "@resetIntro": {
     "description": "Supporting text on T06."
   },
@@ -544,7 +544,7 @@
   "@codeTitleEmail": {
     "description": "Title of T07 for an email address."
   },
-  "codeIntro": "Enter the code from your message.",
+  "codeIntro": "If this email is registered and the message was accepted, enter the 6-digit code from the email.",
   "@codeIntro": {
     "description": "Supporting text on T07."
   },
@@ -556,6 +556,7 @@
   "@codeMissing": {
     "description": "Validation message."
   },
+  "codeFormatInvalid": "Enter all 6 digits from the email.",
   "codeInvalid": "That code did not match. Please check it and try again.",
   "@codeInvalid": {
     "description": "Shown when a reset code is wrong or expired."
@@ -567,6 +568,15 @@
   "codeResent": "A new code was requested.",
   "@codeResent": {
     "description": "Shown only after the service accepts a new request."
+  },
+  "codeExpired": "That code has expired. Send a new code and try again.",
+  "codeAttemptsExceeded": "There were too many incorrect tries. Send a new code to continue.",
+  "resetRateLimited": "Please wait before asking for another code.",
+  "resetAuthorizationExpired": "This reset has expired or was already used. Start again to get a new code.",
+  "resendCodeCountdown": "Send a new code in {count}s",
+  "@resendCodeCountdown": {
+    "description": "Disabled resend button during the cooldown.",
+    "placeholders": {"count": {"type": "String"}}
   },
   "newPasswordTitle": "Create a new password",
   "@newPasswordTitle": {

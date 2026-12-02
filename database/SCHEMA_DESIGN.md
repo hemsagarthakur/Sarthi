@@ -62,7 +62,7 @@ These are documented but excluded from the Phase 2.2 essential migration:
 
 | Table | Earliest phase | Reason for deferral |
 |---|---|---|
-| `verification_tokens` | Future production registration/recovery | Email/mobile verification and password recovery remain deferred until a real delivery channel is selected. |
+| `verification_tokens` | Future production registration verification | Registration email/mobile verification remains deferred. Password recovery is implemented separately in Phase 11.1. |
 | `journey_locations` | Phase 8 | GPS, Android permissions and real-time delivery are later-phase features; the table must remain ephemeral when introduced. |
 
 No general audit log, push-token table, SMS-delivery table, map-tile cache or
@@ -157,9 +157,20 @@ Migration 015 adds `auth_refresh_sessions` for hashed opaque refresh tokens,
 current/all-session logout. Access JWTs reference a session row, and protected
 requests revalidate that row so revoked sessions cannot continue using an
 otherwise unexpired access token. No verification-token table or fake OTP was
-created. Migration 016 removes the database-session-clock default for session
+created in Phase 4. Migration 016 removes the database-session-clock default for session
 creation; the service inserts `created_at` with `UTC_TIMESTAMP(6)` so creation,
 expiry, rotation and revocation constraints use one time basis.
+
+## Phase 11.1 password recovery evolution
+
+Migration 026 adds `password_reset_requests`. It records keyed email/IP
+fingerprints, a keyed OTP digest, five-minute expiry, attempt count, provider
+outcome, a hashed ten-minute reset authorization and terminal
+verified/consumed/invalidated timestamps. `user_id` is nullable so unknown
+emails consume the same limit path without creating accounts or exposing
+account existence. Resend invalidates older requests; successful completion
+consumes one request and revokes all authentication sessions. Registration
+verification remains deferred and does not reuse this table.
 
 ## Cardinality and ownership
 

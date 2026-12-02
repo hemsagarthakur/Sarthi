@@ -13,6 +13,8 @@ const errorHandler = require('./middleware/error.middleware');
 
 const app = express();
 
+if (require('./config/env').nodeEnv === 'production') app.set('trust proxy', 1);
+
 applySecurity(app);
 app.use(express.json({ limit: '100kb' }));
 app.use('/api/auth', authRoutes);

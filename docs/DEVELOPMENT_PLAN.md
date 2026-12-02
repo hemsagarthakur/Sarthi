@@ -58,12 +58,20 @@ reference, not evidence that a feature works.
 | 9 — Safety and emergency assistance | Add help contact, alerts and safe fallback flows. | Help actions, confirmation and failure states tested without misleading success messages. |
 | 10 — Accessibility and offline functionality | Polish English/Nepali, text scaling, semantics, audio and SQLite fallback. | Accessibility review and offline/reconnect scenarios pass on a real device. |
 | 11 — Integration and comprehensive testing | Run frontend, backend, database and end-to-end checks together. | Automated checks pass and observed defects are resolved or documented. |
+| 11.1 — Email OTP and password recovery | Add Brevo email OTP recovery for both roles, durable limits, single-use authorization and the complete Flutter flow. | Migration and focused tests pass; a controlled email resets a password, revokes sessions, and old/new sign-in is verified; Flutter analysis and a development APK pass. |
 | 12 — Deployment and APK generation | Deploy API and compatible MySQL hosting; produce Android APK. | Deployment health and signed/tested APK documented, with secrets kept out of Git. |
 | 13 — User evaluation and documentation | Evaluate with 5–10 real participants and complete academic report. | Real consented feedback and findings recorded; no invented participant data. |
 
 Plan phases in sequence, adjusting details through recorded decisions when
 evidence warrants it. Prototype sample routes and account details must not be
 treated as production data or credentials.
+
+Phase 11.1 was implemented on 02/12/2026. Migration 026, provider failure
+handling, OTP expiry/resend/attempt/rate limits, reset authorization, session
+revocation, localized Flutter integration, focused tests, analysis and a
+development APK are verified. Real Brevo delivery and complete old/new-password
+checks on newly registered Traveller and Caretaker accounts remain a manual
+gate and must not be marked completed until observed.
 
 Phase 1C.2 establishes only directories. New screen implementations belong in
 individual folders within the five `app/lib/screens/` groups. No actual asset,

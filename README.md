@@ -178,7 +178,8 @@ The detailed phase scope and verification gates are in
 | 8.2 | Environment verification and stabilization | Completed (29/11/2026) |
 | 9 | Safety and emergency assistance | Completed (29/11/2026) |
 | 10 | Accessibility and offline functionality | Completed (29/11/2026; device voice/reconnection review remains in final testing) |
-| 11 | Integration and comprehensive testing | Pending |
+| 11 | Integration and comprehensive testing | In progress |
+| 11.1 | Email OTP and password recovery | Implemented — automated verification and development APK passed; real-account email workflow pending manual verification |
 | 12 | Deployment and APK generation | Pending |
 | 13 | User evaluation and documentation | Pending |
 
@@ -1063,6 +1064,33 @@ and only a fully synchronized terminal cache may be replaced by the next trip;
 active or unsent journey data remains protected. If an already-affected device
 meets a different active server journey, synchronization restores that
 authoritative journey instead of leaving the unaccepted new route on screen.
+
+### Phase 11.1 email OTP password recovery (02/12/2026)
+
+Traveller and Caretaker recovery now uses a six-digit Brevo email OTP with a
+five-minute lifetime, a 60-second resend cooldown and five verification
+attempts. OTPs and request identity/IP values are stored only as keyed hashes;
+verification returns a ten-minute, single-use authorization whose hash is
+consumed when the existing bcrypt password policy succeeds. Completion revokes
+all account sessions. Generic request replies, durable account/IP limits and a
+configurable daily provider limit reduce enumeration, replay and abuse.
+
+Flutter connects T06, T07 and T09 to the real API, keeps the authorization only
+in memory, offers resend countdown/expiry/lockout/network states, requires
+password confirmation and supports English and Nepali. Migration 026 is
+applied and verified. Automated provider, backend and Flutter checks pass; the
+implementation and build gates are complete. Real-account email delivery,
+old/new-password sign-in and device review remain a manual verification gate;
+they are not claimed as passed.
+
+Hosted environments require `EMAIL_PROVIDER=brevo`, `BREVO_API_KEY`,
+`EMAIL_FROM`, `EMAIL_FROM_NAME`, and a dedicated random base64url
+`PASSWORD_RESET_HMAC_SECRET` (32 decoded bytes minimum). Optional controls are
+`EMAIL_REQUEST_TIMEOUT_MS`, `PASSWORD_RESET_ACCOUNT_HOURLY_LIMIT`,
+`PASSWORD_RESET_IP_HOURLY_LIMIT`, and `PASSWORD_RESET_DAILY_EMAIL_LIMIT`.
+Never reuse the JWT/link-code secrets or expose any secret in a client build.
+The service requires HTTPS deployment and trusts exactly one front-proxy hop in
+production. Registration email verification remains outside this phase.
 
 ## Local backend-connected Android development
 

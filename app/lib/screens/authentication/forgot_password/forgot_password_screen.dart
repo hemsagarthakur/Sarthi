@@ -46,7 +46,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   Future<void> _send() async {
     if (_submitting) return;
     setState(() {
-      _issue = CredentialValidator.checkIdentifier(_identifier.text);
+      _issue = CredentialValidator.checkEmail(_identifier.text);
       _unavailable = false;
     });
     if (_issue != null) return;
@@ -56,12 +56,20 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     final result = await context.read<AuthService>().requestPasswordReset(
       role: widget.role,
       identifier: identifier,
+      locale: Localizations.localeOf(context).languageCode == 'ne'
+          ? 'ne'
+          : 'en',
     );
     if (!mounted) return;
     if (result is ResetAccepted) {
       await context.push(
         AppRoutePaths.auth(widget.role, AuthStep.resetCode),
-        extra: PasswordResetProgress(identifier: identifier),
+        extra: PasswordResetProgress(
+          identifier: identifier,
+          resendAvailableAt: DateTime.now().add(
+            Duration(seconds: result.cooldownSeconds),
+          ),
+        ),
       );
       if (mounted) setState(() => _submitting = false);
     } else {
@@ -87,14 +95,11 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           const SizedBox(height: AppSpacing.section),
           LabelledTextField(
             key: const Key('reset-identifier'),
-            label: l10n.identifierLabel,
-            hint: l10n.identifierHint,
+            label: l10n.emailLabel,
+            hint: l10n.emailHint,
             controller: _identifier,
             keyboardType: TextInputType.emailAddress,
-            autofillHints: const [
-              AutofillHints.email,
-              AutofillHints.telephoneNumber,
-            ],
+            autofillHints: const [AutofillHints.email],
             textInputAction: TextInputAction.done,
             onSubmitted: (_) => _send(),
             errorText: credentialMessage(l10n, _issue),

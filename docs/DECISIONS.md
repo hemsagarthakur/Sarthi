@@ -1238,3 +1238,23 @@ no-active-journey state; Travellers can start the next synchronized trip without
 losing pending offline progress or overwriting an active journey. Devices
 already in conflict recover to the real server journey so it can be completed
 or ended normally.
+
+### D81 — Separate email OTP verification from reset authorization
+Date: 02/12/2026
+Decision: Send locale-specific password OTPs through Brevo over native HTTPS
+fetch, store OTP/email/IP only as dedicated-secret HMAC digests, and exchange a
+valid OTP for a hashed ten-minute single-use reset authorization. Keep request
+responses conditional even when an account is absent or Brevo rejects a send;
+only provider-accepted rows can verify. Apply durable account/IP/hour and
+global/day limits, a 60-second resend cooldown and five OTP attempts. Revoke
+all refresh sessions with the atomic password change.
+Options considered: carrying the OTP to the new-password screen, storing raw
+codes, revealing whether an email exists or whether a specific provider call
+failed, reusing JWT/link-code secrets, and accepting the Figma sample code.
+Reason: A separate authorization removes the OTP from the password submission,
+supports single-use/replay protection, and keeps recovery state enforceable
+across deployed instances without account enumeration or secret reuse.
+Effect on users: Traveller and Caretaker accounts receive accessible English or
+Nepali five-minute codes, clear cooldown/expiry/retry guidance and an honest
+success screen only after the password is changed; registration verification
+is unchanged.

@@ -1,7 +1,7 @@
 # Authentication API contract
 
-Status: **Phase 4 Completed and connected to Flutter authentication
-(28/11/2026)**
+Status: **Phase 4 authentication plus Phase 11.1 password recovery implemented
+and connected to Flutter (02/12/2026)**
 
 The isolated MySQL/Supertest acceptance gate passes 17/17 tests. The complete
 backend regression passes 73/73 tests, and an actual HTTP Flutter check passes
@@ -133,6 +133,62 @@ The limiter is process-local and suitable only for the approved single-instance
 development environment. Public/multi-instance deployment requires a trusted
 proxy configuration and a persistent shared limiter before launch.
 
+## Password recovery
+
+Password recovery is email-only and shared by Traveller and Caretaker roles.
+Every request response is conditional so it does not disclose whether an email
+is registered. OTPs, passwords, API keys and reset authorizations are never
+logged.
+
+### `POST /password-reset/request` and `POST /password-reset/resend`
+
+```json
+{ "role": "traveller", "email": "person@example.com", "locale": "en" }
+```
+
+`locale` is `en` or `ne`. Success is HTTP 202 with `cooldownSeconds: 60` and
+`expiresInSeconds: 300`. The message says only that a code will arrive if the
+account is eligible and Brevo accepted the email; it never confirms account
+existence or delivery. Resend invalidates every previous OTP for the address.
+
+Defaults are five requests per account/email and 20 per IP per rolling hour, a
+60-second per-email cooldown, and 100 pending/accepted sends per UTC day. HTTP
+429 includes `Retry-After`; these limits are configurable by environment.
+Counters are durable MySQL rows and work across deployment instances.
+Production trusts one front-proxy hop for the IP address.
+
+### `POST /password-reset/verify`
+
+```json
+{ "role": "traveller", "email": "person@example.com", "otp": "123456" }
+```
+
+The cryptographically generated code expires after five minutes. Only its
+HMAC-SHA-256 digest under `PASSWORD_RESET_HMAC_SECRET` is stored. Five
+incorrect attempts invalidate it. Success returns a random 256-bit
+`resetAuthorization` valid for ten minutes; only its SHA-256 digest is stored
+and the OTP is removed. Errors are `PASSWORD_RESET_CODE_INVALID`,
+`PASSWORD_RESET_CODE_EXPIRED` and `PASSWORD_RESET_ATTEMPTS_EXCEEDED`.
+
+### `POST /password-reset/complete`
+
+```json
+{
+  "resetAuthorization": "<43-character base64url value>",
+  "newPassword": "a new private passphrase"
+}
+```
+
+The existing password policy and bcrypt cost apply. Success atomically changes
+the password, consumes the authorization, invalidates other recovery requests
+and revokes every refresh session. Replay or expiry returns HTTP 401
+`PASSWORD_RESET_AUTHORIZATION_INVALID`.
+
+Brevo is called over `https://api.brevo.com/v3/smtp/email` using native fetch,
+an abort timeout, plain-text plus accessible HTML content and the restricted
+API-key header. Provider rejection/timeout marks the row failed and removes
+its OTP; the generic public response never claims delivery.
+
 ## `POST /refresh`
 
 Authentication: none; the refresh token is the credential.
@@ -189,7 +245,5 @@ HTTP 403 `ROLE_FORBIDDEN`; registration cannot change an existing role.
 
 ## Deferred workflows
 
-Password recovery, email/SMS delivery and contact verification are not
-implemented. The Figma sample OTP must never be accepted. The deferred
-`verification_tokens` table must be reviewed and migrated together with a real
-delivery channel before those endpoints or production registration are enabled.
+Registration email verification and SMS delivery remain outside Phase 11.1.
+The Figma sample OTP is never accepted.

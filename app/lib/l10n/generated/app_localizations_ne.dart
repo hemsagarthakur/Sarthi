@@ -409,7 +409,7 @@ class AppLocalizationsNe extends AppLocalizations {
   String get resetTitle => 'आफ्नो पासवर्ड रिसेट गर्नुहोस्';
 
   @override
-  String get resetIntro => 'आफ्नो खाताको इमेल वा मोबाइल नम्बर लेख्नुहोस्।';
+  String get resetIntro => 'आफ्नो खातामा दर्ता भएको इमेल लेख्नुहोस्।';
 
   @override
   String get sendCodeAction => 'रिसेट कोड पठाउनुहोस्';
@@ -425,13 +425,17 @@ class AppLocalizationsNe extends AppLocalizations {
   String get codeTitleEmail => 'आफ्नो इमेल हेर्नुहोस्';
 
   @override
-  String get codeIntro => 'सन्देशमा आएको कोड लेख्नुहोस्।';
+  String get codeIntro =>
+      'यो इमेल दर्ता भएको छ र सन्देश स्वीकार भयो भने, इमेलमा आएको ६-अङ्कको कोड लेख्नुहोस्।';
 
   @override
   String get codeLabel => 'कोड';
 
   @override
   String get codeMissing => 'कृपया कोड लेख्नुहोस्।';
+
+  @override
+  String get codeFormatInvalid => 'इमेलमा आएका सबै ६ अङ्क लेख्नुहोस्।';
 
   @override
   String get codeInvalid =>
@@ -442,6 +446,26 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get codeResent => 'नयाँ कोड माग गरियो।';
+
+  @override
+  String get codeExpired =>
+      'यो कोडको समय सकियो। नयाँ कोड पठाएर फेरि प्रयास गर्नुहोस्।';
+
+  @override
+  String get codeAttemptsExceeded =>
+      'धेरै पटक गलत कोड लेखियो। जारी राख्न नयाँ कोड पठाउनुहोस्।';
+
+  @override
+  String get resetRateLimited => 'अर्को कोड माग्नुअघि केही बेर पर्खनुहोस्।';
+
+  @override
+  String get resetAuthorizationExpired =>
+      'यो रिसेटको समय सकियो वा पहिले नै प्रयोग भयो। नयाँ कोड लिन फेरि सुरु गर्नुहोस्।';
+
+  @override
+  String resendCodeCountdown(String count) {
+    return '$count सेकेन्डपछि नयाँ कोड पठाउनुहोस्';
+  }
 
   @override
   String get newPasswordTitle => 'नयाँ पासवर्ड बनाउनुहोस्';

@@ -33,9 +33,8 @@ separates account activation (`activated_at`) from genuine contact verification
 (`verified_at`), migration 015 adds `auth_refresh_sessions`, and migration 016
 requires the service to supply a UTC session creation time. The local database
 now has 14 application tables and 16 migration-ledger records. Contact
-verification and password recovery tables remain deferred until a real
-email/SMS delivery workflow is approved. Automated authentication verification
-and Flutter integration are pending, so Phase 4 is not marked Completed.
+verification remains deferred. Phase 11.1 adds migration 026 and the
+`password_reset_requests` security ledger for real Brevo email recovery.
 
 Phase 5 profile and account-linking APIs reuse the approved Phase 2 tables and
 require no schema migration. They implement display-name/preferences updates,
@@ -122,9 +121,9 @@ and requests are verified by `npm run seed:verify` without displaying hashes.
 ## Versioned migrations
 
 The `migrations/` directory contains the 13 original forward-only table
-migrations, three approved Phase 4 authentication migrations, the Phase 6
-targeted-place-request migration, the Phase 8 latest-location migration and two
-Phase 9 alert-context/contact-access migrations.
+migrations, three Phase 4 authentication migrations, Phase 6 place requests,
+Phase 8 location, Phase 9 alert changes, navigation configuration through 025,
+and Phase 11.1 password-reset migration 026.
 
 Phase 7 required no new migration. Migrations 009–011 already implement the
 approved journey state, globally idempotent event ledger and append-only
@@ -151,7 +150,7 @@ untracked partial DDL. `migrate` uses an advisory lock and records version,
 filename, target table, file checksum, live `SHOW CREATE TABLE` checksum and
 execution time. A recorded version is skipped on every later run.
 
-`migrate:verify` requires all 20 recorded versions, checks migration-file and
+`migrate:verify` requires all 26 recorded versions, checks migration-file and
 current live-schema checksums and rechecks the runtime account's exact DML-only
 privileges. It permits existing rows; fixture consistency remains the separate
 responsibility of `npm run seed:verify`.

@@ -553,10 +553,26 @@ These tables are proposed interfaces for later requirements. They are excluded
 from the Phase 2.2 essential migration and must be reviewed again in their
 assigned phase.
 
-### `verification_tokens` (future, Phase 4)
+### `password_reset_requests` (implemented, Phase 11.1)
 
-**Purpose:** Supports identifier verification and password reset without
-storing raw one-time tokens.
+**Purpose:** Durable, enumeration-resistant email OTP recovery and abuse
+limits without storing raw OTPs, email addresses, IP addresses or reset tokens.
+
+| Column group | Rule |
+|---|---|
+| Identity | Nullable `user_id`, fixed `role`, keyed `identifier_hash` and keyed `ip_hash`. |
+| OTP | Keyed `otp_hash`, five-minute `otp_expires_at`, maximum-five `verification_attempts`. |
+| Reset grant | SHA-256 `reset_token_hash`, ten-minute expiry, `verified_at`, single-use `consumed_at`. |
+| Delivery | `email_status` (`not_applicable`, `pending`, `accepted`, `failed`) and non-secret provider ID. |
+| Lifecycle | `invalidated_at`, UTC creation/update timestamps; resend invalidates previous open rows. |
+
+Indexes support account/IP hourly counts, the daily provider limit and user
+lifecycle cleanup. The optional user foreign key cascades on account deletion.
+
+### `verification_tokens` (future registration verification)
+
+**Purpose:** Reserved for future registration/contact verification. Password
+reset uses the implemented dedicated table above.
 
 | Column | Type | Null/default | Key or rule |
 |---|---|---|---|

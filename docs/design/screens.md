@@ -28,10 +28,10 @@ Folder hint for `app/lib/screens/`: `auth/`, `home/`, `journey/`, `help/`, `plac
 | T03 | Try your password again | Warning picture, "That password did not match." | Try again · Ask caregiver for help | ☐ |
 | T04 | Create your account | Name, email or mobile, password; person picture | Use sample details · Back | ☐ |
 | T05 | Check your details | Anish, phone, password, caretaker: Mum | Create account · Edit details | ☐ |
-| T06 | Reset your password | "Send a code to your saved phone." | Send demo code · Back | ☐ |
-| T07 | Check your phone | Verification code 2468 | Use code 2468 · Resend code · Back | ☐ |
+| T06 | Reset your password | Registered email | Send secure email code · Back | ✅ |
+| T07 | Check your email | Six-digit email OTP | Verify · Resend after cooldown · Back | ✅ |
 | T08 | A new code is ready | "Use 2468 in this demonstration." | Enter code | ☐ |
-| T09 | Create a new password | "Choose a password you can remember." | Continue | ☐ |
+| T09 | Create a new password | New and confirm password | Continue | ✅ |
 | T10 | Share with Mum? | "Mum can see your journey steps. You can stop sharing later." | Yes, share · Not now | ☐ |
 
 ## D / N — Traveller home and new place (4)
