@@ -764,3 +764,12 @@ Destination invalidations reconcile through realtime, reconnect and bounded
 offline fallback. Concurrent stale 401 responses no longer revoke a newer
 token. Automated backend and Flutter coverage is required; physical GPS and
 the final interaction walkthrough remain a manual device gate.
+
+The 03/12/2026 emulator synchronization correction treats the configured API
+request as authoritative instead of blocking on Android's general connectivity
+signal. This preserves offline queuing for genuine request failures while
+allowing ADB-reversed `localhost:3000` to create and update the same journey the
+Caretaker reads. Backend-connected map tiles now travel through that API with
+strict slippy-coordinate validation, a fixed upstream, timeout and seven-day
+client/server caching. Both journey maps fit the full verified route and accepted
+position. No schema migration or route-data inference was introduced.

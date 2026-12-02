@@ -382,3 +382,13 @@ request fulfilment commits emit `destinations:changed` to currently authorized
 subscribers. The event contains only the Traveller ID and tells Flutter to
 reload the REST list. Clients resubscribe and perform the same refresh after
 reconnection so missed events do not leave stale dashboard state.
+
+## Map tile delivery for backend-connected clients
+
+`GET /api/map-tiles/:z/:x/:y` proxies only valid zoom 0–19 slippy-map
+coordinates to the fixed OpenStreetMap tile origin. The service sends an
+identifying Sarthi user agent, aborts slow requests, rejects non-image or
+oversized responses, and caches requested tiles for seven days. It never accepts an
+upstream URL from the client. Flutter development and hosted-backend modes use
+this endpoint so ADB-reversed emulators can load street context through the
+same reachable API.

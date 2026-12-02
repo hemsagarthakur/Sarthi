@@ -1297,3 +1297,23 @@ Effect on users: Markets and workplaces are distinguishable without duplicate
 top-level cards, Walking and Walking + Bus can coexist for one destination,
 route progress is visible to the Traveller, destination changes reconcile
 without another sign-in, and stale network responses no longer cause logout.
+
+### D84 — Treat API reachability as synchronization authority
+Date: 03/12/2026
+Decision: Use Android connectivity changes only as retry hints. Always attempt
+the journey API before declaring a backend-connected journey offline, including
+when the emulator reports no external interface while ADB reverse can reach
+localhost. In backend modes, fetch bounded map tiles through the configured
+Sarthi API with a fixed OpenStreetMap origin, identifying user agent, timeout
+and seven-day cache. Fit both journey maps to the
+full verified route plus the accepted position.
+Options considered: trusting `connectivity_plus`, requiring internet access on
+both emulators, hiding the offline message without changing persistence,
+continuing direct-only tiles, or showing only the current marker at zoom 16.
+Reason: Interface availability does not prove API availability. The false
+offline decision prevented journey creation, so the Caretaker correctly found
+no server journey. Direct tile traffic failed for the same emulator while the
+ADB-reversed backend remained reachable.
+Effect on users: A reachable local or hosted backend keeps Traveller progress,
+Caretaker monitoring and location sharing synchronized, and both maps show the
+route over street context instead of an isolated line on a grey background.

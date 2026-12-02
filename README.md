@@ -1110,6 +1110,20 @@ reconnect refresh and disconnected REST fallback update cards without another
 sign-in. Session rejection now ignores a late 401 for an access token that a
 concurrent request has already replaced.
 
+### Emulator journey synchronization and map delivery correction (03/12/2026)
+
+Backend reachability now determines journey synchronization. Android's general
+connectivity result is used only to trigger another attempt, so an emulator
+that reaches `localhost:3000` through ADB reverse is not incorrectly treated as
+offline. A successfully started journey is therefore persisted before the
+Caretaker receives its realtime invalidation and location subscription.
+
+Backend-connected maps request bounded OpenStreetMap tiles through the same
+Sarthi API, with a compliant identifying user agent and seven-day cache.
+Traveller and Caretaker maps fit the complete verified
+route instead of opening around only the current marker. Run `adb reverse
+tcp:3000 tcp:3000` separately for every connected emulator.
+
 ## Local backend-connected Android development
 
 Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,

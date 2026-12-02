@@ -15,6 +15,7 @@ import 'package:sarthi/providers/speech_controller.dart';
 import 'package:sarthi/routes/help_launcher.dart';
 import 'package:sarthi/screens/traveller/help/help_screen.dart';
 import 'package:sarthi/screens/traveller/journey_step/journey_step_screen.dart';
+import 'package:sarthi/services/api_failure.dart';
 import 'package:sarthi/services/caretaker_link_service.dart';
 import 'package:sarthi/services/journey_lifecycle_service.dart';
 import 'package:sarthi/services/offline_journey_service.dart';
@@ -54,21 +55,22 @@ class _UnusedRemote implements JourneyLifecycleService {
     required String eventType,
     int? stepIndex,
     required String idempotencyKey,
-  }) => throw UnimplementedError();
+  }) => throw const ApiFailure(ApiErrorKind.noConnection);
 
   @override
-  Future<RestoredJourney?> restoreCurrent() => throw UnimplementedError();
+  Future<RestoredJourney?> restoreCurrent() =>
+      throw const ApiFailure(ApiErrorKind.noConnection);
 
   @override
   Future<void> setSharing(String journeyId, bool enabled) =>
-      throw UnimplementedError();
+      throw const ApiFailure(ApiErrorKind.noConnection);
 
   @override
   Future<RestoredJourney> start({
     required JourneyPlan plan,
     required bool sharing,
     required String idempotencyKey,
-  }) => throw UnimplementedError();
+  }) => throw const ApiFailure(ApiErrorKind.noConnection);
 }
 
 ({

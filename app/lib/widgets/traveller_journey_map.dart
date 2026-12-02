@@ -11,6 +11,7 @@ import '../models/live_location.dart';
 import '../models/travel_route.dart';
 import '../services/live_location_service.dart';
 import '../theme/app_colors.dart';
+import 'sarthi_map_tile_layer.dart';
 
 /// The Traveller's own route map. Confirmed progress follows deliberate step
 /// taps; the separate GPS/simulation marker follows only accepted location
@@ -46,17 +47,25 @@ class _TravellerJourneyMapState extends State<TravellerJourneyMap> {
         return;
       }
       setState(() => _location = next);
-      _moveToCurrent();
+      _fitRoute();
     });
   }
 
-  void _moveToCurrent() {
+  void _fitRoute() {
     if (!_mapReady || _location == null) return;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || !_mapReady || _location == null) return;
-      _controller.move(
-        LatLng(_location!.latitude, _location!.longitude),
-        _controller.camera.zoom,
+      final points =
+          widget.plan.route.geometry
+              .map((point) => LatLng(point.latitude, point.longitude))
+              .toList(growable: true)
+            ..add(LatLng(_location!.latitude, _location!.longitude));
+      _controller.fitCamera(
+        CameraFit.coordinates(
+          coordinates: points,
+          padding: const EdgeInsets.all(28),
+          maxZoom: 17,
+        ),
       );
     });
   }
@@ -123,21 +132,20 @@ class _TravellerJourneyMapState extends State<TravellerJourneyMap> {
           options: MapOptions(
             initialCenter: initialCenter,
             initialZoom: 16,
+            initialCameraFit: route.length > 1
+                ? CameraFit.coordinates(
+                    coordinates: route,
+                    padding: const EdgeInsets.all(28),
+                    maxZoom: 17,
+                  )
+                : null,
             onMapReady: () {
               _mapReady = true;
-              _moveToCurrent();
+              _fitRoute();
             },
           ),
           children: [
-            TileLayer(
-              urlTemplate: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-              userAgentPackageName: 'com.sarthi.sarthi',
-              maxZoom: 19,
-              tileProvider: NetworkTileProvider(
-                cachingProvider: const DisabledMapCachingProvider(),
-                silenceExceptions: true,
-              ),
-            ),
+            const SarthiMapTileLayer(),
             if (completed.length > 1)
               PolylineLayer(
                 polylines: [
