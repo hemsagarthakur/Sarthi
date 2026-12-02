@@ -781,6 +781,46 @@ void main() {
       expect(api.ended, [SessionEndReason.revoked]);
     });
 
+    test(
+      'a stale second 401 cannot revoke a newer concurrent session',
+      () async {
+        final staleRetryStarted = Completer<void>();
+        final releaseStaleRetry = Completer<void>();
+        var refreshes = 0;
+        final api = connected((request) async {
+          if (request.path == '/api/auth/refresh') {
+            refreshes++;
+            return refreshes == 1
+                ? reply(200, tokenReply('access-2', 'refresh-2'))
+                : reply(200, tokenReply('access-3', 'refresh-3'));
+          }
+          final bearer = bearerOf(request);
+          if (bearer == 'Bearer access-1') {
+            return failure(401, 'ACCESS_TOKEN_INVALID');
+          }
+          if (bearer == 'Bearer access-2') {
+            if (!staleRetryStarted.isCompleted) staleRetryStarted.complete();
+            await releaseStaleRetry.future;
+            return failure(401, 'ACCESS_TOKEN_INVALID');
+          }
+          return reply(200, {'success': true});
+        });
+        await api.session.start(tokens('access-1', 'refresh-1'));
+        final stale = api.client.get('/api/profile');
+        await staleRetryStarted.future;
+        expect(
+          await api.session.accessTokenAfterRejection('access-2'),
+          'access-3',
+        );
+        releaseStaleRetry.complete();
+        await expectLater(stale, throwsA(isA<ApiFailure>()));
+
+        expect(api.session.hasSession, isTrue);
+        expect(api.ended, isEmpty);
+        await expectLater(api.client.get('/api/profile'), completes);
+      },
+    );
+
     test('a network failure while refreshing keeps the session', () async {
       final api = connected(
         (request) => request.path == '/api/auth/refresh'

@@ -1475,13 +1475,13 @@ abstract class AppLocalizations {
   /// C13 name field.
   ///
   /// In en, this message translates to:
-  /// **'Place name'**
+  /// **'Short place name'**
   String get placeNameLabel;
 
   /// Hint under the place name field.
   ///
   /// In en, this message translates to:
-  /// **'Needed for Other place'**
+  /// **'For example, Asan Market or Office A'**
   String get placeNameHint;
 
   /// Validation: Other place without a name.
@@ -1495,6 +1495,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use 40 characters or fewer.'**
   String get placeNameTooLong;
+
+  /// No description provided for @chooseSavedPlaceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place'**
+  String get chooseSavedPlaceTitle;
+
+  /// Instruction above places within one category.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose which {category} you want to visit.'**
+  String choosePlaceInCategory(String category);
+
+  /// Fallback for legacy places without a short name.
+  ///
+  /// In en, this message translates to:
+  /// **'{category} {number}'**
+  String numberedPlaceLabel(String category, String number);
 
   /// Validation: duplicate name.
   ///

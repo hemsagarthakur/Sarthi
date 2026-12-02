@@ -38,7 +38,7 @@ Folder hint for `app/lib/screens/`: `auth/`, `home/`, `journey/`, `help/`, `plac
 
 | ID | Screen | Content | Actions | Built |
 |---|---|---|---|---|
-| D01 | Where are you going? | Picture cards: Home, Work / Centre, Market, New place | Recent trips · Settings | ☐ |
+| D01 | Where are you going? | One card per category; repeated physical places use a short-name choice | Choose place · Recent trips · Settings | ☑ |
 | N01 | Choose a new place | "Your caregiver can help save a familiar place." Library | Ask Mum to add a place · Back | ☐ |
 | N02 | Ask Mum for a place | "Send a request to your caregiver." | Send request · Cancel | ☐ |
 | N03 | Request sent | "Mum will help you add a place." | Back home | ☐ |
@@ -47,9 +47,9 @@ Folder hint for `app/lib/screens/`: `auth/`, `home/`, `journey/`, `help/`, `plac
 
 | ID | Screen | Content | Actions | Built |
 |---|---|---|---|---|
-| J01 | Choose your route | Easiest · 35 min (1 bus, 5 min walk) · Fastest · 28 min (2 buses) · Less walking · 40 min (1 bus, 2 min walk) | Pick a route · Back | ☐ |
-| J02 | Your trip to the Centre | 1 Walk to Kalanki bus stop · 2 Take the blue microbus · 3 Get off at Ratnapark · 4 Walk to the Centre | Start trip · Change route | ☐ |
-| J03 | Walk to the bus stop | STEP 1 OF 4 · "Look for Kalanki bus stop." Walking picture | I am at the stop · Pause trip | ☐ |
+| J01 | Choose your route | Verified Walking and Walking + Bus alternatives for the chosen short-named place | Pick a route · Back | ☑ |
+| J02 | Your trip to the Centre | Ordered route instructions; sharing notice is informative only | Start trip · Change route | ☑ |
+| J03 | Walk to the bus stop | One instruction plus verified route map and separate accepted GPS/simulation marker | I am at the stop · Pause trip | ☑ |
 | J04 | Take the blue microbus | STEP 2 OF 4 · Ask: "Does this go to Ratnapark?" Bus picture | I am on the bus · Bus is late | ☐ |
 | J05 | Get off at Ratnapark | STEP 3 OF 4 · "Wait until the bus stops." | I got off safely · I missed my stop | ☐ |
 | J06 | Walk to the Centre | STEP 4 OF 4 · "Look for the Centre entrance." | I am at the Centre · I cannot find it | ☐ |

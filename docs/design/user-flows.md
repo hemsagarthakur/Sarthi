@@ -26,7 +26,9 @@ flowchart TD
 
 ```mermaid
 flowchart TD
-    D01[D01 Where are you going?] -->|Work / Centre| J01[J01 Choose your route]
+    D01[D01 Where are you going?] -->|One saved Work / Centre| J01[J01 Choose your route]
+    D01 -->|Several saved Work / Centre places| GROUP[Choose a short-named place]
+    GROUP --> J01
     J01 -->|Easiest| J02[J02 Your trip to the Centre]
     J01 -->|Fastest| R01[R01 Faster route]
     J01 -->|Less walking| R05[R05 Less walking]

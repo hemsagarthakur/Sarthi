@@ -219,6 +219,43 @@ async function createDestination(auth, input) {
   const generated = input.routeType ? await previewRoute(auth, input) : null;
   return withTransaction(async (connection) => {
     await requireMutationAccess(auth, travellerId, connection);
+    const existing = await repository.lockDestinationByNameKind(
+      travellerId,
+      input.name,
+      input.placeKind,
+      connection,
+    );
+    if (existing) {
+      const samePoint = input.latitude !== undefined &&
+        existing.latitude !== null && existing.longitude !== null &&
+        Math.abs(Number(existing.latitude) - input.latitude) < 0.00001 &&
+        Math.abs(Number(existing.longitude) - input.longitude) < 0.00001;
+      if (!generated || !samePoint) {
+        throw new AppError(
+          409,
+          'A destination with this short name already exists',
+          'DESTINATION_NAME_TAKEN',
+        );
+      }
+      const storedInput = await prepareStoredOrigin(
+        travellerId, auth.userId, input, connection,
+      );
+      await repository.updateDestination(
+        existing.id, auth.userId, storedInput, connection,
+      );
+      await repository.replaceGeneratedRoute(
+        travellerId,
+        existing.id,
+        auth.userId,
+        storedInput,
+        generated,
+        connection,
+        true,
+      );
+      return destinationResponse(
+        await repository.findDestination(existing.id, connection),
+      );
+    }
     const storedInput = await prepareStoredOrigin(
       travellerId, auth.userId, input, connection,
     );

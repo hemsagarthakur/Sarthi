@@ -120,14 +120,18 @@ class ApiAuthService implements AuthService, BackendSessionService {
       final reply = await _api.me();
       final account = _accountFrom(reply);
       if (account.id != stored.userId || account.role != stored.role) {
-        await _session.sessionRejected();
+        await _session.sessionRejected(
+          _session.tokens?.accessToken ?? stored.accessToken,
+        );
         return const NoStoredSession();
       }
       await _store.saveAccount(account);
       return SessionRestored(account);
     } on ApiFailure catch (failure) {
       if (failure.kind == ApiErrorKind.unauthorized) {
-        await _session.sessionRejected();
+        await _session.sessionRejected(
+          _session.tokens?.accessToken ?? stored.accessToken,
+        );
         return const NoStoredSession();
       }
       final cached = await _store.readAccount();

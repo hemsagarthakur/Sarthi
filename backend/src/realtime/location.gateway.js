@@ -237,7 +237,7 @@ function attachRealtime(httpServer, corsOrigins = []) {
         const location = await locationService.submit(
           socket.data.auth, input.journeyId, input,
         );
-        acknowledge({ success: true });
+        acknowledge({ success: true, location });
         await distribute(io, location);
       } catch { acknowledge({ success: false, code: 'LOCATION_UPDATE_REJECTED' }); }
     });
@@ -248,7 +248,7 @@ function attachRealtime(httpServer, corsOrigins = []) {
         const location = await locationService.submitSimulation(
           socket.data.auth, value.journeyId, value.stepIndex,
         );
-        acknowledge({ success: true });
+        acknowledge({ success: true, location });
         await distribute(io, location);
       } catch { acknowledge({ success: false, code: 'SIMULATION_UPDATE_REJECTED' }); }
     });

@@ -782,16 +782,29 @@ class AppLocalizationsNe extends AppLocalizations {
   String get placeKindOther => 'अर्को ठाउँ';
 
   @override
-  String get placeNameLabel => 'ठाउँको नाम';
+  String get placeNameLabel => 'ठाउँको छोटो नाम';
 
   @override
-  String get placeNameHint => 'अर्को ठाउँका लागि चाहिन्छ';
+  String get placeNameHint => 'उदाहरण: असन बजार वा कार्यालय A';
 
   @override
   String get placeNameMissing => 'यो ठाउँलाई नाम दिनुहोस्।';
 
   @override
   String get placeNameTooLong => '४० अक्षर वा कम प्रयोग गर्नुहोस्।';
+
+  @override
+  String get chooseSavedPlaceTitle => 'ठाउँ छान्नुहोस्';
+
+  @override
+  String choosePlaceInCategory(String category) {
+    return 'कुन $category मा जाने हो छान्नुहोस्।';
+  }
+
+  @override
+  String numberedPlaceLabel(String category, String number) {
+    return '$category $number';
+  }
 
   @override
   String placeNameTaken(String place) {

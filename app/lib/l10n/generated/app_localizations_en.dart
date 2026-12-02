@@ -781,16 +781,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get placeKindOther => 'Other place';
 
   @override
-  String get placeNameLabel => 'Place name';
+  String get placeNameLabel => 'Short place name';
 
   @override
-  String get placeNameHint => 'Needed for Other place';
+  String get placeNameHint => 'For example, Asan Market or Office A';
 
   @override
   String get placeNameMissing => 'Give this place a name.';
 
   @override
   String get placeNameTooLong => 'Use 40 characters or fewer.';
+
+  @override
+  String get chooseSavedPlaceTitle => 'Choose a place';
+
+  @override
+  String choosePlaceInCategory(String category) {
+    return 'Choose which $category you want to visit.';
+  }
+
+  @override
+  String numberedPlaceLabel(String category, String number) {
+    return '$category $number';
+  }
 
   @override
   String placeNameTaken(String place) {

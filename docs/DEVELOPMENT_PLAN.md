@@ -753,3 +753,14 @@ GPS run had foreground fine/coarse permission and location services enabled but
 dropped its initial sample before the socket handshake; the startup path is now
 serialized, while final physical/background GPS movement remains part of device
 testing.
+
+The 02/12/2026 saved-place/navigation correction requires a short name for new
+destinations and groups repeated Home, Work/Centre and Market categories on
+D01. Same-name, same-kind and same-coordinate Walking and Walking + Bus
+submissions now share one destination while different coordinates require a
+distinct name. J02 no longer exposes sharing controls; J03–J06 use verified
+route geometry with the Traveller's server-accepted GPS/simulation marker.
+Destination invalidations reconcile through realtime, reconnect and bounded
+offline fallback. Concurrent stale 401 responses no longer revoke a newer
+token. Automated backend and Flutter coverage is required; physical GPS and
+the final interaction walkthrough remain a manual device gate.

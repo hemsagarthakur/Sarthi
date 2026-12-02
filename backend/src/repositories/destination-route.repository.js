@@ -114,6 +114,26 @@ async function lockDestination(destinationId, connection) {
   return rows[0] ?? null;
 }
 
+async function lockDestinationByNameKind(
+  travellerId,
+  name,
+  placeKind,
+  connection,
+) {
+  const rows = await query(
+    `SELECT id, traveller_id, name, place_kind, latitude, longitude, active
+       FROM places
+      WHERE traveller_id = ? AND active = TRUE AND navigation_origin = FALSE
+        AND place_kind = ? AND LOWER(TRIM(name)) = LOWER(TRIM(?))
+      ORDER BY id
+      LIMIT 1
+      FOR UPDATE`,
+    [travellerId, placeKind ?? 'custom', name],
+    connection,
+  );
+  return rows[0] ?? null;
+}
+
 async function updateDestination(destinationId, actorId, input, connection) {
   const hasName = input.name !== undefined;
   const hasAddress = input.address !== undefined;
@@ -319,12 +339,27 @@ async function createResolvedRoute(
   return result.insertId;
 }
 
-async function replaceGeneratedRoute(travellerId, destinationId, actorId, input, generated, connection) {
+async function replaceGeneratedRoute(
+  travellerId,
+  destinationId,
+  actorId,
+  input,
+  generated,
+  connection,
+  preserveOtherRouteTypes = false,
+) {
   await query(
     `UPDATE routes SET active = FALSE, verification_status = 'retired', updated_at = UTC_TIMESTAMP(6)
-      WHERE traveller_id = ? AND destination_place_id = ? AND route_type IN ('walking', 'walking_bus')
+      WHERE traveller_id = ? AND destination_place_id = ?
+        AND (? = FALSE OR route_type = ?)
         AND active = TRUE AND verification_status = 'verified'`,
-    [travellerId, destinationId], connection,
+    [
+      travellerId,
+      destinationId,
+      preserveOtherRouteTypes,
+      input.routeType,
+    ],
+    connection,
   );
   const versions = await query(
     `SELECT COALESCE(MAX(version), 0) AS version FROM routes
@@ -614,6 +649,7 @@ module.exports = {
   lockActiveLinkById,
   lockActiveLinkForTravellerById,
   lockDestination,
+  lockDestinationByNameKind,
   lockPlaceRequestForCaretaker,
   lockPlaceRequestForTraveller,
   removeDestination,

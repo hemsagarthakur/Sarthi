@@ -1043,11 +1043,11 @@
   "@placeKindOther": {
     "description": "Picture choice for a place that is not home, centre or market."
   },
-  "placeNameLabel": "Place name",
+  "placeNameLabel": "Short place name",
   "@placeNameLabel": {
     "description": "C13 name field."
   },
-  "placeNameHint": "Needed for Other place",
+  "placeNameHint": "For example, Asan Market or Office A",
   "@placeNameHint": {
     "description": "Hint under the place name field."
   },
@@ -1056,6 +1056,20 @@
     "description": "Validation: Other place without a name."
   },
   "placeNameTooLong": "Use 40 characters or fewer.",
+  "chooseSavedPlaceTitle": "Choose a place",
+  "choosePlaceInCategory": "Choose which {category} you want to visit.",
+  "@choosePlaceInCategory": {
+    "description": "Instruction above places within one category.",
+    "placeholders": {"category": {"type": "String"}}
+  },
+  "numberedPlaceLabel": "{category} {number}",
+  "@numberedPlaceLabel": {
+    "description": "Fallback for legacy places without a short name.",
+    "placeholders": {
+      "category": {"type": "String"},
+      "number": {"type": "String"}
+    }
+  },
   "@placeNameTooLong": {
     "description": "Validation: name too long."
   },

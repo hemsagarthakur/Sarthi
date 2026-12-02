@@ -1275,3 +1275,25 @@ multi-hour Retry-After response.
 Effect on users: resend protection remains 60 seconds, old malformed timestamp
 rows cannot create an hours-long lockout, and genuine cooldowns are explained
 accurately without claiming that email delivery is unavailable.
+
+### D83 — Group destination categories and keep navigation state authoritative
+Date: 02/12/2026
+Decision: Require a short name for every newly saved destination, show one
+Traveller card per familiar category when several physical places share it,
+and place the short-name choice before route choice. Merge a second configured
+route into an existing same-name, same-kind, same-coordinate destination while
+preserving its other route type. Render verified geometry and the accepted
+GPS/simulation position on the Traveller step screen. Keep sharing non-editable
+from the pre-trip overview. End a session after a rejected
+request only if the rejected access token is still current.
+Options considered: showing duplicate category cards, combining different
+coordinates by category, replacing the first route when adding the second,
+retaining an illustration during navigation, and treating every late 401 as a
+current-session rejection.
+Reason: Category is not a unique physical destination, different coordinates
+must never be silently merged, and concurrent token refreshes can make an old
+401 stale. The server-accepted location is the only truthful marker source.
+Effect on users: Markets and workplaces are distinguishable without duplicate
+top-level cards, Walking and Walking + Bus can coexist for one destination,
+route progress is visible to the Traveller, destination changes reconcile
+without another sign-in, and stale network responses no longer cause logout.

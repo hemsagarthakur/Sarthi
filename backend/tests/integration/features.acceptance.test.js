@@ -381,6 +381,71 @@ test('configured map route persists and current-location start is resolved only 
   }
 });
 
+test('the same short-named destination keeps walking and walking-bus routes', async () => {
+  const generate = jest.spyOn(pedestrianRouting, 'generate').mockImplementation(async (input) => ({
+    geometry: [input.origin, input.destination],
+    distanceMetres: 300,
+    estimatedMinutes: 5,
+    steps: [
+      { sequence: 1, stepType: 'walk', instructionEn: 'Walk to the destination.',
+        instructionNe: 'गन्तव्यसम्म हिँड्नुहोस्।',
+        latitude: input.origin.latitude, longitude: input.origin.longitude },
+      { sequence: 2, stepType: 'arrive', instructionEn: 'You have arrived.',
+        instructionNe: 'तपाईं पुग्नुभयो।',
+        latitude: input.destination.latitude, longitude: input.destination.longitude },
+    ],
+  }));
+  try {
+    const origin = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id,
+      name: 'Route Pair Home',
+      placeKind: 'home',
+      latitude: 27.7005,
+      longitude: 85.303,
+    });
+    expect(origin.status).toBe(201);
+    const base = {
+      travellerId: state.traveller.user.id,
+      name: 'Asan Market',
+      placeKind: 'market',
+      latitude: 27.7045,
+      longitude: 85.3077,
+      originMode: 'saved_place',
+      originPlaceId: origin.body.destination.id,
+    };
+    const walking = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({ ...base, routeType: 'walking' });
+    expect(walking.status).toBe(201);
+    const walkingBus = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      ...base,
+      routeType: 'walking_bus',
+      boardingPoint: { latitude: 27.705, longitude: 85.308 },
+      exitPoint: { latitude: 27.706, longitude: 85.309 },
+    });
+    expect(walkingBus.status).toBe(201);
+    expect(walkingBus.body.destination.id).toBe(walking.body.destination.id);
+
+    const [routes] = await getPool().execute(
+      `SELECT route_type FROM routes
+        WHERE destination_place_id = ? AND active = TRUE
+          AND verification_status = 'verified'
+        ORDER BY route_type`,
+      [walking.body.destination.id],
+    );
+    expect(routes.map((route) => route.route_type)).toEqual([
+      'walking',
+      'walking_bus',
+    ]);
+  } finally {
+    generate.mockRestore();
+  }
+});
+
 test('destination search, removal and traveller request cancellation persist', async () => {
   const temporary = await authenticated(
     state.caretaker.accessToken,

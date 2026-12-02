@@ -1092,6 +1092,24 @@ Never reuse the JWT/link-code secrets or expose any secret in a client build.
 The service requires HTTPS deployment and trusts exactly one front-proxy hop in
 production. Registration email verification remains outside this phase.
 
+### Saved-place and Traveller navigation corrections (02/12/2026)
+
+Traveller home now shows one Home, Work/Centre or Market category card when
+several physical destinations share that category. The next screen lists the
+caretaker-supplied short names, then opens the existing route choices. A second
+Walking or Walking + Bus configuration for the same short name, category and
+coordinates is stored under the same destination, so both routes are offered
+without a duplicate top-level card. Different coordinates require different
+short names and are never silently merged.
+
+The pre-trip screen no longer exposes sharing controls or says sharing can be
+disabled during the trip. A verified route geometry replaces the Traveller
+step illustration with a live map whose accepted GPS/simulation marker moves
+independently of deliberate step completion. Destination Socket.IO changes,
+reconnect refresh and disconnected REST fallback update cards without another
+sign-in. Session rejection now ignores a late 401 for an access token that a
+concurrent request has already replaced.
+
 ## Local backend-connected Android development
 
 Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,
