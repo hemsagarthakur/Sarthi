@@ -23,6 +23,7 @@ async function lockRecentRequests(identifierHash, ipHash, connection) {
        FROM password_reset_requests
       WHERE (identifier_hash = ? OR ip_hash = ?)
         AND created_at >= UTC_TIMESTAMP(6) - INTERVAL 1 DAY
+        AND created_at <= UTC_TIMESTAMP(6) + INTERVAL 1 MINUTE
       ORDER BY id
       FOR UPDATE`,
     [identifierHash, ipHash],

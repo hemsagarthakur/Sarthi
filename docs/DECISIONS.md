@@ -1258,3 +1258,20 @@ Effect on users: Traveller and Caretaker accounts receive accessible English or
 Nepali five-minute codes, clear cooldown/expiry/retry guidance and an honest
 success screen only after the password is changed; registration verification
 is unchanged.
+
+### D82 — Enforce UTC on every database connection used by recovery
+Date: 02/12/2026
+Decision: Set each borrowed MySQL session to UTC before application queries,
+ignore legacy recovery rows that appear materially in the future, and never
+turn a future timestamp into a long resend cooldown. Show a dedicated localized
+cooldown message in Flutter instead of the generic delivery-unavailable notice.
+Options considered: relying on the mysql2 date-conversion option, changing the
+server-wide MySQL timezone, deleting existing recovery rows, or leaving users
+locked out until the incorrect timestamp elapsed.
+Reason: mysql2's `timezone: 'Z'` converts values for JavaScript but does not
+change MySQL's `CURRENT_TIMESTAMP` session timezone. The mixed local/UTC values
+made an old request appear to be in the future and produced an invalid
+multi-hour Retry-After response.
+Effect on users: resend protection remains 60 seconds, old malformed timestamp
+rows cannot create an hours-long lockout, and genuine cooldowns are explained
+accurately without claiming that email delivery is unavailable.

@@ -35,6 +35,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
   final _identifier = TextEditingController();
   CredentialIssue? _issue;
   bool _unavailable = false;
+  bool _rateLimited = false;
   bool _submitting = false;
 
   @override
@@ -48,6 +49,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     setState(() {
       _issue = CredentialValidator.checkEmail(_identifier.text);
       _unavailable = false;
+      _rateLimited = false;
     });
     if (_issue != null) return;
 
@@ -75,7 +77,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
     } else {
       setState(() {
         _submitting = false;
-        _unavailable = true;
+        _rateLimited = result is ResetRateLimited;
+        _unavailable = !_rateLimited;
       });
     }
   }
@@ -104,11 +107,13 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
             onSubmitted: (_) => _send(),
             errorText: credentialMessage(l10n, _issue),
           ),
-          if (_unavailable) ...[
+          if (_unavailable || _rateLimited) ...[
             const SizedBox(height: AppSpacing.medium),
             InlineNotice(
               key: const Key('reset-unavailable'),
-              message: l10n.resetUnavailable,
+              message: _rateLimited
+                  ? l10n.resetRateLimited
+                  : l10n.resetUnavailable,
             ),
           ],
         ],

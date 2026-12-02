@@ -38,7 +38,12 @@ async function withConnection(operation) {
   let connection;
   try {
     connection = await getPool().getConnection();
+    // MySQL's CURRENT_TIMESTAMP follows the server/session timezone. The
+    // driver `timezone` option only controls JavaScript date conversion, so
+    // explicitly keep every borrowed session on UTC as the schema expects.
+    await connection.query("SET time_zone = '+00:00'");
   } catch {
+    connection?.release();
     throw new Error('Database connection acquisition failed.');
   }
 

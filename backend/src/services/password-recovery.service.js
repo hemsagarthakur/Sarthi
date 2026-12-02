@@ -71,8 +71,14 @@ async function requestOtp(input) {
       .filter((row) => safeEqual(row.identifier_hash, identifierHash))
       .at(-1);
     if (latest) {
-      const remaining = config.resendCooldownSeconds -
-        Math.floor((now - new Date(latest.created_at).getTime()) / 1000);
+      const elapsedSeconds = Math.floor(
+        (now - new Date(latest.created_at).getTime()) / 1000,
+      );
+      // A timestamp in the future indicates a legacy row written before DB
+      // sessions were forced to UTC. It must not create an hours-long lockout.
+      const remaining = elapsedSeconds < 0
+        ? 0
+        : config.resendCooldownSeconds - elapsedSeconds;
       if (remaining > 0) {
         throw resetError(429, 'Please wait before requesting another code', 'PASSWORD_RESET_COOLDOWN', remaining);
       }

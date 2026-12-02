@@ -49,6 +49,22 @@ void main() {
     await expectAccessibleGuidelines(tester);
   });
 
+  testWidgets('cooldown is explained instead of reported unavailable', (
+    tester,
+  ) async {
+    final auth = FakeAuthService()
+      ..requestResults = [const ResetRateLimited(Duration(seconds: 45))];
+    await pumpApp(tester, forgot, authService: auth);
+    await tester.enterText(field('reset-identifier'), 'me@example.com');
+    await tapVisible(tester, find.byKey(const Key('reset-send')));
+
+    expect(
+      find.text('Please wait before asking for another code.'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('No code was sent.'), findsNothing);
+  });
+
   testWidgets('accepted request: code, resend, new password, confirmation', (
     tester,
   ) async {

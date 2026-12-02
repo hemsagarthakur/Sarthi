@@ -370,6 +370,23 @@ test('resend invalidates the previous OTP and enforces the cooldown', async () =
   })).status).toBe(200);
 });
 
+test('legacy future timestamps do not cause an hours-long recovery lockout', async () => {
+  const email = nextEmail('legacy-timezone');
+  await register({ email });
+  jest.spyOn(crypto, 'randomInt')
+    .mockReturnValueOnce(123123)
+    .mockReturnValueOnce(456456);
+  const body = { role: 'traveller', email, locale: 'en' };
+  expect((await request(app).post('/api/auth/password-reset/request').send(body)).status).toBe(202);
+  await getPool().execute(
+    `UPDATE password_reset_requests SET created_at = UTC_TIMESTAMP(6) + INTERVAL 5 HOUR
+      WHERE id = (SELECT id FROM (SELECT id FROM password_reset_requests ORDER BY id DESC LIMIT 1) x)`,
+  );
+
+  const retry = await request(app).post('/api/auth/password-reset/resend').send(body);
+  expect(retry.status).toBe(202);
+});
+
 test('expires OTPs and blocks the fifth incorrect verification attempt', async () => {
   const email = nextEmail('attempts');
   await register({ email });
