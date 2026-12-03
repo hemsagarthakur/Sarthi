@@ -9,8 +9,10 @@ apply. IDs are JSON strings because MySQL uses unsigned `BIGINT` values.
 
 Email, mobile, role, activation and verification are not mutable profile fields.
 Changing contact identifiers remains deferred until genuine contact
-verification exists. Linked-account responses expose only IDs, display names,
-roles and relationship metadata; they never expose contact identifiers.
+verification exists. Linked-account list responses expose only IDs, display
+names, roles and relationship metadata. A separate active-link-checked endpoint
+supports Traveller-initiated calls to a linked Caretaker without adding contact
+data to relationship listings.
 
 ## Pagination
 
@@ -267,6 +269,24 @@ authenticated user, with bounded pagination and minimal counterpart data.
 
 An active account link never independently grants journey-progress or GPS
 access. Those permissions require separate active, scoped consent.
+
+## `GET /api/links/:otherId/contact`
+
+Role: traveller only. Returns the saved phone number of the specified active,
+linked caretaker, or `null` when that caretaker has no saved number.
+
+```json
+{
+  "success": true,
+  "message": "Linked caretaker contact retrieved",
+  "contact": { "phoneNumber": "+9779898000000" }
+}
+```
+
+The endpoint is limited to the authenticated traveller's active links. It does
+not expose a traveller's number, grant journey or location sharing, place a
+call, or report that a call was answered. Unknown, unlinked and inactive
+relationships return HTTP 404 `LINK_NOT_FOUND`.
 
 ## `POST /api/links/:linkId/unlink`
 

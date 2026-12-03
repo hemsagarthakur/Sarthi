@@ -2354,7 +2354,7 @@
       }
     }
   },
-  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.",
+  "sharingBeforeStartOn": "Journey sharing will be on: your caretaker will see your journey steps and live GPS location.",
   "@sharingBeforeStartOn": {
     "description": "J02: sharing status before starting (FD40)."
   },
@@ -2553,7 +2553,7 @@
       }
     }
   },
-  "openPhoneAppAction": "Open phone app",
+  "openPhoneAppAction": "Call on phone",
   "@openPhoneAppAction": {
     "description": "Opens the dialler."
   },
@@ -2766,7 +2766,7 @@
   "@caretakerHelpTitle": {
     "description": "Caretaker HELP screen."
   },
-  "caretakerHelpMessage": "Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.",
+  "caretakerHelpMessage": "Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen.",
   "@caretakerHelpMessage": {
     "description": "Caretaker HELP screen."
   },

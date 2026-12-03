@@ -2873,7 +2873,7 @@ abstract class AppLocalizations {
   /// J02: sharing status before starting (FD40).
   ///
   /// In en, this message translates to:
-  /// **'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.'**
+  /// **'Journey sharing will be on: your caretaker will see your journey steps and live GPS location.'**
   String get sharingBeforeStartOn;
 
   /// H02 title (Figma 1:1269).
@@ -3119,7 +3119,7 @@ abstract class AppLocalizations {
   /// Opens the dialler.
   ///
   /// In en, this message translates to:
-  /// **'Open phone app'**
+  /// **'Call on phone'**
   String get openPhoneAppAction;
 
   /// After opening the dialler (traveller).
@@ -3431,7 +3431,7 @@ abstract class AppLocalizations {
   /// Caretaker HELP screen.
   ///
   /// In en, this message translates to:
-  /// **'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.'**
+  /// **'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen.'**
   String get caretakerHelpMessage;
 
   /// Caretaker HELP screen.

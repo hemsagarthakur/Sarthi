@@ -18,6 +18,15 @@ function getPool() {
       connectionLimit: config.connectionLimit,
       queueLimit: 0,
       connectTimeout: config.connectTimeout,
+      ...(config.tls ? {
+        ssl: {
+          rejectUnauthorized: config.tls.rejectUnauthorized,
+          ...(config.tls.ca ? { ca: config.tls.ca } : {}),
+          ...(config.tls.mode === 'verify_ca'
+            ? { checkServerIdentity: () => undefined }
+            : {}),
+        },
+      } : {}),
       charset: 'utf8mb4',
       // All schema timestamps are written with UTC_TIMESTAMP. Without an
       // explicit driver timezone mysql2 interprets DATETIME values as the

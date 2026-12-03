@@ -25,7 +25,7 @@ Folder hint for `app/lib/screens/`: `auth/`, `home/`, `journey/`, `help/`, `plac
 |---|---|---|---|---|
 | T01 | Traveller sign in | Email or mobile, password, show password | Login to Sarthi · Register / Create account · Back to role selection | ☐ |
 | T02 | Enter your password | "Use the sample account to continue." | Continue with password · Try incorrect password · Forgot password? · Back · Home | ☐ |
-| T03 | Try your password again | Warning picture, "That password did not match." | Try again · Ask caregiver for help | ☐ |
+| T03 | Try your password again | Warning picture, "That password did not match." | Try again · Forgot password? | ☐ |
 | T04 | Create your account | Name, email or mobile, password; person picture | Use sample details · Back | ☐ |
 | T05 | Check your details | Anish, phone, password, caretaker: Mum | Create account · Edit details | ☐ |
 | T06 | Reset your password | Registered email | Send secure email code · Back | ✅ |
@@ -107,8 +107,8 @@ Folder hint for `app/lib/screens/`: `auth/`, `home/`, `journey/`, `help/`, `plac
 | C09 | Anish needs help | "I missed my stop." Last step: Ratnapark | Call Anish · Acknowledge alert · Back | ☐ |
 | C10 | Anish knows you saw it | "Contact Anish to help." | Call Anish · Back | ☐ |
 | C11 | Calling Anish | "Demo call. No real call is made." | End call | ☐ |
-| C12 | Saved places | Home · Kalanki, Centre · Ratnapark, Market · Asan | Add a place · Back · (tap a place → X screens) | ☐ |
-| C13 | Add a place | Place name, destination, picture, familiar route | Fill sample Library · Cancel | ☐ |
+| C12 | Saved places | Short name first, category detail below | Add a place · Back · (tap a place → X screens) | ☑ |
+| C13 | Add a place | Required short name, category, destination and familiar route | Continue · Cancel | ☑ |
 | C14 | Check the place | Library · Bhrikutimandap | Save place · Edit | ☐ |
 | C15 | Library saved | "The new place is ready for Anish." | View places | ☐ |
 | C16 | Saved places (updated) | + Library | Back | ☐ |

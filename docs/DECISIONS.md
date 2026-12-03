@@ -1239,6 +1239,42 @@ losing pending offline progress or overwriting an active journey. Devices
 already in conflict recover to the real server journey so it can be completed
 or ended normally.
 
+### D79 — Keep failed sign-in recovery focused and immediately retryable
+Date: 01/12/2026
+Decision: Remove the internal component-gallery entry from Welcome and remove
+the unauthenticated caretaker-help action from T03 for both roles. Reset the
+sign-in submission lock before opening T03 while preserving the identifier and
+clearing only the rejected password.
+Options considered: retaining debug-only entry points on the user-facing launch
+screen, keeping general help on T03, or unlocking the form only after the error
+route's pop future completes.
+Reason: The gallery is no longer part of the user flow, no linked caretaker is
+known before authentication, and route-pop timing could leave the retained
+sign-in form disabled during a second attempt.
+Effect on users: Welcome has one clear Start action. After a wrong password,
+Traveller and Caretaker users can retry immediately or choose password recovery
+without re-entering their email or mobile number.
+
+### D80 — Show linked Caretaker calling only when a saved number is available
+Date: 02/12/2026
+Decision: Keep phone numbers out of linked-account lists, but allow an
+authenticated Traveller to retrieve the nullable saved number of an actively
+linked Caretaker through a dedicated endpoint. Recheck that endpoint before
+opening Android's dialler. Hide call actions when no number is available and
+retain the honest no-number state for stale/deep links. Keep Caretaker access
+to Traveller contact details limited to the existing recipient-owned,
+time-bounded assistance-alert endpoint.
+Options considered: continuing to show a call action that always reports no
+number in backend mode, adding the number to every link-list response, or
+placing calls inside Sarthi.
+Reason: The previous backend adapter returned `ContactNoNumber` unconditionally,
+so a number entered during Caretaker registration could never reach the safe
+dialler handoff. A narrow role- and link-checked endpoint fixes that mismatch
+without broadening list responses, location sharing or journey access.
+Effect on users: Travellers see Call only for callable linked Caretakers and
+complete the call themselves in the phone app; Sarthi still never reports that
+a call was placed or answered.
+
 ### D81 — Separate email OTP verification from reset authorization
 Date: 02/12/2026
 Decision: Send locale-specific password OTPs through Brevo over native HTTPS
@@ -1317,3 +1353,22 @@ ADB-reversed backend remained reachable.
 Effect on users: A reachable local or hosted backend keeps Traveller progress,
 Caretaker monitoring and location sharing synchronized, and both maps show the
 route over street context instead of an isolated line on a grey background.
+
+### D85 — Require authenticated database TLS in production
+Date: 03/12/2026
+Decision: Keep local MySQL cleartext on loopback, but make production runtime
+startup fail unless the Railway CA is supplied and verified. Apply the same CA
+policy to remote migration credentials, allow CA verification when a TCP proxy
+hostname cannot match the server certificate, and verify the separately
+provisioned `sarthi_app` runtime grantee instead of using Railway root at run
+time.
+Options considered: accepting Railway root as the application account, using
+encryption without certificate validation, or relying on the public TCP proxy
+without MySQL TLS.
+Reason: Render and Railway do not share a private network. The database path
+therefore crosses a public TCP endpoint and needs a restricted account plus
+authenticated transport; local-only account assumptions otherwise block or
+weaken deployment.
+Effect on users: Hosted account, journey, GPS and recovery data cannot be sent
+over an unauthenticated database connection. A missing CA stops deployment
+instead of silently reducing protection.

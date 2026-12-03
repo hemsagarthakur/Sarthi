@@ -14,7 +14,7 @@ flowchart TD
     T02 -->|Correct| T10[T10 Share with Mum?]
     T02 -->|Incorrect| T03[T03 Try your password again]
     T03 -->|Try again| T02
-    T03 -->|Ask caregiver| H02[H02 Help is here]
+    T03 -->|Forgot password| T06
     T02 -->|Forgot password| T06[T06 Reset your password]
     T06 --> T07[T07 Check your phone] --> T09[T09 Create a new password] --> T02
     T07 -->|Resend| T08[T08 A new code is ready] --> T09

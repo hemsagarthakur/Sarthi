@@ -310,14 +310,11 @@ mismatches → errors → dependencies → tests.
   `ContactNumber` (masked on screen) | `ContactNoNumber` | `ContactNotLinked`;
   rechecked before the dialler opens.
 - **Mock:** the sign-up mobile number kept on the link.
-- **Contract:** **none, and the current backend rule blocks it.** D52 and
-  PROFILE_LINKING_API.md: linked-account responses "never expose contact
-  identifiers".
-- **Unresolved:** the H02/C07 Call buttons need the other side's number.
-  Options for the backend/student: a dedicated, link-checked contact endpoint
-  returning one number, or keep calling device-local (e.g. the phone's own
-  contacts) — each needs a decision. Until then, the API implementation must
-  return `ContactNoNumber`.
+- **Contract:** `GET /api/links/:otherId/contact`, restricted to a traveller
+  reading the saved number of an actively linked caretaker. It returns
+  `{ contact: { phoneNumber: string|null } }`; unlinked/inactive relationships
+  return `LINK_NOT_FOUND`. Caretaker access to traveller numbers remains
+  alert-scoped through the separate assistance-contact endpoint.
 - **Tests:** `speech_call_test`, `unit_speech_call_test`.
 
 ### 3.12 Settings and profile

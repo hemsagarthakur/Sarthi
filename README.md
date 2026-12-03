@@ -971,15 +971,13 @@ retain their journey requirement. UUID and short retry deduplication prevent
 repeat inserts. C06 and the Caretaker alert screens load real REST history and
 refresh on authorized Socket.IO events; acknowledgement is recipient-specific.
 
-Alert creation never grants location access. Assistance screens tell the
-Traveller before submission that the request permits its authorized recipients
-to retrieve the account contact number for 24 hours; every lookup rechecks
-recipient ownership and the active link. The bus-delay shortcut does not show
-that notice and therefore grants no contact access.
-Calling opens the existing phone dialler and never claims an answer or emergency
-service contact. Offline recipients retain a pending alert for later REST
-history; only an acknowledged socket event is marked notified. The API and
-safety boundaries are documented in
+Alert creation never grants location access. An accepted assistance request
+retains its existing 24-hour, recipient-owned contact scope, and every lookup
+rechecks recipient ownership and the active link. Calling a linked Caretaker is
+shown only when that active Caretaker account has a saved number; the action
+opens the phone dialler and never claims an answer or emergency-service contact.
+Offline recipients retain a pending alert for later REST history; only an
+acknowledged socket event is marked notified. The API and safety boundaries are documented in
 [`backend/ALERT_API.md`](backend/ALERT_API.md).
 
 ### Phase 10 accessibility and offline functionality (29/11/2026)
@@ -1064,6 +1062,11 @@ and only a fully synchronized terminal cache may be replaced by the next trip;
 active or unsent journey data remains protected. If an already-affected device
 meets a different active server journey, synchronization restores that
 authoritative journey instead of leaving the unaccepted new route on screen.
+
+The Welcome screen no longer exposes the internal component gallery. Failed
+Traveller and Caretaker sign-in screens now offer only Try again and Forgot
+password; retry keeps the identifier, clears the password and immediately
+re-enables submission for the next attempt.
 
 ### Phase 11.1 email OTP password recovery (02/12/2026)
 
@@ -1179,3 +1182,18 @@ flutter run -d <device-id> --dart-define=SARTHI_MODE=prototype
 The backend run and test commands are in `backend/README.md`; database setup
 and verification commands are in `database/README.md`. The final assessment requires a working app on a real
 device and feedback from 5–10 actual participants; never fabricate results.
+
+### Final pre-deployment verification (03/12/2026)
+
+The complete automated release gate now passes after adding verified remote
+MySQL TLS support, patched transitive backend dependencies, remote runtime-grant
+verification, release-keystore configuration and the missing offline-screen
+test providers. Backend regressions and all database-backed acceptance suites
+pass, all 26 migrations and schema checks pass, the full Flutter suite passes,
+and compilation-only universal plus three ABI release APKs were generated.
+
+Deployment has not started. Railway TLS/migrations, Render HTTPS/WSS, hosted
+Brevo delivery, the real Render API URL, private non-debug Android signing and
+final real-device/participant checks remain explicit gates. Exact evidence,
+APK hashes/sizes and provider configuration are in
+[`docs/integration/PRE_DEPLOYMENT_VERIFICATION.md`](docs/integration/PRE_DEPLOYMENT_VERIFICATION.md).

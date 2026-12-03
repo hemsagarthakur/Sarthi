@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
+import 'package:sarthi/config/app_config.dart';
 import 'package:sarthi/mock/mock_account_link_service.dart';
 import 'package:sarthi/models/linked_caretaker.dart';
 import 'package:sarthi/models/saved_place.dart';
@@ -16,8 +17,10 @@ import 'package:sarthi/routes/help_launcher.dart';
 import 'package:sarthi/screens/traveller/help/help_screen.dart';
 import 'package:sarthi/screens/traveller/journey_step/journey_step_screen.dart';
 import 'package:sarthi/services/api_failure.dart';
+import 'package:sarthi/services/account_link_service.dart';
 import 'package:sarthi/services/caretaker_link_service.dart';
 import 'package:sarthi/services/journey_lifecycle_service.dart';
+import 'package:sarthi/services/live_location_service.dart';
 import 'package:sarthi/services/offline_journey_service.dart';
 
 import '../fixtures/route_fixtures.dart';
@@ -93,9 +96,12 @@ _world() {
   );
   final journey = JourneyState(session, lifecycle: offline);
   final speech = SpeechController(FakeSpeechService());
-  final links = MockAccountLinkService.byTraveller(const {
-    '5': [LinkedCaretaker(id: '8', name: 'Maya')],
-  });
+  final links = MockAccountLinkService.byTraveller(
+    const {
+      '5': [LinkedCaretaker(id: '8', name: 'Maya')],
+    },
+    phones: const {'8': '9800000000'},
+  );
   journey.start(
     JourneyPlan(
       place: const SavedPlace(
@@ -132,7 +138,17 @@ Widget _provide(
     ChangeNotifierProvider<JourneyState>.value(value: world.journey),
     ChangeNotifierProvider<SpeechController>.value(value: world.speech),
     Provider<CaretakerLinkService>.value(value: world.links),
+    Provider<AccountLinkService>.value(value: world.links),
+    ChangeNotifierProvider<LiveLocationService>(
+      create: (_) => LocalLiveLocationService(),
+    ),
     Provider<HelpLauncher>.value(value: HelpLauncher(world.session)),
+    Provider<AppConfig>.value(
+      value: AppConfig(
+        apiBaseUrl: AppConfig.localApiBaseUrl,
+        isProduction: false,
+      ),
+    ),
   ],
   child: child,
 );

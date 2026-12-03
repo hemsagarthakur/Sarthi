@@ -144,6 +144,44 @@ test('link request role and ownership boundaries do not disclose records', async
   expect(hidden.body.code).toBe('LINK_NOT_FOUND');
 });
 
+test('traveller can read only an active linked caretaker phone number', async () => {
+  const unavailable = await authenticated(
+    state.traveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(unavailable.status).toBe(200);
+  expect(unavailable.body.contact.phoneNumber).toBeNull();
+
+  await getPool().execute(
+    'UPDATE users SET phone_e164 = ? WHERE id = ?',
+    ['+9779898000000', state.caretaker.user.id],
+  );
+  const available = await authenticated(
+    state.traveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(available.status).toBe(200);
+  expect(available.body.contact.phoneNumber).toBe('+9779898000000');
+
+  const wrongRole = await authenticated(
+    state.caretaker.accessToken,
+    'get',
+    `/api/links/${state.traveller.user.id}/contact`,
+  );
+  expect(wrongRole.status).toBe(403);
+
+  const unlinkedTraveller = await register('traveller', 'contact-boundary');
+  const hidden = await authenticated(
+    unlinkedTraveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(hidden.status).toBe(404);
+  expect(hidden.body.code).toBe('LINK_NOT_FOUND');
+});
+
 test('link requests can be cancelled or declined and expired codes stay invalid', async () => {
   const traveller = await register('traveller', 'decision');
   const caretaker = await register('caretaker', 'decision');

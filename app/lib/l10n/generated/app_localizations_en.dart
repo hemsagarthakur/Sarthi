@@ -1652,7 +1652,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharingBeforeStartOn =>
-      'Journey sharing will be on: your caretaker will see your journey steps and live GPS location. You can turn it off during the trip.';
+      'Journey sharing will be on: your caretaker will see your journey steps and live GPS location.';
 
   @override
   String get helpTitle => 'Help is here';
@@ -1799,7 +1799,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get openPhoneAppAction => 'Open phone app';
+  String get openPhoneAppAction => 'Call on phone';
 
   @override
   String get callOpened =>
@@ -1974,7 +1974,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get caretakerHelpMessage =>
-      'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen. Sarthi does not send SMS and does not call anyone for you.';
+      'Help requests and updates from your travellers appear in Sarthi, under Alerts and on the journey screen.';
 
   @override
   String get caretakerHelpSafety =>

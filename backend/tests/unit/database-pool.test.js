@@ -14,6 +14,11 @@ const config = {
   password: 'synthetic-test-password',
   connectionLimit: 7,
   connectTimeout: 4500,
+  tls: {
+    rejectUnauthorized: true,
+    ca: '-----BEGIN CERTIFICATE-----\nsynthetic\n-----END CERTIFICATE-----',
+    mode: 'verify_ca',
+  },
 };
 
 let mockPool;
@@ -53,6 +58,11 @@ test('creates one lazy pool with the validated configuration', () => {
     connectionLimit: 7,
     queueLimit: 0,
     connectTimeout: 4500,
+    ssl: {
+      rejectUnauthorized: true,
+      ca: '-----BEGIN CERTIFICATE-----\nsynthetic\n-----END CERTIFICATE-----',
+      checkServerIdentity: expect.any(Function),
+    },
     charset: 'utf8mb4',
     timezone: 'Z',
   });

@@ -307,10 +307,11 @@ Abbreviations:
   `ContactNumber` (masked in the UI), `ContactNoNumber` (email sign-up) or
   `ContactNotLinked`. It is checked again before dialling.
 - **Mock:** the sign-up mobile number is stored on the link.
-- **Contract:** none. Schema: `users.phone_e164`.
-- **AuthZ:** return a number only to the other side of an **active** link.
-  Never list numbers.
-- **Missing:** a contact endpoint, or a field on the linked-account response.
+- **Contract:** `GET /api/links/:otherId/contact` returns a linked Caretaker's
+  `phoneNumber` (nullable) to the authenticated Traveller only.
+- **AuthZ:** the endpoint requires an **active** Traveller–Caretaker link and
+  never adds numbers to linked-account lists. Caretaker access to Traveller
+  contact remains scoped to an accepted assistance alert.
 
 ### 13. Account settings
 

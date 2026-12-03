@@ -1655,7 +1655,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get sharingBeforeStartOn =>
-      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्नुहुनेछ। यात्राका बेला यसलाई बन्द गर्न सक्नुहुन्छ।';
+      'यात्रा साझेदारी खुला हुनेछ: हेरचाहकर्ताले यात्राका चरण र प्रत्यक्ष GPS स्थान देख्नुहुनेछ।';
 
   @override
   String get helpTitle => 'सहयोग यहाँ छ';
@@ -1804,7 +1804,7 @@ class AppLocalizationsNe extends AppLocalizations {
   }
 
   @override
-  String get openPhoneAppAction => 'फोन एप खोल्नुहोस्';
+  String get openPhoneAppAction => 'फोनबाट कल गर्नुहोस्';
 
   @override
   String get callOpened =>
@@ -1979,7 +1979,7 @@ class AppLocalizationsNe extends AppLocalizations {
 
   @override
   String get caretakerHelpMessage =>
-      'तपाईंका यात्रीका सहयोग अनुरोध र जानकारी सार्थीमा, सूचनाहरू र यात्रा स्क्रिनमा देखिन्छन्। सार्थीले SMS पठाउँदैन र तपाईंका लागि कसैलाई फोन गर्दैन।';
+      'तपाईंका यात्रीका सहयोग अनुरोध र जानकारी सार्थीमा, सूचनाहरू र यात्रा स्क्रिनमा देखिन्छन्।';
 
   @override
   String get caretakerHelpSafety =>
