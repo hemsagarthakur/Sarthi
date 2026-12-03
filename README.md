@@ -180,7 +180,7 @@ The detailed phase scope and verification gates are in
 | 10 | Accessibility and offline functionality | Completed (29/11/2026; device voice/reconnection review remains in final testing) |
 | 11 | Integration and comprehensive testing | In progress |
 | 11.1 | Email OTP and password recovery | Implemented — automated verification and development APK passed; real-account email workflow pending manual verification |
-| 12 | Deployment and APK generation | Pending |
+| 12 | Deployment and APK generation | In progress — private Railway MySQL TLS/SQL verified; provisioning, API and signing pending |
 | 13 | User evaluation and documentation | Pending |
 
 ### Completed phase summaries
@@ -1192,8 +1192,10 @@ test providers. Backend regressions and all database-backed acceptance suites
 pass, all 26 migrations and schema checks pass, the full Flutter suite passes,
 and compilation-only universal plus three ABI release APKs were generated.
 
-Deployment has not started. Railway TLS/migrations, Render HTTPS/WSS, hosted
-Brevo delivery, the real Render API URL, private non-debug Android signing and
-final real-device/participant checks remain explicit gates. Exact evidence,
+Deployment is in progress. Private Railway MySQL authenticated SQL with a
+trusted CA is verified; remote provisioning/migrations, hosted HTTPS/WSS,
+Brevo delivery, the real API URL, private non-debug Android signing and
+final real-device/participant checks remain explicit gates. Deployment evidence
+is in [`docs/integration/PHASE_12_DEPLOYMENT.md`](docs/integration/PHASE_12_DEPLOYMENT.md). Pre-deployment evidence,
 APK hashes/sizes and provider configuration are in
 [`docs/integration/PRE_DEPLOYMENT_VERIFICATION.md`](docs/integration/PRE_DEPLOYMENT_VERIFICATION.md).

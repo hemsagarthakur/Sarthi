@@ -1,5 +1,24 @@
 # Design & Technical Decisions
 
+### D86 — Prefer Railway co-location after verified private MySQL TLS
+Date: 03/12/2026
+Decision: Recommend one backend replica beside the existing private Railway
+MySQL instance, subject to hosted provisioning, readiness and affordable usage.
+Trust the instance CA obtained from its authenticated control-plane deployment
+logs; retain certificate verification. The public certificate is recorded in
+`database/certs/railway-mysql-ca.pem` and the observed evidence is in
+`docs/integration/PHASE_12_DEPLOYMENT.md`.
+Options considered: Render plus a public Railway TCP proxy; another database
+instance; disabling certificate validation.
+Reason: Private authenticated SQL passed with TLS_AES_256_GCM_SHA384 after
+installing the actual instance CA. External connection/tunnel attempts were
+already unsuccessful. Co-location avoids public database exposure and another
+external network dependency. No paid upgrade is authorized.
+Effect on users: Deployment remains blocked until root credential rotation,
+restricted runtime access, migrations, hosted services and the signed APK are
+verified. This decision does not claim production readiness or free ongoing
+hosting.
+
 Record each important decision when you make it. These notes feed the
 "Implementation" and "Discussion" sections of the report.
 
