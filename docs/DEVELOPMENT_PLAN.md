@@ -58,12 +58,20 @@ reference, not evidence that a feature works.
 | 9 — Safety and emergency assistance | Add help contact, alerts and safe fallback flows. | Help actions, confirmation and failure states tested without misleading success messages. |
 | 10 — Accessibility and offline functionality | Polish English/Nepali, text scaling, semantics, audio and SQLite fallback. | Accessibility review and offline/reconnect scenarios pass on a real device. |
 | 11 — Integration and comprehensive testing | Run frontend, backend, database and end-to-end checks together. | Automated checks pass and observed defects are resolved or documented. |
+| 11.1 — Email OTP and password recovery | Add Brevo email OTP recovery for both roles, durable limits, single-use authorization and the complete Flutter flow. | Migration and focused tests pass; a controlled email resets a password, revokes sessions, and old/new sign-in is verified; Flutter analysis and a development APK pass. |
 | 12 — Deployment and APK generation | Deploy API and compatible MySQL hosting; produce Android APK. | Deployment health and signed/tested APK documented, with secrets kept out of Git. |
 | 13 — User evaluation and documentation | Evaluate with 5–10 real participants and complete academic report. | Real consented feedback and findings recorded; no invented participant data. |
 
 Plan phases in sequence, adjusting details through recorded decisions when
 evidence warrants it. Prototype sample routes and account details must not be
 treated as production data or credentials.
+
+Phase 11.1 was implemented on 02/12/2026. Migration 026, provider failure
+handling, OTP expiry/resend/attempt/rate limits, reset authorization, session
+revocation, localized Flutter integration, focused tests, analysis and a
+development APK are verified. Real Brevo delivery and complete old/new-password
+checks on newly registered Traveller and Caretaker accounts remain a manual
+gate and must not be marked completed until observed.
 
 Phase 1C.2 establishes only directories. New screen implementations belong in
 individual folders within the five `app/lib/screens/` groups. No actual asset,
@@ -745,3 +753,23 @@ GPS run had foreground fine/coarse permission and location services enabled but
 dropped its initial sample before the socket handshake; the startup path is now
 serialized, while final physical/background GPS movement remains part of device
 testing.
+
+The 02/12/2026 saved-place/navigation correction requires a short name for new
+destinations and groups repeated Home, Work/Centre and Market categories on
+D01. Same-name, same-kind and same-coordinate Walking and Walking + Bus
+submissions now share one destination while different coordinates require a
+distinct name. J02 no longer exposes sharing controls; J03–J06 use verified
+route geometry with the Traveller's server-accepted GPS/simulation marker.
+Destination invalidations reconcile through realtime, reconnect and bounded
+offline fallback. Concurrent stale 401 responses no longer revoke a newer
+token. Automated backend and Flutter coverage is required; physical GPS and
+the final interaction walkthrough remain a manual device gate.
+
+The 03/12/2026 emulator synchronization correction treats the configured API
+request as authoritative instead of blocking on Android's general connectivity
+signal. This preserves offline queuing for genuine request failures while
+allowing ADB-reversed `localhost:3000` to create and update the same journey the
+Caretaker reads. Backend-connected map tiles now travel through that API with
+strict slippy-coordinate validation, a fixed upstream, timeout and seven-day
+client/server caching. Both journey maps fit the full verified route and accepted
+position. No schema migration or route-data inference was introduced.

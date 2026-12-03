@@ -28,8 +28,8 @@ the backend:
 - localized rate-limit and network errors;
 - keep account linking separate from journey-sharing consent, and update
   T10 when the shared contract is final (L1);
-- keep D52 and require a separate consent-based mechanism for
-  phone-number access (P1);
+- keep D52's link-list privacy while using the separate active-link-checked
+  Caretaker contact endpoint for Traveller-initiated dialler handoff (P1);
 - keep language and text size device-wide (P2);
 - support account-specific journey-sharing preferences (P3);
 - recommend nullable journey references for eligible assistance alerts;

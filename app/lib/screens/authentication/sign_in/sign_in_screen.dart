@@ -78,11 +78,11 @@ class _SignInScreenState extends State<SignInScreen> {
         // T03 explains the problem on its own screen; the password is
         // cleared so "Try again" starts fresh.
         _password.clear();
+        setState(() => _submitting = false);
         await context.push(
           AppRoutePaths.auth(widget.role, AuthStep.signInFailed),
           extra: const AuthFlowOutcome(),
         );
-        if (mounted) setState(() => _submitting = false);
       case SignInUnavailable():
         setState(() {
           _submitting = false;

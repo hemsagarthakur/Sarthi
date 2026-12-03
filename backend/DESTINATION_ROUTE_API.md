@@ -325,6 +325,16 @@ normal destination list.
 
 `POST /api/destinations` and `PATCH /api/destinations/:destinationId` accept
 the complete configuration. Existing name/address-only requests remain valid.
+
+Every configured destination uses a caretaker-supplied short name. When a
+caretaker submits the same normalized short name, place kind and destination
+coordinates with the other configured route type, `POST` updates that existing
+destination and adds/replaces only that route type. The response therefore
+keeps one destination ID with both verified `walking` and `walking_bus` routes.
+The same short name at different coordinates is rejected with HTTP 409
+`DESTINATION_NAME_TAKEN`; the caretaker must choose a distinguishing name.
+Ordinary `PATCH` route regeneration still retires the destination's previous
+generated route set so changed coordinates cannot leave stale alternatives.
 Home, Work, Market and custom places all use the same route configuration.
 Work and Market prefer active Home as their initial Flutter selection; Home
 prefers Work, Market or another named saved place and may instead use current
@@ -372,3 +382,13 @@ request fulfilment commits emit `destinations:changed` to currently authorized
 subscribers. The event contains only the Traveller ID and tells Flutter to
 reload the REST list. Clients resubscribe and perform the same refresh after
 reconnection so missed events do not leave stale dashboard state.
+
+## Map tile delivery for backend-connected clients
+
+`GET /api/map-tiles/:z/:x/:y` proxies only valid zoom 0–19 slippy-map
+coordinates to the fixed OpenStreetMap tile origin. The service sends an
+identifying Sarthi user agent, aborts slow requests, rejects non-image or
+oversized responses, and caches requested tiles for seven days. It never accepts an
+upstream URL from the client. Flutter development and hosted-backend modes use
+this endpoint so ADB-reversed emulators can load street context through the
+same reachable API.

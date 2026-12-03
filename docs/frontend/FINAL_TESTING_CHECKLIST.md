@@ -120,9 +120,9 @@ Record each item as **Pass / Fail / Not done**, with notes.
 ### B. Onboarding and accounts (both roles)
 - [ ] B1 Start → role choice → each role's sign-in.
 - [ ] B2 Register a traveller (T04 → T05 → registered) and sign in.
-- [ ] B3 Wrong password → T03 → Try again; Forgot password → says not available.
-- [ ] B6 T03 → Ask a caretaker for help: guidance only, no account details or
-  numbers, nothing claimed as sent; Back to sign in and Forgot password work.
+- [ ] B3 Wrong password → T03 → Try again; the identifier remains, password is
+  cleared, and a second Login works. Forgot password → email OTP recovery.
+- [ ] B6 T03 offers only Try again and Forgot password for both roles.
 - [ ] B7 HELP before sign-in (role choice, sign-in): general guidance only.
 - [ ] B4 Register a caretaker by email and by mobile.
 - [ ] B5 A traveller account cannot sign in on caretaker sign-in (and the reverse).

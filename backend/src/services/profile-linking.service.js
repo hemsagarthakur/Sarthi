@@ -382,6 +382,17 @@ async function listLinks(auth, pagination) {
   }));
 }
 
+async function getCaretakerContact(travellerId, caretakerId) {
+  const contact = await repository.findActiveCaretakerContact(
+    travellerId,
+    caretakerId,
+  );
+  if (!contact) {
+    throw new AppError(404, 'Linked account not found', 'LINK_NOT_FOUND');
+  }
+  return { phoneNumber: contact.phone_e164 ?? null };
+}
+
 async function unlink(linkId, userId) {
   return withTransaction(async (connection) => {
     const link = await repository.findLinkForParticipantForUpdate(
@@ -425,6 +436,7 @@ module.exports = {
   createConnectionRequest,
   decideRequest,
   generateLinkCode,
+  getCaretakerContact,
   getPreferences,
   getProfile,
   listLinks,

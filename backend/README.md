@@ -86,6 +86,8 @@ variables take precedence over values loaded by dotenv. Supported values:
 | `DB_PASSWORD` | none | Required; no default and never tracked |
 | `DB_CONNECTION_LIMIT` | `10` | Integer 1–100 |
 | `DB_CONNECT_TIMEOUT` | `10000` | Milliseconds, integer 1–120000 |
+| `DB_SSL_MODE` | `disabled` | Production requires `verify_ca` or `verify_identity` |
+| `DB_SSL_CA_BASE64` | empty | Base64 PEM CA; required for verified database TLS |
 | `JWT_ACCESS_SECRET` | none | Required for auth; base64url text decoding to at least 32 random bytes |
 | `LINK_CODE_HMAC_SECRET` | none | Required for linking; separate base64url secret decoding to at least 32 random bytes |
 
@@ -120,7 +122,9 @@ and nodemon are pinned to exact versions; use `npm ci`
 with the tracked `package-lock.json` when a
 reproducible install is needed. Jest and nodemon are held below newer releases
 because the newer dependency graph produced 19 moderate audit findings; the
-reviewed lockfile currently reports zero. Jest's transitive `glob@7` and
+reviewed lockfile currently reports zero. Narrow npm overrides keep `ws` and
+`cross-spawn` on patched releases without a broad Jest/Socket.IO upgrade.
+Jest's transitive `glob@7` and
 `inflight` still emit deprecation warnings; recheck this choice at a later
 dependency review.
 
@@ -167,13 +171,20 @@ npm run migrate
 npm run migrate:verify
 ```
 
+Remote migrations may set `DB_ADMIN_SSL_MODE=verify_ca` or
+`verify_identity`, `DB_ADMIN_SSL_CA_BASE64`, `DB_RUNTIME_USER` and
+`DB_RUNTIME_HOST` in the ignored `database/.env.admin`. The Railway deployment
+uses a separate `sarthi_app` account with DML-only grants; Express must never
+run with the administrative migration credential. Production runtime startup
+also refuses database TLS that does not validate a supplied CA.
+
 `migrate:status` is read-only and stops on unknown tables, unknown/duplicate
 migration records, checksum changes, missing tracked tables, untracked partial
 tables or live schema drift. `migrate` acquires a MySQL advisory lock, creates
 the `_schema_migrations` ledger when the database is empty, and applies the 20
 ordered files in `database/migrations/`. Re-running it skips all recorded
 versions. The runner now supports ordered `ALTER TABLE` migrations and more
-than one migration per target table. `migrate:verify` requires all 20 versions,
+than one migration per target table. `migrate:verify` requires all 26 versions,
 verifies file and current live-schema checksums, inspects structural counts and
 checks that `sarthi_app@127.0.0.1` still has only DML privileges. Existing
 application data is permitted; use `seed:verify` separately for the expected
@@ -199,7 +210,7 @@ npm run seed:verify
 
 Both commands load only ignored `backend/.env` and therefore must authenticate
 as `sarthi_app` against `sarthi`. They refuse non-development environments and
-require the exact 20-file migration ledger. `seed` inserts the fixture in one
+require the exact 26-file migration ledger. `seed` inserts the fixture in one
 transaction; `seed:verify` performs the same stable-key and field checks without
 inserting. A normal rerun reports 47 existing and zero inserted records.
 

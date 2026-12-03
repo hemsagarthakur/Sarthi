@@ -1238,3 +1238,137 @@ no-active-journey state; Travellers can start the next synchronized trip without
 losing pending offline progress or overwriting an active journey. Devices
 already in conflict recover to the real server journey so it can be completed
 or ended normally.
+
+### D79 — Keep failed sign-in recovery focused and immediately retryable
+Date: 01/12/2026
+Decision: Remove the internal component-gallery entry from Welcome and remove
+the unauthenticated caretaker-help action from T03 for both roles. Reset the
+sign-in submission lock before opening T03 while preserving the identifier and
+clearing only the rejected password.
+Options considered: retaining debug-only entry points on the user-facing launch
+screen, keeping general help on T03, or unlocking the form only after the error
+route's pop future completes.
+Reason: The gallery is no longer part of the user flow, no linked caretaker is
+known before authentication, and route-pop timing could leave the retained
+sign-in form disabled during a second attempt.
+Effect on users: Welcome has one clear Start action. After a wrong password,
+Traveller and Caretaker users can retry immediately or choose password recovery
+without re-entering their email or mobile number.
+
+### D80 — Show linked Caretaker calling only when a saved number is available
+Date: 02/12/2026
+Decision: Keep phone numbers out of linked-account lists, but allow an
+authenticated Traveller to retrieve the nullable saved number of an actively
+linked Caretaker through a dedicated endpoint. Recheck that endpoint before
+opening Android's dialler. Hide call actions when no number is available and
+retain the honest no-number state for stale/deep links. Keep Caretaker access
+to Traveller contact details limited to the existing recipient-owned,
+time-bounded assistance-alert endpoint.
+Options considered: continuing to show a call action that always reports no
+number in backend mode, adding the number to every link-list response, or
+placing calls inside Sarthi.
+Reason: The previous backend adapter returned `ContactNoNumber` unconditionally,
+so a number entered during Caretaker registration could never reach the safe
+dialler handoff. A narrow role- and link-checked endpoint fixes that mismatch
+without broadening list responses, location sharing or journey access.
+Effect on users: Travellers see Call only for callable linked Caretakers and
+complete the call themselves in the phone app; Sarthi still never reports that
+a call was placed or answered.
+
+### D81 — Separate email OTP verification from reset authorization
+Date: 02/12/2026
+Decision: Send locale-specific password OTPs through Brevo over native HTTPS
+fetch, store OTP/email/IP only as dedicated-secret HMAC digests, and exchange a
+valid OTP for a hashed ten-minute single-use reset authorization. Keep request
+responses conditional even when an account is absent or Brevo rejects a send;
+only provider-accepted rows can verify. Apply durable account/IP/hour and
+global/day limits, a 60-second resend cooldown and five OTP attempts. Revoke
+all refresh sessions with the atomic password change.
+Options considered: carrying the OTP to the new-password screen, storing raw
+codes, revealing whether an email exists or whether a specific provider call
+failed, reusing JWT/link-code secrets, and accepting the Figma sample code.
+Reason: A separate authorization removes the OTP from the password submission,
+supports single-use/replay protection, and keeps recovery state enforceable
+across deployed instances without account enumeration or secret reuse.
+Effect on users: Traveller and Caretaker accounts receive accessible English or
+Nepali five-minute codes, clear cooldown/expiry/retry guidance and an honest
+success screen only after the password is changed; registration verification
+is unchanged.
+
+### D82 — Enforce UTC on every database connection used by recovery
+Date: 02/12/2026
+Decision: Set each borrowed MySQL session to UTC before application queries,
+ignore legacy recovery rows that appear materially in the future, and never
+turn a future timestamp into a long resend cooldown. Show a dedicated localized
+cooldown message in Flutter instead of the generic delivery-unavailable notice.
+Options considered: relying on the mysql2 date-conversion option, changing the
+server-wide MySQL timezone, deleting existing recovery rows, or leaving users
+locked out until the incorrect timestamp elapsed.
+Reason: mysql2's `timezone: 'Z'` converts values for JavaScript but does not
+change MySQL's `CURRENT_TIMESTAMP` session timezone. The mixed local/UTC values
+made an old request appear to be in the future and produced an invalid
+multi-hour Retry-After response.
+Effect on users: resend protection remains 60 seconds, old malformed timestamp
+rows cannot create an hours-long lockout, and genuine cooldowns are explained
+accurately without claiming that email delivery is unavailable.
+
+### D83 — Group destination categories and keep navigation state authoritative
+Date: 02/12/2026
+Decision: Require a short name for every newly saved destination, show one
+Traveller card per familiar category when several physical places share it,
+and place the short-name choice before route choice. Merge a second configured
+route into an existing same-name, same-kind, same-coordinate destination while
+preserving its other route type. Render verified geometry and the accepted
+GPS/simulation position on the Traveller step screen. Keep sharing non-editable
+from the pre-trip overview. End a session after a rejected
+request only if the rejected access token is still current.
+Options considered: showing duplicate category cards, combining different
+coordinates by category, replacing the first route when adding the second,
+retaining an illustration during navigation, and treating every late 401 as a
+current-session rejection.
+Reason: Category is not a unique physical destination, different coordinates
+must never be silently merged, and concurrent token refreshes can make an old
+401 stale. The server-accepted location is the only truthful marker source.
+Effect on users: Markets and workplaces are distinguishable without duplicate
+top-level cards, Walking and Walking + Bus can coexist for one destination,
+route progress is visible to the Traveller, destination changes reconcile
+without another sign-in, and stale network responses no longer cause logout.
+
+### D84 — Treat API reachability as synchronization authority
+Date: 03/12/2026
+Decision: Use Android connectivity changes only as retry hints. Always attempt
+the journey API before declaring a backend-connected journey offline, including
+when the emulator reports no external interface while ADB reverse can reach
+localhost. In backend modes, fetch bounded map tiles through the configured
+Sarthi API with a fixed OpenStreetMap origin, identifying user agent, timeout
+and seven-day cache. Fit both journey maps to the
+full verified route plus the accepted position.
+Options considered: trusting `connectivity_plus`, requiring internet access on
+both emulators, hiding the offline message without changing persistence,
+continuing direct-only tiles, or showing only the current marker at zoom 16.
+Reason: Interface availability does not prove API availability. The false
+offline decision prevented journey creation, so the Caretaker correctly found
+no server journey. Direct tile traffic failed for the same emulator while the
+ADB-reversed backend remained reachable.
+Effect on users: A reachable local or hosted backend keeps Traveller progress,
+Caretaker monitoring and location sharing synchronized, and both maps show the
+route over street context instead of an isolated line on a grey background.
+
+### D85 — Require authenticated database TLS in production
+Date: 03/12/2026
+Decision: Keep local MySQL cleartext on loopback, but make production runtime
+startup fail unless the Railway CA is supplied and verified. Apply the same CA
+policy to remote migration credentials, allow CA verification when a TCP proxy
+hostname cannot match the server certificate, and verify the separately
+provisioned `sarthi_app` runtime grantee instead of using Railway root at run
+time.
+Options considered: accepting Railway root as the application account, using
+encryption without certificate validation, or relying on the public TCP proxy
+without MySQL TLS.
+Reason: Render and Railway do not share a private network. The database path
+therefore crosses a public TCP endpoint and needs a restricted account plus
+authenticated transport; local-only account assumptions otherwise block or
+weaken deployment.
+Effect on users: Hosted account, journey, GPS and recovery data cannot be sent
+over an unauthenticated database connection. A missing CA stops deployment
+instead of silently reducing protection.

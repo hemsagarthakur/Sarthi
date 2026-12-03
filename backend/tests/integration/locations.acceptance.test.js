@@ -147,7 +147,10 @@ test('simulation waypoints remain separate from real GPS and follow accepted pro
   const firstReceived = new Promise((resolve) => caretaker.once('location:update', resolve));
   expect(await acknowledge(traveller, 'simulation:update', {
     journeyId: state.simJourneyId, stepIndex: 0,
-  })).toEqual({ success: true });
+  })).toEqual(expect.objectContaining({
+    success: true,
+    location: expect.objectContaining({ source: 'simulation' }),
+  }));
   await expect(firstReceived).resolves.toEqual(expect.objectContaining({
     source: 'simulation', latitude: 27.717245, longitude: 85.32396,
   }));
@@ -160,10 +163,13 @@ test('simulation waypoints remain separate from real GPS and follow accepted pro
   }).expect(200);
   expect(await acknowledge(traveller, 'simulation:update', {
     journeyId: state.simJourneyId, stepIndex: 1,
-  })).toEqual({ success: true });
+  })).toEqual(expect.objectContaining({
+    success: true,
+    location: expect.objectContaining({ source: 'simulation' }),
+  }));
   expect(await acknowledge(traveller, 'simulation:update', {
     journeyId: state.simJourneyId, stepIndex: 1,
-  })).toEqual({ success: true });
+  })).toEqual(expect.objectContaining({ success: true }));
 
   const realGps = await acknowledge(traveller, 'location:update', {
     journeyId: state.simJourneyId, latitude: 27.7, longitude: 85.3,
@@ -277,7 +283,12 @@ test('GPS submission, authorized realtime delivery, reconnect and revocation are
   };
   const receivedOne = new Promise((resolve) => caretakerOne.once('location:update', resolve));
   const receivedTwo = new Promise((resolve) => caretakerTwo.once('location:update', resolve));
-  expect(await acknowledge(traveller, 'location:update', first)).toEqual({ success: true });
+  expect(await acknowledge(traveller, 'location:update', first)).toEqual(
+    expect.objectContaining({
+      success: true,
+      location: expect.objectContaining(first),
+    }),
+  );
   expect(await receivedOne).toEqual(expect.objectContaining(first));
   expect(await receivedTwo).toEqual(expect.objectContaining(first));
 

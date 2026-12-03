@@ -144,6 +144,44 @@ test('link request role and ownership boundaries do not disclose records', async
   expect(hidden.body.code).toBe('LINK_NOT_FOUND');
 });
 
+test('traveller can read only an active linked caretaker phone number', async () => {
+  const unavailable = await authenticated(
+    state.traveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(unavailable.status).toBe(200);
+  expect(unavailable.body.contact.phoneNumber).toBeNull();
+
+  await getPool().execute(
+    'UPDATE users SET phone_e164 = ? WHERE id = ?',
+    ['+9779898000000', state.caretaker.user.id],
+  );
+  const available = await authenticated(
+    state.traveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(available.status).toBe(200);
+  expect(available.body.contact.phoneNumber).toBe('+9779898000000');
+
+  const wrongRole = await authenticated(
+    state.caretaker.accessToken,
+    'get',
+    `/api/links/${state.traveller.user.id}/contact`,
+  );
+  expect(wrongRole.status).toBe(403);
+
+  const unlinkedTraveller = await register('traveller', 'contact-boundary');
+  const hidden = await authenticated(
+    unlinkedTraveller.accessToken,
+    'get',
+    `/api/links/${state.caretaker.user.id}/contact`,
+  );
+  expect(hidden.status).toBe(404);
+  expect(hidden.body.code).toBe('LINK_NOT_FOUND');
+});
+
 test('link requests can be cancelled or declined and expired codes stay invalid', async () => {
   const traveller = await register('traveller', 'decision');
   const caretaker = await register('caretaker', 'decision');
@@ -376,6 +414,71 @@ test('configured map route persists and current-location start is resolved only 
     );
     expect(list.body.items.map((place) => place.name))
       .not.toContain('Current location start');
+  } finally {
+    generate.mockRestore();
+  }
+});
+
+test('the same short-named destination keeps walking and walking-bus routes', async () => {
+  const generate = jest.spyOn(pedestrianRouting, 'generate').mockImplementation(async (input) => ({
+    geometry: [input.origin, input.destination],
+    distanceMetres: 300,
+    estimatedMinutes: 5,
+    steps: [
+      { sequence: 1, stepType: 'walk', instructionEn: 'Walk to the destination.',
+        instructionNe: 'गन्तव्यसम्म हिँड्नुहोस्।',
+        latitude: input.origin.latitude, longitude: input.origin.longitude },
+      { sequence: 2, stepType: 'arrive', instructionEn: 'You have arrived.',
+        instructionNe: 'तपाईं पुग्नुभयो।',
+        latitude: input.destination.latitude, longitude: input.destination.longitude },
+    ],
+  }));
+  try {
+    const origin = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      travellerId: state.traveller.user.id,
+      name: 'Route Pair Home',
+      placeKind: 'home',
+      latitude: 27.7005,
+      longitude: 85.303,
+    });
+    expect(origin.status).toBe(201);
+    const base = {
+      travellerId: state.traveller.user.id,
+      name: 'Asan Market',
+      placeKind: 'market',
+      latitude: 27.7045,
+      longitude: 85.3077,
+      originMode: 'saved_place',
+      originPlaceId: origin.body.destination.id,
+    };
+    const walking = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({ ...base, routeType: 'walking' });
+    expect(walking.status).toBe(201);
+    const walkingBus = await authenticated(
+      state.caretaker.accessToken, 'post', '/api/destinations',
+    ).send({
+      ...base,
+      routeType: 'walking_bus',
+      boardingPoint: { latitude: 27.705, longitude: 85.308 },
+      exitPoint: { latitude: 27.706, longitude: 85.309 },
+    });
+    expect(walkingBus.status).toBe(201);
+    expect(walkingBus.body.destination.id).toBe(walking.body.destination.id);
+
+    const [routes] = await getPool().execute(
+      `SELECT route_type FROM routes
+        WHERE destination_place_id = ? AND active = TRUE
+          AND verification_status = 'verified'
+        ORDER BY route_type`,
+      [walking.body.destination.id],
+    );
+    expect(routes.map((route) => route.route_type)).toEqual([
+      'walking',
+      'walking_bus',
+    ]);
   } finally {
     generate.mockRestore();
   }

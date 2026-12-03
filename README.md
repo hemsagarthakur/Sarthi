@@ -178,7 +178,8 @@ The detailed phase scope and verification gates are in
 | 8.2 | Environment verification and stabilization | Completed (29/11/2026) |
 | 9 | Safety and emergency assistance | Completed (29/11/2026) |
 | 10 | Accessibility and offline functionality | Completed (29/11/2026; device voice/reconnection review remains in final testing) |
-| 11 | Integration and comprehensive testing | Pending |
+| 11 | Integration and comprehensive testing | In progress |
+| 11.1 | Email OTP and password recovery | Implemented — automated verification and development APK passed; real-account email workflow pending manual verification |
 | 12 | Deployment and APK generation | Pending |
 | 13 | User evaluation and documentation | Pending |
 
@@ -970,15 +971,13 @@ retain their journey requirement. UUID and short retry deduplication prevent
 repeat inserts. C06 and the Caretaker alert screens load real REST history and
 refresh on authorized Socket.IO events; acknowledgement is recipient-specific.
 
-Alert creation never grants location access. Assistance screens tell the
-Traveller before submission that the request permits its authorized recipients
-to retrieve the account contact number for 24 hours; every lookup rechecks
-recipient ownership and the active link. The bus-delay shortcut does not show
-that notice and therefore grants no contact access.
-Calling opens the existing phone dialler and never claims an answer or emergency
-service contact. Offline recipients retain a pending alert for later REST
-history; only an acknowledged socket event is marked notified. The API and
-safety boundaries are documented in
+Alert creation never grants location access. An accepted assistance request
+retains its existing 24-hour, recipient-owned contact scope, and every lookup
+rechecks recipient ownership and the active link. Calling a linked Caretaker is
+shown only when that active Caretaker account has a saved number; the action
+opens the phone dialler and never claims an answer or emergency-service contact.
+Offline recipients retain a pending alert for later REST history; only an
+acknowledged socket event is marked notified. The API and safety boundaries are documented in
 [`backend/ALERT_API.md`](backend/ALERT_API.md).
 
 ### Phase 10 accessibility and offline functionality (29/11/2026)
@@ -1064,6 +1063,70 @@ active or unsent journey data remains protected. If an already-affected device
 meets a different active server journey, synchronization restores that
 authoritative journey instead of leaving the unaccepted new route on screen.
 
+The Welcome screen no longer exposes the internal component gallery. Failed
+Traveller and Caretaker sign-in screens now offer only Try again and Forgot
+password; retry keeps the identifier, clears the password and immediately
+re-enables submission for the next attempt.
+
+### Phase 11.1 email OTP password recovery (02/12/2026)
+
+Traveller and Caretaker recovery now uses a six-digit Brevo email OTP with a
+five-minute lifetime, a 60-second resend cooldown and five verification
+attempts. OTPs and request identity/IP values are stored only as keyed hashes;
+verification returns a ten-minute, single-use authorization whose hash is
+consumed when the existing bcrypt password policy succeeds. Completion revokes
+all account sessions. Generic request replies, durable account/IP limits and a
+configurable daily provider limit reduce enumeration, replay and abuse.
+
+Flutter connects T06, T07 and T09 to the real API, keeps the authorization only
+in memory, offers resend countdown/expiry/lockout/network states, requires
+password confirmation and supports English and Nepali. Migration 026 is
+applied and verified. Automated provider, backend and Flutter checks pass; the
+implementation and build gates are complete. Real-account email delivery,
+old/new-password sign-in and device review remain a manual verification gate;
+they are not claimed as passed.
+
+Hosted environments require `EMAIL_PROVIDER=brevo`, `BREVO_API_KEY`,
+`EMAIL_FROM`, `EMAIL_FROM_NAME`, and a dedicated random base64url
+`PASSWORD_RESET_HMAC_SECRET` (32 decoded bytes minimum). Optional controls are
+`EMAIL_REQUEST_TIMEOUT_MS`, `PASSWORD_RESET_ACCOUNT_HOURLY_LIMIT`,
+`PASSWORD_RESET_IP_HOURLY_LIMIT`, and `PASSWORD_RESET_DAILY_EMAIL_LIMIT`.
+Never reuse the JWT/link-code secrets or expose any secret in a client build.
+The service requires HTTPS deployment and trusts exactly one front-proxy hop in
+production. Registration email verification remains outside this phase.
+
+### Saved-place and Traveller navigation corrections (02/12/2026)
+
+Traveller home now shows one Home, Work/Centre or Market category card when
+several physical destinations share that category. The next screen lists the
+caretaker-supplied short names, then opens the existing route choices. A second
+Walking or Walking + Bus configuration for the same short name, category and
+coordinates is stored under the same destination, so both routes are offered
+without a duplicate top-level card. Different coordinates require different
+short names and are never silently merged.
+
+The pre-trip screen no longer exposes sharing controls or says sharing can be
+disabled during the trip. A verified route geometry replaces the Traveller
+step illustration with a live map whose accepted GPS/simulation marker moves
+independently of deliberate step completion. Destination Socket.IO changes,
+reconnect refresh and disconnected REST fallback update cards without another
+sign-in. Session rejection now ignores a late 401 for an access token that a
+concurrent request has already replaced.
+
+### Emulator journey synchronization and map delivery correction (03/12/2026)
+
+Backend reachability now determines journey synchronization. Android's general
+connectivity result is used only to trigger another attempt, so an emulator
+that reaches `localhost:3000` through ADB reverse is not incorrectly treated as
+offline. A successfully started journey is therefore persisted before the
+Caretaker receives its realtime invalidation and location subscription.
+
+Backend-connected maps request bounded OpenStreetMap tiles through the same
+Sarthi API, with a compliant identifying user agent and seven-day cache.
+Traveller and Caretaker maps fit the complete verified
+route instead of opening around only the current marker. Run `adb reverse
+tcp:3000 tcp:3000` separately for every connected emulator.
+
 ## Local backend-connected Android development
 
 Prerequisites are the verified Flutter 3.50.1 SDK at `~/development/flutter`,
@@ -1119,3 +1182,18 @@ flutter run -d <device-id> --dart-define=SARTHI_MODE=prototype
 The backend run and test commands are in `backend/README.md`; database setup
 and verification commands are in `database/README.md`. The final assessment requires a working app on a real
 device and feedback from 5–10 actual participants; never fabricate results.
+
+### Final pre-deployment verification (03/12/2026)
+
+The complete automated release gate now passes after adding verified remote
+MySQL TLS support, patched transitive backend dependencies, remote runtime-grant
+verification, release-keystore configuration and the missing offline-screen
+test providers. Backend regressions and all database-backed acceptance suites
+pass, all 26 migrations and schema checks pass, the full Flutter suite passes,
+and compilation-only universal plus three ABI release APKs were generated.
+
+Deployment has not started. Railway TLS/migrations, Render HTTPS/WSS, hosted
+Brevo delivery, the real Render API URL, private non-debug Android signing and
+final real-device/participant checks remain explicit gates. Exact evidence,
+APK hashes/sizes and provider configuration are in
+[`docs/integration/PRE_DEPLOYMENT_VERIFICATION.md`](docs/integration/PRE_DEPLOYMENT_VERIFICATION.md).
