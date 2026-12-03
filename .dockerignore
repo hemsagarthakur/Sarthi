@@ -4,6 +4,8 @@
 !backend/package-lock.json
 !backend/src/
 !backend/src/**
+!backend/resources/
+!backend/resources/**
 !backend/scripts/
 !backend/scripts/**
 !database/
