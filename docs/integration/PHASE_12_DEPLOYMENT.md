@@ -268,3 +268,27 @@ connections; no public database endpoint exists.
 No database reprovisioning or migrations were repeated, the backend was not
 redeployed, no application functionality changed, no regression suites were run, and
 no Android APK work was performed, per scope.
+
+## Supervised beta registration gate (03/12/2026)
+
+Production previously rejected every registration with HTTP 503
+`REGISTRATION_VERIFICATION_REQUIRED` unconditionally (`backend/src/services/auth.service.js`),
+blocking the real-device beta. A new, strictly validated `ALLOW_UNVERIFIED_REGISTRATION`
+environment variable (`backend/src/config/env.js`) now gates that guard: it must be
+exactly `"true"` or `"false"` (default `"false"`; any other value fails startup) and the
+guard only lifts when `NODE_ENV=production` **and** this variable is `"true"`. `NODE_ENV`,
+password validation, rate limiting, duplicate-account checks, database transactions,
+TLS/CA settings, Brevo configuration and `verified_at` handling are all unchanged — newly
+registered contacts are still created with `verified_at = NULL` regardless of this flag.
+Focused unit tests cover Traveller and Caretaker registration in production with the
+option disabled (503, both as default and as explicit `"false"`) and enabled (succeeds,
+`contactVerified: false`), plus unaffected development registration and rejection of an
+invalid value; see `backend/tests/unit/auth.service.registration-guard.test.js` and
+`backend/tests/unit/env.test.js`.
+
+**Required Railway variable to unblock the hosted beta:**
+`ALLOW_UNVERIFIED_REGISTRATION=true` on the `sarthi-backend` service. This has not been
+set or deployed yet; the change is local-only pending approval. Once enabled, registered
+beta accounts remain unverified (`contactVerified: false`) exactly as in development —
+this is an explicit, logged exception for supervised academic testing, not a claim of
+contact verification.
